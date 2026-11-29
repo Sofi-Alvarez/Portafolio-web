@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-/* Concepto: hero con dos temas. Las estrellas nacen en los bordes y viajan hacia el centro del anillo de velos. El texto va centrado sobre una sombra suave. Un botón pausa toda la animación (WCAG 2.2.2) y un interruptor cambia entre tema claro y oscuro. */
+/* Concepto: hero con dos temas (oscuro, y claro "mezcla": papel gris frío con velos translúcidos). Las estrellas nacen en los bordes y viajan hacia el centro del anillo de velos. El texto va centrado sobre una sombra suave. Un botón pausa toda la animación (WCAG 2.2.2) y un interruptor cambia entre tema claro y oscuro. */
 :root {
   color-scheme: light;
-  --bg: #F8FEFE; --bg2: #E6F4F4; --fg: #0E1A1A; --muted: #3D4E4E;
+  --bg: #F6F9F9; --bg2: #E8EFEF; --fg: #0A1313; --muted: #364646;
   --teal: #025959; --teal-hover: #037070; --orange: #FF8300; --on-teal: #FFFFFF;
-  --line: rgba(2, 89, 89, .34); --shade: 248, 254, 254; --glow: rgba(2, 89, 89, .14);
-  --tsh: 0 0 0 transparent; --panel: rgba(248, 254, 254, .97); --ghost-h: rgba(2, 89, 89, .08);
+  --line: rgba(2, 89, 89, .34); --shade: 246, 249, 249; --glow: rgba(2, 89, 89, 0);
+  --tsh: 0 0 0 transparent; --panel: rgba(246, 249, 249, .97); --ghost-h: rgba(2, 89, 89, .08);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -230,7 +230,7 @@ h1, .sub, .kicker { text-shadow: var(--tsh); }
 
   /* ===== Estrellas ===== */
   var scv = document.getElementById('stars'), sg, S = [], vx = 0, vy = 0, tvx = 0, tvy = 0, boost = 0;
-  var CD = ['#FFFFFF', '#FFFFFF', '#CFF8F8', '#4ECFCF', '#FF8300'], CL = ['#025959', '#025959', '#037070', '#E67100', '#3D4E4E'];
+  var CD = ['#FFFFFF', '#FFFFFF', '#CFF8F8', '#4ECFCF', '#FF8300'], CL = ['#0A1313', '#0A1313', '#025959', '#E86F00'];
   function edge(a) {
     var dx = Math.cos(a), dy = Math.sin(a), tX = dx > 0 ? (W - CX) / dx : dx < 0 ? -CX / dx : 1e9, tY = dy > 0 ? (H - CY) / dy : dy < 0 ? -CY / dy : 1e9;
     return Math.min(tX, tY);
@@ -247,7 +247,7 @@ h1, .sub, .kicker { text-shadow: var(--tsh); }
     var g = sg, cx = CX + vx, cy = CY + vy, pal = light ? CL : CD; g.clearRect(0, 0, W, H);
     for (var i = 0; i < S.length; i++) {
       var s = S[i], k = s.d / s.m;
-      g.globalAlpha = Math.min(1, k * 2.4) * (.55 + .45 * Math.sin(t * s.ts + s.tw)) * (light ? .85 : 1); g.fillStyle = pal[s.ci];
+      g.globalAlpha = Math.min(1, k * 2.4) * (.55 + .45 * Math.sin(t * s.ts + s.tw)) * (light ? .75 : 1); g.fillStyle = pal[s.ci % pal.length];
       g.beginPath(); g.arc(cx + Math.cos(s.a) * s.d, cy + Math.sin(s.a) * s.d, s.b * (.25 + .75 * k), 0, 6.2832); g.fill();
     }
     g.globalAlpha = 1;
