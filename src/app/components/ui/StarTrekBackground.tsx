@@ -61,6 +61,8 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
     if (!cv || !host || !g) return;
 
     let W = 0, H = 0, CX = 0, CY = 0, U = 0, SX = 1;
+    let shields: { x: number; y: number; w: number; h: number }[] = [];
+    let shieldTimer = 0;
     let stars: Star[] = [];
     let mx = 0, my = 0, tx = 0, ty = 0, inside = false, pw = 0, hold = false;
     let vx = 0, vy = 0, tvx = 0, tvy = 0, boost = 0, t = 0;
@@ -101,7 +103,41 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       tx = mx = CX; ty = my = CY;
       const n = Math.max(130, Math.min(340, Math.round((W * H) / 3200)));
       stars = Array.from({ length: n }, () => { const s = {} as Star; spawn(s, true); return s; });
+      measureShields();
       draw();
+      /* las animaciones de entrada del texto terminan después: medir de nuevo */
+      window.clearTimeout(shieldTimer);
+      shieldTimer = window.setTimeout(() => { measureShields(); draw(); }, 1700);
+    }
+
+    /* Zonas de texto ([data-veil-shield]): ahí estrellas y velos se atenúan para no restar contraste */
+    function measureShields() {
+      shields = [];
+      const focus = focusRef?.current;
+      if (!focus) return;
+      const hr = host!.getBoundingClientRect();
+      focus.querySelectorAll<HTMLElement>("[data-veil-shield]").forEach((el) => {
+        const rg = document.createRange();
+        rg.selectNodeContents(el);
+        const r = rg.getBoundingClientRect();
+        if (r.width) shields.push({ x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height });
+      });
+    }
+    function drawShields() {
+      if (!shields.length) return;
+      const keep = live.current.dark ? 0.4 : 0.3; /* fracción que sobrevive en el centro de la zona */
+      const steps = 5, a = 1 - Math.pow(keep, 1 / steps);
+      g!.globalCompositeOperation = "destination-out";
+      g!.fillStyle = `rgba(0,0,0,${a})`;
+      for (const s of shields) {
+        for (let i = 0; i < steps; i++) {
+          const grow = 14 + (steps - 1 - i) * 7;
+          g!.beginPath();
+          g!.roundRect(s.x - grow, s.y - grow * 0.7, s.w + grow * 2, s.h + grow * 1.4, 22);
+          g!.fill();
+        }
+      }
+      g!.globalCompositeOperation = "source-over";
     }
 
     function drawStars() {
@@ -168,6 +204,7 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       g!.clearRect(0, 0, W, H);
       drawStars();
       drawVeils();
+      drawShields();
     }
 
     function frame() {
@@ -213,8 +250,10 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
     const io = new IntersectionObserver((es) => { vis = es[0].isIntersecting; sync(); });
     io.observe(host);
     build();
+    document.fonts?.ready.then(() => { measureShields(); draw(); });
 
     return () => {
+      window.clearTimeout(shieldTimer);
       on = false; cancelAnimationFrame(raf);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);

@@ -57,6 +57,7 @@ export function Hero() {
 
         {/* Greeting */}
         <motion.p
+          data-veil-shield
           className="text-xl sm:text-2xl text-[#364646] dark:text-[#DCE6E6]"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
@@ -71,6 +72,7 @@ export function Hero() {
 
         {/* H1 */}
         <motion.h1
+          data-veil-shield
           className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.08] text-[#0A1313] dark:text-white"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 30 }}
@@ -85,6 +87,7 @@ export function Hero() {
 
         {/* Description */}
         <motion.p
+          data-veil-shield
           className="mt-8 mx-auto max-w-2xl text-base sm:text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
@@ -119,7 +122,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full border-2 px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
+            className="inline-flex items-center justify-center rounded-full border-2 px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent bg-[#F6F9F9]/85 dark:bg-[#020707]/70 text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
             onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
