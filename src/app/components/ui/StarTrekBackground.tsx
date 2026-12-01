@@ -13,12 +13,13 @@ import { useEffect, useRef, type RefObject } from "react";
 ══════════════════════════════════════════════════════════ */
 
 /* focusRef: el bloque de contenido del hero. Los velos se centran en él y su alto
-   queda un 5 % por encima de su primer renglón y un 5 % por debajo de su último. */
+   queda un 15 % por encima de su primer renglón y un 15 % por debajo de su último.
+   En mobile además se estira en horizontal para ocupar todo el ancho de la página. */
 type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null> };
 
 /* Extensión vertical media (en unidades U) de los dos anillos, medida sobre sus ondas */
 const RING_HALF_HEIGHT = 0.41;
-const RING_MARGIN = 0.05;
+const RING_MARGIN = 0.15;
 
 /* [ondas, amplitud, velocidad, fase, desfase por velo] */
 const HM = [
@@ -59,7 +60,7 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
     const g = cv?.getContext("2d");
     if (!cv || !host || !g) return;
 
-    let W = 0, H = 0, CX = 0, CY = 0, U = 0;
+    let W = 0, H = 0, CX = 0, CY = 0, U = 0, SX = 1;
     let stars: Star[] = [];
     let mx = 0, my = 0, tx = 0, ty = 0, inside = false, pw = 0, hold = false;
     let vx = 0, vy = 0, tvx = 0, tvy = 0, boost = 0, t = 0;
@@ -89,10 +90,13 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       g!.setTransform(dpr, 0, 0, dpr, 0, 0);
       CX = W / 2; CY = H / 2;
       U = W < 820 ? W * 1.25 : Math.min(W * 0.48, H * 1.08);
+      SX = 1;
       const focus = focusRef?.current;
       if (focus && focus.offsetHeight) {
         CY = focus.offsetTop + focus.offsetHeight / 2;
         U = (focus.offsetHeight * (1 + 2 * RING_MARGIN)) / (2 * RING_HALF_HEIGHT);
+        /* Mobile: el anillo se estira (óvalo) hasta ocupar todo el ancho */
+        if (W < 820) SX = W / (2 * RING_HALF_HEIGHT * U);
       }
       tx = mx = CX; ty = my = CY;
       const n = Math.max(130, Math.min(340, Math.round((W * H) / 3200)));
@@ -136,8 +140,8 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
             const rc = U * (gr.R + f * 0.07 + s);
             const wd = U * (0.01 + 0.03 * (0.5 + 0.5 * Math.sin(2 * th + t * 0.5 + k * 0.7 + gr.ph))) * (1 + 0.96 * ga);
             const c = Math.cos(th), sn = Math.sin(th);
-            ox.push(CX + c * (rc + wd)); oy.push(CY + sn * (rc + wd));
-            ix.push(CX + c * (rc - wd)); iy.push(CY + sn * (rc - wd));
+            ox.push(CX + c * (rc + wd) * SX); oy.push(CY + sn * (rc + wd));
+            ix.push(CX + c * (rc - wd) * SX); iy.push(CY + sn * (rc - wd));
           }
           g!.beginPath();
           g!.moveTo(ox[0], oy[0]);

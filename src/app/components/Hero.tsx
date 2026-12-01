@@ -99,7 +99,7 @@ export function Hero() {
 
         {/* CTA */}
         <motion.div
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="mt-10 flex flex-row items-center justify-center gap-3 sm:gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.36, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -111,7 +111,7 @@ export function Hero() {
               boxShadow: isDark ? "0 14px 32px rgba(78,207,207,0.35)" : "0 14px 32px rgba(2,89,89,0.40)",
             }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
+            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
             style={{
               background: isDark ? "#4ecfcf" : "#025959",
               color: isDark ? "#062020" : "#ffffff",
@@ -127,7 +127,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full border-2 px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
+            className="inline-flex items-center justify-center rounded-full border-2 px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
             onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
