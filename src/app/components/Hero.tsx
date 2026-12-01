@@ -14,8 +14,8 @@ export function Hero() {
   /* El fondo es animado de forma continua: se puede pausar (WCAG 2.2.2) */
   const [paused, setPaused] = useState(prefersReducedMotion);
 
-  const goToProjects = () => {
-    const el = document.getElementById("projects");
+  const goTo = (id: string) => {
+    const el = document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ behavior: scrollBehavior() });
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
@@ -54,24 +54,9 @@ export function Hero() {
       {/* ── Hero content ── */}
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
 
-        {/* Status badge */}
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 rounded-full border px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap"
-          style={{
-            borderColor: isDark ? "rgba(78,207,207,0.35)" : "rgba(2,89,89,0.25)",
-            background: isDark ? "rgba(2,89,89,0.30)" : "rgba(2,89,89,0.08)",
-            color: isDark ? "#4ecfcf" : "#025959",
-          }}
-        >
-          <span aria-hidden="true">✦</span> Disponible para nuevos proyectos
-        </motion.span>
-
         {/* Greeting */}
         <motion.p
-          className="mt-8 text-xl sm:text-2xl text-[#364646] dark:text-[#DCE6E6]"
+          className="text-xl sm:text-2xl text-[#364646] dark:text-[#DCE6E6]"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -92,25 +77,9 @@ export function Hero() {
           transition={{ delay: 0.18, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="text-[#025959] dark:text-[#4ecfcf]">Product Designer</span>{" "}
-          &amp;{" "}
-          {/* "UX/UI" with SVG hand-drawn underline */}
-          <span className="relative inline-block text-[#FF8300]">
-            UX/UI
-            <svg
-              className="absolute -bottom-2 left-0 w-full"
-              viewBox="0 0 200 12"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2,8 Q50,2 100,7 T198,6"
-                stroke="#FF8300"
-                strokeWidth="3"
-                fill="none"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
+          &amp;
+          <br />
+          <span className="text-[#025959] dark:text-[#FF8300]">UX/UI</span>
         </motion.h1>
 
         {/* Description */}
@@ -129,7 +98,7 @@ export function Hero() {
 
         {/* CTA */}
         <motion.div
-          className="mt-10 flex justify-center"
+          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.36, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -141,18 +110,29 @@ export function Hero() {
               boxShadow: isDark ? "0 14px 32px rgba(78,207,207,0.35)" : "0 14px 32px rgba(2,89,89,0.40)",
             }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
+            className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
             style={{
               background: isDark ? "#4ecfcf" : "#025959",
               color: isDark ? "#062020" : "#ffffff",
               boxShadow: isDark ? "0 10px 28px rgba(78,207,207,0.25)" : "0 10px 28px rgba(2,89,89,0.30)",
             }}
-            onClick={goToProjects}
+            onClick={() => goTo("contact")}
+            data-ga-action="cta_click"
+            data-ga-category="CTA"
+            data-ga-label="Hablemos Hero"
+          >
+            Hablemos
+          </motion.button>
+          <motion.button
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center justify-center rounded-full border-2 px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
+            onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
             data-ga-label="Ver Proyectos Hero"
           >
-            Ver proyectos <span aria-hidden="true">→</span>
+            Ver proyectos
           </motion.button>
         </motion.div>
       </div>
