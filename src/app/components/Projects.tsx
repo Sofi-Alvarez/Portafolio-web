@@ -352,9 +352,6 @@ export function Projects() {
           <h2 className="text-4xl lg:text-5xl text-[#0A1313] dark:text-white">
             Proyectos seleccionados
           </h2>
-          <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed">
-            Combino UX Research, diseño de producto e IA para crear experiencias útiles y centradas en las personas.
-          </p>
         </motion.div>
 
         <ProjectAccordion />
