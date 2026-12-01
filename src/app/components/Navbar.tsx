@@ -3,8 +3,7 @@ import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "../contexts/ThemeContext";
-import logo2 from "../../imports/logo2.svg";
-import logo2dark from "../../imports/logo2dark.svg";
+import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
 export function Navbar() {
@@ -72,10 +71,10 @@ export function Navbar() {
             {/* Logo */}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
-              className="flex items-center justify-center w-11 h-11 rounded-lg"
+              className="flex items-center justify-center min-w-11 h-11 rounded-lg"
               aria-label="Ir al inicio"
             >
-              <img src={isDark ? logo2dark : logo2} alt="" className="w-10 h-10 object-contain" />
+              <Logo height={40} />
             </button>
 
             {/* Desktop Menu */}

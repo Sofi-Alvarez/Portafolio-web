@@ -89,12 +89,37 @@ El portfolio ya resuelve cómo convive la marca personal con la de cada proyecto
 
 ## 4. Logo
 
-**Monograma "SA"**: una **S** naranja (`#FF8300`) de trazo grueso y una **A** teal (`#025959`) dibujada como un trazo a mano, similar a una pincelada o a una firma, que se cruza con la S. Representa la mezcla de lo gráfico y lo artesanal (lápiz y papel) con lo digital.
+**Logotipo "SA orbital"** (rediseño en la rama `rediseno-web`): las letras **S** y **A** en Manrope 800, montadas una sobre otra (la A cubre 0,20 em de la S, sin corte entre ellas), con **una sola órbita** inclinada −20° que pasa por detrás de las letras arriba y por delante abajo, y un planeta cerca del extremo derecho. La órbita tiene perspectiva: es gruesa adelante y se afina hacia atrás y hacia el planeta. Entre la órbita, las letras y el planeta hay una separación recortada (no un borde de color), así que funciona sobre cualquier fondo.
+
+Está dibujado en código: `src/app/components/ui/Logo.tsx` con la geometría en `logoGeometry.ts` (las letras son trazos, no dependen de que cargue la fuente).
+
+### Colores por tema
+
+| Elemento | Tema oscuro | Tema claro | Sobre teal (footer) |
+|---|---|---|---|
+| Letras | `#F8FEFE` | `#0A1515` | `#FFFFFF` |
+| Órbita (degradé de teal a naranja) | `#4ECFCF` → `#FF8300` | `#025959` → `#FF8300` | `#FFFFFF` |
+| Planeta | `#FF8300` | `#FF8300` | `#FF8300` |
 
 ### Versiones disponibles
 
-| Archivo | Uso |
+| Dónde | Uso |
 |---|---|
+| `<Logo />` (`variant="auto"`) | Navbar y menús de los casos de estudio; sigue el tema de la página. |
+| `<Logo variant="white" />` | Footer, sobre teal. |
+| `public/favicon.svg` | Favicon: el logotipo sobre un cuadrado `#0A1515` con esquinas redondeadas. |
+
+Los archivos anteriores (`logo1.svg`, `logo2.svg`, `logo2dark.svg` y `public/logo2.svg`, con la S naranja y la A caligráfica) ya no se usan en el sitio.
+
+### Reglas
+
+- **Tamaño mínimo**: 32 px de alto en digital (en la navbar se usa a 40 px; en el footer a 48 px). Por debajo de eso la órbita y el planeta pierden definición.
+- **Área de seguridad** (recomendación): dejar libre alrededor al menos un 25 % del ancho del logo.
+- **Fondos permitidos**: claros (versión light), oscuros (versión dark) y teal (versión blanca). Sobre fotografías, usar un contenedor liso.
+- **No**: cambiar la geometría de la órbita ni el orden de las capas, rotar el conjunto, deformar, agregar sombras o contornos.
+- **Nombre escrito**: "Sofía Álvarez", siempre con tildes. Descriptor: "Diseñadora UX/UI" (en contextos en inglés: "UX/UI Designer").
+
+---|---|
 | `public/logo2.svg` · `src/imports/logo2.svg` | Principal, sobre fondo claro. Contenedor blanco con esquinas redondeadas (rx 12 sobre 160). |
 | `src/imports/logo2dark.svg` | Sobre fondo oscuro (navbar en modo oscuro). |
 | `public/favicon.svg` | Favicon / app icon (contenedor blanco, rx 28 sobre 160). |

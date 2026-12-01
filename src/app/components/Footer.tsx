@@ -1,5 +1,5 @@
 import { Heart } from "lucide-react";
-import logo2 from "../../imports/logo2.svg";
+import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
 const LINKS = [
@@ -27,7 +27,7 @@ export function Footer() {
 
           {/* Brand */}
           <div>
-            <img src={logo2} alt="Sofía Álvarez" className="w-12 h-12 object-contain mb-4 brightness-0 invert" />
+            <Logo height={48} variant="white" title="Sofía Álvarez" className="mb-4" />
             <p className="text-white/90">
               Llevo productos de la investigación al código funcionando.
             </p>

@@ -14,8 +14,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router";
 import { ArrowLeft, ArrowUp, Moon, Sun, X, Menu } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
-import logo2 from "../../../imports/logo2.svg";
-import logo2dark from "../../../imports/logo2dark.svg";
+import { Logo } from "./Logo";
 import { scrollBehavior } from "../../utils/motion";
 import { useDialogFocus } from "../../utils/useDialogFocus";
 
@@ -196,8 +195,8 @@ export function CaseStudyMenuNav({ title, sections, primaryColor, secondaryColor
         }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-16">
           <motion.button whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/")} className="flex items-center justify-center w-11 h-11" aria-label="Ir al inicio">
-            <img src={isDark ? logo2dark : logo2} alt="" className="w-9 h-9 object-contain" />
+            onClick={() => navigate("/")} className="flex items-center justify-center min-w-11 h-11" aria-label="Ir al inicio">
+            <Logo height={36} />
           </motion.button>
 
 
