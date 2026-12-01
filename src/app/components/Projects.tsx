@@ -36,7 +36,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
     tags: ["UX Research", "Testing con usuarios", "Spec-driven development"],
-    tools: ["Figma", "Claude Code", "Flutter", "Firebase"],
+    tools: ["Figma", "Claude Code", "Lovable"],
     image: milestonePort,
     fit: "contain",
   },
@@ -47,7 +47,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
     tags: ["Agile/Scrum", "Validación heurística", "Handoff a desarrollo"],
-    tools: ["Figma", "Illustrator", "Photoshop"],
+    tools: ["Figma", "Illustrator", "Lápiz y Papel"],
     image: iupiPort,
     fit: "cover",
   },
@@ -58,7 +58,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
     tags: ["Desarrollo asistido por IA", "Design system", "Heurísticas de Nielsen"],
-    tools: ["Figma Make", "Claude Code", "React"],
+    tools: ["Figma Make", "Claude Code", "Lovable"],
     image: vibeDesign1,
     fit: "cover",
   },
@@ -69,7 +69,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
     tags: ["Arquitectura de información", "Prototipo de alta fidelidad", "Responsive"],
-    tools: ["Figma", "Illustrator", "Photoshop"],
+    tools: ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"],
     image: bankPort,
     fit: "cover",
   },
@@ -80,7 +80,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
     tags: ["Benchmark competitivo", "UI Kit", "Prototipado"],
-    tools: ["Figma", "Photoshop", "Midjourney"],
+    tools: ["Figma", "Photoshop", "DALL·E", "Midjourney"],
     image: bookiePort,
     fit: "cover",
   },
