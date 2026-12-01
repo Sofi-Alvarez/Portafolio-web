@@ -264,7 +264,7 @@ function ProjectAccordion() {
                 <h3
                   ref={(el) => { titleRefs.current[i] = el; }}
                   tabIndex={-1}
-                  className="text-3xl md:text-4xl font-bold leading-[1.1] text-[#111827] dark:text-white outline-none"
+                  className="text-2xl md:text-3xl font-bold leading-tight text-[#111827] dark:text-white outline-none"
                 >
                   {project.title}
                 </h3>
