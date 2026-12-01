@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -46,6 +47,8 @@ interface ProjectDef {
   image: string;
   tools: string[];
   accentColor: string;
+  /* "contain": la portada se ve completa con margen (mockup sobre fondo transparente); "cover": llena la tarjeta */
+  fit: "contain" | "cover";
 }
 
 const PROJECTS: ProjectDef[] = [
@@ -59,6 +62,7 @@ const PROJECTS: ProjectDef[] = [
     image: milestonePort,
     tools: ["Figma", "ClaudeCode", "Lovable", "Flutter", "Firebase", "PenLine"],
     accentColor: "#4A4E78",
+    fit: "contain",
   },
   {
     slug: "/case-study/iupi",
@@ -70,6 +74,7 @@ const PROJECTS: ProjectDef[] = [
     image: iupiPort,
     tools: ["Figma", "Illustrator", "Photoshop", "PenLine"],
     accentColor: "#004AAC",
+    fit: "cover",
   },
   {
     slug: "/case-study/portfolio",
@@ -81,6 +86,7 @@ const PROJECTS: ProjectDef[] = [
     image: vibeDesign1,
     tools: ["FigmaMake", "PenLine", "ClaudeCode", "Lovable", "ChatGPT", "React"],
     accentColor: "#025959",
+    fit: "cover",
   },
   {
     slug: "/case-study/+bank",
@@ -92,6 +98,7 @@ const PROJECTS: ProjectDef[] = [
     image: bankPort,
     tools: ["Figma", "Illustrator", "Photoshop", "PenLine"],
     accentColor: "#025959",
+    fit: "cover",
   },
   {
     slug: "/case-study/bookie",
@@ -103,8 +110,20 @@ const PROJECTS: ProjectDef[] = [
     image: bookiePort,
     tools: ["Figma", "Photoshop", "PenLine", "DALLE", "Midjourney"],
     accentColor: "#FF8300",
+    fit: "cover",
   },
 ];
+
+/* Tiras del acordeón: degradado de teal a naranja. La tinta de cada una es la de mayor contraste (≥ 4.5:1) */
+const STRIPS = [
+  { bg: "#014040", ink: "#FFFFFF" },
+  { bg: "#025959", ink: "#FFFFFF" },
+  { bg: "#3D8F86", ink: "#111827" },
+  { bg: "#E8933A", ink: "#111827" },
+  { bg: "#FF8300", ink: "#111827" },
+];
+const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /* ══════════════════════════════════════════════════════════
    TOOL CHIP — ícono + nombre visible (el tooltip no aparece en touch ni con teclado)
@@ -121,245 +140,205 @@ function ToolChip({ toolKey }: { toolKey: string }) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   CARD FOOTER — tools + CTA row (shared across all sizes)
+   HOOKS
 ══════════════════════════════════════════════════════════ */
-function CardFooter({ project, isDark }: { project: ProjectDef; isDark: boolean }) {
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== "undefined" && !!window.matchMedia?.(query).matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setMatches(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [query]);
+  return matches;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ACORDEÓN DE PROYECTOS
+   · Desktop: fila horizontal. El panel abierto ocupa 8 partes y cada tira 1.
+   · Mobile: columna. Tiras de 84 px y el abierto crece según su contenido.
+   · Se abre al pasar el cursor (solo con mouse), al hacer clic/toque o con Enter y Espacio.
+   · Panel abierto neutro (blanco / superficie oscura) con barra de degradado
+     (a la izquierda en desktop, arriba en mobile) y la tarjeta de la portada.
+══════════════════════════════════════════════════════════ */
+function ProjectAccordion() {
+  const { isDark } = useTheme();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const canHover = useMediaQuery("(hover: hover)");
+  const [active, setActive] = useState(0);
+  const [rowW, setRowW] = useState(1056);
+  const [heights, setHeights] = useState<number[]>([]);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
+  const focusAfter = useRef<number | null>(null);
+
+  /* Ancho de la fila: el contenido del panel abierto tiene ancho fijo y el panel lo recorta mientras crece */
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setRowW(el.clientWidth));
+    ro.observe(el);
+    setRowW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const openWidth = (8 * (rowW - 48)) / 12;
+
+  /* Mobile: altura del panel abierto = altura de su contenido (para poder animarla) */
+  useLayoutEffect(() => {
+    if (isDesktop) return;
+    setHeights(contentRefs.current.map((el) => (el ? el.offsetHeight : 0)));
+  }, [isDesktop, rowW]);
+
+  /* Al abrir con clic, toque o teclado, el foco pasa al título del panel (el botón de la tira desaparece) */
+  useEffect(() => {
+    if (focusAfter.current === null) return;
+    titleRefs.current[focusAfter.current]?.focus({ preventScroll: true });
+    focusAfter.current = null;
+  }, [active]);
+
+  const openPanel = (i: number, moveFocus: boolean) => {
+    if (i === active) return;
+    if (moveFocus) focusAfter.current = i;
+    setActive(i);
+  };
+
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3 pt-3 border-t border-gray-100 dark:border-gray-700/60 mt-auto">
-      <ul aria-label="Herramientas" className="flex items-center gap-1.5 flex-wrap">
-        {project.tools.map((key) => (
-          <ToolChip key={key} toolKey={key} />
-        ))}
-      </ul>
-      <span aria-hidden="true" className="inline-flex items-center gap-1 text-sm font-semibold text-[#025959] dark:text-[#4ecfcf] whitespace-nowrap group-hover:gap-2 transition-all duration-200">
-        Ver caso
-        <ArrowUpRight className="w-4 h-4" />
-      </span>
+    <div ref={rowRef} className="flex flex-col md:flex-row gap-3 md:h-[600px]">
+      {PROJECTS.map((project, i) => {
+        const open = i === active;
+        const strip = STRIPS[i];
+        const contentId = `proyecto-${i}`;
+        return (
+          <article
+            key={project.slug}
+            onPointerEnter={() => { if (!open && isDesktop && canHover) openPanel(i, false); }}
+            className={[
+              "relative overflow-hidden rounded-3xl border md:min-w-0",
+              `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
+              open
+                ? "md:flex-[8_1_0%] bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
+                : "md:flex-[1_1_0%] border-transparent",
+            ].join(" ")}
+            style={{
+              backgroundColor: open ? undefined : strip.bg,
+              height: isDesktop ? undefined : open ? heights[i] || "auto" : 84,
+            }}
+          >
+            {/* Barra de degradado: detalle exterior del panel abierto */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-10 left-0 top-0 h-3 w-full md:h-full md:w-3 transition-opacity duration-[400ms] ${open ? "opacity-100" : "opacity-0"}`}
+              style={{
+                background: `linear-gradient(${isDesktop ? "to bottom" : "to right"}, ${BAR_GRADIENT.join(", ")})`,
+              }}
+            />
+
+            {/* Tira cerrada: número y título vertical */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
+              style={{ color: strip.ink }}
+            >
+              <span className="absolute left-[22px] top-1/2 -translate-y-1/2 md:top-[18px] md:translate-y-0 text-2xl font-black tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="absolute left-[62px] top-1/2 -translate-y-1/2 text-lg font-bold whitespace-nowrap md:left-1/2 md:top-auto md:bottom-[22px] md:-translate-x-1/2 md:translate-y-0 md:[writing-mode:vertical-rl] md:rotate-180">
+                {project.title.split(":")[0]}
+              </span>
+            </div>
+
+            {/* Botón de la tira: el único punto de tab de un panel cerrado */}
+            {!open && (
+              <button
+                type="button"
+                aria-expanded={false}
+                aria-controls={contentId}
+                onClick={() => openPanel(i, true)}
+                className="absolute inset-0 z-20 rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8300] focus-visible:ring-inset"
+              >
+                <span className="sr-only">Abrir {project.title}</span>
+              </button>
+            )}
+
+            {/* Contenido del panel abierto: ficha + tarjeta. En desktop tiene ancho fijo y se recorta mientras crece */}
+            <div
+              id={contentId}
+              ref={(el) => { contentRefs.current[i] = el; }}
+              aria-hidden={!open}
+              className={[
+                "flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-7 md:absolute md:inset-y-0 md:left-0 md:py-9 md:pl-11 md:pr-9",
+                `transition-opacity duration-[400ms] ${open ? "opacity-100 delay-[250ms]" : "opacity-0 pointer-events-none"}`,
+              ].join(" ")}
+              style={{ width: isDesktop ? openWidth : undefined }}
+            >
+              {/* Tarjeta: mobile arriba y de borde a borde, con la misma proporción 4:3 que en desktop */}
+              <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-3xl overflow-hidden md:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={project.image}
+                  alt=""
+                  className={`w-full h-full ${project.fit === "contain" ? "object-contain p-[6%]" : "object-cover"}`}
+                />
+              </div>
+
+              <div className="order-2 md:order-1 flex flex-col items-start gap-2.5 p-[22px] pb-6 md:p-0 min-w-0">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide bg-[#FF8300] text-[#111827]">
+                  {project.badge}
+                </span>
+                <h3
+                  ref={(el) => { titleRefs.current[i] = el; }}
+                  tabIndex={-1}
+                  className="text-2xl md:text-3xl font-bold leading-tight text-[#111827] dark:text-white outline-none"
+                >
+                  {project.title}
+                </h3>
+                <p className="text-sm text-[#1F2937]/85 dark:text-[#E5E7EB]/85">{project.role}</p>
+                <p className="text-sm leading-[1.625] text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
+                  {project.description}
+                </p>
+                <ul aria-label="Herramientas" className="flex flex-wrap gap-1.5">
+                  {project.tools.map((key) => (
+                    <ToolChip key={key} toolKey={key} />
+                  ))}
+                </ul>
+                <Link
+                  to={project.slug}
+                  tabIndex={open ? 0 : -1}
+                  aria-label={`Ver caso de estudio: ${project.title}`}
+                  data-ga-action="project_click"
+                  data-ga-category="Projects"
+                  data-ga-label={project.title}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:gap-2.5 transition-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+                >
+                  Ver caso <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
 
 /* ══════════════════════════════════════════════════════════
-   PRIMARY CARD — IUPI (full width, image left on desktop)
-══════════════════════════════════════════════════════════ */
-function PrimaryCard({ project, index }: { project: ProjectDef; index: number }) {
-  const { isDark } = useTheme();
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.07 }}
-      whileHover={{ y: -4, boxShadow: `0 28px 56px ${project.accentColor}28` }}
-      data-ga-action="project_click"
-      data-ga-category="Projects"
-      data-ga-label={project.title}
-      className="group flex flex-col md:flex-row rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md relative cursor-pointer has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#025959] has-[a:focus-visible]:ring-offset-2 transition-shadow"
-    >
-      {/* Image — full top on mobile, left 44% on desktop */}
-      <div
-        className="relative overflow-hidden h-56 sm:h-72 md:h-auto md:w-[44%] flex-shrink-0 flex items-center justify-center"
-        style={{ background: isDark ? `${project.accentColor}18` : `${project.accentColor}0d` }}
-      >
-        <img loading="lazy" decoding="async"
-          src={project.image}
-          alt=""
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-        {/* Right-edge fade into content panel on desktop */}
-        <div
-          className="hidden md:block absolute inset-0 pointer-events-none"
-          style={{
-            background: isDark
-              ? "linear-gradient(to right, transparent 55%, rgb(17,24,39) 100%)"
-              : "linear-gradient(to right, transparent 55%, #ffffff 100%)",
-          }}
-        />
-      </div>
-
-      {/* Content panel */}
-      <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-10">
-        {/* Badge + role */}
-        <div className="flex flex-wrap items-center gap-2 mb-4">
-          <span className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-[#FF8300] text-gray-900 shadow-sm">
-            {project.badge}
-          </span>
-          <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-            {project.role}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-gray-100 leading-snug mb-3">
-          {/* El link cubre toda la card (after:inset-0): una sola parada de tab, con el título como nombre accesible */}
-          <Link to={project.slug} className="outline-none after:absolute after:inset-0 after:content-['']">
-            {project.title}<span className="sr-only"> (ver caso de estudio)</span>
-          </Link>
-        </h3>
-
-        {/* Description */}
-        <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-6 max-w-lg">
-          {project.description}
-        </p>
-
-        {/* Bottom accent line */}
-        <div
-          className="h-0.5 rounded-full mb-5"
-          style={{ background: `linear-gradient(to right, ${project.accentColor}70, transparent)` }}
-        />
-
-        <CardFooter project={project} isDark={isDark} />
-      </div>
-    </motion.article>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════
-   SECONDARY CARD — Portfolio / Mas+ Bank (image top, info below)
-══════════════════════════════════════════════════════════ */
-function SecondaryCard({ project, index }: { project: ProjectDef; index: number }) {
-  const { isDark } = useTheme();
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.55, delay: index * 0.1 }}
-      whileHover={{ y: -4, boxShadow: `0 20px 44px ${project.accentColor}24` }}
-      data-ga-action="project_click"
-      data-ga-category="Projects"
-      data-ga-label={project.title}
-      className="group flex flex-col rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md relative cursor-pointer has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#025959] has-[a:focus-visible]:ring-offset-2 transition-shadow h-full"
-    >
-      {/* Image — contained in a padded tinted box */}
-      <div
-        className="relative overflow-hidden h-52 sm:h-60 flex items-center justify-center flex-shrink-0"
-        style={{ background: isDark ? `${project.accentColor}18` : `${project.accentColor}0d` }}
-      >
-        <img loading="lazy" decoding="async"
-          src={project.image}
-          alt=""
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.04] p-4"
-        />
-        {/* Bottom edge fade into info block */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: isDark
-              ? "linear-gradient(to bottom, transparent 60%, rgb(17,24,39) 100%)"
-              : "linear-gradient(to bottom, transparent 60%, #ffffff 100%)",
-          }}
-        />
-      </div>
-
-      {/* Info block */}
-      <div className="flex flex-col flex-1 p-5 md:p-6">
-        {/* Badge + role */}
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide bg-[#FF8300] text-gray-900 shadow-sm">
-            {project.badge}
-          </span>
-          <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-            {project.role}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-100 leading-snug mb-2">
-          {/* El link cubre toda la card (after:inset-0): una sola parada de tab, con el título como nombre accesible */}
-          <Link to={project.slug} className="outline-none after:absolute after:inset-0 after:content-['']">
-            {project.title}<span className="sr-only"> (ver caso de estudio)</span>
-          </Link>
-        </h3>
-
-        {/* Description */}
-        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4 flex-1">
-          {project.description}
-        </p>
-
-        {/* Bottom accent line */}
-        <div
-          className="h-0.5 rounded-full mb-4"
-          style={{ background: `linear-gradient(to right, ${project.accentColor}60, transparent)` }}
-        />
-
-        <CardFooter project={project} isDark={isDark} />
-      </div>
-    </motion.article>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════
-   TERTIARY CARD — Bookie (compact horizontal, centered)
-══════════════════════════════════════════════════════════ */
-function TertiaryCard({ project, index }: { project: ProjectDef; index: number }) {
-  const { isDark } = useTheme();
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -3, boxShadow: `0 16px 36px ${project.accentColor}28` }}
-      data-ga-action="project_click"
-      data-ga-category="Projects"
-      data-ga-label={project.title}
-      className="group flex flex-col sm:flex-row mx-auto w-full max-w-2xl rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-md relative cursor-pointer has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[#025959] has-[a:focus-visible]:ring-offset-2 transition-shadow"
-    >
-      {/* Square image sidebar */}
-      <div
-        className="relative overflow-hidden h-44 sm:h-auto sm:w-48 flex-shrink-0 flex items-center justify-center"
-        style={{ background: isDark ? `${project.accentColor}18` : `${project.accentColor}0d` }}
-      >
-        <img loading="lazy" decoding="async"
-          src={project.image}
-          alt=""
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.05] p-3"
-        />
-      </div>
-
-      {/* Info block */}
-      <div className="flex flex-col flex-1 p-4 sm:p-5">
-        {/* Badge + role */}
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide bg-[#FF8300] text-gray-900 shadow-sm">
-            {project.badge}
-          </span>
-          <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-            {project.role}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-base sm:text-lg font-bold text-gray-800 dark:text-gray-100 leading-snug mb-1.5">
-          {/* El link cubre toda la card (after:inset-0): una sola parada de tab, con el título como nombre accesible */}
-          <Link to={project.slug} className="outline-none after:absolute after:inset-0 after:content-['']">
-            {project.title}<span className="sr-only"> (ver caso de estudio)</span>
-          </Link>
-        </h3>
-
-        {/* Description */}
-        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-          {project.description}
-        </p>
-
-        <CardFooter project={project} isDark={isDark} />
-      </div>
-    </motion.article>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════
    SECTION EXPORT
+   El fondo es el mismo color con el que termina el hero, en claro y en oscuro.
 ══════════════════════════════════════════════════════════ */
 export function Projects() {
-  const [milestone, iupi, portfolio, bank, bookie] = PROJECTS;
+  const { isDark } = useTheme();
 
   return (
-    <section id="projects" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800">
+    <section
+      id="projects"
+      className="py-16 md:py-24"
+      style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
+    >
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
 
         {/* Section header */}
@@ -370,29 +349,15 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl lg:text-5xl text-gray-800 dark:text-gray-100">
-            Proyectos destacados
+          <h2 className="text-4xl lg:text-5xl text-[#0A1313] dark:text-white">
+            Proyectos seleccionados
           </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed">
+            Combino UX Research, diseño de producto e IA para crear experiencias útiles y centradas en las personas.
+          </p>
         </motion.div>
 
-        <div className="flex flex-col gap-6 md:gap-8">
-
-          {/* Row 1 — Primary hero: Milestone */}
-          <PrimaryCard project={milestone} index={0} />
-
-          {/* Row 2 — Secondary: IUPI */}
-          <div className="max-w-3xl mx-auto w-full">
-            <SecondaryCard project={iupi} index={1} />
-          </div>
-
-          {/* Row 3 — Tertiary compact, apiladas: Portfolio + Mas+ Bank + Bookie */}
-          <div className="flex flex-col gap-6 md:gap-8">
-            <TertiaryCard project={portfolio} index={2} />
-            <TertiaryCard project={bank}      index={3} />
-            <TertiaryCard project={bookie}    index={4} />
-          </div>
-
-        </div>
+        <ProjectAccordion />
       </div>
     </section>
   );

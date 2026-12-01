@@ -3,25 +3,16 @@ import { motion } from "motion/react";
 import { ChevronDown, Pause, Play } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { scrollBehavior } from "../utils/motion";
+import { StarTrekBackground } from "./ui/StarTrekBackground";
 
-/* ─── CSS keyframes injected once ─────────────────────────────────────────── */
-const WAVE_STYLES = `
-  @keyframes heroWave {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  @keyframes heroBlobFloat {
-    0%,100% { transform: translateY(0px)   translateX(0px);   }
-    33%     { transform: translateY(-20px)  translateX(12px);  }
-    66%     { transform: translateY(10px)   translateX(-8px);  }
-  }
-`;
+/* Si la persona pidió reducir el movimiento, el fondo arranca en pausa (puede reanudarlo con el botón) */
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export function Hero() {
   const { isDark } = useTheme();
-  /* Las animaciones decorativas son infinitas: se pueden pausar (WCAG 2.2.2) */
-  const [paused, setPaused] = useState(false);
-  const playState = paused ? "paused" : "running";
+  /* El fondo es animado de forma continua: se puede pausar (WCAG 2.2.2) */
+  const [paused, setPaused] = useState(prefersReducedMotion);
 
   const goToProjects = () => {
     const el = document.getElementById("projects");
@@ -31,20 +22,15 @@ export function Hero() {
     el.focus({ preventScroll: true });
   };
 
-  /* ── Background gradient mesh ── */
+  /* Fondo: papel gris frío en claro, casi negro en oscuro (la sección de proyectos usa el color del final) */
   const bgStyle: React.CSSProperties = {
     background: isDark
-      ? `
-          radial-gradient(60% 50% at 15% 10%, rgba(2,89,89,0.22), transparent 60%),
-          radial-gradient(50% 50% at 90% 0%,  rgba(255,131,0,0.14), transparent 60%),
-          #0a1515
-        `
-      : `
-          radial-gradient(60% 50% at 15% 10%, rgba(2,89,89,0.14), transparent 60%),
-          radial-gradient(50% 50% at 90% 0%,  rgba(255,131,0,0.12), transparent 60%),
-          #f8fefe
-        `,
+      ? "linear-gradient(180deg, #020707, #041010)"
+      : "linear-gradient(180deg, #F6F9F9, #E8EFEF)",
   };
+  /* Sombra suave detrás del texto para sostener el contraste sobre estrellas y velos */
+  const shadeRgb = isDark ? "2,7,7" : "246,249,249";
+  const textShadow = isDark ? "0 2px 22px rgba(0,0,0,.75)" : undefined;
 
   return (
     <section
@@ -53,85 +39,17 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-32"
       style={bgStyle}
     >
-      {/* ── Inject wave + blob keyframes ── */}
-      <style>{WAVE_STYLES}</style>
+      {/* ── Estrellas y velos (canvas) ── */}
+      <StarTrekBackground isDark={isDark} paused={paused} />
 
-      {/* ── Decorative blob — top-left (teal) ── */}
+      {/* ── Sombra detrás del texto ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        className="pointer-events-none absolute inset-0"
         style={{
-          background: "rgba(2,89,89,0.18)",
-          animation: "heroBlobFloat 9s ease-in-out infinite",
-          animationPlayState: playState,
+          background: `radial-gradient(52% 46% at 50% 50%, rgba(${shadeRgb},.82), rgba(${shadeRgb},.5) 55%, transparent 100%)`,
         }}
       />
-
-      {/* ── Decorative blob — bottom-right (orange) ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 h-[480px] w-[480px] rounded-full blur-3xl"
-        style={{
-          background: "rgba(255,131,0,0.16)",
-          animation: "heroBlobFloat 12s ease-in-out infinite reverse",
-          animationPlayState: playState,
-        }}
-      />
-
-      {/* ── Animated SVG wave layers (bottom edge) ── */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        {/* Slowest wave — lightest teal */}
-        <svg
-          className="absolute bottom-0 left-0 min-w-[200%]"
-          style={{ height: "40%", animation: "heroWave 32s linear infinite", animationPlayState: playState }}
-          viewBox="0 0 2880 320"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,224 C240,288 480,160 720,176 C960,192 1200,288 1440,272
-               C1680,256 1920,160 2160,160 C2400,160 2640,256 2880,224
-               L2880,320 L0,320 Z"
-            fill={isDark ? "rgba(2,89,89,0.16)" : "rgba(2,89,89,0.10)"}
-          />
-        </svg>
-
-        {/* Medium wave — mid teal */}
-        <svg
-          className="absolute bottom-0 left-0 min-w-[200%]"
-          style={{ height: "34%", animation: "heroWave 22s linear infinite", animationPlayState: playState }}
-          viewBox="0 0 2880 320"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,192 C320,128 640,256 960,224 C1280,192 1600,96 1920,128
-               C2240,160 2560,256 2880,192 L2880,320 L0,320 Z"
-            fill={isDark ? "rgba(2,89,89,0.22)" : "rgba(2,89,89,0.16)"}
-          />
-        </svg>
-
-        {/* Fastest wave — teal-to-orange gradient */}
-        <svg
-          className="absolute bottom-0 left-0 min-w-[200%]"
-          style={{ height: "26%", animation: "heroWave 14s linear infinite", animationPlayState: playState }}
-          viewBox="0 0 2880 320"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="heroWaveGrad" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0%"   stopColor="#025959" stopOpacity={isDark ? "0.38" : "0.28"} />
-              <stop offset="100%" stopColor="#FF8300" stopOpacity={isDark ? "0.30" : "0.22"} />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,256 C320,192 640,288 960,256 C1280,224 1600,160 1920,192
-               C2240,224 2560,288 2880,256 L2880,320 L0,320 Z"
-            fill="url(#heroWaveGrad)"
-          />
-        </svg>
-      </div>
 
       {/* ── Hero content ── */}
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
@@ -143,8 +61,8 @@ export function Hero() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2 rounded-full border px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap"
           style={{
-            borderColor: "rgba(2,89,89,0.25)",
-            background: isDark ? "rgba(2,89,89,0.18)" : "rgba(2,89,89,0.08)",
+            borderColor: isDark ? "rgba(78,207,207,0.35)" : "rgba(2,89,89,0.25)",
+            background: isDark ? "rgba(2,89,89,0.30)" : "rgba(2,89,89,0.08)",
             color: isDark ? "#4ecfcf" : "#025959",
           }}
         >
@@ -153,7 +71,8 @@ export function Hero() {
 
         {/* Greeting */}
         <motion.p
-          className="mt-8 text-xl sm:text-2xl text-gray-700 dark:text-gray-300"
+          className="mt-8 text-xl sm:text-2xl text-[#364646] dark:text-[#DCE6E6]"
+          style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -166,7 +85,8 @@ export function Hero() {
 
         {/* H1 */}
         <motion.h1
-          className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.08] text-gray-900 dark:text-gray-100"
+          className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.08] text-[#0A1313] dark:text-white"
+          style={{ textShadow }}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -196,7 +116,8 @@ export function Hero() {
 
         {/* Description */}
         <motion.p
-          className="mt-8 mx-auto max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed"
+          className="mt-8 mx-auto max-w-2xl text-base sm:text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed"
+          style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.26, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -216,14 +137,15 @@ export function Hero() {
           <motion.button
             whileHover={{
               y: -2,
-              backgroundColor: "#037070",
-              boxShadow: "0 14px 32px rgba(2,89,89,0.40)",
+              backgroundColor: isDark ? "#7ae0e0" : "#037070",
+              boxShadow: isDark ? "0 14px 32px rgba(78,207,207,0.35)" : "0 14px 32px rgba(2,89,89,0.40)",
             }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base sm:text-lg font-semibold text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#025959] focus:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base sm:text-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
             style={{
-              background: "#025959",
-              boxShadow: "0 10px 28px rgba(2,89,89,0.30)",
+              background: isDark ? "#4ecfcf" : "#025959",
+              color: isDark ? "#062020" : "#ffffff",
+              boxShadow: isDark ? "0 10px 28px rgba(78,207,207,0.25)" : "0 10px 28px rgba(2,89,89,0.30)",
             }}
             onClick={goToProjects}
             data-ga-action="cta_click"
@@ -247,7 +169,7 @@ export function Hero() {
           animate={paused ? { y: 0 } : { y: [0, 8, 0] }}
           transition={paused ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown className="w-6 h-6 text-[#025959]/70 dark:text-[#4ecfcf]/60" />
+          <ChevronDown className="w-6 h-6 text-[#025959]/70 dark:text-[#4ecfcf]/70" />
         </motion.div>
       </motion.div>
 
@@ -256,7 +178,7 @@ export function Hero() {
         onClick={() => setPaused((p) => !p)}
         aria-pressed={paused}
         aria-label={paused ? "Reanudar animaciones de fondo" : "Pausar animaciones de fondo"}
-        className="absolute bottom-6 right-6 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/80 dark:bg-gray-900/70 border border-[#025959]/25 text-[#025959] dark:text-[#4ecfcf] backdrop-blur-sm hover:bg-white dark:hover:bg-gray-900 transition-colors"
+        className="absolute bottom-6 right-6 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/80 dark:bg-gray-900/70 border border-[#025959]/25 dark:border-[#4ecfcf]/30 text-[#025959] dark:text-[#4ecfcf] backdrop-blur-sm hover:bg-white dark:hover:bg-gray-900 transition-colors"
       >
         {paused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
       </button>
