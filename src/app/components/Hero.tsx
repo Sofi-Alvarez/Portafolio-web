@@ -104,19 +104,11 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.36, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
+          {/* Colores solo con clases (light/dark/hover): motion cachea los valores animados y se quedaba con los del tema anterior */}
           <motion.button
-            whileHover={{
-              y: -2,
-              backgroundColor: isDark ? "#7ae0e0" : "#037070",
-              boxShadow: isDark ? "0 14px 32px rgba(78,207,207,0.35)" : "0 14px 32px rgba(2,89,89,0.40)",
-            }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent"
-            style={{
-              background: isDark ? "#4ecfcf" : "#025959",
-              color: isDark ? "#062020" : "#ffffff",
-              boxShadow: isDark ? "0 10px 28px rgba(78,207,207,0.25)" : "0 10px 28px rgba(2,89,89,0.30)",
-            }}
+            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent bg-[#025959] text-white shadow-[0_10px_28px_rgba(2,89,89,0.30)] hover:bg-[#037070] hover:shadow-[0_14px_32px_rgba(2,89,89,0.40)] dark:bg-[#4ecfcf] dark:text-[#062020] dark:shadow-[0_10px_28px_rgba(78,207,207,0.25)] dark:hover:bg-[#7ae0e0] dark:hover:shadow-[0_14px_32px_rgba(78,207,207,0.35)]"
             onClick={() => goTo("contact")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
