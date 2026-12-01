@@ -13,7 +13,7 @@ const COLORS = {
   /* para fondos oscuros */
   dark: { letters: "#F8FEFE", g1: "#4ECFCF", g2: "#FF8300", planet: "#FF8300" },
   /* para fondos claros */
-  light: { letters: "#0A1313", g1: "#025959", g2: "#FF8300", planet: "#FF8300" },
+  light: { letters: "#364646", g1: "#025959", g2: "#FF8300", planet: "#FF8300" },
   /* monocromo blanco sobre teal (footer), con el planeta como acento */
   white: { letters: "#FFFFFF", g1: "#FFFFFF", g2: "#FFFFFF", planet: "#FF8300" },
 } as const;
