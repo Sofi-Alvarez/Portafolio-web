@@ -64,7 +64,7 @@ export function Hero() {
           transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           Hola, soy{" "}
-          <span className="font-bold text-[#FF8300]">
+          <span className="font-bold text-[#D96500] dark:text-[#FF8300]">
             ¡Sofía!
           </span>
         </motion.p>
@@ -80,7 +80,7 @@ export function Hero() {
           <span className="text-[#025959] dark:text-[#4ecfcf]">Product Designer</span>{" "}
           <span className="text-[#364646] dark:text-white">&amp;</span>
           <br />
-          <span className="text-[#FF8300]">UX/UI</span>
+          <span className="text-[#D96500] dark:text-[#FF8300]">UX/UI</span>
         </motion.h1>
 
         {/* Description */}
