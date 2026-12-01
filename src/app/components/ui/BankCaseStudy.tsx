@@ -284,7 +284,7 @@ export function BankCaseStudy() {
           titlePrefix="Mas+ Bank:"
           titleAccent="banca responsive"
           description="Diseño integral de una banca digital multi-dispositivo: seguridad biométrica, perfiles personalizados y una interfaz coherente entre web y mobile."
-          tags={["Proyecto académico", "UX/UI Designer", "2025"]}
+          tags={["Proyecto No Country", "UX/UI Designer", "2025"]}
           image={bankPort}
           imageAlt="Pantalla de la app Mas+ Bank"
           imageDesktop={masbank1}
@@ -304,7 +304,7 @@ export function BankCaseStudy() {
                 <SectionLabel text="Descripción general" />
                 <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">El proyecto</h2>
                 <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  Proyecto académico donde el punto de partida fue una hoja en blanco: sin brief de cliente, sin documentación de referencia y sin usuarios asignados.
+                  Proyecto de No Country donde el punto de partida fue una hoja en blanco: sin brief de cliente, sin documentación de referencia y sin usuarios asignados.
                   El objetivo fue diseñar una{" "}
                   <strong className="text-[#025959] dark:text-[#4ecfcf]">app bancaria digital completa y responsive</strong>{" "}
                   que simplificara la gestión financiera cotidiana tanto para usuarios individuales como para empresas.
@@ -358,7 +358,7 @@ export function BankCaseStudy() {
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Proyecto académico sin brief ni referencias" },
+                { label: "Situación", desc: "Proyecto No Country sin brief ni referencias" },
                 { label: "Tarea",     desc: "App bancaria completa y responsive" },
                 { label: "Acción",    desc: "Benchmark → Identidad → Flujos → Prototipo" },
                 { label: "Resultado", desc: "5 flujos · 100% desde cero" },

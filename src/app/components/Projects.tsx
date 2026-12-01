@@ -39,7 +39,7 @@ const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/iupi",
     title: "IUPI: ahorro, capitales y cripto en una sola app",
-    result: "4 flujos críticos entregados \"Ready for dev\"",
+    result: "5 flujos críticos entregados \"Ready for dev\"",
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
     tags: ["Agile/Scrum", "Validación heurística", "Handoff a desarrollo"],

@@ -416,7 +416,7 @@ export function BookieCaseStudy() {
             </span>
             <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug mb-8">
               "Diseñamos los flujos de una mecánica de juego completamente nueva, convirtiendo una idea abstracta en una{" "}
-              <span className="text-[#FF8300]">experiencia intuitiva</span> que el cliente y los usuarios entendieron de inmediato."
+              <span className="text-[#FF8300]">experiencia intuitiva</span> que el cliente entendió de inmediato y que se validó con heurísticas de Nielsen."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[

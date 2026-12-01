@@ -444,7 +444,7 @@ export function IUPICaseStudy() {
               {[
                 { label: "Situación",  desc: "Hackathon No Country" },
                 { label: "Tarea",      desc: "MVP fintech de cero"  },
-                { label: "Acción",     desc: "4+ flujos críticos diseñados" },
+                { label: "Acción",     desc: "5 flujos críticos diseñados" },
                 { label: "Resultado",  desc: "2 ecosistemas integrados" },
               ].map(({ label, desc }) => (
                 <div key={label}
@@ -1007,7 +1007,7 @@ export function IUPICaseStudy() {
               <div>
                 <SectionLabel text="04 · Prototipar — Resultados" />
                 <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-5">
-                  4 flujos críticos. Un MVP listo para Dev.
+                  5 flujos críticos. Un MVP listo para Dev.
                 </h2>
                 <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
                   <p>
@@ -1109,7 +1109,7 @@ export function IUPICaseStudy() {
                 <div className="mt-4 flex items-center justify-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#025959]/10 dark:bg-[#4ecfcf]/10 border border-[#025959]/20 dark:border-[#4ecfcf]/20">
                     <CheckCircle className="w-3.5 h-3.5 text-[#025959] dark:text-[#4ecfcf]" />
-                    <span className="text-xs font-semibold text-[#025959] dark:text-[#4ecfcf]">Ready for dev · 4 flujos entregados</span>
+                    <span className="text-xs font-semibold text-[#025959] dark:text-[#4ecfcf]">Ready for dev · 5 flujos entregados</span>
                   </span>
                 </div>
               </motion.div>
