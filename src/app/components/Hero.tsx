@@ -91,12 +91,11 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          Una{" "}
           <span className="text-[#025959] dark:text-[#4ecfcf]">Product Designer</span>{" "}
-          creando experiencias digitales{" "}
-          {/* "excepcionales" with SVG hand-drawn underline */}
-          <span className="relative inline-block text-[#025959] dark:text-[#FF8300]">
-            excepcionales
+          &amp;{" "}
+          {/* "UX/UI" with SVG hand-drawn underline */}
+          <span className="relative inline-block text-[#FF8300]">
+            UX/UI
             <svg
               className="absolute -bottom-2 left-0 w-full"
               viewBox="0 0 200 12"
@@ -122,9 +121,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.26, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          De la investigación a producción. Diseño y desarrollo asistido por IA
-          hasta el producto testeado con usuarios reales. Las decisiones de
-          diseño son mías; la IA implementa.
+          Investigo, diseño y llevo productos a producción combinando UX
+          Research, testeo con usuarios, accesibilidad (WCAG) y AI-assisted
+          development, para resolver problemas reales de las personas y del
+          negocio.
         </motion.p>
 
         {/* CTA */}
