@@ -97,7 +97,7 @@ Está dibujado en código: `src/app/components/ui/Logo.tsx` con la geometría en
 
 | Elemento | Tema oscuro | Tema claro | Sobre teal (footer) |
 |---|---|---|---|
-| Letras | `#F8FEFE` | `#0A1515` | `#FFFFFF` |
+| Letras | `#F8FEFE` | `#0A1313` | `#FFFFFF` |
 | Órbita (degradé de teal a naranja) | `#4ECFCF` → `#FF8300` | `#025959` → `#FF8300` | `#FFFFFF` |
 | Planeta | `#FF8300` | `#FF8300` | `#FF8300` |
 
