@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { ToolGlyph } from "./ui/ToolGlyph";
 import iupiPort   from "../../imports/iupicont.webp";
 import bookiePort  from "../../imports/Bookiecont.webp";
 import bankPort    from "../../imports/Masbankcont.webp";
@@ -11,8 +12,8 @@ import milestonePort from "../../imports/portadam2.webp";
 
 /* ══════════════════════════════════════════════════════════
    PROJECT DATA
-   Cada tarjeta muestra: título, un resultado en una línea, qué hice (máx. 25 palabras),
-   hasta 3 etiquetas de métodos y el enlace al caso. Todo sale de los casos de estudio.
+   Orden de cada tarjeta: métodos (texto separado por "|"), título, qué hice (máx. 25 palabras),
+   herramientas, resultado destacado y el enlace al caso. Todo sale de los casos de estudio.
 ══════════════════════════════════════════════════════════ */
 interface ProjectDef {
   slug: string;
@@ -20,6 +21,8 @@ interface ProjectDef {
   result: string;
   description: string;
   tags: string[];
+  /* Herramientas más relevantes (el nombre coincide con el de ToolGlyph) */
+  tools: string[];
   image: string;
   /* "contain": la portada se ve completa con margen (mockup sobre fondo transparente); "cover": llena la tarjeta */
   fit: "contain" | "cover";
@@ -33,6 +36,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
     tags: ["UX Research", "Testing con usuarios", "Spec-driven development"],
+    tools: ["Figma", "Claude Code", "Flutter", "Firebase"],
     image: milestonePort,
     fit: "contain",
   },
@@ -43,6 +47,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
     tags: ["Agile/Scrum", "Validación heurística", "Handoff a desarrollo"],
+    tools: ["Figma", "Illustrator", "Photoshop"],
     image: iupiPort,
     fit: "cover",
   },
@@ -53,6 +58,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
     tags: ["Desarrollo asistido por IA", "Design system", "Heurísticas de Nielsen"],
+    tools: ["Figma Make", "Claude Code", "React"],
     image: vibeDesign1,
     fit: "cover",
   },
@@ -63,6 +69,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
     tags: ["Arquitectura de información", "Prototipo de alta fidelidad", "Responsive"],
+    tools: ["Figma", "Illustrator", "Photoshop"],
     image: bankPort,
     fit: "cover",
   },
@@ -73,6 +80,7 @@ const PROJECTS: ProjectDef[] = [
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
     tags: ["Benchmark competitivo", "UI Kit", "Prototipado"],
+    tools: ["Figma", "Photoshop", "Midjourney"],
     image: bookiePort,
     fit: "cover",
   },
@@ -90,11 +98,12 @@ const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /* ══════════════════════════════════════════════════════════
-   ETIQUETA DE MÉTODO
+   HERRAMIENTA — ícono + nombre visible (el tooltip no aparece en touch ni con teclado)
 ══════════════════════════════════════════════════════════ */
-function TagChip({ label }: { label: string }) {
+function ToolChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center h-7 px-2.5 rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-xs font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
+    <li className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-xs font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
+      <ToolGlyph name={label} className="w-3.5 h-3.5" />
       {label}
     </li>
   );
@@ -248,6 +257,15 @@ function ProjectAccordion() {
               </div>
 
               <div className="order-2 md:order-1 flex flex-col items-start gap-2.5 p-[22px] pb-6 md:p-0 min-w-0">
+                <p className="text-xs font-semibold tracking-wide text-[#374151] dark:text-[#D1D5DB]">
+                  <span className="sr-only">Métodos: </span>
+                  {project.tags.map((tag, t) => (
+                    <span key={tag}>
+                      {t > 0 && <span aria-hidden="true" className="mx-1.5 opacity-60">|</span>}
+                      {tag}
+                    </span>
+                  ))}
+                </p>
                 <h3
                   ref={(el) => { titleRefs.current[i] = el; }}
                   tabIndex={-1}
@@ -255,17 +273,18 @@ function ProjectAccordion() {
                 >
                   {project.title}
                 </h3>
-                <p className="inline-flex px-3 py-1.5 rounded-xl text-sm font-bold leading-snug bg-[#FF8300] text-[#111827]">
-                  {project.result}
-                </p>
                 <p className="text-sm leading-[1.625] text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
-                <ul aria-label="Métodos" className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <TagChip key={tag} label={tag} />
+                <ul aria-label="Herramientas" className="flex flex-wrap gap-1.5">
+                  {project.tools.map((label) => (
+                    <ToolChip key={label} label={label} />
                   ))}
                 </ul>
+                <p className="inline-flex px-3 py-1.5 rounded-xl text-sm font-bold leading-snug bg-[#FF8300] text-[#111827]">
+                  <span className="sr-only">Resultado: </span>
+                  {project.result}
+                </p>
                 <Link
                   to={project.slug}
                   tabIndex={open ? 0 : -1}
