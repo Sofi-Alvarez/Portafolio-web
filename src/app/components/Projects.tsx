@@ -86,14 +86,15 @@ const PROJECTS: ProjectDef[] = [
   },
 ];
 
-/* Tiras del acordeón: degradado de teal a naranja. La tinta de cada una es la de mayor contraste (≥ 4.5:1) */
-const STRIPS = [
-  { bg: "#014040", ink: "#FFFFFF" },
-  { bg: "#025959", ink: "#FFFFFF" },
-  { bg: "#3D8F86", ink: "#111827" },
-  { bg: "#E8933A", ink: "#111827" },
-  { bg: "#FF8300", ink: "#111827" },
+/* Campo de estrellas fijo del fondo de la sección: [tamaño px, x %, y %, opacidad] */
+const STARS: [number, number, number, number][] = [
+  [1.2, 4, 9, 0.9], [1, 9, 41, 0.7], [1.4, 13, 77, 0.8], [1, 19, 22, 0.6], [1.2, 23, 58, 0.8],
+  [1, 27, 91, 0.7], [1.4, 33, 12, 0.85], [1, 37, 47, 0.6], [1.2, 42, 70, 0.8], [1, 46, 30, 0.7],
+  [1.4, 51, 84, 0.8], [1, 56, 6, 0.6], [1.2, 61, 53, 0.85], [1, 66, 26, 0.7], [1.4, 71, 79, 0.8],
+  [1, 76, 40, 0.6], [1.2, 81, 14, 0.8], [1, 86, 66, 0.7], [1.4, 91, 35, 0.85], [1, 96, 88, 0.6],
 ];
+const starField = (rgb: string) =>
+  STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(${rgb}, ${a}), transparent)`).join(", ");
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
@@ -130,8 +131,8 @@ function useMediaQuery(query: string) {
    · Desktop: fila horizontal. El panel abierto ocupa 8 partes y cada tira 1.
    · Mobile: columna. Tiras de 84 px y el abierto crece según su contenido.
    · Se abre al pasar el cursor (solo con mouse), al hacer clic/toque o con Enter y Espacio.
-   · Panel abierto neutro (blanco / superficie oscura) con barra de degradado
-     (a la izquierda en desktop, arriba en mobile) y la tarjeta de la portada.
+   · Abierto y cerrado comparten el mismo panel liso (blanco / superficie oscura) y la barra de degradado.
+     Desktop: la barra queda siempre a la izquierda. Mobile: a la izquierda al cerrar, y arriba al abrirse.
 ══════════════════════════════════════════════════════════ */
 function ProjectAccordion() {
   const { isDark } = useTheme();
@@ -179,7 +180,6 @@ function ProjectAccordion() {
     <div ref={rowRef} className="flex flex-col md:flex-row gap-3 md:h-[600px]">
       {PROJECTS.map((project, i) => {
         const open = i === active;
-        const strip = STRIPS[i];
         const contentId = `proyecto-${i}`;
         return (
           <article
@@ -188,34 +188,35 @@ function ProjectAccordion() {
             className={[
               "relative overflow-hidden rounded-3xl border md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
-              open
-                ? "md:flex-[8_1_0%] bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
-                : "md:flex-[1_1_0%] border-transparent",
+              "bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]",
+              open ? "md:flex-[8_1_0%]" : "md:flex-[1_1_0%]",
             ].join(" ")}
             style={{
-              backgroundColor: open ? undefined : strip.bg,
               height: isDesktop ? undefined : open ? heights[i] || "auto" : 84,
             }}
           >
-            {/* Barra de degradado: detalle exterior del panel abierto */}
+            {/* Barra de degradado a la izquierda: siempre visible en desktop. En mobile está a la izquierda
+                mientras la tira está cerrada y, al abrirse, pasa arriba (barra horizontal). */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute z-10 left-0 top-0 h-3 w-full md:h-full md:w-3 transition-opacity duration-[400ms] ${open ? "opacity-100" : "opacity-0"}`}
-              style={{
-                background: `linear-gradient(${isDesktop ? "to bottom" : "to right"}, ${BAR_GRADIENT.join(", ")})`,
-              }}
+              className={`pointer-events-none absolute z-10 left-0 top-0 h-full w-3 transition-opacity duration-[400ms] ${open ? "opacity-0 md:opacity-100" : "opacity-100"}`}
+              style={{ background: `linear-gradient(to bottom, ${BAR_GRADIENT.join(", ")})` }}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-10 left-0 top-0 h-3 w-full md:hidden transition-opacity duration-[400ms] ${open ? "opacity-100" : "opacity-0"}`}
+              style={{ background: `linear-gradient(to right, ${BAR_GRADIENT.join(", ")})` }}
             />
 
-            {/* Tira cerrada: número y título vertical */}
+            {/* Tira cerrada: número y título vertical, en el color de texto del panel (la barra ocupa 12 px a la izquierda) */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
-              style={{ color: strip.ink }}
+              className={`pointer-events-none absolute inset-0 text-[#111827] dark:text-white transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
             >
-              <span className="absolute left-[22px] top-1/2 -translate-y-1/2 md:top-[18px] md:translate-y-0 text-2xl font-black tabular-nums">
+              <span className="absolute left-[34px] top-1/2 -translate-y-1/2 md:left-[calc(50%+6px)] md:-translate-x-1/2 md:top-[18px] md:translate-y-0 text-2xl font-black tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="absolute left-[62px] top-1/2 -translate-y-1/2 text-lg font-bold whitespace-nowrap md:left-1/2 md:top-auto md:bottom-[22px] md:-translate-x-1/2 md:translate-y-0 md:[writing-mode:vertical-rl] md:rotate-180">
+              <span className="absolute left-[74px] top-1/2 -translate-y-1/2 text-lg font-bold whitespace-nowrap md:left-[calc(50%+6px)] md:top-auto md:bottom-[22px] md:-translate-x-1/2 md:translate-y-0 md:[writing-mode:vertical-rl] md:rotate-180">
                 {project.title.split(":")[0]}
               </span>
             </div>
@@ -303,7 +304,7 @@ function ProjectAccordion() {
 
 /* ══════════════════════════════════════════════════════════
    SECTION EXPORT
-   El fondo es el mismo color con el que termina el hero, en claro y en oscuro.
+   El fondo es el mismo color con el que termina el hero, en claro y en oscuro, con estrellas fijas.
 ══════════════════════════════════════════════════════════ */
 export function Projects() {
   const { isDark } = useTheme();
@@ -311,10 +312,24 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+      {/* Fondo: campo de estrellas denso y fijo (sin animación), con un fundido arriba para empalmar con el hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"),
+          opacity: isDark ? 0.7 : 0.5,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[130px]"
+        style={{ background: `linear-gradient(to bottom, ${isDark ? "#041010" : "#E8EFEF"}, transparent)` }}
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
 
         {/* Section header */}
         <motion.div
