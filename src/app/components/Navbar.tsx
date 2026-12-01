@@ -6,8 +6,18 @@ import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
+const menuItems = [
+  { label: "Inicio",      href: "#home"     },
+  { label: "Proyectos",   href: "#projects" },
+  { label: "Sobre mí",    href: "#about"    },
+  // { label: "Valoraciones",href: "#feedback" }, // oculta hasta completar contenido
+  { label: "Contacto",    href: "#contact"  },
+];
+
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  /* Sección visible: es la última cuyo borde superior ya pasó por debajo de la barra */
+  const [activeHref, setActiveHref] = useState(menuItems[0].href);
   const { isDark, toggleTheme } = useTheme();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -22,6 +32,33 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const transparent = pathname === "/" && atTop;
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      let current = menuItems[0].href;
+      for (const item of menuItems) {
+        const el = document.querySelector(item.href);
+        if (el && el.getBoundingClientRect().top <= 120) current = item.href;
+      }
+      /* Al llegar al final de la página, la última sección queda marcada aunque sea corta */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = menuItems[menuItems.length - 1].href;
+      }
+      setActiveHref(current);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   /* Drawer mobile: foco al primer ítem, Escape cierra, Tab queda dentro del menú */
   useEffect(() => {
@@ -43,14 +80,6 @@ export function Navbar() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
-
-  const menuItems = [
-    { label: "Inicio",      href: "#home"     },
-    { label: "Proyectos",   href: "#projects" },
-    { label: "Sobre mí",    href: "#about"    },
-    // { label: "Valoraciones",href: "#feedback" }, // oculta hasta completar contenido
-    { label: "Contacto",    href: "#contact"  },
-  ];
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -79,15 +108,24 @@ export function Navbar() {
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6">
-              {menuItems.map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => scrollToSection(item.href)}
-                  className="min-h-11 px-2 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#025959] dark:hover:text-[#FF8300] transition-all motion-safe:hover:scale-110 duration-200"
-                >
-                  {item.label}
-                </button>
-              ))}
+              {menuItems.map((item) => {
+                const active = activeHref === item.href;
+                return (
+                  <button
+                    key={item.label}
+                    onClick={() => scrollToSection(item.href)}
+                    aria-current={active ? "location" : undefined}
+                    className={`relative min-h-11 px-2 rounded-lg transition-all motion-safe:hover:scale-110 duration-200 hover:text-[#025959] dark:hover:text-[#FF8300] ${active ? "text-[#025959] dark:text-[#4ecfcf]" : "text-gray-700 dark:text-gray-200"}`}
+                  >
+                    {item.label}
+                    {/* Indicador de la sección actual */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-full bg-[#FF8300] origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
             {/* Dark/Light Toggle & Mobile Menu */}
@@ -152,18 +190,22 @@ export function Navbar() {
               className="fixed top-0 right-0 bottom-0 w-64 bg-white dark:bg-gray-800 shadow-xl z-50 md:hidden"
             >
               <div className="flex flex-col p-6 pt-20">
-                {menuItems.map((item, index) => (
-                  <motion.button
-                    key={item.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    onClick={() => scrollToSection(item.href)}
-                    className="text-left py-4 text-lg text-gray-700 dark:text-gray-200 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-gray-50 dark:hover:bg-gray-700 px-4 rounded-lg transition-colors"
-                  >
-                    {item.label}
-                  </motion.button>
-                ))}
+                {menuItems.map((item, index) => {
+                  const active = activeHref === item.href;
+                  return (
+                    <motion.button
+                      key={item.label}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      onClick={() => scrollToSection(item.href)}
+                      aria-current={active ? "location" : undefined}
+                      className={`text-left py-4 text-lg border-l-4 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-gray-50 dark:hover:bg-gray-700 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-[#025959] dark:text-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-gray-700 dark:text-gray-200"}`}
+                    >
+                      {item.label}
+                    </motion.button>
+                  );
+                })}
               </div>
             </motion.div>
           </>

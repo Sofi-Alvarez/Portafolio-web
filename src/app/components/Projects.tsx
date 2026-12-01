@@ -97,6 +97,7 @@ const starField = (rgb: string) =>
   STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(${rgb}, ${a}), transparent)`).join(", ");
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const HOVER_DELAY_MS = 150;
 
 /* ══════════════════════════════════════════════════════════
    ETIQUETA DE MÉTODO
@@ -145,6 +146,15 @@ function ProjectAccordion() {
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const focusAfter = useRef<number | null>(null);
+  /* Demora corta antes de abrir con el cursor, para que pasar por encima no abra paneles sin querer */
+  const hoverTimer = useRef<number | null>(null);
+  const clearHover = () => {
+    if (hoverTimer.current !== null) {
+      window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  };
+  useEffect(() => clearHover, []);
 
   /* Ancho de la fila: el contenido del panel abierto tiene ancho fijo y el panel lo recorta mientras crece */
   useEffect(() => {
@@ -184,7 +194,11 @@ function ProjectAccordion() {
         return (
           <article
             key={project.slug}
-            onPointerEnter={() => { if (!open && isDesktop && canHover) openPanel(i, false); }}
+            onPointerEnter={() => {
+              clearHover();
+              if (!open && isDesktop && canHover) hoverTimer.current = window.setTimeout(() => openPanel(i, false), HOVER_DELAY_MS);
+            }}
+            onPointerLeave={clearHover}
             className={[
               "relative overflow-hidden rounded-3xl border md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
@@ -265,11 +279,11 @@ function ProjectAccordion() {
                 <h3
                   ref={(el) => { titleRefs.current[i] = el; }}
                   tabIndex={-1}
-                  className="text-2xl md:text-3xl font-bold leading-tight text-[#111827] dark:text-white outline-none"
+                  className="text-2xl md:text-3xl font-semibold leading-tight text-[#111827] dark:text-white outline-none"
                 >
                   {project.title}
                 </h3>
-                <p className="text-sm leading-[1.625] text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
+                <p className="text-base leading-relaxed text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
                 {/* Resultado destacado: cifra y leyenda en columnas (la leyenda pasa abajo si no entra) */}
@@ -339,7 +353,7 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl lg:text-5xl text-[#0A1313] dark:text-white">
+          <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
             Proyectos seleccionados
           </h2>
         </motion.div>
