@@ -288,7 +288,7 @@ function ProjectAccordion() {
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:gap-2.5 transition-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:gap-2.5 transition-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
                 >
                   Ver caso <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
