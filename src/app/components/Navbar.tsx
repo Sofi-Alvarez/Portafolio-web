@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
@@ -13,6 +13,62 @@ const menuItems = [
   // { label: "Valoraciones",href: "#feedback" }, // oculta hasta completar contenido
   { label: "Contacto",    href: "#contact"  },
 ];
+
+/* Órbita de la sección actual: el mismo gesto del logo (una órbita inclinada con su planeta).
+   La mitad de atrás pasa por detrás de la palabra y la de adelante por delante. Nace desde atrás
+   de la palabra, crece hasta rodearla y el planeta aparece al final. Con "reducir movimiento" solo se muestra. */
+function NavOrbit({ isDark }: { isDark: boolean }) {
+  const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const reduce = useReducedMotion();
+  const c1 = isDark ? "#4ECFCF" : "#025959";
+  const c2 = isDark ? "#FF8300" : "#E67100";
+  const grow = reduce
+    ? { initial: false as const, transition: { duration: 0 } }
+    : {
+        initial: { opacity: 0, scale: 0.2 },
+        transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+      };
+  const common = {
+    viewBox: "0 0 100 44",
+    preserveAspectRatio: "none" as const,
+    "aria-hidden": true,
+    focusable: "false" as const,
+    animate: { opacity: 1, scale: 1 },
+    exit: { opacity: 0, scale: 0.6, transition: { duration: 0.18 } },
+    style: { left: -14, width: "calc(100% + 28px)", rotate: -7, transformOrigin: "50% 50%" },
+    className: "pointer-events-none absolute top-1/2 -mt-[22px] h-11 overflow-visible",
+    ...grow,
+  };
+  const defs = (
+    <defs>
+      <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor={c1} />
+        <stop offset="1" stopColor={c2} />
+      </linearGradient>
+    </defs>
+  );
+  return (
+    <>
+      {/* Mitad de atrás: más fina, detrás de la palabra */}
+      <motion.svg {...common} className={`${common.className} z-0`}>
+        {defs}
+        <path d="M4 22 A46 17 0 0 1 96 22" fill="none" stroke={`url(#${gid})`} strokeWidth="1.1" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />
+      </motion.svg>
+      {/* Mitad de adelante: más gruesa, delante, con el planeta */}
+      <motion.svg {...common} className={`${common.className} z-20`}>
+        {defs}
+        <path d="M96 22 A46 17 0 0 1 4 22" fill="none" stroke={`url(#${gid})`} strokeWidth="2.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <motion.circle
+          cx="96" cy="22" r="3" fill="#FF8300"
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          initial={reduce ? false : { scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={reduce ? { duration: 0 } : { delay: 0.32, type: "spring", stiffness: 420, damping: 16 }}
+        />
+      </motion.svg>
+    </>
+  );
+}
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -117,12 +173,9 @@ export function Navbar() {
                     aria-current={active ? "location" : undefined}
                     className={`relative min-h-11 px-2 rounded-lg transition-all motion-safe:hover:scale-110 duration-200 hover:text-[#025959] dark:hover:text-[#FF8300] ${active ? "text-[#025959] dark:text-[#4ecfcf]" : "text-gray-700 dark:text-gray-200"}`}
                   >
-                    {item.label}
-                    {/* Indicador de la sección actual */}
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-full bg-[#FF8300] origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
-                    />
+                    <span className="relative z-10">{item.label}</span>
+                    {/* Indicador de la sección actual: la órbita del logo alrededor de la palabra */}
+                    <AnimatePresence>{active && <NavOrbit key="orbit" isDark={isDark} />}</AnimatePresence>
                   </button>
                 );
               })}
