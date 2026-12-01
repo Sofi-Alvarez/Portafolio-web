@@ -125,7 +125,7 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
     }
     function drawShields() {
       if (!shields.length) return;
-      const keep = live.current.dark ? 0.4 : 0.3; /* fracción que sobrevive en el centro de la zona */
+      const keep = live.current.dark ? 0.8 : 0.7; /* fracción que sobrevive en el centro de la zona (atenúa 20 % oscuro, 30 % claro) */
       const steps = 5, a = 1 - Math.pow(keep, 1 / steps);
       g!.globalCompositeOperation = "destination-out";
       g!.fillStyle = `rgba(0,0,0,${a})`;
