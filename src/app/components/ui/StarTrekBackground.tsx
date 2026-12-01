@@ -109,10 +109,10 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       const cx = CX + vx, cy = CY + vy;
       for (const s of stars) {
         const k = s.d / s.m;
-        g!.globalAlpha = Math.min(1, k * 2.4) * (0.55 + 0.45 * Math.sin(t * s.ts + s.tw)) * (dark ? 1 : 0.75);
+        g!.globalAlpha = Math.min(1, k * 2.4) * (0.55 + 0.45 * Math.sin(t * s.ts + s.tw)) * (dark ? 1 : 1);
         g!.fillStyle = pal[s.ci % pal.length];
         g!.beginPath();
-        g!.arc(cx + Math.cos(s.a) * s.d, cy + Math.sin(s.a) * s.d, s.b * (0.25 + 0.75 * k), 0, TAU);
+        g!.arc(cx + Math.cos(s.a) * s.d, cy + Math.sin(s.a) * s.d, s.b * (dark ? 1 : 1.25) * (0.25 + 0.75 * k), 0, TAU);
         g!.fill();
       }
       g!.globalAlpha = 1;
@@ -151,9 +151,9 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
           for (let i = N - 1; i >= 0; i--) g!.lineTo(ix[i], iy[i]);
           g!.closePath();
           g!.globalAlpha = 1;
-          g!.fillStyle = `rgba(${col.f},.06)`;
+          g!.fillStyle = `rgba(${col.f},${dark ? 0.06 : 0.1})`;
           g!.fill("evenodd");
-          g!.globalAlpha = (dark ? 0.17 : 0.14) + 0.16 * (1 - Math.abs(f - 0.5) * 1.6);
+          g!.globalAlpha = (dark ? 0.17 : 0.3) + (dark ? 0.16 : 0.22) * (1 - Math.abs(f - 0.5) * 1.6);
           g!.strokeStyle = col.c;
           g!.lineWidth = 1;
           g!.stroke();
