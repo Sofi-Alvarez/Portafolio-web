@@ -2,10 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
-import { SiFigma, SiFlutter, SiFirebase, SiReact } from "react-icons/si";
-import { PenLine } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
-import { ToolGlyph } from "./ui/ToolGlyph";
 import iupiPort   from "../../imports/iupicont.webp";
 import bookiePort  from "../../imports/Bookiecont.webp";
 import bankPort    from "../../imports/Masbankcont.webp";
@@ -13,40 +10,17 @@ import vibeDesign1 from "../../imports/Portfolio vibe-design1.webp";
 import milestonePort from "../../imports/portadam2.webp";
 
 /* ══════════════════════════════════════════════════════════
-   TOOL DEFINITIONS
-══════════════════════════════════════════════════════════ */
-type ToolDef =
-  | { type: "icon"; label: string; Icon: React.ElementType; color: string }
-  | { type: "text"; label: string; abbr: string;            color: string };
-
-const TOOLS: Record<string, ToolDef> = {
-  Figma:       { type: "icon", label: "Figma",         Icon: SiFigma,  color: "#1ABCFE" },
-  Photoshop:   { type: "text", label: "Photoshop",     abbr: "Ps",     color: "#31A8FF" },
-  Illustrator: { type: "text", label: "Illustrator",   abbr: "Ai",     color: "#FF9A00" },
-  PenLine:     { type: "icon", label: "Lápiz y Papel", Icon: PenLine,  color: "#6B7280" },
-  DALLE:       { type: "text", label: "DALL·E",        abbr: "DL",     color: "#10A37F" },
-  Midjourney:  { type: "text", label: "Midjourney",    abbr: "MJ",     color: "#1A1A2E" },
-  FigmaMake:   { type: "icon", label: "Figma Make",    Icon: SiFigma,  color: "#8B5CF6" },
-  ClaudeCode:  { type: "text", label: "Claude Code",   abbr: "CC",     color: "#CC785C" },
-  Lovable:     { type: "text", label: "Lovable",       abbr: "Lv",     color: "#A855F7" },
-  ChatGPT:     { type: "text", label: "ChatGPT",       abbr: "GPT",    color: "#10A37F" },
-  Flutter:     { type: "icon", label: "Flutter",       Icon: SiFlutter,  color: "#02569B" },
-  Firebase:    { type: "icon", label: "Firebase",      Icon: SiFirebase, color: "#FFCA28" },
-  React:       { type: "icon", label: "React",         Icon: SiReact,    color: "#61DAFB" },
-};
-
-/* ══════════════════════════════════════════════════════════
    PROJECT DATA
+   Cada tarjeta muestra: título, un resultado en una línea, qué hice (máx. 25 palabras),
+   hasta 3 etiquetas de métodos y el enlace al caso. Todo sale de los casos de estudio.
 ══════════════════════════════════════════════════════════ */
 interface ProjectDef {
   slug: string;
   title: string;
-  badge: string;
-  role: string;
+  result: string;
   description: string;
+  tags: string[];
   image: string;
-  tools: string[];
-  accentColor: string;
   /* "contain": la portada se ve completa con margen (mockup sobre fondo transparente); "cover": llena la tarjeta */
   fit: "contain" | "cover";
 }
@@ -54,62 +28,52 @@ interface ProjectDef {
 const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/milestone",
-    title: "Milestone: registro financiero sin culpa",
-    badge: "App propia en producción",
-    role: "Product Designer & Design Engineer",
+    title: "Milestone: finanzas personales para dar tranquilidad",
+    result: "SEQ 6,55/7 en el flujo más complejo",
     description:
-      "Una app de finanzas personales para quien dejó de registrar sus gastos y quiere volver sin culpa. De punta a punta: research, diseño, construcción con Claude Code en Flutter y testing con usuarios. SEQ 6.55/7 en el flujo más complejo y un bug crítico detectado antes de publicar.",
+      "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
+    tags: ["UX Research", "Testing con usuarios", "Spec-driven development"],
     image: milestonePort,
-    tools: ["Figma", "ClaudeCode", "Lovable", "Flutter", "Firebase", "PenLine"],
-    accentColor: "#4A4E78",
     fit: "contain",
   },
   {
     slug: "/case-study/iupi",
-    title: "IUPI: fintech de ahorro e inversión",
-    badge: "No Country · MVP en 5 semanas",
-    role: "Diseñadora UX/UI",
+    title: "IUPI: ahorro, capitales y cripto en una sola app",
+    result: "4 flujos críticos entregados \"Ready for dev\"",
     description:
-      "Una app que simplifica la inversión: capitales y cripto en un mismo lugar, diseñada para que cualquier usuario pueda operar con confianza.",
+      "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
+    tags: ["Agile/Scrum", "Validación heurística", "Handoff a desarrollo"],
     image: iupiPort,
-    tools: ["Figma", "Illustrator", "Photoshop", "PenLine"],
-    accentColor: "#004AAC",
     fit: "cover",
   },
   {
     slug: "/case-study/portfolio",
     title: "Portfolio Web: diseñado y programado",
-    badge: "Desarrollo asistido por IA",
-    role: "Product Designer & Design Engineer",
+    result: "5 casos de estudio, modo claro y oscuro y responsive, en 2 semanas",
     description:
-      "El portfolio que estás viendo, diseñado por mí e implementado con Claude Code en 2 semanas. React y TypeScript, design system propio, modo claro y oscuro, responsive y 5 casos de estudio completos.",
+      "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
+    tags: ["Desarrollo asistido por IA", "Design system", "Heurísticas de Nielsen"],
     image: vibeDesign1,
-    tools: ["FigmaMake", "PenLine", "ClaudeCode", "Lovable", "ChatGPT", "React"],
-    accentColor: "#025959",
     fit: "cover",
   },
   {
     slug: "/case-study/+bank",
-    title: "Mas+ Bank: banca responsive",
-    badge: "No Country",
-    role: "Diseñadora UX/UI",
+    title: "Mas+ Bank: una banca digital diseñada desde cero",
+    result: "5 flujos críticos en Mobile y Desktop",
     description:
-      "Un banco digital pensado para la vida cotidiana: transferencias seguras y simples, accesibles desde cualquier dispositivo sin fricciones.",
+      "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
+    tags: ["Arquitectura de información", "Prototipo de alta fidelidad", "Responsive"],
     image: bankPort,
-    tools: ["Figma", "Illustrator", "Photoshop", "PenLine"],
-    accentColor: "#025959",
     fit: "cover",
   },
   {
     slug: "/case-study/bookie",
-    title: "Bookie: lectura geolocalizada",
-    badge: "Hackathon · Finalista",
-    role: "Diseñadora UX/UI",
+    title: "Bookie: una app de lectura con mecánica geolocalizada",
+    result: "Top 2 equipos finalistas del hackathon",
     description:
-      "Una app de lectura donde cada capítulo se desbloquea al llegar a un lugar físico. Hackathon de No Country con un equipo de 8 personas, donde quedamos finalistas.",
+      "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
+    tags: ["Benchmark competitivo", "UI Kit", "Prototipado"],
     image: bookiePort,
-    tools: ["Figma", "Photoshop", "PenLine", "DALLE", "Midjourney"],
-    accentColor: "#FF8300",
     fit: "cover",
   },
 ];
@@ -126,15 +90,12 @@ const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /* ══════════════════════════════════════════════════════════
-   TOOL CHIP — ícono + nombre visible (el tooltip no aparece en touch ni con teclado)
+   ETIQUETA DE MÉTODO
 ══════════════════════════════════════════════════════════ */
-function ToolChip({ toolKey }: { toolKey: string }) {
-  const def = TOOLS[toolKey];
-  if (!def) return null;
+function TagChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-xs font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
-      <ToolGlyph name={def.label} className="w-3.5 h-3.5" />
-      {def.label}
+    <li className="inline-flex items-center h-7 px-2.5 rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-xs font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">
+      {label}
     </li>
   );
 }
@@ -287,9 +248,6 @@ function ProjectAccordion() {
               </div>
 
               <div className="order-2 md:order-1 flex flex-col items-start gap-2.5 p-[22px] pb-6 md:p-0 min-w-0">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide bg-[#FF8300] text-[#111827]">
-                  {project.badge}
-                </span>
                 <h3
                   ref={(el) => { titleRefs.current[i] = el; }}
                   tabIndex={-1}
@@ -297,13 +255,15 @@ function ProjectAccordion() {
                 >
                   {project.title}
                 </h3>
-                <p className="text-sm text-[#1F2937]/85 dark:text-[#E5E7EB]/85">{project.role}</p>
+                <p className="inline-flex px-3 py-1.5 rounded-xl text-sm font-bold leading-snug bg-[#FF8300] text-[#111827]">
+                  {project.result}
+                </p>
                 <p className="text-sm leading-[1.625] text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
-                <ul aria-label="Herramientas" className="flex flex-wrap gap-1.5">
-                  {project.tools.map((key) => (
-                    <ToolChip key={key} toolKey={key} />
+                <ul aria-label="Métodos" className="flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <TagChip key={tag} label={tag} />
                   ))}
                 </ul>
                 <Link
