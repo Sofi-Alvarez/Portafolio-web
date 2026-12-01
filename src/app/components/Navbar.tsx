@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -11,6 +12,17 @@ export function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  /* En la home, arriba de todo la barra es transparente y deja ver el fondo animado del hero */
+  const { pathname } = useLocation();
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const transparent = pathname === "/" && atTop;
 
   /* Drawer mobile: foco al primer ítem, Escape cierra, Tab queda dentro del menú */
   useEffect(() => {
@@ -54,7 +66,7 @@ export function Navbar() {
 
   return (
     <>
-      <nav aria-label="Principal" className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 shadow-md transition-colors duration-300">
+      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-white dark:bg-gray-800 shadow-md"}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ChevronDown, Pause, Play } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -13,6 +13,7 @@ export function Hero() {
   const { isDark } = useTheme();
   /* El fondo es animado de forma continua: se puede pausar (WCAG 2.2.2) */
   const [paused, setPaused] = useState(prefersReducedMotion);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const goTo = (id: string) => {
     const el = document.getElementById(id);
@@ -36,11 +37,11 @@ export function Hero() {
     <section
       id="home"
       aria-label="Presentación"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-32"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-36 sm:pt-40 pb-32"
       style={bgStyle}
     >
       {/* ── Estrellas y velos (canvas) ── */}
-      <StarTrekBackground isDark={isDark} paused={paused} />
+      <StarTrekBackground isDark={isDark} paused={paused} focusRef={contentRef} />
 
       {/* ── Sombra detrás del texto ── */}
       <div
@@ -52,7 +53,7 @@ export function Hero() {
       />
 
       {/* ── Hero content ── */}
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+      <div ref={contentRef} className="relative z-10 mx-auto max-w-5xl px-6 text-center">
 
         {/* Greeting */}
         <motion.p

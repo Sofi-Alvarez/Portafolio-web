@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /* ══════════════════════════════════════════════════════════
    STAR TREK — fondo del hero
@@ -12,7 +12,13 @@ import { useEffect, useRef } from "react";
      Tema oscuro: los velos se suman (efecto de luz) sobre casi negro.
 ══════════════════════════════════════════════════════════ */
 
-type Props = { isDark: boolean; paused: boolean };
+/* focusRef: el bloque de contenido del hero. Los velos se centran en él y su alto
+   queda un 5 % por encima de su primer renglón y un 5 % por debajo de su último. */
+type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null> };
+
+/* Extensión vertical media (en unidades U) de los dos anillos, medida sobre sus ondas */
+const RING_HALF_HEIGHT = 0.41;
+const RING_MARGIN = 0.05;
 
 /* [ondas, amplitud, velocidad, fase, desfase por velo] */
 const HM = [
@@ -38,7 +44,7 @@ function wrap(a: number) {
   return a;
 }
 
-export function StarTrekBackground({ isDark, paused }: Props) {
+export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef({ dark: isDark, paused, redraw: () => {}, sync: () => {} });
   live.current.dark = isDark;
@@ -83,6 +89,11 @@ export function StarTrekBackground({ isDark, paused }: Props) {
       g!.setTransform(dpr, 0, 0, dpr, 0, 0);
       CX = W / 2; CY = H / 2;
       U = W < 820 ? W * 1.25 : Math.min(W * 0.48, H * 1.08);
+      const focus = focusRef?.current;
+      if (focus && focus.offsetHeight) {
+        CY = focus.offsetTop + focus.offsetHeight / 2;
+        U = (focus.offsetHeight * (1 + 2 * RING_MARGIN)) / (2 * RING_HALF_HEIGHT);
+      }
       tx = mx = CX; ty = my = CY;
       const n = Math.max(130, Math.min(340, Math.round((W * H) / 3200)));
       stars = Array.from({ length: n }, () => { const s = {} as Star; spawn(s, true); return s; });
@@ -194,6 +205,7 @@ export function StarTrekBackground({ isDark, paused }: Props) {
 
     const ro = new ResizeObserver(build);
     ro.observe(host);
+    if (focusRef?.current) ro.observe(focusRef.current);
     const io = new IntersectionObserver((es) => { vis = es[0].isIntersecting; sync(); });
     io.observe(host);
     build();
