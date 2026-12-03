@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Pause, Play, Sparkles } from "lucide-react";
+import { Link } from "react-router";
+import { ArrowUpRight, Pause, Play, Sparkles } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 
@@ -16,6 +17,8 @@ interface Stage {
   lede: string;
   decido: string;
   ia: string;
+  /** Dónde lo hice: la prueba, tomada de los casos de estudio. */
+  proof: string;
   /** Cuándo se vuelve a esta etapa. */
   back?: string;
   /** Etiqueta de la línea de vuelta (por defecto "Itero cuando"). */
@@ -28,7 +31,8 @@ const STAGES: Stage[] = [
     sub: "Contexto, personas, criterio de éxito",
     lede: "Leo el brief y separo lo que ya está pedido de lo que falta definir. Antes de diseñar dejo escrito qué problema voy a resolver, para quién y qué tendría que pasar para decir que funcionó.",
     decido: "El problema, la persona y el criterio de éxito.",
-    ia: "Ordena la documentación y arma el benchmark.",
+    ia: "Acelera el benchmark.",
+    proof: "Milestone: entrevistas, benchmark, personas y dolores.",
   },
   {
     name: "Scope y PRD",
@@ -37,6 +41,7 @@ const STAGES: Stage[] = [
     lede: "Decido qué entra en la primera versión y qué espera. Recortar con razones pesa más que sumar funciones.",
     decido: "Qué entra, qué queda para después y por qué.",
     ia: "Hace brainstorming y redacta un primer borrador del PRD.",
+    proof: "Milestone: tres piezas, un MVP con foco. Bookie: cuatro flujos críticos para el MVP.",
   },
   {
     name: "Research y validación",
@@ -44,7 +49,8 @@ const STAGES: Stage[] = [
     back: "una decisión de alcance o de diseño necesita evidencia que todavía no tengo.",
     lede: "Pongo a prueba mi hipótesis con personas reales antes de dibujar. Si la evidencia la contradice, cambio la hipótesis.",
     decido: "Qué pregunto, qué conclusiones saco y qué cambia.",
-    ia: "Revisa transcripciones y detecta patrones que después verifico.",
+    ia: "Ayuda a revisar las transcripciones; los patrones los verifico yo.",
+    proof: "Milestone: card sorting abierto en Useberry, con personas reales.",
   },
   {
     name: "Prototype y Spec‑driven build",
@@ -53,6 +59,7 @@ const STAGES: Stage[] = [
     lede: "Antes del primer prompt escribo cada decisión sin ambigüedad. Después construimos en piezas chicas: revisar, probar, mejorar.",
     decido: "La especificación y el alcance de cada pieza.",
     ia: "Implementa y conecta Figma con el código por MCP.",
+    proof: "Milestone: cada pantalla pasó a una especificación y dirigí el desarrollo con Claude Code en Flutter y Firebase. Portfolio Web: ramas y pull requests.",
   },
   {
     name: "UAT y Design Critique",
@@ -62,6 +69,7 @@ const STAGES: Stage[] = [
     lede: "Que algo funcione no quiere decir que esté bien. Reviso fidelidad al diseño, estados y errores.",
     decido: "Si cumple lo diseñado y qué se publica.",
     ia: "Corre las verificaciones y propone ajustes que reviso.",
+    proof: "Milestone: UAT propio antes de exponer el producto a usuarios reales.",
   },
   {
     name: "Testing y métricas",
@@ -70,6 +78,7 @@ const STAGES: Stage[] = [
     lede: "Pruebo con personas contra el criterio que definí al principio y ordeno los hallazgos por severidad.",
     decido: "Cómo interpreto los resultados.",
     ia: "Compara métricas entre rondas de testing.",
+    proof: "Milestone: 5 sesiones moderadas y un test no moderado en Maze (88,9 % completó el registro diario; SEQ 6,55/7).",
   },
   {
     name: "Iteración",
@@ -79,6 +88,7 @@ const STAGES: Stage[] = [
     lede: "Con los resultados decido qué se corrige ahora y qué pasa al roadmap. Cada hallazgo vuelve a la etapa donde conviene resolverlo.",
     decido: "Qué corrijo ahora, a qué etapa vuelvo y qué pasa al roadmap.",
     ia: "Ayuda a implementar los ajustes de cada vuelta.",
+    proof: "Milestone: el sitemap del card sorting cambió al bajarlo a wireframes, y el testing corrigió el prototipo.",
   },
 ];
 const N = STAGES.length;
@@ -248,6 +258,19 @@ function StageDetail({ index, pal }: { index: number; pal: Pal }) {
           <span>{s.ia}</span>
         </div>
       </div>
+      <p className="m-0 text-[13.5px] flex flex-wrap items-baseline gap-x-3 gap-y-1" style={{ color: pal.ink2 }}>
+        <span>
+          <b className="text-[11px] tracking-[0.1em] uppercase mr-2" style={{ color: pal.orangeInk }}>Dónde lo hice</b>
+          {s.proof}
+        </span>
+        <Link
+          to="/case-study/milestone"
+          className="inline-flex items-center gap-1 font-semibold whitespace-nowrap underline-offset-4 hover:underline"
+          style={{ color: pal.teal }}
+        >
+          Ver caso <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+      </p>
     </div>
   );
 }
