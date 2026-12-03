@@ -18,7 +18,7 @@ interface Stage {
   ia: string;
   /** Cuándo se vuelve a esta etapa. */
   back?: string;
-  /** Etiqueta de la línea de vuelta (por defecto "Vuelvo acá cuando"). */
+  /** Etiqueta de la línea de vuelta (por defecto "Itero cuando"). */
   backLabel?: string;
 }
 
@@ -230,7 +230,7 @@ function StageDetail({ index, pal }: { index: number; pal: Pal }) {
       <p className="m-0 max-w-[62ch]" style={{ color: pal.ink2 }}>{s.lede}</p>
       {s.back && (
         <p className="m-0 text-[13.5px] border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
-          <b style={{ color: pal.teal }}>{s.backLabel ?? "Vuelvo acá cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
+          <b style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
