@@ -139,6 +139,16 @@ export function Recommendations() {
         style={{ backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"), opacity: isDark ? 0.7 : 0.5 }}
       />
 
+      {/* Empalme con "Cómo encaro un proyecto": arranca con el mismo verde con el que termina esa sección y se funde */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[160px]"
+        style={{
+          background: `linear-gradient(to bottom, ${
+            isDark ? "color-mix(in srgb, rgb(78 207 207) 24%, #041010)" : "color-mix(in srgb, rgb(2 89 89) 34%, #E8EFEF)"
+          }, transparent)`,
+        }}
+      />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
         <h2 id="recs-title" className="text-base font-medium text-[#025959] dark:text-[#4ECFCF]">
           Cómo es trabajar conmigo
@@ -166,6 +176,8 @@ export function Recommendations() {
                   “{rec.excerpt}”
                 </blockquote>
               )}
+              {/* Con el texto completo abierto no se repite quién lo dijo: ya está marcada la persona en las tarjetas de abajo */}
+              {!expanded && (
               <figcaption className="mt-4 text-sm text-[#364646] dark:text-gray-300">
                 <a
                   href={rec.profile}
@@ -178,6 +190,7 @@ export function Recommendations() {
                 {" · "}{rec.role}
                 <span className="block mt-0.5 opacity-80">Trabajó conmigo en el mismo equipo · {rec.date}</span>
               </figcaption>
+              )}
             </motion.figure>
           </AnimatePresence>
         </div>
