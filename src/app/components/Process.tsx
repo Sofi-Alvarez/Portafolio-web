@@ -301,7 +301,19 @@ function MobileStages({ pal }: { pal: Pal }) {
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15.5px] leading-tight font-semibold">{s.name}</span>
-                    <span className="block mt-0.5 text-[12.5px] leading-snug" style={{ color: pal.ink2 }}>{s.sub}</span>
+                    {/* El subtítulo se pliega al abrir la tarjeta: el detalle ya lo dice */}
+                    <span
+                      className="grid"
+                      style={{
+                        gridTemplateRows: on ? "0fr" : "1fr",
+                        opacity: on ? 0 : 1,
+                        transition: reduced ? "none" : "grid-template-rows .3s cubic-bezier(.22,1,.36,1), opacity .2s",
+                      }}
+                    >
+                      <span className="block min-h-0 overflow-hidden">
+                        <span className="block mt-0.5 text-[12.5px] leading-snug" style={{ color: pal.ink2 }}>{s.sub}</span>
+                      </span>
+                    </span>
                   </span>
                   <ChevronDown
                     aria-hidden="true"
