@@ -281,9 +281,10 @@ function MobileStages({ pal }: { pal: Pal }) {
               {i + 1}
             </span>
             <div
-              className="overflow-hidden rounded-[22px] border bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
+              className="overflow-hidden rounded-[22px] border backdrop-blur-lg"
               style={{
-                ...(on ? { borderColor: "#FF8300" } : null),
+                borderColor: on ? "#FF8300" : pal.cardLine,
+                background: `color-mix(in srgb, ${pal.solid} 58%, transparent)`,
                 color: pal.ink,
                 transition: reduced ? "none" : "border-color .25s",
               }}
