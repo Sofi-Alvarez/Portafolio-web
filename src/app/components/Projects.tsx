@@ -76,7 +76,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/bookie",
-    title: "Red social de lectura",
+    title: "App de lectura inmersiva",
     result: { figure: "Top 2", caption: "equipos finalistas del hackathon" },
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
