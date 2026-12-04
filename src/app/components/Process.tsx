@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Pause, Play, Sparkles } from "lucide-react";
+import { ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 
@@ -334,25 +334,39 @@ function MobileStages({ pal }: { pal: Pal }) {
                 }}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <div className="px-3.5 pb-3.5 flex flex-col gap-2.5 text-sm">
-                    <p className="m-0" style={{ color: pal.ink2 }}>{s.lede}</p>
-                    {s.back && (
-                      <p className="m-0 text-[13px] border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
-                        <b style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
-                      </p>
-                    )}
-                    <div className="rounded-xl border px-3 py-2 text-[13.5px]" style={{ borderColor: pal.cardLine }}>
-                      <small className="block text-[10.5px] tracking-[0.1em] uppercase font-bold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
-                      <span>{s.decido}</span>
-                    </div>
-                    <div
-                      className="rounded-xl border px-3 py-2 text-[13.5px]"
-                      style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
-                    >
-                      <small className="flex items-center gap-1 text-[10.5px] tracking-[0.1em] uppercase font-bold mb-0.5" style={{ color: pal.ai }}>
-                        <Sparkles className="w-[10px] h-[10px]" aria-hidden="true" fill="currentColor" /> La IA
-                      </small>
-                      <span>{s.ia}</span>
+                  <div className="px-3.5 pb-3.5 flex flex-col gap-3 text-sm">
+                    <p className="m-0 text-[15px]" style={{ color: pal.ink }}>{s.lede}</p>
+                    {/* Tres filas con ícono: quién decide y cuándo se vuelve a la etapa */}
+                    <div className="flex flex-col gap-3">
+                      <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
+                        <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: `color-mix(in srgb, ${pal.teal} 12%, transparent)`, color: pal.teal }}>
+                          <User className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <div>
+                          <span className="block text-[10.5px] tracking-[0.1em] uppercase font-bold mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
+                          <p className="m-0 text-[13.5px]" style={{ color: pal.ink }}>{s.decido}</p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
+                        <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: pal.aiSoft, color: pal.ai }}>
+                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" strokeWidth={0} />
+                        </span>
+                        <div>
+                          <span className="block text-[10.5px] tracking-[0.1em] uppercase font-bold mb-px" style={{ color: pal.ai }}>La IA</span>
+                          <p className="m-0 text-[13.5px]" style={{ color: pal.ink }}>{s.ia}</p>
+                        </div>
+                      </div>
+                      {s.back && (
+                        <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
+                          <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: "color-mix(in srgb, #FF8300 16%, transparent)", color: pal.orangeInk }}>
+                            <RefreshCw className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                          </span>
+                          <div>
+                            <span className="block text-[10.5px] tracking-[0.1em] uppercase font-bold mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
+                            <p className="m-0 text-[13.5px]" style={{ color: pal.ink }}>{s.back}</p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
