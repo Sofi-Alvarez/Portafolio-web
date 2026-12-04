@@ -1,211 +1,228 @@
 import { motion } from "motion/react";
-import { MapPin, GraduationCap, Pause, Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 
+const TAGS = ["Design Engineering", "AI-First", "Accesibilidad"];
+
+const STATS = [
+  { value: "7", label: "Años de trayectoria, más de 2 en producto digital" },
+  { value: "6.55/7", label: "SEQ en el flujo más complejo de Milestone, mi app en producción" },
+  { value: "88.9%", label: "Completó el registro diario sin ayuda en el test de Maze de Milestone" },
+];
+
 export function About() {
-  const stats = [
-    { label: "Años de trayectoria, más de 2 en producto digital", value: "7", color: "#025959" },
-    { label: "SEQ en el flujo más complejo de Milestone, mi app en producción", value: "6.55/7", color: "#FF8300" },
-    { label: "Completó el registro diario sin ayuda en el test de Maze de Milestone", value: "88.9%", color: "#025959" },
-  ];
-
-  const keywords = [
-    "UX Research",
-    "UI Design",
-    "User Testing",
-    "Usability Testing",
-    "Card Sorting",
-    "Arquitectura de información",
-    "Design Systems",
-    "Wireframing",
-    "Prototyping",
-    "Mobile First",
-    "Handoff",
-    "Figma",
-    "Spec-driven development",
-    "Desarrollo asistido por IA",
-    "Claude Code",
-    "Flutter",
-    "React",
-    "WCAG",
-  ];
-
   return (
-    <section id="about" className="py-16 md:py-24 bg-white dark:bg-gray-900">
+    <section
+      id="about"
+      className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]"
+    >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          {/* Left: Text Content */}
+        <div className="grid md:grid-cols-[5fr_6fr] gap-10 md:gap-16 items-center">
+          {/* Foto con halo de curvas */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="relative mx-auto w-full max-w-[380px] md:max-w-[460px] aspect-square"
           >
-            <h2 className="text-4xl lg:text-5xl mb-6 text-gray-800 dark:text-gray-100">Sobre mí</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+            <VeilsHalo />
+            <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
+              <img
+                loading="lazy"
+                decoding="async"
+                src={sofiaPhoto}
+                alt="Sofía Álvarez"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Texto */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white mb-6">
+              Sobre mí
+            </h2>
+            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
               Soy Product Designer & Design Engineer, un perfil híbrido entre diseño y código.
               Traduzco cada pantalla de Figma a una especificación precisa y con eso dirijo el
               desarrollo con Claude Code, hasta publicar el producto y testearlo con usuarios
               reales.
             </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
               Trabajo con evidencia, no con opinión: research, arquitectura de información,
-              design system, especificación, construcción, QA y testing con usuarios, y vuelvo
-              atrás cuando los datos contradicen una decisión. Mi foco está en fintech y finanzas
-              personales (IUPI, Mas+ Bank y Milestone, mi app en producción), siempre con{" "}
-              <strong className="text-[#025959] dark:text-[#4ecfcf]">accesibilidad (WCAG)</strong>{" "}
+              design system, especificación, construcción, QA y testing con usuarios. Mi foco
+              está en fintech y finanzas personales, siempre con{" "}
+              <strong className="text-[#025959] dark:text-[#4ECFCF]">accesibilidad (WCAG)</strong>{" "}
               desde el inicio.
             </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Vengo de las Artes Visuales y doy clases desde 2019. Los talleres en escuelas y los
-              de arteterapia con personas con discapacidad mental me enseñaron a observar,
-              explicar y diseñar para la diversidad de usuarios, algo que hoy traslado a cada
-              producto.
-            </p>
+            <ul className="flex flex-wrap gap-2" aria-label="Enfoques">
+              {TAGS.map((tag) => (
+                <li
+                  key={tag}
+                  className="px-3 py-1 rounded-full text-sm font-medium text-[#0A1313] dark:text-white border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.35)] bg-white/60 dark:bg-[#101C1C]"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
           </motion.div>
+        </div>
 
-          {/* Right: Profile Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="bg-gradient-to-br from-[#025959]/10 to-[#FF8300]/10 dark:from-[#025959]/20 dark:to-[#FF8300]/20 rounded-2xl p-8 shadow-lg">
-              <div className="flex flex-col items-center text-center">
-                <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-white shadow-lg">
-                  <img loading="lazy" decoding="async"
-                    src={sofiaPhoto}
-                    alt="Sofía Álvarez"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="text-2xl text-gray-800 dark:text-gray-100 mb-2">Sofía Álvarez</h3>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 mb-2">
-                  <MapPin className="w-4 h-4" />
-                  <span>Buenos Aires, Argentina</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 mb-4">
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Artes Visuales (UNA) · Diseño UX/UI</span>
-                </div>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  <span className="px-3 py-1 bg-[#025959] text-white rounded-full text-sm">
-                    Design Engineering
-                  </span>
-                  <span className="px-3 py-1 bg-[#FF8300] text-gray-800 rounded-full text-sm">
-                    AI-First
-                  </span>
-                  <span className="px-3 py-1 bg-[#025959] text-white rounded-full text-sm">
-                    Accesibilidad
-                  </span>
-                </div>
+        {/* Estadísticas */}
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 md:mt-20">
+          {STATS.map((stat, i) => (
+            <motion.li
+              key={stat.value}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className="relative rounded-2xl p-6 bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)]"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-4 right-4 w-2.5 h-2.5 rounded-full bg-[#FF8300]"
+              />
+              <div className="text-4xl font-bold mb-2 text-[#025959] dark:text-[#4ECFCF]">
+                {stat.value}
               </div>
-            </div>
-
-            {/* Decorative Circle */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#FF8300]/20 rounded-full blur-xl"></div>
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#025959]/20 rounded-full blur-xl"></div>
-          </motion.div>
-        </div>
-
-        {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {stats.map((stat, index) => (
-            <StatBox key={index} {...stat} delay={index * 0.2} />
+              <div className="text-[#364646] dark:text-[#DCE6E6]">{stat.label}</div>
+            </motion.li>
           ))}
-        </div>
-
-        {/* Keywords Ticker */}
-        <KeywordsTicker keywords={keywords} />
+        </ul>
       </div>
     </section>
   );
 }
 
-function StatBox({
-  label,
-  value,
-  color,
-  delay,
-}: {
-  label: string;
-  value: string;
-  color: string;
-  delay: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
-      className="relative overflow-hidden rounded-xl p-6 bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700"
-    >
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-full"
-        initial={{ height: "0%" }}
-        whileInView={{ height: "100%" }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5, delay: delay + 0.3, ease: "easeOut" }}
-        style={{ backgroundColor: `${color}15` }}
-      />
-      <div className="relative z-10">
-        <div className={`text-4xl font-bold mb-2 text-[#025959] ${color === "#FF8300" ? "dark:text-[#FF8300]" : "dark:text-[#4ecfcf]"}`}>
-          {value}
-        </div>
-        <div className="text-gray-600 dark:text-gray-300">{label}</div>
-      </div>
-    </motion.div>
-  );
-}
+/* Halo decorativo: dos anillos de curvas finas (naranja y teal) que se pliegan solas.
+   Es un canvas aria-hidden; con "reducir movimiento" se dibuja una sola vez, quieto,
+   y la animación se detiene cuando la sección no está en pantalla. */
+const HARMONICS = [
+  { m: 2, a: 0.055, s: 0.55, p: 0, d: 0.045 },
+  { m: 3, a: 0.04, s: -0.8, p: 1.3, d: -0.06 },
+  { m: 5, a: 0.022, s: 1.05, p: 2.2, d: 0.09 },
+  { m: 7, a: 0.012, s: -1.4, p: 0.6, d: 0.12 },
+];
+const RINGS = [
+  { light: "#FF8300", dark: "#FF8300", fill: "255,131,0", n: 10, ph: 0, R: 0.36 },
+  { light: "#025959", dark: "#4ECFCF", fill: "78,207,207", n: 10, ph: 2.4, R: 0.34 },
+];
 
-/* Cinta de palabras clave: se puede pausar (WCAG 2.2.2) y también se frena con hover o foco.
-   Solo la primera copia se lee con lector de pantalla; las repeticiones son visuales. */
-const TICKER_STYLES = `
-  @keyframes keywordsTicker {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-33.333%); }
-  }
-  .keywords-ticker:hover .keywords-track,
-  .keywords-ticker:focus-within .keywords-track { animation-play-state: paused; }
-`;
+function VeilsHalo() {
+  const ref = useRef<HTMLCanvasElement>(null);
 
-function KeywordsTicker({ keywords }: { keywords: string[] }) {
-  const [paused, setPaused] = useState(false);
-  const copies = [0, 1, 2];
+  useEffect(() => {
+    const cv = ref.current;
+    const g = cv?.getContext("2d");
+    if (!cv || !g) return;
+    const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let W = 0;
+    let t = 0;
+    let raf = 0;
+    let running = false;
 
-  return (
-    <div
-      className="keywords-ticker relative left-1/2 right-1/2 overflow-hidden bg-[#025959] py-5"
-      style={{ marginLeft: "-50vw", marginRight: "-50vw", width: "100vw" }}
-    >
-      <style>{TICKER_STYLES}</style>
-      <div
-        className="keywords-track flex w-max"
-        style={{ animation: "keywordsTicker 28s linear infinite", animationPlayState: paused ? "paused" : "running" }}
-      >
-        {copies.map((copy) => (
-          <ul key={copy} aria-hidden={copy > 0 ? true : undefined} aria-label={copy === 0 ? "Palabras clave" : undefined} className="flex gap-12 pr-12 whitespace-nowrap">
-            {keywords.map((keyword) => (
-              <li key={keyword} className="flex items-center gap-6 text-white text-lg font-medium tracking-wide">
-                {keyword}
-                <span aria-hidden="true" className="text-white/30 select-none">✦</span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-      <button
-        onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
-        aria-label={paused ? "Reanudar animación de palabras clave" : "Pausar animación de palabras clave"}
-        className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-[#025959] text-white border border-white/40 hover:bg-white/15 transition-colors focus-visible:outline-2 focus-visible:outline-white"
-      >
-        {paused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-      </button>
-    </div>
-  );
+    const size = () => {
+      const r = cv.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width;
+      cv.width = W * dpr;
+      cv.height = W * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render();
+    };
+
+    const render = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      const c = W / 2;
+      const N = 130;
+      g.clearRect(0, 0, W, W);
+      g.globalCompositeOperation = dark ? "lighter" : "source-over";
+      g.lineJoin = "round";
+      for (const ring of RINGS) {
+        for (let k = 0; k < ring.n; k++) {
+          const f = k / ring.n;
+          const ox: number[] = [];
+          const oy: number[] = [];
+          const ix: number[] = [];
+          const iy: number[] = [];
+          for (let i = 0; i <= N; i++) {
+            const th = (i / N) * Math.PI * 2;
+            let s = 0;
+            for (const h of HARMONICS) {
+              s += h.a * (0.45 + f) * Math.sin(h.m * th + h.p + ring.ph + t * h.s + k * h.d * 3);
+            }
+            const rc = W * (ring.R + f * 0.07 + s) * 0.78;
+            const wd = W * (0.01 + 0.03 * (0.5 + 0.5 * Math.sin(2 * th + t * 0.5 + k * 0.7 + ring.ph))) * 0.78;
+            const cs = Math.cos(th);
+            const sn = Math.sin(th);
+            ox.push(c + cs * (rc + wd));
+            oy.push(c + sn * (rc + wd));
+            ix.push(c + cs * (rc - wd));
+            iy.push(c + sn * (rc - wd));
+          }
+          g.beginPath();
+          g.moveTo(ox[0], oy[0]);
+          for (let i = 1; i <= N; i++) g.lineTo(ox[i], oy[i]);
+          g.closePath();
+          g.moveTo(ix[0], iy[0]);
+          for (let i = N - 1; i >= 0; i--) g.lineTo(ix[i], iy[i]);
+          g.closePath();
+          const col = dark ? ring.dark : ring.light;
+          g.globalAlpha = 1;
+          g.fillStyle = `rgba(${ring.fill},${dark ? 0.075 : 0.05})`;
+          g.fill("evenodd");
+          g.globalAlpha = (dark ? 0.22 : 0.3) + 0.2 * (1 - Math.abs(f - 0.5) * 1.6);
+          g.strokeStyle = col;
+          g.lineWidth = 1;
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-over";
+    };
+
+    const frame = () => {
+      t += 0.012;
+      render();
+      if (running) raf = requestAnimationFrame(frame);
+    };
+
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(cv);
+    // Redibuja al cambiar de tema (la clase "dark" va en <html>)
+    const mo = new MutationObserver(render);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    let io: IntersectionObserver | undefined;
+    if (!reduce) {
+      io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !running) {
+          running = true;
+          raf = requestAnimationFrame(frame);
+        } else if (!e.isIntersecting) {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+      });
+      io.observe(cv);
+    }
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+      io?.disconnect();
+    };
+  }, []);
+
+  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
 }
