@@ -657,7 +657,12 @@ export function Process() {
           </div>
 
           {!mobile && (
-            <div role="region" aria-label="Detalle de la etapa" aria-live="polite">
+            <>
+            {/* Aviso corto al cambiar de etapa; el detalle se lee al seguir avanzando por la tarjeta */}
+            <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+              {`Etapa ${active + 1} de ${N}: ${STAGES[active].name}`}
+            </p>
+            <div role="region" aria-label="Detalle de la etapa">
               <StageDetail
                 index={active}
                 pal={pal}
@@ -666,6 +671,7 @@ export function Process() {
                 notchLeft={geo ? `clamp(32px, ${(geo.nodes[active].x / width) * 100}%, calc(100% - 32px))` : "50%"}
               />
             </div>
+            </>
           )}
         </div>
       </div>
