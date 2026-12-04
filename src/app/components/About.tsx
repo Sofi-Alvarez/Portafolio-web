@@ -49,19 +49,19 @@ export function About() {
               Sobre mí
             </h2>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Soy Sofía, Product Designer & UX/UI Designer, con especialización en spec-driven
-              development, accesibilidad y research. Traduzco cada pantalla de Figma a una
-              especificación precisa y con eso dirijo el desarrollo con Claude, herramienta con
-              la que trabajo hace año y medio. Las decisiones de diseño las tomo yo y las valido
-              con research y testeo con usuarios.
+              Diseño productos digitales end-to-end y los llevo a producción combinando
+              spec-driven development, accesibilidad (WCAG) y research. Traduzco una visión de
+              producto en una especificación precisa y, con eso, dirijo el desarrollo con Claude
+              Code, herramienta con la que trabajo desde hace año y medio. Las decisiones de
+              diseño las tomo yo y las valido con research y testeo con usuarios.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
-              Mi diferencial también está en la accesibilidad: trabajé como profesora con
-              personas con discapacidad cognitiva, y esa experiencia de primera mano me dio una
-              mirada más empática para diseñar experiencias digitales accesibles (
+              Mi diferencial está en cómo conecto el producto con mi flujo de trabajo con IA sin
+              perder de vista la accesibilidad. Trabajé como profesora con personas con
+              discapacidad cognitiva y esa experiencia de primera mano me dio una mirada más
+              empática para diseñar experiencias digitales accesibles (
               <strong className="text-[#025959] dark:text-[#4ECFCF]">WCAG</strong>) para la mayor
-              cantidad de personas posible. Soy freelance en Buenos Aires y me interesan las
-              oportunidades remotas o híbridas en la zona.
+              cantidad de personas posible.
             </p>
             <ul className="flex flex-wrap gap-2" aria-label="Enfoques">
               {TAGS.map((tag) => (
