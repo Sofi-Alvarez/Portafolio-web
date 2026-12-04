@@ -2,12 +2,12 @@ import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 
-const TAGS = ["Design Engineering", "AI-First", "Accesibilidad"];
+const TAGS = ["Spec-driven", "Accesibilidad", "Research"];
 
 const STATS = [
   { value: "1,5 años", label: "Trabajando con Claude" },
   { value: "2023", label: "Formación en diseño UX/UI en Educación IT" },
-  { value: "UNA", label: "Profesorado y Licenciatura en Artes Visuales" },
+  { value: "UNA", label: "Profesorado en Artes Visuales; tesis de la Licenciatura en curso" },
 ];
 
 export function About() {
@@ -49,19 +49,23 @@ export function About() {
               Sobre mí
             </h2>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Soy Product Designer & Design Engineer. Diseño productos digitales de punta a
-              punta y también los construyo: llevo cada pantalla de Figma a una especificación
-              precisa y dirijo el desarrollo con Claude Code.
+              Soy Sofía, Product Designer & UX/UI Designer. Diseño productos digitales de punta a
+              punta, con especialización en spec-driven development, accesibilidad y research.
+              Mi foco está en fintech y finanzas personales.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Me interesa el diseño que se apoya en evidencia: research, testeo con usuarios y{" "}
+              Mi diferencial está en cómo conecto diseño y especificación. Antes de construir,
+              traduzco cada pantalla de Figma a una especificación precisa, y con eso dirijo el
+              desarrollo con Claude, herramienta con la que trabajo hace año y medio. Las
+              decisiones de diseño las tomo yo: las valido con research y testeo con usuarios, y
+              pienso la{" "}
               <strong className="text-[#025959] dark:text-[#4ECFCF]">accesibilidad (WCAG)</strong>{" "}
-              desde el inicio. Mi foco está en fintech y finanzas personales.
+              desde el inicio.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Me formé en diseño UX/UI en Educación IT en 2023 y vengo del mundo del arte: tengo
-              formación universitaria en el Profesorado y la Licenciatura en Artes Visuales de la
-              Universidad Nacional de las Artes.
+              Me formé en diseño UX/UI en Educación IT en 2023. Vengo del mundo del arte: soy
+              profesora en Artes Visuales y estoy transitando la tesis de la Licenciatura en
+              Artes Visuales en la Universidad Nacional de las Artes.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
               Trabajo como freelance desde Buenos Aires, Argentina, y me interesan las
