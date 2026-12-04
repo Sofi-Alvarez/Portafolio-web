@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import iupiPort   from "../../imports/iupicont.webp";
 import bookiePort  from "../../imports/Bookiecont.webp";
@@ -31,11 +31,11 @@ interface ProjectDef {
 const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/milestone",
-    title: "Fintech de ahorro",
+    title: "Finanzas personales",
     result: { figure: "SEQ 6,55/7", caption: "en el flujo más complejo" },
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
-    tags: ["UX Research", "Testing con usuarios", "Spec-driven development"],
+    tags: ["Research", "Testing", "Spec-driven"],
     tools: ["Figma", "Claude Code", "Lovable"],
     image: milestonePort,
     fit: "contain",
@@ -46,7 +46,7 @@ const PROJECTS: ProjectDef[] = [
     result: { figure: "5", caption: "flujos críticos entregados \"Ready for dev\"" },
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
-    tags: ["Agile/Scrum", "Validación heurística", "Handoff a desarrollo"],
+    tags: ["Agile/Scrum", "Dashboard", "Handoff"],
     tools: ["Figma", "Illustrator", "Lápiz y Papel"],
     image: iupiPort,
     fit: "cover",
@@ -57,7 +57,7 @@ const PROJECTS: ProjectDef[] = [
     result: { figure: "5", caption: "casos de estudio, modo claro y oscuro y responsive, en 2 semanas" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
-    tags: ["Desarrollo asistido por IA", "Design system", "Heurísticas de Nielsen"],
+    tags: ["Desarrollo asistido por IA", "Accesibilidad", "Responsive"],
     tools: ["Figma Make", "Claude Code", "Lovable"],
     image: vibeDesign1,
     fit: "cover",
@@ -68,7 +68,7 @@ const PROJECTS: ProjectDef[] = [
     result: { figure: "5", caption: "flujos críticos en Mobile y Desktop" },
     description:
       "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
-    tags: ["Prototipo de alta fidelidad", "Responsive", "Arquitectura de información"],
+    tags: ["Prototipado", "Responsive", "Arquitectura de información"],
     tools: ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"],
     image: bankPort,
     fit: "cover",
@@ -79,7 +79,7 @@ const PROJECTS: ProjectDef[] = [
     result: { figure: "Top 2", caption: "equipos finalistas del hackathon" },
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
-    tags: ["Benchmark competitivo", "UI Kit", "Prototipado"],
+    tags: ["Benchmark", "UI Kit", "Prototipado"],
     tools: ["Figma", "Photoshop", "DALL·E", "Midjourney"],
     image: bookiePort,
     fit: "cover",
@@ -254,11 +254,12 @@ function ProjectAccordion() {
               ref={(el) => { contentRefs.current[i] = el; }}
               aria-hidden={!open}
               className={[
-                "flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-7 md:absolute md:inset-y-0 md:left-0 md:py-9 md:pl-11 md:pr-9",
+                "flex flex-col md:absolute md:inset-y-0 md:left-0 md:py-9 md:pl-11 md:pr-9 md:gap-5",
                 `transition-opacity duration-[400ms] ${open ? "opacity-100 delay-[250ms]" : "opacity-0 pointer-events-none"}`,
               ].join(" ")}
               style={{ width: isDesktop ? openWidth : undefined }}
             >
+              <div className="flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-7 md:flex-1 md:min-h-0">
               {/* Tarjeta: mobile arriba y de borde a borde, con la misma proporción 4:3 que en desktop */}
               <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-3xl overflow-hidden md:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
                 <img
@@ -286,11 +287,18 @@ function ProjectAccordion() {
                 <p className="text-base leading-relaxed text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
-                {/* Resultado destacado: cifra y leyenda en columnas (la leyenda pasa abajo si no entra) */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full">
+              </div>
+              </div>
+
+              {/* Pie del panel: resultado destacado (estrella + cifra) y botón */}
+              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4 border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 flex-[1_1_260px] min-w-0">
                   <span className="sr-only">Resultado: </span>
-                  <span className="text-[2.3rem] leading-none font-extrabold tracking-tight text-[#111827] dark:text-white">
-                    {project.result.figure}
+                  <span className="inline-flex items-center gap-2">
+                    <Star className="w-[30px] h-[30px] shrink-0 text-[#FF8300]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="text-[2.3rem] leading-none font-extrabold tracking-tight text-[#111827] dark:text-white">
+                      {project.result.figure}
+                    </span>
                   </span>
                   <span className="flex-1 basis-[130px] min-w-0 border-l-[3px] border-[#FF8300] pl-2.5 text-[0.85rem] font-semibold leading-snug text-[#1F2937] dark:text-[#E5E7EB]">
                     {project.result.caption}
@@ -303,9 +311,12 @@ function ProjectAccordion() {
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-white hover:gap-2.5 transition-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+                  className="group inline-flex items-center gap-2 text-[15.5px] font-bold text-[#111827] dark:text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
                 >
-                  Ver caso <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  Ver caso
+                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-[#FF8300] text-[#1b0f00] transition-shadow duration-300 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)]">
+                    <ArrowUpRight className="w-[1em] h-[1em]" strokeWidth={2.4} aria-hidden="true" />
+                  </span>
                 </Link>
               </div>
             </div>
