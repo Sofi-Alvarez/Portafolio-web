@@ -301,7 +301,7 @@ export function Recommendations() {
           })}
         </ul>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex justify-start">
           <a
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
