@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
-import sofiaPhoto from "../../imports/foto_sofia_recorte.webp";
+import sofiaPhoto from "../../imports/foto_sofia.webp";
 
 const TAGS = ["Design Engineering", "AI-First", "Accesibilidad"];
 
@@ -27,13 +27,13 @@ export function About() {
             className="relative mx-auto w-full max-w-[380px] md:max-w-[460px] aspect-square"
           >
             <VeilsHalo />
-            <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg bg-gradient-to-b from-[#CFE3E3] to-[#9FC9C9] dark:from-[#0D2A2A] dark:to-[#061616]">
+            <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
               <img
                 loading="lazy"
                 decoding="async"
                 src={sofiaPhoto}
                 alt="Sofía Álvarez"
-                className="w-full h-full object-cover object-top scale-[1.3] origin-[50%_20%]"
+                className="w-full h-full object-cover"
               />
             </div>
           </motion.div>
