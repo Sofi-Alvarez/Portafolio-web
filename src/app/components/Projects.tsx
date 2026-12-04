@@ -304,7 +304,7 @@ function ProjectAccordion() {
               </div>
 
               {/* Pie del panel: botón Ver caso */}
-              <div className="flex items-center justify-end border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
+              <div className="flex items-center justify-start border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
                 <Link
                   to={project.slug}
                   tabIndex={open ? 0 : -1}
