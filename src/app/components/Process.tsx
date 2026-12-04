@@ -208,18 +208,14 @@ const prefersReduced = () =>
 const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
 
 /* ══════════════════════════════════════════════════════════
-   DETALLE DE LA ETAPA (panel de vidrio, "Yo y la IA en paralelo")
+   DETALLE DE LA ETAPA (panel opaco, "Yo y la IA en paralelo")
 ══════════════════════════════════════════════════════════ */
 function StageDetail({ index, pal }: { index: number; pal: Pal }) {
   const s = STAGES[index];
   return (
     <div
-      className="rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 backdrop-blur-lg"
-      style={{
-        borderColor: pal.cardLine,
-        background: `color-mix(in srgb, ${pal.solid} 80%, transparent)`,
-        color: pal.ink,
-      }}
+      className="rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
+      style={{ color: pal.ink }}
     >
       <div>
         <span className="block text-[11.5px] font-bold tracking-[0.14em] mb-0.5" style={{ color: pal.orangeInk }}>
