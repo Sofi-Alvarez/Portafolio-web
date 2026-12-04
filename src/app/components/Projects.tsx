@@ -288,7 +288,7 @@ function ProjectAccordion() {
                 <p className="text-base leading-relaxed text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full min-w-0 mt-4">
                   <span className="sr-only">Resultado: </span>
                   <span className="inline-flex items-center gap-2">
                     <Star className="w-[30px] h-[30px] shrink-0 text-[#FF8300]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
