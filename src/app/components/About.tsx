@@ -5,9 +5,9 @@ import sofiaPhoto from "../../imports/foto_sofia.webp";
 const TAGS = ["Design Engineering", "AI-First", "Accesibilidad"];
 
 const STATS = [
-  { value: "7", label: "Años de trayectoria, más de 2 en producto digital" },
-  { value: "6.55/7", label: "SEQ en el flujo más complejo de Milestone, mi app en producción" },
-  { value: "88.9%", label: "Completó el registro diario sin ayuda en el test de Maze de Milestone" },
+  { value: "1,5 años", label: "Trabajando con Claude" },
+  { value: "2023", label: "Formación en diseño UX/UI en Educación IT" },
+  { value: "UNA", label: "Profesorado y Licenciatura en Artes Visuales" },
 ];
 
 export function About() {
@@ -49,17 +49,23 @@ export function About() {
               Sobre mí
             </h2>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Soy Product Designer & Design Engineer, un perfil híbrido entre diseño y código.
-              Traduzco cada pantalla de Figma a una especificación precisa y con eso dirijo el
-              desarrollo con Claude Code, hasta publicar el producto y testearlo con usuarios
-              reales.
+              Soy Product Designer & Design Engineer. Diseño productos digitales de punta a
+              punta y también los construyo: llevo cada pantalla de Figma a una especificación
+              precisa y dirijo el desarrollo con Claude Code.
+            </p>
+            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
+              Me interesa el diseño que se apoya en evidencia: research, testeo con usuarios y{" "}
+              <strong className="text-[#025959] dark:text-[#4ECFCF]">accesibilidad (WCAG)</strong>{" "}
+              desde el inicio. Mi foco está en fintech y finanzas personales.
+            </p>
+            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
+              Me formé en diseño UX/UI en Educación IT en 2023 y vengo del mundo del arte: tengo
+              formación universitaria en el Profesorado y la Licenciatura en Artes Visuales de la
+              Universidad Nacional de las Artes.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
-              Trabajo con evidencia, no con opinión: research, arquitectura de información,
-              design system, especificación, construcción, QA y testing con usuarios. Mi foco
-              está en fintech y finanzas personales, siempre con{" "}
-              <strong className="text-[#025959] dark:text-[#4ECFCF]">accesibilidad (WCAG)</strong>{" "}
-              desde el inicio.
+              Trabajo como freelance desde Buenos Aires, Argentina, y me interesan las
+              oportunidades remotas o híbridas en la zona.
             </p>
             <ul className="flex flex-wrap gap-2" aria-label="Enfoques">
               {TAGS.map((tag) => (
@@ -74,7 +80,7 @@ export function About() {
           </motion.div>
         </div>
 
-        {/* Estadísticas */}
+        {/* Formación y experiencia */}
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 md:mt-20">
           {STATS.map((stat, i) => (
             <motion.li
