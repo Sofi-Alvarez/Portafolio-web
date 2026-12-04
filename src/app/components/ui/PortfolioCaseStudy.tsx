@@ -733,6 +733,7 @@ export function PortfolioCaseStudy() {
               {[
                 { val: "5",      unit: "casos de estudio", sub: "completos y documentados" },
                 { val: "2",      unit: "semanas",          sub: "de concepto a producto publicado" },
+                // TODO: re-medir al terminar el rediseño y actualizar junto con Projects.tsx (ver CLAUDE.md)
                 { val: "225 KB", unit: "carga inicial",    sub: "antes era un HTML único de 33 MB" },
               ].map(({ val, unit, sub }) => (
                 <motion.div key={unit} whileHover={{ scale: 1.04 }}
