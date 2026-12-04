@@ -49,30 +49,18 @@ export function About() {
               Sobre mí
             </h2>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Soy Sofía, Product Designer & UX/UI Designer. Diseño productos digitales de punta a
-              punta, con especialización en spec-driven development, accesibilidad y research.
-              Mi foco está en fintech y finanzas personales.
-            </p>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Mi diferencial está en cómo conecto diseño y especificación. Antes de construir,
-              traduzco cada pantalla de Figma a una especificación precisa, y con eso dirijo el
-              desarrollo con Claude, herramienta con la que trabajo hace año y medio. Las
-              decisiones de diseño las tomo yo y las valido con research y testeo con usuarios.
-            </p>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Mi diferencial también está en la accesibilidad. Trabajé como profesora con
-              personas con discapacidad cognitiva, y esa experiencia de primera mano me dio una
-              mirada más empática para diseñar experiencias web y digitales accesibles{" "}
-              (<strong className="text-[#025959] dark:text-[#4ECFCF]">WCAG</strong>) para la mayor
-              cantidad de personas posible, pensadas desde el inicio de cada proyecto.
-            </p>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
-              Me formé en diseño UX/UI en Educación IT en 2023. Vengo del mundo del arte: soy
-              profesora en Artes Visuales y estoy transitando la tesis de la Licenciatura en
-              Artes Visuales en la Universidad Nacional de las Artes.
+              Soy Sofía, Product Designer & UX/UI Designer, con especialización en spec-driven
+              development, accesibilidad y research. Traduzco cada pantalla de Figma a una
+              especificación precisa y con eso dirijo el desarrollo con Claude, herramienta con
+              la que trabajo hace año y medio. Las decisiones de diseño las tomo yo y las valido
+              con research y testeo con usuarios.
             </p>
             <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
-              Trabajo como freelance desde Buenos Aires, Argentina, y me interesan las
+              Mi diferencial también está en la accesibilidad: trabajé como profesora con
+              personas con discapacidad cognitiva, y esa experiencia de primera mano me dio una
+              mirada más empática para diseñar experiencias digitales accesibles (
+              <strong className="text-[#025959] dark:text-[#4ECFCF]">WCAG</strong>) para la mayor
+              cantidad de personas posible. Soy freelance en Buenos Aires y me interesan las
               oportunidades remotas o híbridas en la zona.
             </p>
             <ul className="flex flex-wrap gap-2" aria-label="Enfoques">
