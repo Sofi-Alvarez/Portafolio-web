@@ -203,13 +203,11 @@ function ProjectAccordion() {
             className={[
               "relative overflow-hidden rounded-3xl border md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
-              "backdrop-blur-lg", /* PROVISORIO: vidrio, igual que las tarjetas de Proceso */
+              "bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]",
               open ? "md:flex-[8_1_0%]" : "md:flex-[1_1_0%]",
             ].join(" ")}
             style={{
               height: isDesktop ? undefined : open ? heights[i] || "auto" : 84,
-              background: `color-mix(in srgb, ${isDark ? "#041010" : "#F6F9F9"} 58%, transparent)`,
-              borderColor: isDark ? "rgba(78,207,207,0.30)" : "rgba(2,89,89,0.24)",
             }}
           >
             {/* Barra de degradado a la izquierda: siempre visible en desktop. En mobile está a la izquierda
