@@ -214,8 +214,8 @@ function StageDetail({ index, pal }: { index: number; pal: Pal }) {
   const s = STAGES[index];
   return (
     <div
-      className="rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
-      style={{ color: pal.ink }}
+      className="rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C]"
+      style={{ color: pal.ink, borderColor: pal.cardLine }}
     >
       <div>
         <span className="block text-[11.5px] font-bold tracking-[0.14em] mb-0.5" style={{ color: pal.orangeInk }}>
@@ -277,9 +277,9 @@ function MobileStages({ pal }: { pal: Pal }) {
               {i + 1}
             </span>
             <div
-              className="overflow-hidden rounded-[22px] border bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]"
+              className="overflow-hidden rounded-[22px] border bg-white dark:bg-[#101C1C]"
               style={{
-                ...(on ? { borderColor: "#FF8300" } : null),
+                borderColor: on ? "#FF8300" : pal.cardLine,
                 color: pal.ink,
                 transition: reduced ? "none" : "border-color .25s",
               }}
