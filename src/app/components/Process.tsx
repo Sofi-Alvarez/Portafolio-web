@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 
@@ -210,18 +210,56 @@ const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
 /* ══════════════════════════════════════════════════════════
    DETALLE DE LA ETAPA (panel opaco, "Yo y la IA en paralelo")
 ══════════════════════════════════════════════════════════ */
-function StageDetail({ index, pal }: { index: number; pal: Pal }) {
+const ARROW_BTN =
+  "w-10 h-10 shrink-0 rounded-full border-[1.5px] grid place-items-center p-0 transition-colors duration-200 " +
+  "border-[#025959] text-[#025959] dark:border-[#4ECFCF] dark:text-[#4ECFCF] " +
+  "[&:not([aria-disabled=true])]:hover:bg-[#025959] [&:not([aria-disabled=true])]:hover:text-white " +
+  "dark:[&:not([aria-disabled=true])]:hover:bg-[#4ECFCF] dark:[&:not([aria-disabled=true])]:hover:text-[#041010] " +
+  "aria-disabled:opacity-35 aria-disabled:cursor-default " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+
+function StageDetail({
+  index, pal, onPrev, onNext, notchLeft,
+}: { index: number; pal: Pal; onPrev: () => void; onNext: () => void; notchLeft: string }) {
   const s = STAGES[index];
   return (
     <div
-      className="rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C]"
+      className="relative rounded-[20px] border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C]"
       style={{ color: pal.ink, borderColor: pal.cardLine }}
     >
-      <div>
-        <span className="block text-[11.5px] font-bold tracking-[0.14em] mb-0.5" style={{ color: pal.orangeInk }}>
-          ETAPA {index + 1} DE {N}
-        </span>
-        <h3 className="text-2xl font-bold leading-tight m-0">{s.name}</h3>
+      {/* Punta que apunta a la etapa activa (decorativa) */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-2 w-3.5 h-3.5 -ml-[7px] rotate-45 border-l border-t bg-white dark:bg-[#101C1C] transition-[left] duration-500 ease-out motion-reduce:transition-none"
+        style={{ left: notchLeft, borderColor: pal.cardLine }}
+      />
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <span className="block text-[11.5px] font-bold tracking-[0.14em] mb-0.5" style={{ color: pal.orangeInk }}>
+            ETAPA {index + 1} DE {N}
+          </span>
+          <h3 className="text-2xl font-bold leading-tight m-0">{s.name}</h3>
+        </div>
+        <div className="flex gap-2 shrink-0" role="group" aria-label="Cambiar de etapa">
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-disabled={index === 0}
+            aria-label="Etapa anterior"
+            className={ARROW_BTN}
+          >
+            <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.4} />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-disabled={index === N - 1}
+            aria-label="Etapa siguiente"
+            className={ARROW_BTN}
+          >
+            <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.4} />
+          </button>
+        </div>
       </div>
       <p className="m-0 max-w-[62ch]" style={{ color: pal.ink2 }}>{s.lede}</p>
       {s.back && (
@@ -574,7 +612,7 @@ export function Process() {
                     ))}
                     <path ref={tailRef} fill="none" strokeWidth="2.6" strokeLinecap="round" opacity="0" />
                   </svg>
-                  <ol className="m-0 p-0 list-none">
+                  <ol className="m-0 p-0 list-none" aria-label="Etapas del proceso">
                     {geo.nodes.map((nd, i) => {
                       const on = active === i;
                       return (
@@ -587,12 +625,12 @@ export function Process() {
                           <button
                             type="button"
                             onClick={() => setActive(i)}
-                            aria-pressed={on}
+                            aria-current={on ? "step" : undefined}
                             aria-label={`Etapa ${i + 1}: ${STAGES[i].name}`}
-                            className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] grid place-items-center text-[12.5px] font-bold tabular-nums p-0 transition-[box-shadow,background-color,border-color,color] duration-300 hover:shadow-[0_0_0_5px_rgba(2,89,89,0.10)]"
+                            className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 grid place-items-center text-[14px] font-bold tabular-nums p-0 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] transition-[box-shadow,background-color,border-color,color] duration-300 hover:shadow-[0_0_0_5px_rgba(2,89,89,0.10)]"
                             style={{
-                              width: nd.r * 2,
-                              height: nd.r * 2,
+                              width: nd.r * 2 + 8,
+                              height: nd.r * 2 + 8,
                               borderColor: on ? "#FF8300" : pal.teal,
                               background: on ? "#FF8300" : pal.solid,
                               color: on ? "#1b0f00" : pal.teal,
@@ -604,7 +642,7 @@ export function Process() {
                             aria-hidden="true"
                             onClick={() => setActive(i)}
                             className="absolute left-1/2 -translate-x-1/2 text-center cursor-pointer text-[12.5px] leading-[1.22] font-semibold"
-                            style={{ width: geo.cw, top: nd.r + 12, color: on ? pal.orangeInk : pal.ink }}
+                            style={{ width: geo.cw, top: nd.r + 16, color: on ? pal.orangeInk : pal.ink }}
                           >
                             {STAGES[i].name}
                           </span>
@@ -619,7 +657,13 @@ export function Process() {
 
           {!mobile && (
             <div role="region" aria-label="Detalle de la etapa" aria-live="polite">
-              <StageDetail index={active} pal={pal} />
+              <StageDetail
+                index={active}
+                pal={pal}
+                onPrev={() => setActive((a) => Math.max(0, a - 1))}
+                onNext={() => setActive((a) => Math.min(N - 1, a + 1))}
+                notchLeft={geo ? `clamp(32px, ${(geo.nodes[active].x / width) * 100}%, calc(100% - 32px))` : "50%"}
+              />
             </div>
           )}
         </div>
