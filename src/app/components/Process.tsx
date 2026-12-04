@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Pause, Play, Sparkles } from "lucide-react";
+import { ChevronDown, Pause, Play, Sparkles } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 
@@ -253,6 +253,107 @@ function StageDetail({ index, pal }: { index: number; pal: Pal }) {
 }
 
 /* ══════════════════════════════════════════════════════════
+   MÓVIL: línea de tiempo con tarjetas que se abren (una a la vez)
+══════════════════════════════════════════════════════════ */
+function MobileStages({ pal }: { pal: Pal }) {
+  const [open, setOpen] = useState(0);
+  const reduced = prefersReduced();
+  return (
+    <ol className="m-0 p-0 list-none flex flex-col">
+      {STAGES.map((s, i) => {
+        const on = open === i;
+        const last = i === N - 1;
+        return (
+          <li key={s.name} className="relative pl-[46px] pb-2.5">
+            {!last && (
+              <span aria-hidden="true" className="absolute left-[14px] top-[38px] -bottom-0.5 border-l-2" style={{ borderColor: pal.line }} />
+            )}
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-full border-[1.5px] grid place-items-center text-[13px] font-bold tabular-nums"
+              style={{
+                borderColor: on ? "#FF8300" : pal.teal,
+                background: on ? "#FF8300" : pal.sectionBg,
+                color: on ? "#1b0f00" : pal.teal,
+                transition: reduced ? "none" : "background-color .25s, color .25s, border-color .25s",
+              }}
+            >
+              {i + 1}
+            </span>
+            <div
+              className="overflow-hidden rounded-[22px] border backdrop-blur-lg"
+              style={{
+                borderColor: on ? "#FF8300" : pal.cardLine,
+                background: `color-mix(in srgb, ${pal.solid} 58%, transparent)`,
+                color: pal.ink,
+                transition: reduced ? "none" : "border-color .25s",
+              }}
+            >
+              <h3 className="m-0 text-base font-normal">
+                <button
+                  type="button"
+                  id={`proc-h${i}`}
+                  aria-expanded={on}
+                  aria-controls={`proc-p${i}`}
+                  onClick={() => setOpen(on ? -1 : i)}
+                  className="w-full flex items-center gap-3 text-left bg-transparent border-0 p-3.5"
+                  style={{ color: "inherit" }}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15.5px] leading-tight font-semibold">{s.name}</span>
+                    <span className="block mt-0.5 text-[12.5px] leading-snug" style={{ color: pal.ink2 }}>{s.sub}</span>
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="w-5 h-5 shrink-0"
+                    style={{ color: pal.teal, transform: on ? "rotate(180deg)" : "none", transition: reduced ? "none" : "transform .35s cubic-bezier(.22,1,.36,1)" }}
+                  />
+                </button>
+              </h3>
+              <div
+                id={`proc-p${i}`}
+                role="region"
+                aria-labelledby={`proc-h${i}`}
+                {...(on ? {} : ({ inert: "" } as Record<string, string>))}
+                className="grid"
+                style={{
+                  gridTemplateRows: on ? "1fr" : "0fr",
+                  transition: reduced ? "none" : "grid-template-rows .38s cubic-bezier(.22,1,.36,1)",
+                }}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="px-3.5 pb-3.5 flex flex-col gap-2.5 text-sm">
+                    <p className="m-0" style={{ color: pal.ink2 }}>{s.lede}</p>
+                    {s.back && (
+                      <p className="m-0 text-[13px] border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
+                        <b style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
+                      </p>
+                    )}
+                    <div className="rounded-xl border px-3 py-2 text-[13.5px]" style={{ borderColor: pal.cardLine }}>
+                      <small className="block text-[10.5px] tracking-[0.1em] uppercase font-bold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
+                      <span>{s.decido}</span>
+                    </div>
+                    <div
+                      className="rounded-xl border px-3 py-2 text-[13.5px]"
+                      style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
+                    >
+                      <small className="flex items-center gap-1 text-[10.5px] tracking-[0.1em] uppercase font-bold mb-0.5" style={{ color: pal.ai }}>
+                        <Sparkles className="w-[10px] h-[10px]" aria-hidden="true" fill="currentColor" /> La IA
+                      </small>
+                      <span>{s.ia}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════
    SECCIÓN
 ══════════════════════════════════════════════════════════ */
 export function Process() {
@@ -435,34 +536,8 @@ export function Process() {
         <div className="mt-10 flex flex-col gap-6">
           <div ref={wrapRef} className="relative min-w-0">
             {mobile ? (
-              /* Pantallas angostas: lista vertical, con el detalle debajo de la etapa activa */
-              <ol className="m-0 p-0 list-none flex flex-col gap-2.5">
-                {STAGES.map((s, i) => (
-                  <li key={s.name} className="grid grid-cols-[34px_minmax(0,1fr)] gap-3 items-start">
-                    <button
-                      type="button"
-                      onClick={() => setActive(i)}
-                      aria-pressed={active === i}
-                      aria-label={`Etapa ${i + 1}: ${s.name}`}
-                      className="w-[30px] h-[30px] rounded-full border-[1.5px] grid place-items-center text-[12.5px] font-bold tabular-nums"
-                      style={{
-                        borderColor: active === i ? "#FF8300" : pal.teal,
-                        background: active === i ? "#FF8300" : pal.solid,
-                        color: active === i ? "#1b0f00" : pal.teal,
-                      }}
-                    >
-                      {i + 1}
-                    </button>
-                    <div className="min-w-0">
-                      <button type="button" onClick={() => setActive(i)} className="text-left bg-transparent border-0 p-0 text-[15px] font-semibold" style={{ color: active === i ? pal.orangeInk : pal.ink }}>
-                        {s.name}
-                      </button>
-                      <span className="block text-[13px]" style={{ color: pal.ink2 }}>{s.sub}</span>
-                      {active === i && <div className="mt-2"><StageDetail index={i} pal={pal} /></div>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              /* Pantallas angostas: línea de tiempo con tarjetas que se abren */
+              <MobileStages pal={pal} />
             ) : (
               geo && (
                 <div ref={stageRef} className="relative w-full" style={{ height: geo.H }}>
