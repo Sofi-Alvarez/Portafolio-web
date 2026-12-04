@@ -22,20 +22,8 @@ interface Recommendation {
   full: string[];
 }
 
-/* Orden pensado para quien lee rápido: primero el liderazgo y el resultado, después el método y el trabajo con otras áreas */
+/* Orden: primero las que suman liderazgo y método; la de Rossana va al final */
 const RECOMMENDATIONS: Recommendation[] = [
-  {
-    name: "Rossana Peñaloza",
-    role: "UX/UI Designer · Customer Experience",
-    profile: "https://www.linkedin.com/in/rossana-pe%C3%B1aloza-b62165248/",
-    excerpt:
-      "Como Lead Designer en nuestro proyecto Flowi, asumió el gran reto de liderar un equipo de 10 diseñadores. A pesar de los desafíos iniciales logró unificar la visión del equipo hasta el lanzamiento definitivo del proyecto.",
-    full: [
-      "Recomiendo ampliamente a Sofía.",
-      "Como Lead Designer en nuestro proyecto Flowi, asumió el gran reto de liderar un equipo de 10 diseñadores. A pesar de los desafíos iniciales logró unificar la visión del equipo hasta el lanzamiento definitivo del proyecto.",
-      "Sofía es una líder con la capacidad única de resolver problemas, con empatía y estrategia.",
-    ],
-  },
   {
     name: "Agustina Maurino",
     role: "Product Designer · UX Research",
@@ -99,6 +87,18 @@ const RECOMMENDATIONS: Recommendation[] = [
       "Tuve la oportunidad de trabajar con Sofía como UX Lead en un proyecto, y fue una gran experiencia. Destaco especialmente su capacidad para dar estructura, orientar al equipo y mantenernos motivados de principio a fin. Siempre estuvo dispuesta a ayudar, resolver dudas y compartir su experiencia. Sin duda, una excelente líder y compañera de trabajo.",
     ],
   },
+  {
+    name: "Rossana Peñaloza",
+    role: "UX/UI Designer · Customer Experience",
+    profile: "https://www.linkedin.com/in/rossana-pe%C3%B1aloza-b62165248/",
+    excerpt:
+      "Como Lead Designer en nuestro proyecto Flowi, asumió el gran reto de liderar un equipo de 10 diseñadores. A pesar de los desafíos iniciales logró unificar la visión del equipo hasta el lanzamiento definitivo del proyecto.",
+    full: [
+      "Recomiendo ampliamente a Sofía.",
+      "Como Lead Designer en nuestro proyecto Flowi, asumió el gran reto de liderar un equipo de 10 diseñadores. A pesar de los desafíos iniciales logró unificar la visión del equipo hasta el lanzamiento definitivo del proyecto.",
+      "Sofía es una líder con la capacidad única de resolver problemas, con empatía y estrategia.",
+    ],
+  },
 ];
 
 const initials = (name: string) => {
@@ -128,6 +128,9 @@ const STACK: Record<number, { transform: string; filter: string; zIndex: number 
   2: { transform: "rotate(-10deg) translate(-5%,3%)", filter: "saturate(.7) brightness(.82)", zIndex: 1 },
 };
 const STACK_HIDDEN = { transform: "rotate(0deg) scale(.86)", filter: "none", zIndex: 0 };
+
+const ARROW_BTN =
+  "w-11 h-11 rounded-full grid place-items-center p-0 text-[#0A1313] dark:text-white bg-[#025959]/10 hover:bg-[#025959]/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
 
 export function Recommendations() {
   const { isDark } = useTheme();
@@ -168,13 +171,13 @@ export function Recommendations() {
         }}
       />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
-        <h2 id="recs-title" className="text-base font-medium text-[#025959] dark:text-[#4ECFCF]">
+        <h2 id="recs-title" className="text-center text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
           Cómo es trabajar conmigo
         </h2>
 
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
+        <div className="mt-12 grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
           {/* Pila de tarjetas: la de adelante es quien habla; las otras asoman detrás */}
-          <div aria-hidden="true" className="relative w-full max-w-[280px] md:max-w-[400px] aspect-square mx-auto">
+          <div aria-hidden="true" className="relative w-full max-w-[210px] md:max-w-[300px] aspect-square mx-auto">
             {RECOMMENDATIONS.map((r, i) => {
               const d = (i - active + N) % N;
               const pos = d < 3 ? STACK[d] : STACK_HIDDEN;
@@ -184,7 +187,7 @@ export function Recommendations() {
                   className="absolute inset-[6%] rounded-[28px] grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
-                  <span className="text-[clamp(64px,9vw,104px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
+                  <span className="text-[clamp(48px,7vw,76px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
                   <span
                     className="pointer-events-none absolute inset-0"
                     style={{ background: "radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.22), transparent 55%)" }}
@@ -244,23 +247,25 @@ export function Recommendations() {
             </div>
 
             <div className="mt-6 flex items-center gap-2.5">
-              {[
-                { label: "Recomendación anterior", Icon: ArrowLeft, to: active - 1 },
-                { label: "Recomendación siguiente", Icon: ArrowRight, to: active + 1 },
-              ].map(({ label, Icon, to }) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => go(to)}
-                  aria-label={label}
-                  className="w-11 h-11 rounded-full grid place-items-center p-0 text-[#0A1313] dark:text-white bg-[#025959]/10 hover:bg-[#025959]/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
-                >
-                  <Icon className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
-                </button>
-              ))}
-              <span className="ml-1.5 text-sm font-semibold tabular-nums text-[#4D6060] dark:text-gray-400" aria-hidden="true">
+              <button
+                type="button"
+                onClick={() => go(active - 1)}
+                aria-label="Recomendación anterior"
+                className={ARROW_BTN}
+              >
+                <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
+              </button>
+              <span className="min-w-[3.5rem] text-center text-sm font-semibold tabular-nums text-[#4D6060] dark:text-gray-400" aria-hidden="true">
                 {active + 1} / {N}
               </span>
+              <button
+                type="button"
+                onClick={() => go(active + 1)}
+                aria-label="Recomendación siguiente"
+                className={ARROW_BTN}
+              >
+                <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
+              </button>
             </div>
           </div>
         </div>
