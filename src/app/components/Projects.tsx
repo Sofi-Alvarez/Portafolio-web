@@ -31,7 +31,7 @@ interface ProjectDef {
 const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/milestone",
-    title: "Milestone: finanzas personales para dar tranquilidad",
+    title: "Fintech de ahorro: finanzas personales con metas",
     result: { figure: "SEQ 6,55/7", caption: "en el flujo más complejo" },
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
@@ -42,7 +42,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/iupi",
-    title: "IUPI: ahorro, capitales y cripto en una sola app",
+    title: "Fintech inversión y cripto",
     result: { figure: "5", caption: "flujos críticos entregados \"Ready for dev\"" },
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
@@ -53,7 +53,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/portfolio",
-    title: "Portfolio Web: diseñado y programado",
+    title: "Sitio web personal: diseñado y programado con IA",
     result: { figure: "5", caption: "casos de estudio, modo claro y oscuro y responsive, en 2 semanas" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
@@ -64,7 +64,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/+bank",
-    title: "Mas+ Bank: una banca digital diseñada desde cero",
+    title: "Banca digital: para personas y empresas, diseñada desde cero",
     result: { figure: "5", caption: "flujos críticos en Mobile y Desktop" },
     description:
       "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
@@ -75,7 +75,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/bookie",
-    title: "Bookie: una app de lectura con mecánica geolocalizada",
+    title: "Red social de lectura: descubrimiento geolocalizado",
     result: { figure: "Top 2", caption: "equipos finalistas del hackathon" },
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
