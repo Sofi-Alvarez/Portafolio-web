@@ -32,7 +32,7 @@ const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/milestone",
     title: "Finanzas personales",
-    result: { figure: "SEQ 6,55/7", caption: "en el flujo más complejo" },
+    result: { figure: "6,55/7", caption: "facilidad percibida en el flujo más complejo" },
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
     tags: ["Research", "Testing", "Spec-driven"],
@@ -43,7 +43,7 @@ const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/iupi",
     title: "Fintech inversión y cripto",
-    result: { figure: "5", caption: "flujos críticos entregados \"Ready for dev\"" },
+    result: { figure: "2", caption: "ecosistemas integrados" },
     description:
       "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
     tags: ["Agile/Scrum", "Dashboard", "Handoff"],
@@ -54,7 +54,8 @@ const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/portfolio",
     title: "Sitio web personal",
-    result: { figure: "5", caption: "casos de estudio, modo claro y oscuro y responsive, en 2 semanas" },
+    /* TODO: re-medir la carga inicial al terminar el rediseño (225 KB vs 33 MB ≈ -99%) */
+    result: { figure: "-99%", caption: "de carga inicial, antes un HTML de 33 MB" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
     tags: ["Desarrollo asistido por IA", "Accesibilidad", "Responsive"],
@@ -287,12 +288,7 @@ function ProjectAccordion() {
                 <p className="text-base leading-relaxed text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
                   {project.description}
                 </p>
-              </div>
-              </div>
-
-              {/* Pie del panel: resultado destacado (estrella + cifra) y botón */}
-              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4 border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 flex-[1_1_260px] min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full min-w-0">
                   <span className="sr-only">Resultado: </span>
                   <span className="inline-flex items-center gap-2">
                     <Star className="w-[30px] h-[30px] shrink-0 text-[#FF8300]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
@@ -304,6 +300,11 @@ function ProjectAccordion() {
                     {project.result.caption}
                   </span>
                 </div>
+              </div>
+              </div>
+
+              {/* Pie del panel: botón Ver caso */}
+              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4 border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
                 <Link
                   to={project.slug}
                   tabIndex={open ? 0 : -1}
