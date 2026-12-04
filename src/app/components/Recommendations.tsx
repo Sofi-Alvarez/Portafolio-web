@@ -146,6 +146,20 @@ export function Recommendations() {
     setExpanded(false);
   };
 
+  const arrow = (dir: -1 | 1) => {
+    const Icon = dir === -1 ? ArrowLeft : ArrowRight;
+    return (
+      <button
+        type="button"
+        onClick={() => go(active + dir)}
+        aria-label={dir === -1 ? "Recomendación anterior" : "Recomendación siguiente"}
+        className={`${ARROW_BTN} pointer-events-auto`}
+      >
+        <Icon className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
+      </button>
+    );
+  };
+
   return (
     <section
       id="recommendations"
@@ -175,7 +189,13 @@ export function Recommendations() {
           Cómo es trabajar conmigo
         </h2>
 
-        <div className="mt-12 grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
+        {/* Flechas a los costados (en celular pasan debajo del texto) */}
+        <div className="relative mt-12 md:px-[58px]">
+          <div className="hidden md:flex absolute inset-x-0 top-1/2 -translate-y-1/2 justify-between pointer-events-none">
+            {arrow(-1)}
+            {arrow(1)}
+          </div>
+        <div className="grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
           <div className="flex flex-col items-center">
           {/* Pila de tarjetas: la de adelante es quien habla; las otras asoman detrás */}
           <div aria-hidden="true" className="relative w-full max-w-[210px] md:max-w-[300px] aspect-square mx-auto">
@@ -197,15 +217,6 @@ export function Recommendations() {
               );
             })}
           </div>
-            <a
-              href={LINKEDIN_RECOMMENDATIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors"
-            >
-              Ver recomendaciones en LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
           </div>
 
           <div className="min-w-0">
@@ -257,28 +268,53 @@ export function Recommendations() {
               )}
             </div>
 
-            <div className="mt-6 flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => go(active - 1)}
-                aria-label="Recomendación anterior"
-                className={ARROW_BTN}
-              >
-                <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
-              </button>
-              <span className="min-w-[3.5rem] text-center text-sm font-semibold tabular-nums text-[#4D6060] dark:text-gray-400" aria-hidden="true">
-                {active + 1} / {N}
-              </span>
-              <button
-                type="button"
-                onClick={() => go(active + 1)}
-                aria-label="Recomendación siguiente"
-                className={ARROW_BTN}
-              >
-                <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
-              </button>
+            <div className="mt-6 flex items-center gap-2.5 md:hidden">
+              {arrow(-1)}
+              {arrow(1)}
             </div>
           </div>
+        </div>
+        </div>
+
+        {/* Elegir una persona directo */}
+        <ul className="mt-8 flex justify-center gap-1 list-none p-0 m-0" aria-label="Elegir recomendación">
+          {RECOMMENDATIONS.map((r, i) => {
+            const on = i === active;
+            return (
+              <li key={r.name}>
+                <button
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-current={on ? "true" : undefined}
+                  className="w-6 h-6 grid place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF8300]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                      on ? "w-6 bg-[#FF8300]" : "w-2.5 bg-[#025959]/25 dark:bg-white/25"
+                    }`}
+                  />
+                  <span className="sr-only">{r.name}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Mismo botón que "Ver caso" en Proyectos */}
+        <div className="mt-10 flex justify-center">
+          <a
+            href={LINKEDIN_RECOMMENDATIONS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-[15.5px] font-bold text-[#111827] dark:text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+          >
+            Ver recomendaciones en LinkedIn
+            <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-[#FF8300] text-[#1b0f00] transition-shadow duration-300 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)]">
+              <ArrowUpRight className="w-[1em] h-[1em]" strokeWidth={2.4} aria-hidden="true" />
+            </span>
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
         </div>
       </div>
     </section>
