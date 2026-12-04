@@ -626,6 +626,7 @@ export function Process() {
                             type="button"
                             onClick={() => setActive(i)}
                             aria-current={on ? "step" : undefined}
+                            tabIndex={-1} /* con Tab se navega solo con las flechas de la tarjeta */
                             aria-label={`Etapa ${i + 1}: ${STAGES[i].name}`}
                             className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 grid place-items-center text-[14px] font-bold tabular-nums p-0 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] transition-[box-shadow,background-color,border-color,color] duration-300 hover:shadow-[0_0_0_5px_rgba(2,89,89,0.10)]"
                             style={{
