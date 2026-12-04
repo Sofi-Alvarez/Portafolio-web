@@ -268,7 +268,7 @@ export function Recommendations() {
               )}
             </div>
 
-            <div className="mt-6 flex items-center gap-2.5 md:hidden">
+            <div className="mt-6 flex items-center justify-center gap-2.5 md:hidden">
               {arrow(-1)}
               {arrow(1)}
             </div>
@@ -301,18 +301,15 @@ export function Recommendations() {
           })}
         </ul>
 
-        {/* Mismo botón que "Ver caso" en Proyectos */}
         <div className="mt-10 flex justify-center">
           <a
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[15.5px] font-bold text-[#111827] dark:text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1 text-[15px] font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] hover:border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8300] group"
           >
             Ver recomendaciones en LinkedIn
-            <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-[#FF8300] text-[#1b0f00] transition-shadow duration-300 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)]">
-              <ArrowUpRight className="w-[1em] h-[1em]" strokeWidth={2.4} aria-hidden="true" />
-            </span>
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
         </div>
