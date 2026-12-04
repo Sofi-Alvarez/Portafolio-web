@@ -175,19 +175,8 @@ export function Recommendations() {
           Cómo es trabajar conmigo
         </h2>
 
-        <div className="mt-8 flex justify-start">
-        <a
-          href={LINKEDIN_RECOMMENDATIONS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors"
-        >
-          Ver recomendaciones en LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          <span className="sr-only"> (se abre en una pestaña nueva)</span>
-        </a>
-        </div>
-
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
+        <div className="mt-12 grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-16">
+          <div className="flex flex-col items-center">
           {/* Pila de tarjetas: la de adelante es quien habla; las otras asoman detrás */}
           <div aria-hidden="true" className="relative w-full max-w-[210px] md:max-w-[300px] aspect-square mx-auto">
             {RECOMMENDATIONS.map((r, i) => {
@@ -207,6 +196,16 @@ export function Recommendations() {
                 </div>
               );
             })}
+          </div>
+            <a
+              href={LINKEDIN_RECOMMENDATIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors"
+            >
+              Ver recomendaciones en LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
           </div>
 
           <div className="min-w-0">
