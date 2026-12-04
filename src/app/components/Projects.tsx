@@ -31,7 +31,7 @@ interface ProjectDef {
 const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/milestone",
-    title: "Fintech de ahorro: finanzas personales con metas",
+    title: "Fintech de ahorro",
     result: { figure: "SEQ 6,55/7", caption: "en el flujo más complejo" },
     description:
       "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
@@ -53,7 +53,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/portfolio",
-    title: "Sitio web personal: diseñado y programado con IA",
+    title: "Sitio web personal",
     result: { figure: "5", caption: "casos de estudio, modo claro y oscuro y responsive, en 2 semanas" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
@@ -64,7 +64,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/+bank",
-    title: "Banca digital: para personas y empresas, diseñada desde cero",
+    title: "Banca digital",
     result: { figure: "5", caption: "flujos críticos en Mobile y Desktop" },
     description:
       "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
@@ -75,7 +75,7 @@ const PROJECTS: ProjectDef[] = [
   },
   {
     slug: "/case-study/bookie",
-    title: "Red social de lectura: descubrimiento geolocalizado",
+    title: "Red social de lectura",
     result: { figure: "Top 2", caption: "equipos finalistas del hackathon" },
     description:
       "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
