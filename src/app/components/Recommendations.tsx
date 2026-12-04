@@ -268,8 +268,12 @@ export function Recommendations() {
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2.5 md:hidden">
+            {/* Mobile: flecha, 1 / 7 y flecha en la misma fila (en escritorio van los costados y los puntos) */}
+            <div className="mt-6 flex items-center justify-center gap-3 md:hidden">
               {arrow(-1)}
+              <span className="min-w-[3.5rem] text-center text-sm font-semibold tabular-nums text-[#4D6060] dark:text-gray-400" aria-hidden="true">
+                {active + 1} / {N}
+              </span>
               {arrow(1)}
             </div>
           </div>
@@ -277,7 +281,7 @@ export function Recommendations() {
         </div>
 
         {/* Elegir una persona directo */}
-        <ul className="mt-8 flex justify-center gap-1 list-none p-0 m-0" aria-label="Elegir recomendación">
+        <ul className="mt-8 hidden md:flex justify-center gap-1 list-none p-0 m-0" aria-label="Elegir recomendación">
           {RECOMMENDATIONS.map((r, i) => {
             const on = i === active;
             return (
