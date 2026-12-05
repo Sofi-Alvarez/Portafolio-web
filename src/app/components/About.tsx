@@ -134,11 +134,14 @@ export function About() {
         >
           <ToolGlyph name="Useberry" className="w-9 h-9 shrink-0" />
           <p className="flex-1 basis-64 min-w-0 flex flex-col">
-            <span className="text-lg font-bold text-[#0A1313] dark:text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#4D6060] dark:text-[#A9BDBD]">
               Publicada en Useberry
             </span>
+            <span className="text-lg font-bold text-[#0A1313] dark:text-white">
+              Cómo Sofía Álvarez usó Useberry e IA para construir una app de finanzas
+            </span>
             <span className="text-[#364646] dark:text-[#DCE6E6]">
-              Mi artículo en el blog de Useberry.
+              Disponible en español e inglés · 10 min de lectura · Octubre de 2026
             </span>
           </p>
           <a
@@ -150,7 +153,7 @@ export function About() {
             data-ga-label="Useberry Sobre mí"
             className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold text-[#025959] dark:text-[#4ECFCF] border-[1.5px] border-[#025959] dark:border-[#4ECFCF] hover:bg-[rgba(2,89,89,.08)] dark:hover:bg-[rgba(78,207,207,.10)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#025959] dark:focus-visible:outline-[#4ECFCF]"
           >
-            Leer mi artículo
+            Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
