@@ -130,19 +130,29 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-6 bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)]"
+          className="relative isolate overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[linear-gradient(115deg,#3B2699_0%,#5B3FD9_55%,#7D63F2_100%)]"
         >
-          <ToolGlyph name="Useberry" className="w-9 h-9 shrink-0" />
+          {/* Resplandor degradé de la marca */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_140%_at_100%_0%,rgba(255,213,74,.28),transparent_60%),radial-gradient(50%_120%_at_0%_100%,rgba(255,255,255,.14),transparent_60%)]"
+          />
+          <VeilsHalo
+            rings={BRAND_RINGS}
+            forceDark
+            className="pointer-events-none absolute -z-10 right-[-6%] top-1/2 -translate-y-1/2 w-[min(46%,430px)] aspect-square max-sm:w-[70%] max-sm:right-[-20%] max-sm:opacity-70"
+          />
+          <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
+            <ToolGlyph name="Useberry" className="w-9 h-9 block" />
+          </span>
           <p className="flex-1 basis-64 min-w-0 flex flex-col">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#4D6060] dark:text-[#A9BDBD]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E4DDFF]">
               Publicada en Useberry
             </span>
-            <span className="text-lg font-bold text-[#0A1313] dark:text-white">
-              Cómo Sofía Álvarez usó Useberry e IA para construir una app de finanzas
+            <span className="text-lg md:text-xl font-bold leading-snug">
+              Cómo usé Useberry e IA para construir una app de finanzas
             </span>
-            <span className="text-[#364646] dark:text-[#DCE6E6]">
-              Disponible en español e inglés · 10 min de lectura · Octubre de 2026
-            </span>
+            <span className="text-[#F0ECFF]">10 min de lectura</span>
           </p>
           <a
             href={USEBERRY_AUTHOR}
@@ -151,7 +161,7 @@ export function About() {
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold text-[#025959] dark:text-[#4ECFCF] border-[1.5px] border-[#025959] dark:border-[#4ECFCF] hover:bg-[rgba(2,89,89,.08)] dark:hover:bg-[rgba(78,207,207,.10)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#025959] dark:focus-visible:outline-[#4ECFCF]"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold bg-white text-[#3B2699] hover:bg-[#F0ECFF] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
@@ -177,7 +187,21 @@ const RINGS = [
   { light: "#025959", dark: "#4ECFCF", fill: "78,207,207", n: 10, ph: 2.4, R: 0.34 },
 ];
 
-function VeilsHalo() {
+/* Velos con los colores de Useberry (blanco y amarillo sobre el violeta de la marca) */
+const BRAND_RINGS = [
+  { light: "#FFFFFF", dark: "#FFFFFF", fill: "255,255,255", n: 10, ph: 0, R: 0.36 },
+  { light: "#FFD54A", dark: "#FFD54A", fill: "255,213,74", n: 10, ph: 2.4, R: 0.34 },
+];
+
+function VeilsHalo({
+  rings = RINGS,
+  forceDark = false,
+  className = "absolute inset-0 w-full h-full",
+}: {
+  rings?: typeof RINGS;
+  forceDark?: boolean;
+  className?: string;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -201,13 +225,13 @@ function VeilsHalo() {
     };
 
     const render = () => {
-      const dark = document.documentElement.classList.contains("dark");
+      const dark = forceDark || document.documentElement.classList.contains("dark");
       const c = W / 2;
       const N = 130;
       g.clearRect(0, 0, W, W);
       g.globalCompositeOperation = dark ? "lighter" : "source-over";
       g.lineJoin = "round";
-      for (const ring of RINGS) {
+      for (const ring of rings) {
         for (let k = 0; k < ring.n; k++) {
           const f = k / ring.n;
           const ox: number[] = [];
@@ -286,5 +310,5 @@ function VeilsHalo() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
+  return <canvas ref={ref} aria-hidden="true" className={className} />;
 }
