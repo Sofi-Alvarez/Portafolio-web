@@ -1,14 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, Mail } from "lucide-react";
-import { FaLinkedin } from "react-icons/fa6";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { SiGithub, SiVercel } from "react-icons/si";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 import { ToolGlyph } from "./ui/ToolGlyph";
 
-const EMAIL = "alvarez.sofib@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
-const CV = "/CV_Sofia_Alvarez_UX_UI.pdf";
+const USEBERRY_AUTHOR = "https://www.useberry.com/blog/author/sof%C3%ADa-%C3%A1lvarez/";
 
 /* Etiquetas que flotan alrededor de la foto (posición en % del cuadro) */
 const PILLS = [
@@ -30,29 +27,8 @@ const STACK: Tool[] = [
   { name: "GitHub", icon: SiGithub },
 ];
 
-const cardBtn =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#025959] dark:focus-visible:outline-[#4ECFCF]";
-
 export function About() {
   const reduce = useReducedMotion();
-  const [copied, setCopied] = useState(false);
-
-  const copyMail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = EMAIL;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
-  };
 
   return (
     <section id="about" className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
@@ -94,50 +70,6 @@ export function About() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* Contacto */}
-            <div className="mt-8 flex flex-col gap-3">
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ga-action="linkedin_click"
-                data-ga-category="CTA"
-                data-ga-label="LinkedIn Sobre mí"
-                className={`${cardBtn} w-full py-4 text-lg bg-[#025959] text-white hover:bg-[#014040]`}
-              >
-                <FaLinkedin aria-hidden="true" className="w-5 h-5" />
-                Conectar en LinkedIn
-                <span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={copyMail}
-                  data-ga-action="email_copy"
-                  data-ga-category="CTA"
-                  data-ga-label="Copiar mail Sobre mí"
-                  className={`${cardBtn} bg-white dark:bg-[#101C1C] text-[#0A1313] dark:text-white border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] hover:bg-[#F4F8F8] dark:hover:bg-[#162626]`}
-                >
-                  {copied ? <Check aria-hidden="true" className="w-4 h-4" /> : <Mail aria-hidden="true" className="w-4 h-4" />}
-                  {copied ? "Mail copiado" : "Copiar mail"}
-                </button>
-                <a
-                  href={CV}
-                  download
-                  data-ga-action="download_cv"
-                  data-ga-category="CTA"
-                  data-ga-label="Descargar CV Sobre mí"
-                  className={`${cardBtn} bg-[#FF8300] text-gray-900 hover:bg-[#E67500]`}
-                >
-                  <Download aria-hidden="true" className="w-4 h-4" />
-                  Descargar CV
-                </a>
-              </div>
-              <p className="sr-only" role="status" aria-live="polite">
-                {copied ? `Mail copiado: ${EMAIL}` : ""}
-              </p>
             </div>
           </motion.div>
 
@@ -191,6 +123,38 @@ export function About() {
             </ul>
           </motion.div>
         </div>
+
+        {/* Publicación en Useberry */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-6 bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)]"
+        >
+          <ToolGlyph name="Useberry" className="w-9 h-9 shrink-0" />
+          <p className="flex-1 basis-64 min-w-0 flex flex-col">
+            <span className="text-lg font-bold text-[#0A1313] dark:text-white">
+              Publicada en Useberry
+            </span>
+            <span className="text-[#364646] dark:text-[#DCE6E6]">
+              Mi artículo en el blog de Useberry.
+            </span>
+          </p>
+          <a
+            href={USEBERRY_AUTHOR}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-action="useberry_article_click"
+            data-ga-category="CTA"
+            data-ga-label="Useberry Sobre mí"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold text-[#025959] dark:text-[#4ECFCF] border-[1.5px] border-[#025959] dark:border-[#4ECFCF] hover:bg-[rgba(2,89,89,.08)] dark:hover:bg-[rgba(78,207,207,.10)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#025959] dark:focus-visible:outline-[#4ECFCF]"
+          >
+            Leer mi artículo
+            <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </motion.div>
       </div>
     </section>
   );
