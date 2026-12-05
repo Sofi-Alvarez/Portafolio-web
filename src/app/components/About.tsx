@@ -1,44 +1,147 @@
-import { motion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Download, Mail } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa6";
+import { SiGithub, SiVercel } from "react-icons/si";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
+import { ToolGlyph } from "./ui/ToolGlyph";
 
-const TAGS = ["Spec-driven", "Accesibilidad", "Research"];
+const EMAIL = "alvarez.sofib@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
+const CV = "/CV_Sofia_Alvarez_UX_UI.pdf";
 
-const STATS = [
-  { value: "1,5 años", label: "Trabajando con Claude" },
-  { value: "2023", label: "Formación en diseño UX/UI en Educación IT" },
-  { value: "UNA", label: "Profesorado en Artes Visuales; tesis de la Licenciatura en curso" },
+/* Etiquetas que flotan alrededor de la foto (posición en % del cuadro) */
+const PILLS = [
+  { label: "Spec-driven development", x: 24, y: 12, delay: 0 },
+  { label: "Research", x: 82, y: 30, delay: 1.2 },
+  { label: "Testing", x: 16, y: 78, delay: 2.4 },
+  { label: "Accesibilidad", x: 76, y: 90, delay: 0.7 },
 ];
 
+type Tool = { name: string; icon?: React.ElementType; mono?: boolean };
+const STACK: Tool[] = [
+  { name: "Figma" },
+  { name: "Claude" },
+  { name: "Notion", mono: true },
+  { name: "Lovable" },
+  { name: "Maze", mono: true },
+  { name: "Useberry" },
+  { name: "Vercel", icon: SiVercel },
+  { name: "GitHub", icon: SiGithub },
+];
+
+const cardBtn =
+  "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#025959] dark:focus-visible:outline-[#4ECFCF]";
+
 export function About() {
+  const reduce = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+
+  const copyMail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+
   return (
-    <section
-      id="about"
-      className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]"
-    >
+    <section id="about" className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid md:grid-cols-[5fr_6fr] gap-10 md:gap-16 items-center">
-          {/* Foto con halo de curvas */}
+        <div className="grid md:grid-cols-[5fr_6fr] gap-12 md:gap-16 items-center">
+          {/* Izquierda: foto con halo + etiquetas flotantes, y contacto */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative mx-auto w-full max-w-[380px] md:max-w-[460px] aspect-square"
+            className="mx-auto w-full max-w-[380px] md:max-w-[460px]"
           >
-            <VeilsHalo />
-            <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
-              <img
-                loading="lazy"
-                decoding="async"
-                src={sofiaPhoto}
-                alt="Sofía Álvarez"
-                className="w-full h-full object-cover"
-              />
+            <div className="relative aspect-square">
+              <VeilsHalo />
+              <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={sofiaPhoto}
+                  alt="Sofía Álvarez"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <ul aria-label="Enfoques" className="m-0 p-0 list-none">
+                {PILLS.map((p) => (
+                  <li
+                    key={p.label}
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  >
+                    <motion.span
+                      animate={reduce ? undefined : { y: [0, -9, 0, 9, 0] }}
+                      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
+                      className="block whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#0A1313] dark:text-white bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] shadow-md"
+                    >
+                      {p.label}
+                    </motion.span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contacto */}
+            <div className="mt-8 flex flex-col gap-3">
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-action="linkedin_click"
+                data-ga-category="CTA"
+                data-ga-label="LinkedIn Sobre mí"
+                className={`${cardBtn} w-full py-4 text-lg bg-[#025959] text-white hover:bg-[#014040]`}
+              >
+                <FaLinkedin aria-hidden="true" className="w-5 h-5" />
+                Conectar en LinkedIn
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={copyMail}
+                  data-ga-action="email_copy"
+                  data-ga-category="CTA"
+                  data-ga-label="Copiar mail Sobre mí"
+                  className={`${cardBtn} bg-white dark:bg-[#101C1C] text-[#0A1313] dark:text-white border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] hover:bg-[#F4F8F8] dark:hover:bg-[#162626]`}
+                >
+                  {copied ? <Check aria-hidden="true" className="w-4 h-4" /> : <Mail aria-hidden="true" className="w-4 h-4" />}
+                  {copied ? "Mail copiado" : "Copiar mail"}
+                </button>
+                <a
+                  href={CV}
+                  download
+                  data-ga-action="download_cv"
+                  data-ga-category="CTA"
+                  data-ga-label="Descargar CV Sobre mí"
+                  className={`${cardBtn} bg-[#FF8300] text-gray-900 hover:bg-[#E67500]`}
+                >
+                  <Download aria-hidden="true" className="w-4 h-4" />
+                  Descargar CV
+                </a>
+              </div>
+              <p className="sr-only" role="status" aria-live="polite">
+                {copied ? `Mail copiado: ${EMAIL}` : ""}
+              </p>
             </div>
           </motion.div>
 
-          {/* Texto */}
+          {/* Derecha: texto y stack */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -52,10 +155,10 @@ export function About() {
               Diseño productos digitales end-to-end y los llevo a producción combinando
               spec-driven development, accesibilidad (WCAG) y research. Traduzco una visión de
               producto en una especificación precisa y, con eso, dirijo el desarrollo con Claude
-              Code, herramienta con la que trabajo desde hace año y medio. Las decisiones de
-              diseño las tomo yo y las valido con research y testeo con usuarios.
+              Code. Las decisiones de diseño las tomo yo y las valido con research y testeo con
+              usuarios.
             </p>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-6">
+            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-8">
               Mi diferencial está en cómo conecto el producto con mi flujo de trabajo con IA sin
               perder de vista la accesibilidad. Trabajé como profesora con personas con
               discapacidad cognitiva y esa experiencia de primera mano me dio una mirada más
@@ -63,41 +166,31 @@ export function About() {
               <strong className="text-[#025959] dark:text-[#4ECFCF]">WCAG</strong>) para la mayor
               cantidad de personas posible.
             </p>
-            <ul className="flex flex-wrap gap-2" aria-label="Enfoques">
-              {TAGS.map((tag) => (
+
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#025959] dark:text-[#4ECFCF] mb-3">
+              Mi stack
+            </h3>
+            <ul className="flex flex-wrap gap-2.5">
+              {STACK.map((t) => (
                 <li
-                  key={tag}
-                  className="px-3 py-1 rounded-full text-sm font-medium text-[#0A1313] dark:text-white border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.35)] bg-white/60 dark:bg-[#101C1C]"
+                  key={t.name}
+                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-[#0A1313] dark:text-white font-medium"
                 >
-                  {tag}
+                  {t.icon ? (
+                    <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />
+                  ) : (
+                    <ToolGlyph
+                      name={t.name}
+                      className="w-5 h-5"
+                      color={t.mono ? "currentColor" : undefined}
+                    />
+                  )}
+                  {t.name}
                 </li>
               ))}
             </ul>
           </motion.div>
         </div>
-
-        {/* Formación y experiencia */}
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 md:mt-20">
-          {STATS.map((stat, i) => (
-            <motion.li
-              key={stat.value}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="relative rounded-2xl p-6 bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute top-4 right-4 w-2.5 h-2.5 rounded-full bg-[#FF8300]"
-              />
-              <div className="text-4xl font-bold mb-2 text-[#025959] dark:text-[#4ECFCF]">
-                {stat.value}
-              </div>
-              <div className="text-[#364646] dark:text-[#DCE6E6]">{stat.label}</div>
-            </motion.li>
-          ))}
-        </ul>
       </div>
     </section>
   );
