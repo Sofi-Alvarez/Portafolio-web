@@ -130,7 +130,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#025959_0%,#025959_25%,#013838_58%,#012525_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#C25E00_0%,#C25E00_25%,#A34900_58%,#7A3500_100%)]"
+          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#139E9E_0%,#139E9E_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#C25E00_0%,#C25E00_25%,#A34900_58%,#7A3500_100%)]"
         >
           <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
