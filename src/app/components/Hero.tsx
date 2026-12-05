@@ -88,7 +88,7 @@ export function Hero() {
         {/* Description */}
         <motion.p
           data-veil-shield
-          className="mt-8 mx-auto max-w-2xl text-base sm:text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed"
+          className="mt-8 mx-auto max-w-2xl text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

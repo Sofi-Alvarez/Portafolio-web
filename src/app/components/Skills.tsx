@@ -178,7 +178,7 @@ export function Skills() {
             {technicalSkills.map((skill, i) => (
               <motion.li key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="flex items-start gap-3 text-gray-700 dark:text-gray-300 text-lg"
+                className="flex items-start gap-3 text-gray-700 dark:text-gray-300 text-base"
               >
                 <div className="w-2 h-2 mt-2 bg-[#025959] dark:bg-[#FF8300] rounded-full flex-shrink-0" />
                 {skill}
@@ -203,7 +203,7 @@ function SkillList({ items, dotColor }: { items: string[]; dotColor: string }) {
       {items.map((skill, i) => (
         <motion.li key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }} transition={{ delay: i * 0.07 }}
-          className="flex items-start gap-3 text-gray-700 dark:text-gray-300 text-lg"
+          className="flex items-start gap-3 text-gray-700 dark:text-gray-300 text-base"
         >
           <div className={`w-2 h-2 mt-2 ${dotColor} rounded-full flex-shrink-0`} />
           {skill}

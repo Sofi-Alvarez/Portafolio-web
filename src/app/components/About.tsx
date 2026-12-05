@@ -83,14 +83,14 @@ export function About() {
             <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white mb-6">
               Sobre mí
             </h2>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
+            <p className="text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
               Diseño productos digitales end-to-end y los llevo a producción combinando
               spec-driven development, accesibilidad (WCAG) y research. Traduzco una visión de
               producto en una especificación precisa y, con eso, dirijo el desarrollo con Claude
               Code. Las decisiones de diseño las tomo yo y las valido con research y testeo con
               usuarios.
             </p>
-            <p className="text-lg text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-8">
+            <p className="text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-8">
               Mi diferencial está en cómo conecto el producto con mi flujo de trabajo con IA sin
               perder de vista la accesibilidad. Trabajé como profesora con personas con
               discapacidad cognitiva y esa experiencia de primera mano me dio una mirada más

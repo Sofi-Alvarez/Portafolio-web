@@ -368,7 +368,7 @@ function MobileStages({ pal }: { pal: Pal }) {
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className="px-3.5 pb-3.5 flex flex-col gap-3 text-sm">
-                    <p className="m-0 text-[15px]" style={{ color: pal.ink }}>{s.lede}</p>
+                    <p className="m-0 text-base" style={{ color: pal.ink }}>{s.lede}</p>
                     {/* Tres filas con ícono: quién decide y cuándo se vuelve a la etapa */}
                     <div className="flex flex-col gap-3">
                       <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
