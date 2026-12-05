@@ -8,8 +8,6 @@ import { About } from "./components/About";
 import { Projects } from "./components/Projects";
 import { Process } from "./components/Process";
 import { Recommendations } from "./components/Recommendations";
-import { Exploration } from "./components/Exploration";
-import { Skills } from "./components/Skills";
 import { Feedback } from "./components/Feedback";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -72,8 +70,6 @@ function MainPage() {
       <Process />
       <Recommendations />
       <About />
-      <Exploration />
-      <Skills />
       {/* <Feedback /> — oculta hasta completar contenido */}
       <Contact />
       </main>
