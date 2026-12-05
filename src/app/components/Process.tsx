@@ -547,6 +547,12 @@ export function Process() {
       <style>{`
         @keyframes procLit { 0% { box-shadow: 0 0 0 0 rgba(255,131,0,0.75); } 100% { box-shadow: 0 0 0 20px rgba(255,131,0,0); } }
         .proc-node[data-lit] .proc-dot { animation: procLit 1.1s ease-out; }
+        .proc-dot { cursor: pointer; transition: scale .2s ease, box-shadow .3s, background-color .2s, border-color .2s, color .2s; }
+        .proc-dot:hover { scale: 1.14; box-shadow: 0 0 0 6px color-mix(in srgb, #FF8300 35%, transparent), 0 6px 16px -4px rgba(0,0,0,.45); }
+        .proc-dot:not([aria-current]):hover { background: var(--hv-bg) !important; color: var(--hv-fg) !important; border-color: #FF8300 !important; }
+        .proc-node:hover .proc-label { text-decoration: underline; text-underline-offset: 3px; }
+        .proc-node:hover .proc-dot:not([aria-current]) ~ .proc-label { color: var(--hv-bg) !important; }
+        @media (prefers-reduced-motion: reduce) { .proc-dot { transition: none; } .proc-dot:hover { scale: 1; } }
       `}</style>
 
       {/* Fondo: el planeta bajo el horizonte se extiende a los lados y hacia abajo, hasta donde corta Sobre mí */}
@@ -620,7 +626,7 @@ export function Process() {
                           key={STAGES[i].name}
                           ref={(el) => { nodeRefs.current[i] = el; }}
                           className="proc-node absolute w-0 h-0"
-                          style={{ left: nd.x, top: nd.y }}
+                          style={{ left: nd.x, top: nd.y, ["--hv-bg" as string]: pal.teal }}
                         >
                           <button
                             type="button"
@@ -628,13 +634,15 @@ export function Process() {
                             aria-current={on ? "step" : undefined}
                             tabIndex={-1} /* con Tab se navega solo con las flechas de la tarjeta */
                             aria-label={`Etapa ${i + 1}: ${STAGES[i].name}`}
-                            className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 grid place-items-center text-[14px] font-bold tabular-nums p-0 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] transition-[box-shadow,background-color,border-color,color] duration-300 hover:shadow-[0_0_0_5px_rgba(2,89,89,0.10)]"
+                            className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 grid place-items-center text-[14px] font-bold tabular-nums p-0 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] transition-[box-shadow,background-color,border-color,color] duration-300 "
                             style={{
                               width: nd.r * 2 + 8,
                               height: nd.r * 2 + 8,
                               borderColor: on ? "#FF8300" : pal.teal,
                               background: on ? "#FF8300" : pal.solid,
                               color: on ? "#1b0f00" : pal.teal,
+                              ["--hv-bg" as string]: pal.teal,
+                              ["--hv-fg" as string]: pal.solid,
                             }}
                           >
                             {i + 1}
@@ -642,7 +650,7 @@ export function Process() {
                           <span
                             aria-hidden="true"
                             onClick={() => setActive(i)}
-                            className="absolute left-1/2 -translate-x-1/2 text-center cursor-pointer text-[12.5px] leading-[1.22] font-semibold"
+                            className="proc-label absolute left-1/2 -translate-x-1/2 text-center cursor-pointer text-[12.5px] leading-[1.22] font-semibold"
                             style={{ width: geo.cw, top: nd.r + 16, color: on ? pal.orangeInk : pal.ink }}
                           >
                             {STAGES[i].name}
