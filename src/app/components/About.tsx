@@ -130,24 +130,19 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative isolate overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[linear-gradient(115deg,#3B2699_0%,#5B3FD9_55%,#7D63F2_100%)]"
+          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#025959_0%,#025959_25%,#013838_58%,#012525_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#C25E00_0%,#C25E00_25%,#A34900_58%,#7A3500_100%)]"
         >
-          {/* Resplandores degradé de la marca (sin velos ni animación) */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_140%_at_100%_0%,rgba(255,213,74,.28),transparent_60%),radial-gradient(50%_120%_at_0%_100%,rgba(255,255,255,.14),transparent_60%)]"
-          />
           <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
           </span>
           <p className="flex-1 basis-64 min-w-0 flex flex-col">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#E4DDFF]">
+            <span className="text-xs font-bold uppercase tracking-wider text-white/85">
               Publicada en Useberry
             </span>
             <span className="text-lg md:text-xl font-bold leading-snug">
               Cómo usé Useberry e IA para construir una app de finanzas
             </span>
-            <span className="text-[#F0ECFF]">10 min de lectura</span>
+            <span className="text-white/90">10 min de lectura</span>
           </p>
           <a
             href={USEBERRY_AUTHOR}
@@ -156,7 +151,7 @@ export function About() {
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold bg-white text-[#3B2699] hover:bg-[#F0ECFF] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold bg-white text-[#025959] hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
