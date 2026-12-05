@@ -132,15 +132,10 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="relative isolate overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[linear-gradient(115deg,#3B2699_0%,#5B3FD9_55%,#7D63F2_100%)]"
         >
-          {/* Resplandor degradé de la marca */}
+          {/* Resplandores degradé de la marca (sin velos ni animación) */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_140%_at_100%_0%,rgba(255,213,74,.28),transparent_60%),radial-gradient(50%_120%_at_0%_100%,rgba(255,255,255,.14),transparent_60%)]"
-          />
-          <VeilsHalo
-            rings={BRAND_RINGS}
-            forceDark
-            className="pointer-events-none absolute -z-10 right-[-6%] top-1/2 -translate-y-1/2 w-[min(46%,430px)] aspect-square max-sm:w-[70%] max-sm:right-[-20%] max-sm:opacity-70"
           />
           <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
@@ -187,21 +182,7 @@ const RINGS = [
   { light: "#025959", dark: "#4ECFCF", fill: "78,207,207", n: 10, ph: 2.4, R: 0.34 },
 ];
 
-/* Velos con los colores de Useberry (blanco y amarillo sobre el violeta de la marca) */
-const BRAND_RINGS = [
-  { light: "#FFFFFF", dark: "#FFFFFF", fill: "255,255,255", n: 10, ph: 0, R: 0.36 },
-  { light: "#FFD54A", dark: "#FFD54A", fill: "255,213,74", n: 10, ph: 2.4, R: 0.34 },
-];
-
-function VeilsHalo({
-  rings = RINGS,
-  forceDark = false,
-  className = "absolute inset-0 w-full h-full",
-}: {
-  rings?: typeof RINGS;
-  forceDark?: boolean;
-  className?: string;
-}) {
+function VeilsHalo() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -225,13 +206,13 @@ function VeilsHalo({
     };
 
     const render = () => {
-      const dark = forceDark || document.documentElement.classList.contains("dark");
+      const dark = document.documentElement.classList.contains("dark");
       const c = W / 2;
       const N = 130;
       g.clearRect(0, 0, W, W);
       g.globalCompositeOperation = dark ? "lighter" : "source-over";
       g.lineJoin = "round";
-      for (const ring of rings) {
+      for (const ring of RINGS) {
         for (let k = 0; k < ring.n; k++) {
           const f = k / ring.n;
           const ox: number[] = [];
@@ -310,5 +291,5 @@ function VeilsHalo({
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className={className} />;
+  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
 }
