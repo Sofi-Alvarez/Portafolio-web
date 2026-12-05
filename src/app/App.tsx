@@ -9,7 +9,6 @@ import { Projects } from "./components/Projects";
 import { Process } from "./components/Process";
 import { Recommendations } from "./components/Recommendations";
 import { Feedback } from "./components/Feedback";
-import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { useAnalytics } from "../hooks/useAnalytics";
@@ -71,7 +70,6 @@ function MainPage() {
       <Recommendations />
       <About />
       {/* <Feedback /> — oculta hasta completar contenido */}
-      <Contact />
       </main>
       <Footer />
     </div>
