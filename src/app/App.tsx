@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
+import { Contact } from "./components/Contact";
 import { Projects } from "./components/Projects";
 import { Process } from "./components/Process";
 import { Recommendations } from "./components/Recommendations";
@@ -69,6 +70,7 @@ function MainPage() {
       <Process />
       <Recommendations />
       <About />
+      <Contact />
       {/* <Feedback /> — oculta hasta completar contenido */}
       </main>
       <Footer />
