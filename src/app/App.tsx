@@ -12,6 +12,8 @@ import { Recommendations } from "./components/Recommendations";
 import { Feedback } from "./components/Feedback";
 import { Footer } from "./components/Footer";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { AccessibilityProvider, useA11y } from "./contexts/AccessibilityContext";
+import { AccessibilityToolbar } from "./components/AccessibilityToolbar";
 import { useAnalytics } from "../hooks/useAnalytics";
 import { scrollBehavior } from "./utils/motion";
 
@@ -158,17 +160,25 @@ function AnimatedRoutes() {
   );
 }
 
+/* reducedMotion: "always" si la persona lo activó en la barra de accesibilidad; si no, respeta el sistema */
+function MotionLayer({ children }: { children: React.ReactNode }) {
+  const { prefs } = useA11y();
+  return <MotionConfig reducedMotion={prefs.motion ? "always" : "user"}>{children}</MotionConfig>;
+}
+
 export default function App() {
   return (
     <ThemeProvider>
-      {/* reducedMotion="user": respeta prefers-reduced-motion en todas las animaciones de Motion */}
-      <MotionConfig reducedMotion="user">
+      <AccessibilityProvider>
+      <MotionLayer>
       <SkipLink />
       <ScrollToTop />
       <AnalyticsLayer />
       <AnimatedRoutes />
+      <AccessibilityToolbar />
       <Analytics />
-      </MotionConfig>
+      </MotionLayer>
+      </AccessibilityProvider>
     </ThemeProvider>
   );
 }

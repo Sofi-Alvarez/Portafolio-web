@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { useA11y } from "../contexts/AccessibilityContext";
 import { starField } from "./Projects";
 
 /* ══════════════════════════════════════════════════════════
@@ -204,7 +205,8 @@ function palette(isDark: boolean) {
 type Pal = ReturnType<typeof palette>;
 
 const prefersReduced = () =>
-  typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  (!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-reduce-motion"));
 const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
 
 /* ══════════════════════════════════════════════════════════
@@ -429,7 +431,9 @@ export function Process() {
 
   const [width, setWidth] = useState(0);
   const [active, setActive] = useState(0);
+  const { reduceMotion } = useA11y();
   const [paused, setPaused] = useState(prefersReduced);
+  useEffect(() => { if (reduceMotion) setPaused(true); }, [reduceMotion]);
   const [visible, setVisible] = useState(false);
   const [hz, setHz] = useState<{ w: number; h: number; ox: number; oy: number } | null>(null);
 

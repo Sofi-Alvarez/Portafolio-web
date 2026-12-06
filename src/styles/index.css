@@ -22,6 +22,32 @@ html {
   }
 }
 
+/* Barra de accesibilidad (AccessibilityToolbar): las preferencias van como clases en <html> */
+html.a11y-reduce-motion {
+  scroll-behavior: auto;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-underline a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+/* WCAG 1.4.12: interlineado 1.5, letras 0.12em y palabras 0.16em */
+html.a11y-spacing :where(p, li, h1, h2, h3, h4, h5, h6, span, a, button, label, blockquote, figcaption, dd, dt) {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html.a11y-contrast {
+  filter: contrast(1.35);
+}
+
 /* Hide scrollbar utility — used in carousels */
 .scrollbar-hide {
   -ms-overflow-style: none;  /* IE / Edge */

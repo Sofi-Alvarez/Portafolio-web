@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ChevronDown, Pause, Play } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { useA11y } from "../contexts/AccessibilityContext";
 import { scrollBehavior } from "../utils/motion";
 import { StarTrekBackground } from "./ui/StarTrekBackground";
 
@@ -12,7 +13,9 @@ const prefersReducedMotion = () =>
 export function Hero() {
   const { isDark } = useTheme();
   /* El fondo es animado de forma continua: se puede pausar (WCAG 2.2.2) */
+  const { reduceMotion } = useA11y();
   const [paused, setPaused] = useState(prefersReducedMotion);
+  useEffect(() => { if (reduceMotion) setPaused(true); }, [reduceMotion]);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const goTo = (id: string) => {

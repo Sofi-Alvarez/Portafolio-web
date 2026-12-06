@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
@@ -10,7 +11,7 @@ const LINK =
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
-  const reduce = useReducedMotion();
+  const { reduceMotion: reduce } = useA11y();
 
   return (
     <section id="contact" className="py-16 md:py-24 bg-white dark:bg-gray-900">

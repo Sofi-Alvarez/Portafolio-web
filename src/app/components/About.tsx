@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useA11y } from "../contexts/AccessibilityContext";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SiGithub, SiVercel } from "react-icons/si";
@@ -28,7 +29,7 @@ const STACK: Tool[] = [
 ];
 
 export function About() {
-  const reduce = useReducedMotion();
+  const { reduceMotion: reduce } = useA11y();
 
   return (
     <section id="about" className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
@@ -179,12 +180,13 @@ const RINGS = [
 
 function VeilsHalo() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const { reduceMotion } = useA11y();
 
   useEffect(() => {
     const cv = ref.current;
     const g = cv?.getContext("2d");
     if (!cv || !g) return;
-    const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const reduce = reduceMotion;
     let W = 0;
     let t = 0;
     let raf = 0;
@@ -284,7 +286,7 @@ function VeilsHalo() {
       mo.disconnect();
       io?.disconnect();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
 }
