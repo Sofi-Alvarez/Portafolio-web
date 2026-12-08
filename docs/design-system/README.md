@@ -8,7 +8,7 @@ La versión visual con componentes reales vive en la ruta `/design-system` (no i
 
 | Capa | Documento |
 |---|---|
-| Fundamentos | [Color](fundamentos/color.md) · [Tipografía](fundamentos/tipografia.md) · [Espacio y layout](fundamentos/espacio-y-layout.md) · [Forma, sombra y movimiento](fundamentos/forma-sombra-movimiento.md) · [Accesibilidad](fundamentos/accesibilidad.md) · [Voz y contenido](fundamentos/voz-y-contenido.md) |
+| Fundamentos | [Tokens](fundamentos/tokens.md) · [Color](fundamentos/color.md) · [Tipografía](fundamentos/tipografia.md) · [Espacio y layout](fundamentos/espacio-y-layout.md) · [Forma, sombra y movimiento](fundamentos/forma-sombra-movimiento.md) · [Accesibilidad](fundamentos/accesibilidad.md) · [Voz y contenido](fundamentos/voz-y-contenido.md) |
 | Componentes | [Botones y links](componentes/botones-y-links.md) · [Chips](componentes/chips.md) · [Tarjetas](componentes/tarjetas.md) · [Navbar y footer](componentes/navbar-y-footer.md) · [Panel de accesibilidad](componentes/panel-accesibilidad.md) |
 | Patrones | [Secciones](patrones/secciones.md) · [Fondos: estrellas, nebulosas, separadores](patrones/fondos.md) |
 | Migración | [Checklist para los casos de estudio](migracion-casos-de-estudio.md) |

@@ -95,7 +95,7 @@ export function Navbar() {
 
   return (
     <>
-      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-[#E8EFEF] dark:bg-[#041010] shadow-md"}`}>
+      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-page shadow-md"}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
@@ -117,7 +117,7 @@ export function Navbar() {
                       key={item.label}
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
-                      className={`min-h-11 px-5 rounded-full font-semibold transition-colors bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-[#E8EFEF] dark:ring-offset-[#041010]" : ""}`}
+                      className={`min-h-11 px-5 rounded-control font-semibold transition-colors bg-action text-on-action hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
                     >
                       {item.label}
                     </button>
@@ -214,7 +214,7 @@ export function Navbar() {
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
                       className={item.cta
-                        ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-full transition-colors bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-[#E8EFEF] dark:ring-offset-[#041010]" : ""}`
+                        ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-full transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
                         : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
                     >
                       {item.label}

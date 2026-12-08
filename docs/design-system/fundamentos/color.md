@@ -13,13 +13,20 @@ Los tokens cambian solos con la clase `.dark` (variables CSS en `theme.css`). En
 | `text-accent-text` | `#AD4E00` | `#FF8300` | Naranja en texto **chico** (< 24 px). 4,7:1 sobre `#E8EFEF` |
 | `text-accent-lg` | `#D96500` | `#FF8300` | Naranja **solo** en texto de 24 px o más (3,1:1: pasa solo como texto grande) |
 
-## Superficies
+## Superficies, bordes y acción
 
-| Token | Claro | Oscuro | Uso |
+| Token (utilidad) | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `bg-page` | `#E8EFEF` | `#041010` | Fondo de todas las secciones |
-| Hero (degradé) | `#F6F9F9 → #E8EFEF` | `#020707 → #041010` | Solo el hero |
-| Tarjeta de etapa (Proceso) | `#FFFFFF` | `#101C1C` | Tarjetas sobre `bg-page` |
+| `bg-page` | `#E8EFEF` | `#041010` | Fondo de todas las secciones y de la navbar con scroll |
+| `bg-surface` | `#FFFFFF` | `#101C1C` | Tarjetas y paneles sobre `bg-page` |
+| `border-line` | `rgba(2,89,89,.24)` | `rgba(78,207,207,.30)` | Borde de tarjetas, chips y paneles |
+| `border-line-strong` | `rgba(2,89,89,.35)` | `rgba(78,207,207,.40)` | Borde de elementos flotantes (etiquetas de órbita, panel de accesibilidad) |
+| `border-divider` | `#E5E7EB` | `#1E3434` | Separador interno de una tarjeta |
+| `bg-action` / `border-action` | `#025959` | `#4ECFCF` | Botón primario |
+| `hover:bg-action-hover` | `#014040` | `#7FDDDD` | Hover del botón primario y de links de acción |
+| `text-on-action` | `#FFFFFF` | `#0A1313` | Texto sobre el botón primario |
+
+Hero (degradé de fondo): `#F6F9F9 → #E8EFEF` en claro y `#020707 → #041010` en oscuro. Se mantiene en el componente.
 
 ## Marca (estáticos, no cambian con el tema)
 
@@ -28,6 +35,7 @@ Los tokens cambian solos con la clase `.dark` (variables CSS en `theme.css`). En
 | `brand-teal` | `#025959` | Fondos de botón primario (claro), tarjeta Useberry, texto sobre blanco |
 | `brand-teal-light` | `#4ECFCF` | Botón primario en oscuro, acentos sobre fondo oscuro |
 | `brand-orange` | `#FF8300` | Anillo de foco, detalles, estrellas, halos |
+| `brand-teal-deep` | `#014040` | Extremo oscuro de degradés de marca |
 
 Degradé de barra de las tarjetas de proyecto (`BAR_GRADIENT`): `#014040 → #3D8F86 → #FF8300`.
 Degradé del separador del footer: `#025959 → #4ECFCF (45%) → #FF8300`.

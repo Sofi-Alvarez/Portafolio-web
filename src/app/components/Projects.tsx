@@ -112,7 +112,7 @@ export const skyStars = (isDark: boolean, seed = 1) => {
   }).join(", ");
 };
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
-const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const EASE = "ease-standard";
 const HOVER_DELAY_MS = 150;
 
 /* ══════════════════════════════════════════════════════════
@@ -216,9 +216,9 @@ function ProjectAccordion() {
             }}
             onPointerLeave={clearHover}
             className={[
-              "relative overflow-hidden rounded-2xl border md:min-w-0",
+              "relative overflow-hidden rounded-card border md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
-              "bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]",
+              "bg-surface border-divider",
               open ? "md:flex-[8_1_0%]" : "md:flex-[1_1_0%]",
             ].join(" ")}
             style={{
@@ -258,7 +258,7 @@ function ProjectAccordion() {
                 aria-expanded={false}
                 aria-controls={contentId}
                 onClick={() => openPanel(i, true)}
-                className="absolute inset-0 z-20 rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
+                className="absolute inset-0 z-20 rounded-card cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
               >
                 <span className="sr-only">Abrir {project.title}</span>
               </button>
@@ -277,7 +277,7 @@ function ProjectAccordion() {
             >
               <div className="flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-7 md:flex-1 md:min-h-0">
               {/* Tarjeta: mobile arriba y de borde a borde, con la misma proporción 4:3 que en desktop */}
-              <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-xl overflow-hidden md:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
+              <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-inner overflow-hidden md:shadow-capture">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -319,7 +319,7 @@ function ProjectAccordion() {
               </div>
 
               {/* Pie del panel: botón Ver caso */}
-              <div className="flex items-center justify-start border-t border-[#E5E7EB] dark:border-[#1E3434] px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
+              <div className="flex items-center justify-start border-t border-divider px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
                 <Link
                   to={project.slug}
                   tabIndex={open ? 0 : -1}

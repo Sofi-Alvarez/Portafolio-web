@@ -226,13 +226,13 @@ function StageDetail({
   const s = STAGES[index];
   return (
     <div
-      className="relative rounded-2xl border p-5 sm:px-6 flex flex-col gap-3.5 bg-white dark:bg-[#101C1C]"
+      className="relative rounded-card border p-5 sm:px-6 flex flex-col gap-3.5 bg-surface"
       style={{ color: pal.ink, borderColor: pal.cardLine }}
     >
       {/* Punta que apunta a la etapa activa (decorativa) */}
       <span
         aria-hidden="true"
-        className="absolute -top-2 w-3.5 h-3.5 -ml-[7px] rotate-45 border-l border-t bg-white dark:bg-[#101C1C] transition-[left] duration-500 ease-out motion-reduce:transition-none"
+        className="absolute -top-2 w-3.5 h-3.5 -ml-[7px] rotate-45 border-l border-t bg-surface transition-[left] duration-500 ease-out motion-reduce:transition-none"
         style={{ left: notchLeft, borderColor: pal.cardLine }}
       />
       <div className="flex items-start justify-between gap-4">
@@ -270,12 +270,12 @@ function StageDetail({
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border px-3 py-2.5 text-body" style={{ borderColor: pal.cardLine }}>
+        <div className="rounded-inner border px-3 py-2.5 text-body" style={{ borderColor: pal.cardLine }}>
           <small className="block text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
           <span>{s.decido}</span>
         </div>
         <div
-          className="rounded-xl border px-3 py-2.5 text-body"
+          className="rounded-inner border px-3 py-2.5 text-body"
           style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
         >
           <small className="flex items-center gap-1 text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.ai }}>
@@ -317,7 +317,7 @@ function MobileStages({ pal }: { pal: Pal }) {
               {i + 1}
             </span>
             <div
-              className="overflow-hidden rounded-2xl border bg-white dark:bg-[#101C1C]"
+              className="overflow-hidden rounded-card border bg-surface"
               style={{
                 borderColor: on ? "#FF8300" : pal.cardLine,
                 color: pal.ink,

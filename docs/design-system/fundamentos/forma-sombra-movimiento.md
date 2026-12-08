@@ -4,12 +4,14 @@
 
 Convención: el botón es siempre pill. La tarjeta se clasifica por **rol**, no por tamaño: lo que se repite es estándar, la pieza única que se destaca es protagonista. Lo de adentro de una tarjeta lleva un radio menor que la tarjeta.
 
-| Nivel | Clase | Uso |
-|---|---|---|
-| Botón y chip | `rounded-full` | **Todos** los botones: hero, Contacto, Recomendaciones, Useberry, navbar, panel de accesibilidad |
-| Tarjeta estándar | `rounded-2xl` (16 px) | Contenido que se repite: tarjetas de proyecto, etapas de Proceso, panel de accesibilidad |
-| Tarjeta protagonista | `rounded-3xl` (24 px) | Piezas únicas destacadas: tarjeta Useberry, tarjeta de recomendación |
-| Contenido interno | `rounded-xl` (12 px) | Capturas dentro de una tarjeta de proyecto, cajas internas de Proceso |
+| Nivel | Token (utilidad) | Valor | Uso |
+|---|---|---|---|
+| Botón y chip | `rounded-control` | pill | **Todos** los botones: hero, Contacto, Recomendaciones, Useberry, navbar, panel de accesibilidad |
+| Tarjeta estándar | `rounded-card` | 16 px | Contenido que se repite: tarjetas de proyecto, etapas de Proceso, panel de accesibilidad |
+| Tarjeta protagonista | `rounded-card-featured` | 24 px | Piezas únicas destacadas: tarjeta Useberry, tarjeta de recomendación |
+| Contenido interno | `rounded-inner` | 12 px | Capturas dentro de una tarjeta de proyecto, cajas internas de Proceso |
+
+> ⚠️ En este proyecto `rounded-xl` vale **14 px** (el tema heredado lo redefine) y no 12. Para lo interno usá `rounded-inner`. Todavía hay usos de `rounded-xl` en las filas del panel de accesibilidad.
 
 Antes de crear una tarjeta nueva: ¿se repite en una lista? → estándar. ¿Es una pieza única que debe destacar? → protagonista.
 El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.
@@ -25,7 +27,7 @@ El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.
 | Uso | Valor |
 |---|---|
 | Navbar con scroll | `shadow-md` (transparente sin sombra en el hero) |
-| Captura de proyecto (md+) | `shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]` |
+| Captura de proyecto (md+) | `shadow-capture` = `0 24px 50px -20px rgba(0,0,0,0.45)` |
 
 El resto del sistema es plano: la jerarquía la dan color y borde, no elevación.
 
@@ -33,7 +35,7 @@ El resto del sistema es plano: la jerarquía la dan color y borde, no elevación
 
 | Token | Valor |
 |---|---|
-| Easing estándar | `cubic-bezier(0.22, 1, 0.36, 1)` (`EASE` en Projects, `ease: [0.22,1,0.36,1]` en Motion) |
+| Easing estándar | `ease-standard` = `cubic-bezier(0.22, 1, 0.36, 1)` (en Motion: `ease: [0.22,1,0.36,1]`) |
 | Hover/color | `duration-300` (`duration-200` en controles chicos) |
 | Apertura de tarjeta | `duration-[400ms]`, contenido con `delay-[250ms]` |
 | Entrada del hero | 0,7–0,9 s, escalonada con delays 0,10 / 0,18 / 0,26 / 0,36 s |

@@ -9,7 +9,7 @@ const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const LINK =
-  "font-semibold text-link underline underline-offset-4 hover:text-[#014040] dark:hover:text-[#7FDDDD] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "font-semibold text-link underline underline-offset-4 hover:text-action-hover transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
@@ -56,7 +56,7 @@ export function Contact() {
             data-ga-action="linkedin_click"
             data-ga-category="CTA"
             data-ga-label="LinkedIn Contacto"
-            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-full px-7 py-4 text-body-lg font-semibold bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-control px-7 py-4 text-body-lg font-semibold bg-action text-on-action hover:bg-action-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
             <span>Conectar en LinkedIn</span>

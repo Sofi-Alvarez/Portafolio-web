@@ -130,7 +130,7 @@ const STACK: Record<number, { transform: string; filter: string; zIndex: number 
 const STACK_HIDDEN = { transform: "rotate(0deg) scale(.86)", filter: "none", zIndex: 0 };
 
 const ARROW_BTN =
-  "w-11 h-11 rounded-full grid place-items-center p-0 text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "w-11 h-11 rounded-control grid place-items-center p-0 text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 export function Recommendations() {
   const { isDark } = useTheme();
@@ -200,7 +200,7 @@ export function Recommendations() {
               return (
                 <div
                   key={r.name}
-                  className="absolute inset-[6%] rounded-3xl grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-standard motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
                   <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
@@ -305,7 +305,7 @@ export function Recommendations() {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
+            className="inline-flex items-center justify-center gap-2 rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
           >
             Ver recomendaciones en LinkedIn
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />

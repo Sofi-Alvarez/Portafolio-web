@@ -85,7 +85,7 @@ export function About() {
                     <motion.span
                       animate={reduce ? undefined : { y: [0, -9, 0, 9, 0] }}
                       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
-                      className="block whitespace-nowrap px-3 py-1.5 rounded-full text-caption font-semibold text-ink bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] shadow-md"
+                      className="block whitespace-nowrap px-3 py-1.5 rounded-control text-caption font-semibold text-ink bg-surface border border-line-strong shadow-md"
                     >
                       {p.label}
                     </motion.span>
@@ -128,7 +128,7 @@ export function About() {
               {STACK.map((t) => (
                 <li
                   key={t.name}
-                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-caption text-ink font-semibold"
+                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-control bg-surface border border-line text-caption text-ink font-semibold"
                 >
                   {t.icon ? (
                     <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />
@@ -152,7 +152,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#0E8484_0%,#0E8484_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#B05400_0%,#B05400_25%,#A34900_58%,#7A3500_100%)]"
+          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-card-featured p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#0E8484_0%,#0E8484_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#B05400_0%,#B05400_25%,#A34900_58%,#7A3500_100%)]"
         >
           <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
@@ -173,7 +173,7 @@ export function About() {
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-control px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
