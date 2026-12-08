@@ -174,7 +174,7 @@ export function Recommendations() {
         className="pointer-events-none absolute inset-x-0 -top-[480px] -bottom-[480px]"
         style={{
           background: [
-            `radial-gradient(62% 480px at 6% 480px, rgba(${isDark ? "78,207,207" : "2,89,89"},${isDark ? 0.3 : 0.345}), transparent 72%)`,
+            `radial-gradient(46% 300px at 6% 480px, rgba(${isDark ? "78,207,207" : "2,89,89"},${isDark ? 0.3 : 0.345}), transparent 72%)`,
             `radial-gradient(46% 300px at 94% calc(100% - 480px), rgba(255,131,0,${isDark ? 0.24 : 0.3}), transparent 72%)`,
           ].join(","),
         }}

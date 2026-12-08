@@ -26,8 +26,12 @@ export function Footer() {
       {/* Separador con Contacto: línea degradé de teal a naranja */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px]"
-        style={{ background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)" }}
+        className="absolute inset-x-[3%] top-0 h-[3px]"
+        style={{
+          background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)",
+          /* puntas que se afinan hasta perderse en cada extremo */
+          clipPath: "polygon(0 50%, 10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%)",
+        }}
       />
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
