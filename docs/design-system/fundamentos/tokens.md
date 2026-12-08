@@ -7,7 +7,7 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 | Tinta | `ink`, `ink-body`, `ink-muted`, `link`, `accent-text`, `accent-lg` | [Color](color.md) |
 | Superficies y bordes | `page`, `surface`, `line`, `line-strong`, `divider` | [Color](color.md) |
 | Acción | `action`, `action-hover`, `on-action` | [Color](color.md) |
-| Marca | `brand-teal`, `brand-teal-light`, `brand-teal-deep`, `brand-orange` | [Color](color.md) |
+| Marca | `brand-teal`, `brand-teal-light`, `brand-orange` | [Color](color.md) |
 | Tipografía | `text-caption` … `text-display` (8) | [Tipografía](tipografia.md) |
 | Radios | `rounded-control`, `rounded-card`, `rounded-card-featured`, `rounded-inner` | [Forma](forma-sombra-movimiento.md) |
 | Sombra | `shadow-capture` | [Forma](forma-sombra-movimiento.md) |

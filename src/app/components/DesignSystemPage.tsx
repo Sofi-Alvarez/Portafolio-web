@@ -19,8 +19,11 @@ const SECTIONS = [
 /* Contraste WCAG entre dos colores "#rrggbb" o "rgb(r, g, b)" */
 function rgb(c: string): [number, number, number] | null {
   const s = c.trim();
-  const h = s.match(/^#([0-9a-f]{6})$/i);
-  if (h) return [0, 2, 4].map((i) => parseInt(h[1].slice(i, i + 2), 16)) as [number, number, number];
+  const h = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i);
+  if (h) {
+    const x = h[1].length === 3 ? h[1].split("").map((c) => c + c).join("") : h[1];
+    return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16)) as [number, number, number];
+  }
   const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
   return m ? [+m[1], +m[2], +m[3]] : null;
 }
@@ -86,6 +89,20 @@ function Token({ name, util, cls, cssVar, isDark, note }: { name: string; util: 
   );
 }
 
+function Surface({ name, util, cssVar, cls, isDark }: { name: string; util: string; cssVar: string; cls: string; isDark: boolean }) {
+  const val = useVar(cssVar, isDark);
+  return (
+    <li className="flex flex-col gap-3">
+      <div className={`h-20 rounded-card grid place-items-center text-body font-semibold ${cls}`}>{util === "text-on-action" ? "Aa" : ""}</div>
+      <div>
+        <p className="text-body font-semibold text-ink">{name}</p>
+        <p className="text-caption text-ink-muted"><Code>{util}</Code></p>
+        <p className="text-caption text-ink-muted mt-1">{val || "…"}</p>
+      </div>
+    </li>
+  );
+}
+
 function ColorSection({ isDark }: { isDark: boolean }) {
   const tokens = [
     ["Título", "text-ink", "text-ink", "--ink", "h1–h3 y números."],
@@ -101,6 +118,21 @@ function ColorSection({ isDark }: { isDark: boolean }) {
         <Sub>Texto</Sub>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tokens.map(([n, u, c, v, note]) => <Token key={u} name={n} util={u} cls={c} cssVar={v} isDark={isDark} note={note} />)}
+        </ul>
+      </div>
+      <div>
+        <Sub>Superficies, bordes y acción</Sub>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ["Fondo", "bg-page", "--page", "bg-page border border-line"],
+            ["Superficie", "bg-surface", "--surface", "bg-surface border border-line"],
+            ["Borde", "border-line", "--line", "bg-page border-2 border-line"],
+            ["Borde fuerte", "border-line-strong", "--line-strong", "bg-page border-2 border-line-strong"],
+            ["Separador", "border-divider", "--divider", "bg-surface border-2 border-divider"],
+            ["Acción", "bg-action", "--action", "bg-action"],
+            ["Acción (hover)", "bg-action-hover", "--action-hover", "bg-action-hover"],
+            ["Texto sobre acción", "text-on-action", "--on-action", "bg-action text-on-action"],
+          ] as const).map(([n, u, v, cls]) => <Surface key={u} name={n} util={u} cssVar={v} cls={cls} isDark={isDark} />)}
         </ul>
       </div>
       <div>

@@ -35,9 +35,8 @@ Hero (degradé de fondo): `#F6F9F9 → #E8EFEF` en claro y `#020707 → #041010`
 | `brand-teal` | `#025959` | Fondos de botón primario (claro), tarjeta Useberry, texto sobre blanco |
 | `brand-teal-light` | `#4ECFCF` | Botón primario en oscuro, acentos sobre fondo oscuro |
 | `brand-orange` | `#FF8300` | Anillo de foco, detalles, estrellas, halos |
-| `brand-teal-deep` | `#014040` | Extremo oscuro de degradés de marca |
 
-Degradé de barra de las tarjetas de proyecto (`BAR_GRADIENT`): `#014040 → #3D8F86 → #FF8300`.
+`#014040` (hover del botón primario en claro) también es el primer color de la barra de las tarjetas de proyecto. Degradé de barra (`BAR_GRADIENT`): `#014040 → #3D8F86 → #FF8300`.
 Degradé del separador del footer: `#025959 → #4ECFCF (45%) → #FF8300`.
 
 ## Reglas de contraste

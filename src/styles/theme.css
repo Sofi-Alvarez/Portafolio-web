@@ -121,7 +121,6 @@
   --color-brand-teal: #025959;
   --color-brand-teal-light: #4ECFCF;
   --color-brand-orange: #FF8300;
-  --color-brand-teal-deep: #014040;  /* extremo oscuro de los degradés de marca */
   /* Forma: botón siempre pill; tarjeta estándar (se repite) y protagonista (pieza única); radio interno */
   --radius-control: 9999px;
   --radius-card: 1rem;           /* 16 */
