@@ -2,7 +2,6 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
-import { SectionBg } from "./ui/SectionBg";
 import { starField } from "./Projects";
 
 /* ══════════════════════════════════════════════════════════
@@ -165,10 +164,21 @@ export function Recommendations() {
     <section
       id="recommendations"
       aria-labelledby="recs-title"
-      className="relative overflow-hidden py-16 md:py-24"
+      className="relative z-[2] py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      <SectionBg k="recs" isDark={isDark} />
+      {/* Dos nebulosas que desbordan la sección: la teal baja desde Sobre mí y la naranja se derrama sobre Contacto.
+          La capa se extiende 260 px arriba y abajo y no corta en el borde; el ancho sí lo limita la página. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[260px] -bottom-[260px]"
+        style={{
+          background: [
+            `radial-gradient(62% 520px at 6% 260px, rgba(${isDark ? "78,207,207" : "2,89,89"},${isDark ? 0.3 : 0.345}), transparent 72%)`,
+            `radial-gradient(62% 520px at 94% calc(100% - 260px), rgba(255,131,0,${isDark ? 0.24 : 0.3}), transparent 72%)`,
+          ].join(","),
+        }}
+      />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
         <h2 id="recs-title" className="text-center text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
           Cómo es trabajar conmigo

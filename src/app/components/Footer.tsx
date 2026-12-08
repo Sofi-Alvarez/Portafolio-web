@@ -22,7 +22,13 @@ function scrollTo(id: string) {
 
 export function Footer() {
   return (
-    <footer className="bg-[#E8EFEF] dark:bg-[#041010] text-[#0A1313] dark:text-white py-12">
+    <footer className="relative bg-[#E8EFEF] dark:bg-[#041010] text-[#0A1313] dark:text-white py-12">
+      {/* Separador con Contacto: línea degradé de teal a naranja */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px]"
+        style={{ background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)" }}
+      />
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
 

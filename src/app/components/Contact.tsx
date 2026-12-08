@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
-import { SectionBg } from "./ui/SectionBg";
+import { useRef } from "react";
+import { StarTrekBackground } from "./ui/StarTrekBackground";
 import { useTheme } from "../contexts/ThemeContext";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
@@ -15,6 +16,8 @@ const LINK =
 export function Contact() {
   const { reduceMotion: reduce } = useA11y();
   const { isDark } = useTheme();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const shade = isDark ? "2,7,7" : "232,239,239";
 
   return (
     <section
@@ -22,8 +25,15 @@ export function Contact() {
       className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      <SectionBg k="contact" isDark={isDark} />
+      {/* Mismo cielo animado que el Hero (se pausa con "Reducir movimiento") */}
+      <StarTrekBackground isDark={isDark} paused={reduce} focusRef={contentRef} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(52% 60% at 50% 50%, rgba(${shade},.82), rgba(${shade},.5) 55%, transparent 100%)` }}
+      />
       <motion.div
+        ref={contentRef}
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
