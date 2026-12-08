@@ -1,9 +1,7 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
-import { useRef } from "react";
 import { useTheme } from "../contexts/ThemeContext";
-import { StarTrekBackground } from "./ui/StarTrekBackground";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
@@ -16,24 +14,31 @@ const LINK =
 export function Contact() {
   const { reduceMotion: reduce } = useA11y();
   const { isDark } = useTheme();
-  const contentRef = useRef<HTMLDivElement>(null);
-  const shade = isDark ? "2,7,7" : "246,249,249";
+  const rgb = isDark ? "78,207,207" : "2,89,89";
 
   return (
     <section
       id="contact"
       className="relative overflow-hidden py-16 md:py-24"
-      style={{ background: isDark ? "linear-gradient(180deg, #020707, #041010)" : "linear-gradient(180deg, #F6F9F9, #E8EFEF)" }}
+      style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      {/* Mismo cielo animado que el Hero (se pausa con "Reducir movimiento") */}
-      <StarTrekBackground isDark={isDark} paused={reduce} focusRef={contentRef} />
+      {/* Separador con la sección anterior: línea degradé de teal a naranja */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: `radial-gradient(52% 60% at 50% 50%, rgba(${shade},.82), rgba(${shade},.5) 55%, transparent 100%)` }}
+        className="absolute inset-x-0 top-0 h-[3px]"
+        style={{ background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)" }}
+      />
+      {/* Horizonte: arco grande de velo bajo la sección, como el borde de un planeta */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[-620px] h-[700px] w-[190%] rounded-[50%]"
+        style={{
+          background: `radial-gradient(closest-side, rgba(${rgb},.30), rgba(${rgb},.10) 72%, transparent)`,
+          borderTop: `2px solid rgba(${rgb},${isDark ? 0.55 : 0.45})`,
+          boxShadow: `0 -10px 50px rgba(${rgb},.25)`,
+        }}
       />
       <motion.div
-        ref={contentRef}
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
