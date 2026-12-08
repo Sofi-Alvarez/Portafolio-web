@@ -1,11 +1,24 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import {
-  Accessibility, Contrast, Eye, Link2, Minus, MousePointer2, Plus, RotateCcw,
+  Contrast, Eye, Link2, Minus, MousePointer2, Plus, RotateCcw,
   Ruler, Target, Type, Volume2, VolumeX, Waves, X,
 } from "lucide-react";
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
+
+/* Símbolo universal de acceso: persona con los brazos abiertos dentro de un círculo */
+function UniversalAccessIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M6.6 9.4c3.5 1 7.3 1 10.8 0" />
+      <path d="M12 10.2V13.4" />
+      <path d="M12 13.4 9.6 18M12 13.4 14.4 18" />
+    </svg>
+  );
+}
 
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
@@ -276,7 +289,7 @@ export function AccessibilityToolbar() {
           onClick={() => setOpen((o) => !o)}
           className={`w-14 h-14 grid place-items-center rounded-full shadow-xl bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ECFCF] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] border-2 border-white dark:border-[#041010] transition-colors ${FOCUS}`}
         >
-          <Accessibility className="w-7 h-7" aria-hidden="true" />
+          <UniversalAccessIcon className="w-8 h-8" />
           <span className="sr-only">Opciones de accesibilidad</span>
         </button>
       </div>
