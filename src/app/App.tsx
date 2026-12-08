@@ -14,6 +14,7 @@ import { Footer } from "./components/Footer";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { AccessibilityProvider, useA11y } from "./contexts/AccessibilityContext";
 import { AccessibilityToolbar } from "./components/AccessibilityToolbar";
+import { BgPicker } from "./components/BgPicker";
 import { useAnalytics } from "../hooks/useAnalytics";
 import { scrollBehavior } from "./utils/motion";
 
@@ -176,6 +177,7 @@ export default function App() {
       <AnalyticsLayer />
       <AnimatedRoutes />
       <AccessibilityToolbar />
+      <BgPicker />
       <Analytics />
       </MotionLayer>
       </AccessibilityProvider>

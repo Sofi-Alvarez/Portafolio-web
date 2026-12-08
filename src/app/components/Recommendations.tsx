@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { SectionBg } from "./ui/SectionBg";
 import { starField } from "./Projects";
 
 /* ══════════════════════════════════════════════════════════
@@ -167,6 +168,7 @@ export function Recommendations() {
       className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
+      <SectionBg k="recs" isDark={isDark} />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
         <h2 id="recs-title" className="text-center text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
           Cómo es trabajar conmigo

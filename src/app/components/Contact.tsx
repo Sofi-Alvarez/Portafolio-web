@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
+import { SectionBg } from "./ui/SectionBg";
 import { useTheme } from "../contexts/ThemeContext";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
@@ -14,7 +15,6 @@ const LINK =
 export function Contact() {
   const { reduceMotion: reduce } = useA11y();
   const { isDark } = useTheme();
-  const rgb = isDark ? "78,207,207" : "2,89,89";
 
   return (
     <section
@@ -22,22 +22,7 @@ export function Contact() {
       className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      {/* Separador con la sección anterior: línea degradé de teal a naranja */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px]"
-        style={{ background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)" }}
-      />
-      {/* Horizonte: arco grande de velo bajo la sección, como el borde de un planeta */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[-620px] h-[700px] w-[190%] rounded-[50%]"
-        style={{
-          background: `radial-gradient(closest-side, rgba(${rgb},.30), rgba(${rgb},.10) 72%, transparent)`,
-          borderTop: `2px solid rgba(${rgb},${isDark ? 0.55 : 0.45})`,
-          boxShadow: `0 -10px 50px rgba(${rgb},.25)`,
-        }}
-      />
+      <SectionBg k="contact" isDark={isDark} />
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
