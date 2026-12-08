@@ -22,14 +22,14 @@ function scrollTo(id: string) {
 
 export function Footer() {
   return (
-    <footer className="bg-[#025959] text-white py-12">
+    <footer className="bg-[#E8EFEF] dark:bg-[#041010] text-[#0A1313] dark:text-white py-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
 
           {/* Brand */}
           <div>
-            <Logo height={48} variant="white" title="Sofía Álvarez" className="mb-4" />
-            <p className="text-white/90">
+            <Logo height={48} title="Sofía Álvarez" className="mb-4" />
+            <p className="text-[#364646] dark:text-white/90">
               Llevo productos de la investigación al código funcionando.
             </p>
           </div>
@@ -42,7 +42,7 @@ export function Footer() {
                 <li key={id}>
                   <button
                     onClick={() => scrollTo(id)}
-                    className="min-h-11 text-white/90 hover:text-white transition-colors text-left"
+                    className="min-h-11 text-[#364646] hover:text-[#0A1313] dark:text-white/90 dark:hover:text-white transition-colors text-left"
                   >
                     {label}
                   </button>
@@ -54,15 +54,15 @@ export function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-lg mb-4">Contacto</h3>
-            <ul className="space-y-2 text-white/90">
+            <ul className="space-y-2 text-[#364646] dark:text-white/90">
               <li>Buenos Aires, Argentina</li>
               <li>
-                <a href="mailto:alvarez.sofib@gmail.com" className="inline-flex items-center min-h-11 hover:text-white underline-offset-4 hover:underline transition-colors">
+                <a href="mailto:alvarez.sofib@gmail.com" className="inline-flex items-center min-h-11 hover:text-[#0A1313] dark:hover:text-white underline-offset-4 hover:underline transition-colors">
                   alvarez.sofib@gmail.com
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 hover:text-white transition-colors">
+                <a href="https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[#364646] hover:text-[#0A1313] dark:text-white/90 dark:hover:text-white transition-colors">
                   LinkedIn
                 <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
               </li>
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-white/20 pt-8 text-center text-white/90">
+        <div className="border-t border-[#025959]/25 dark:border-white/20 pt-8 text-center text-[#364646] dark:text-white/90">
           <p className="flex items-center justify-center gap-2">
             © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-[#FF8300] text-[#FF8300]" aria-label="amor" /> e implementado con Claude Code
           </p>

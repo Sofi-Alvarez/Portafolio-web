@@ -1,6 +1,9 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
+import { useRef } from "react";
+import { useTheme } from "../contexts/ThemeContext";
+import { StarTrekBackground } from "./ui/StarTrekBackground";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
@@ -12,15 +15,30 @@ const LINK =
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
   const { reduceMotion: reduce } = useA11y();
+  const { isDark } = useTheme();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const shade = isDark ? "2,7,7" : "246,249,249";
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-white dark:bg-gray-900">
+    <section
+      id="contact"
+      className="relative overflow-hidden py-16 md:py-24"
+      style={{ background: isDark ? "linear-gradient(180deg, #020707, #041010)" : "linear-gradient(180deg, #F6F9F9, #E8EFEF)" }}
+    >
+      {/* Mismo cielo animado que el Hero (se pausa con "Reducir movimiento") */}
+      <StarTrekBackground isDark={isDark} paused={reduce} focusRef={contentRef} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(52% 60% at 50% 50%, rgba(${shade},.82), rgba(${shade},.5) 55%, transparent 100%)` }}
+      />
       <motion.div
+        ref={contentRef}
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5 }}
-        className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
+        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
       >
         <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
           Trabajemos juntos
