@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { skyStars } from "./Projects";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
@@ -9,16 +10,6 @@ const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const LINK =
   "font-semibold text-[#025959] dark:text-[#4ECFCF] underline underline-offset-4 hover:text-[#014040] dark:hover:text-[#7FDDDD] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
-
-/* Cielo de estrellas densas (20 puntos fijos de distinto tamaño y brillo) */
-const STAR_POINTS: [number, number, number, number][] = [
-  [1.2, 4, 9, 0.9], [1, 9, 41, 0.7], [1.4, 13, 77, 0.8], [1, 19, 22, 0.6], [1.2, 23, 58, 0.8],
-  [1, 27, 91, 0.7], [1.4, 33, 12, 0.85], [1, 37, 47, 0.6], [1.2, 42, 70, 0.8], [1, 46, 30, 0.7],
-  [1.4, 51, 84, 0.8], [1, 56, 6, 0.6], [1.2, 61, 53, 0.85], [1, 66, 26, 0.7], [1.4, 71, 79, 0.8],
-  [1, 76, 40, 0.6], [1.2, 81, 14, 0.8], [1, 86, 66, 0.7], [1.4, 91, 35, 0.85], [1, 96, 88, 0.6],
-];
-const DENSE_STARS = (rgb: string) =>
-  STAR_POINTS.map(([s, x, y, a]) => `radial-gradient(${s}px ${s}px at ${x}% ${y}%, rgba(${rgb},${a}), transparent)`).join(",");
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
@@ -31,11 +22,11 @@ export function Contact() {
       className="relative overflow-hidden py-24 md:py-40"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      {/* Fondo de estrellas densas, fijas (sin animación) */}
+      {/* Fondo de estrellas fijas (sin animación); en claro cambian de color para notarse */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: DENSE_STARS(isDark ? "255,255,255" : "2,89,89"), opacity: isDark ? 0.7 : 0.5 }}
+        style={{ backgroundImage: skyStars(isDark) }}
       />
       {/* Halo naranja que sube desde el borde inferior */}
       <div

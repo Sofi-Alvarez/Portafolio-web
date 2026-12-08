@@ -96,6 +96,15 @@ const STARS: [number, number, number, number][] = [
 ];
 export const starField = (rgb: string) =>
   STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(${rgb}, ${a}), transparent)`).join(", ");
+/* Cielo de estrellas fijas según el tema. En oscuro, blancas. En claro, las del hero: tinta oscura, teal y naranja,
+   un poco más grandes y más opacas para que se noten sobre el fondo claro. */
+const LIGHT_STAR_RGB = ["10,19,19", "10,19,19", "2,89,89", "232,111,0"];
+export const skyStars = (isDark: boolean) =>
+  STARS.map(([r, x, y, a], i) =>
+    isDark
+      ? `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(255,255,255,${(a * 0.7).toFixed(2)}), transparent)`
+      : `radial-gradient(${(r + 0.9).toFixed(1)}px ${(r + 0.9).toFixed(1)}px at ${x}% ${y}%, rgba(${LIGHT_STAR_RGB[i % 4]},${Math.min(1, a * 1.05).toFixed(2)}), transparent)`,
+  ).join(", ");
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const HOVER_DELAY_MS = 150;
@@ -346,8 +355,7 @@ export function Projects() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"),
-          opacity: isDark ? 0.7 : 0.5,
+          backgroundImage: skyStars(isDark),
         }}
       />
       <div

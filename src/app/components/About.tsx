@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { useTheme } from "../contexts/ThemeContext";
-import { starField } from "./Projects";
+import { skyStars } from "./Projects";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SiGithub, SiVercel } from "react-icons/si";
@@ -40,7 +40,7 @@ export function About() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"), opacity: isDark ? 0.7 : 0.5 }}
+        style={{ backgroundImage: skyStars(isDark) }}
       />
 
       {/* Empalme con "Cómo encaro un proyecto": arranca con el mismo verde con el que termina esa sección y se funde */}

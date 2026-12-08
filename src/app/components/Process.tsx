@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
-import { starField } from "./Projects";
+import { skyStars } from "./Projects";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -583,7 +583,7 @@ export function Process() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: starField(pal.starRgb), opacity: 0.9 }}
+        style={{ backgroundImage: skyStars(isDark) }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
