@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { ArrowUp, Download, Heart, Linkedin, Mail, MapPin } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
@@ -20,72 +20,104 @@ function scrollTo(id: string) {
   el.focus({ preventScroll: true });
 }
 
+const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
+const EMAIL = "alvarez.sofib@gmail.com";
+const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
+
+const TITLE = "mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#4D6060] dark:text-[#A9BDBD]";
+const ITEM =
+  "inline-flex items-center gap-2.5 min-h-11 text-[#0A1313] dark:text-white/90 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+const ICON = "w-[18px] h-[18px] shrink-0 text-[#025959] dark:text-[#4ECFCF]";
+
 export function Footer() {
   return (
-    <footer className="relative bg-[#E8EFEF] dark:bg-[#041010] text-[#0A1313] dark:text-white py-12">
-      {/* Separador con Contacto: línea degradé de teal a naranja */}
+    <footer className="relative bg-[#E8EFEF] dark:bg-[#041010] text-[#364646] dark:text-white/90 pt-14 pb-8">
+      {/* Separador con Contacto: línea degradé de teal a naranja con las puntas que se pierden */}
       <div
         aria-hidden="true"
         className="absolute inset-x-[3%] top-0 h-[3px]"
         style={{
           background: "linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300)",
-          /* puntas que se afinan hasta perderse en cada extremo */
           clipPath: "polygon(0 50%, 10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%)",
         }}
       />
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="grid md:grid-cols-[1.4fr_1fr_1.2fr] gap-10 mb-10">
 
-          {/* Brand */}
+          {/* Marca */}
           <div>
             <Logo height={48} title="Sofía Álvarez" className="mb-4" />
-            <p className="text-[#364646] dark:text-white/90">
-              Llevo productos de la investigación al código funcionando.
+            <p className="max-w-[34ch]">
+              Product Designer &amp; UX/UI. Investigo, diseño y llevo productos a producción.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg mb-4">Enlaces rápidos</h3>
+          {/* Navegar */}
+          <nav aria-label="Enlaces del sitio">
+            <h3 className={TITLE}>Navegar</h3>
             <ul>
               {LINKS.map(({ label, id }) => (
                 <li key={id}>
-                  <button
-                    onClick={() => scrollTo(id)}
-                    className="min-h-11 text-[#364646] hover:text-[#0A1313] dark:text-white/90 dark:hover:text-white transition-colors text-left"
-                  >
+                  <button onClick={() => scrollTo(id)} className={`${ITEM} text-left`}>
                     {label}
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact Info */}
+          {/* Contacto */}
           <div>
-            <h3 className="text-lg mb-4">Contacto</h3>
-            <ul className="space-y-2 text-[#364646] dark:text-white/90">
-              <li>Buenos Aires, Argentina</li>
+            <h3 className={TITLE}>Contacto</h3>
+            <ul>
+              <li className="inline-flex items-center gap-2.5 min-h-11 text-[#364646] dark:text-white/90">
+                <MapPin className={ICON} aria-hidden="true" />
+                Buenos Aires, Argentina
+              </li>
               <li>
-                <a href="mailto:alvarez.sofib@gmail.com" className="inline-flex items-center min-h-11 hover:text-[#0A1313] dark:hover:text-white underline-offset-4 hover:underline transition-colors">
-                  alvarez.sofib@gmail.com
+                <a href={`mailto:${EMAIL}`} className={ITEM}>
+                  <Mail className={ICON} aria-hidden="true" />
+                  {EMAIL}
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[#364646] hover:text-[#0A1313] dark:text-white/90 dark:hover:text-white transition-colors">
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={ITEM}>
+                  <Linkedin className={ICON} aria-hidden="true" />
                   LinkedIn
-                <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CV}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ga-action="download_cv"
+                  data-ga-category="CTA"
+                  data-ga-label="Obtener currículum (footer)"
+                  className={ITEM}
+                >
+                  <Download className={ICON} aria-hidden="true" />
+                  Currículum (PDF)
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
               </li>
             </ul>
           </div>
 
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-[#025959]/25 dark:border-white/20 pt-8 text-center text-[#364646] dark:text-white/90">
-          <p className="flex items-center justify-center gap-2">
+        {/* Barra inferior */}
+        <div className="border-t border-[#025959]/25 dark:border-white/20 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:pr-16 text-sm">
+          <p className="flex flex-wrap items-center gap-x-2">
             © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-[#FF8300] text-[#FF8300]" aria-label="amor" /> e implementado con Claude Code
           </p>
+          <button
+            onClick={() => scrollTo("home")}
+            className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-[#025959] dark:text-[#4ECFCF] hover:underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
+          >
+            Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>
