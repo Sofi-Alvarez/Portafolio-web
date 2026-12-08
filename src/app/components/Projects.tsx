@@ -216,7 +216,7 @@ function ProjectAccordion() {
             }}
             onPointerLeave={clearHover}
             className={[
-              "relative overflow-hidden rounded-3xl border md:min-w-0",
+              "relative overflow-hidden rounded-2xl border md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
               "bg-white dark:bg-[#101C1C] border-[#E5E7EB] dark:border-[#1E3434]",
               open ? "md:flex-[8_1_0%]" : "md:flex-[1_1_0%]",
@@ -258,7 +258,7 @@ function ProjectAccordion() {
                 aria-expanded={false}
                 aria-controls={contentId}
                 onClick={() => openPanel(i, true)}
-                className="absolute inset-0 z-20 rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
+                className="absolute inset-0 z-20 rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
               >
                 <span className="sr-only">Abrir {project.title}</span>
               </button>
@@ -277,7 +277,7 @@ function ProjectAccordion() {
             >
               <div className="flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-7 md:flex-1 md:min-h-0">
               {/* Tarjeta: mobile arriba y de borde a borde, con la misma proporción 4:3 que en desktop */}
-              <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-3xl overflow-hidden md:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
+              <div className="order-1 md:order-2 w-full aspect-[4/3] bg-[#F3F4F6] md:rounded-xl overflow-hidden md:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)]">
                 <img
                   loading="lazy"
                   decoding="async"

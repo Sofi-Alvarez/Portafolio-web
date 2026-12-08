@@ -10,7 +10,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la i
 - [ ] Contenedor `max-w-6xl|7xl mx-auto px-6 lg:px-12`; ritmo `py-16 md:py-24`.
 
 ## 2. Componentes
-- [ ] Botones primario/secundario del sistema (misma forma, ver deuda en [botones](componentes/botones-y-links.md)).
+- [ ] Botones primario/secundario del sistema (siempre pill, ver [botones](componentes/botones-y-links.md)).
 - [ ] Chips y eyebrows del sistema.
 - [ ] Tarjetas con radio y borde del sistema.
 - [ ] Navbar/footer compartidos; título de página en `PAGE_TITLES`.

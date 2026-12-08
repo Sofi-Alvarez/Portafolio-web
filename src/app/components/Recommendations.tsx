@@ -200,7 +200,7 @@ export function Recommendations() {
               return (
                 <div
                   key={r.name}
-                  className="absolute inset-[6%] rounded-[28px] grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  className="absolute inset-[6%] rounded-3xl grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
                   <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>

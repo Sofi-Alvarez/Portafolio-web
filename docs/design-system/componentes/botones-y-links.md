@@ -14,7 +14,7 @@ Foco: `focus:ring-2 ring-brand-orange ring-offset-2`.
 `rounded-full border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold text-link`, borde `brand-teal` / `brand-teal-light`, hover `bg-brand-teal/10` (oscuro `brand-teal-light/10`). En el hero lleva velo `bg-[#F6F9F9]/20` para sostener contraste sobre las estrellas.
 
 ## Sobre fondo de marca (Useberry)
-Botón blanco: `bg-white text-brand-teal hover:bg-[#F0F7F7] rounded-xl px-5 py-3 font-semibold`, foco blanco. Es el único caso de texto `#025959` sobre superficie clara estática.
+Botón blanco: `bg-white text-brand-teal hover:bg-[#F0F7F7] rounded-full px-5 py-3 font-semibold`, foco blanco. Es el único caso de texto `#025959` sobre superficie clara estática.
 
 ## Botón de ícono
 `w-11 h-11 rounded-full grid place-items-center` con `bg-brand-teal/10 hover:bg-brand-teal/20` (oscuro `bg-white/12 hover:bg-white/22`). Siempre con `aria-label`.
@@ -34,5 +34,5 @@ Botón blanco: `bg-white text-brand-teal hover:bg-[#F0F7F7] rounded-xl px-5 py-3
 | Activo (pressed) | Mantiene el hover |
 | Deshabilitado | No se usa en la landing; si aparece: `opacity-50`, `cursor-not-allowed`, sin hover |
 
-## Deuda a unificar
-- El CTA de **Contacto** (`rounded-xl px-7 py-4 text-body-lg`) y el botón de **Useberry** (`rounded-xl`) usan 12 px de radio mientras los botones del hero y Recomendaciones son `rounded-full`. Decidir una sola forma de botón antes de migrar los casos.
+## Forma
+Todos los botones son `rounded-full` (pill), incluido el CTA de Contacto, el botón blanco de Useberry y las acciones del panel de accesibilidad. Los ítems de navbar son texto con área de 44 px (`rounded-lg` solo en su foco).

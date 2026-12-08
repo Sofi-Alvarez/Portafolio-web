@@ -1,16 +1,18 @@
 # Forma, sombra y movimiento
 
-## Radios
+## Radios (botón pill + tarjetas en dos niveles, por rol)
 
-| Clase | Uso |
-|---|---|
-| `rounded-full` | Botones (pills), chips |
-| `rounded-3xl` (24 px) | Tarjetas de proyecto (acordeón), captura 4:3 en desktop |
-| `rounded-[20px]` | Tarjetas de etapa de Proceso |
-| `rounded-2xl` (16 px) | Tarjeta Useberry |
-| `rounded-xl` (12 px) | CTA de Contacto |
+Convención: el botón es siempre pill. La tarjeta se clasifica por **rol**, no por tamaño: lo que se repite es estándar, la pieza única que se destaca es protagonista. Lo de adentro de una tarjeta lleva un radio menor que la tarjeta.
 
-El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados; en la landing se eligen las clases de arriba.
+| Nivel | Clase | Uso |
+|---|---|---|
+| Botón y chip | `rounded-full` | **Todos** los botones: hero, Contacto, Recomendaciones, Useberry, navbar, panel de accesibilidad |
+| Tarjeta estándar | `rounded-2xl` (16 px) | Contenido que se repite: tarjetas de proyecto, etapas de Proceso, panel de accesibilidad |
+| Tarjeta protagonista | `rounded-3xl` (24 px) | Piezas únicas destacadas: tarjeta Useberry, tarjeta de recomendación |
+| Contenido interno | `rounded-xl` (12 px) | Capturas dentro de una tarjeta de proyecto, cajas internas de Proceso |
+
+Antes de crear una tarjeta nueva: ¿se repite en una lista? → estándar. ¿Es una pieza única que debe destacar? → protagonista.
+El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.
 
 ## Bordes
 
