@@ -16,7 +16,8 @@ import { useEffect, useRef, type RefObject } from "react";
    queda un 15 % por encima de su primer renglón y un 15 % por debajo de su último.
    En mobile además se estira en horizontal para ocupar todo el ancho de la página. */
 /* veils=false: solo estrellas, sin los velos ondulantes (Contacto) */
-type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null>; veils?: boolean };
+/* drop=true: las estrellas convergen al chevron de scroll (abajo al centro) y el velo se alarga hacia abajo, en forma de lágrima, para invitar a seguir bajando */
+type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null>; veils?: boolean; drop?: boolean };
 
 /* Extensión vertical media (en unidades U) de los dos anillos, medida sobre sus ondas */
 const RING_HALF_HEIGHT = 0.41;
@@ -38,6 +39,14 @@ const STARS_DARK = ["#FFFFFF", "#FFFFFF", "#CFF8F8", "#4ECFCF", "#FF8300"];
 const STARS_LIGHT = ["#0A1313", "#0A1313", "#025959", "#E86F00"];
 const TAU = Math.PI * 2;
 
+/* Forma de lágrima: redonda arriba y alargada hacia abajo (th = ángulo en canvas, +y hacia abajo) */
+const DROP_ROUND = 0.8, DROP_STRETCH = 0.5, DROP_NORM = 0.93;
+function dropShape(th: number) {
+  const x = ((((th + Math.PI / 2 + Math.PI / 3) % (TAU / 3)) + TAU / 3) % (TAU / 3)) - Math.PI / 3;
+  const r = ((1 - DROP_ROUND) * 0.62 / Math.cos(x) + DROP_ROUND) / DROP_NORM;
+  return r * (1 + DROP_STRETCH * Math.pow(Math.max(0, Math.sin(th)), 3));
+}
+
 type Star = { a: number; m: number; d: number; b: number; ci: number; tw: number; ts: number };
 
 function wrap(a: number) {
@@ -46,9 +55,11 @@ function wrap(a: number) {
   return a;
 }
 
-export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: Props) {
+export function StarTrekBackground({ isDark, paused, focusRef, veils = true, drop = false }: Props) {
   const veilsRef = useRef(veils);
   veilsRef.current = veils;
+  const dropRef = useRef(drop);
+  dropRef.current = drop;
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef({ dark: isDark, paused, redraw: () => {}, sync: () => {} });
   live.current.dark = isDark;
@@ -63,7 +74,7 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: P
     const g = cv?.getContext("2d");
     if (!cv || !host || !g) return;
 
-    let W = 0, H = 0, CX = 0, CY = 0, U = 0, SX = 1;
+    let W = 0, H = 0, CX = 0, CY = 0, U = 0, SX = 1, AX = 0, AY = 0;
     let shields: { x: number; y: number; w: number; h: number }[] = [];
     let shieldTimer = 0;
     let stars: Star[] = [];
@@ -72,6 +83,7 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: P
     let on = false, vis = false, raf = 0;
 
     function edge(a: number) {
+      if (dropRef.current) return Math.hypot(W, H) * 0.6;
       const dx = Math.cos(a), dy = Math.sin(a);
       const tX = dx > 0 ? (W - CX) / dx : dx < 0 ? -CX / dx : 1e9;
       const tY = dy > 0 ? (H - CY) / dy : dy < 0 ? -CY / dy : 1e9;
@@ -106,6 +118,9 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: P
         /* Mobile: el anillo se estira (óvalo) hasta ocupar todo el ancho */
         if (W < 820) SX = W / (2 * RING_HALF_HEIGHT * U);
       }
+      /* punto al que convergen las estrellas: el centro, o el chevron de scroll (bottom-8 + mitad de su alto) */
+      AX = CX; AY = CY;
+      if (dropRef.current) { AX = W / 2; AY = H - 44; }
       tx = mx = CX; ty = my = CY;
       const n = Math.max(130, Math.min(340, Math.round((W * H) / 3200)));
       stars = Array.from({ length: n }, () => { const s = {} as Star; spawn(s, true); return s; });
@@ -148,7 +163,7 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: P
 
     function drawStars() {
       const dark = live.current.dark, pal = dark ? STARS_DARK : STARS_LIGHT;
-      const cx = CX + vx, cy = CY + vy;
+      const cx = AX + vx, cy = AY + vy;
       for (const s of stars) {
         const k = s.d / s.m;
         g!.globalAlpha = Math.min(1, k * 2.4) * (0.55 + 0.45 * Math.sin(t * s.ts + s.tw)) * (dark ? 1 : 1);
@@ -179,7 +194,7 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: P
             let s = 0;
             for (const h of HM) s += h[1] * (0.45 + f) * (1 + 2.08 * ga) * Math.sin(h[0] * th + h[3] + gr.ph + t * h[2] + k * h[4] * 3);
             s += pull * ga * 0.8 * (0.55 + f * 0.7) * (1 + 0.28 * Math.sin(t * 4 - k * 0.22));
-            const rc = U * (gr.R + f * 0.07 + s);
+            const rc = U * ((gr.R + f * 0.07) * (dropRef.current ? dropShape(th) : 1) + s);
             const wd = U * (0.01 + 0.03 * (0.5 + 0.5 * Math.sin(2 * th + t * 0.5 + k * 0.7 + gr.ph))) * (1 + 0.96 * ga);
             const c = Math.cos(th), sn = Math.sin(th);
             ox.push(CX + c * (rc + wd) * SX); oy.push(CY + sn * (rc + wd));

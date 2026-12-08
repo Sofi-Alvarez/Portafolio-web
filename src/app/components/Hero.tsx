@@ -44,7 +44,7 @@ export function Hero() {
       style={bgStyle}
     >
       {/* ── Estrellas y velos (canvas) ── */}
-      <StarTrekBackground isDark={isDark} paused={paused} focusRef={contentRef} />
+      <StarTrekBackground isDark={isDark} paused={paused} focusRef={contentRef} drop />
 
       {/* ── Sombra detrás del texto ── */}
       <div
