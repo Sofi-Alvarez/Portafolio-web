@@ -70,8 +70,8 @@ function MainPage() {
       <Hero />
       <Projects />
       <Process />
-      <Recommendations />
       <About />
+      <Recommendations />
       <Contact />
       {/* <Feedback /> — oculta hasta completar contenido */}
       </main>

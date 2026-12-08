@@ -6,12 +6,13 @@ import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
-const menuItems = [
-  { label: "Inicio",      href: "#home"     },
-  { label: "Proyectos",   href: "#projects" },
-  { label: "Sobre mí",    href: "#about"    },
+const menuItems: { label: string; href: string; cta?: boolean }[] = [
+  { label: "Inicio",          href: "#home"            },
+  { label: "Proyectos",       href: "#projects"        },
+  { label: "Sobre mí",        href: "#about"           },
+  { label: "Recomendaciones", href: "#recommendations" },
   // { label: "Valoraciones",href: "#feedback" }, // oculta hasta completar contenido
-  { label: "Contacto",    href: "#contact"  },
+  { label: "Contacto",        href: "#contact", cta: true }, // llamado a la acción principal
 ];
 
 export function Navbar() {
@@ -110,6 +111,18 @@ export function Navbar() {
             <div className="hidden md:flex items-center space-x-6">
               {menuItems.map((item) => {
                 const active = activeHref === item.href;
+                if (item.cta) {
+                  return (
+                    <button
+                      key={item.label}
+                      onClick={() => scrollToSection(item.href)}
+                      aria-current={active ? "location" : undefined}
+                      className={`min-h-11 px-5 rounded-full font-semibold transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-white dark:ring-offset-gray-800" : ""}`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                }
                 return (
                   <button
                     key={item.label}
@@ -200,7 +213,9 @@ export function Navbar() {
                       transition={{ delay: index * 0.1 }}
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
-                      className={`text-left py-4 text-lg border-l-4 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-gray-50 dark:hover:bg-gray-700 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-[#025959] dark:text-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-gray-700 dark:text-gray-200"}`}
+                      className={item.cta
+                        ? `mt-4 min-h-12 text-center py-3 text-lg font-semibold rounded-full transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-white dark:ring-offset-gray-800" : ""}`
+                        : `text-left py-4 text-lg border-l-4 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-gray-50 dark:hover:bg-gray-700 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-[#025959] dark:text-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-gray-700 dark:text-gray-200"}`}
                     >
                       {item.label}
                     </motion.button>

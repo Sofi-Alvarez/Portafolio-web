@@ -6,6 +6,7 @@ const LINKS = [
   { label: "Inicio",    id: "home"     },
   { label: "Proyectos", id: "projects" },
   { label: "Sobre mí",  id: "about"    },
+  { label: "Recomendaciones", id: "recommendations" },
   // { label: "Valoraciones", id: "feedback" }, // oculta hasta completar contenido
   { label: "Contacto",  id: "contact"  },
 ];
