@@ -61,17 +61,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+541160285989" className="inline-flex items-center min-h-11 hover:text-white underline-offset-4 hover:underline transition-colors">
-                  +54 11 6028 5989
-                </a>
-              </li>
-              <li>
                 <a href="https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 hover:text-white transition-colors">
                   LinkedIn
-                <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
-                {" · "}
-                <a href="https://github.com/Sofi-Alvarez" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 hover:text-white transition-colors">
-                  GitHub
                 <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
               </li>
             </ul>
