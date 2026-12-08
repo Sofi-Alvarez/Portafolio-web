@@ -95,7 +95,10 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       SX = 1;
       const focus = focusRef?.current;
       if (focus && focus.offsetHeight) {
-        CY = focus.offsetTop + focus.offsetHeight / 2;
+        /* Posición del foco respecto del host, sumando offsetTop de toda la cadena (no depende de transforms ni de qué ancestro es offsetParent) */
+        let top = 0;
+        for (let el: HTMLElement | null = focus; el && el !== host; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+        CY = top + focus.offsetHeight / 2;
         U = (focus.offsetHeight * (1 + 2 * RING_MARGIN)) / (2 * RING_HALF_HEIGHT);
         /* Mobile: el anillo se estira (óvalo) hasta ocupar todo el ancho */
         if (W < 820) SX = W / (2 * RING_HALF_HEIGHT * U);

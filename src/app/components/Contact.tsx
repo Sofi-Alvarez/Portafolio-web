@@ -33,7 +33,6 @@ export function Contact() {
         style={{ background: `radial-gradient(52% 60% at 50% 50%, rgba(${shade},.82), rgba(${shade},.5) 55%, transparent 100%)` }}
       />
       <motion.div
-        ref={contentRef}
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -47,19 +46,22 @@ export function Contact() {
           ¿Tenés un proyecto o una búsqueda abierta? Me encantaría conocerla.
         </p>
 
-        <a
-          href={LINKEDIN}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-ga-action="linkedin_click"
-          data-ga-category="CTA"
-          data-ga-label="LinkedIn Contacto"
-          className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-xl px-7 py-4 text-lg font-semibold bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ECFCF] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
-        >
-          <Linkedin className="w-5 h-5" aria-hidden="true" />
-          <span>Conectar en LinkedIn</span>
-          <span className="sr-only"> (se abre en una pestaña nueva)</span>
-        </a>
+        {/* Las estrellas convergen hacia el centro del botón: este contenedor es el foco del fondo */}
+        <div ref={contentRef} className="w-full flex justify-center py-24 -my-24">
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-action="linkedin_click"
+            data-ga-category="CTA"
+            data-ga-label="LinkedIn Contacto"
+            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-xl px-7 py-4 text-lg font-semibold bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ECFCF] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
+          >
+            <Linkedin className="w-5 h-5" aria-hidden="true" />
+            <span>Conectar en LinkedIn</span>
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </div>
 
         <p className="text-base text-[#364646] dark:text-[#DCE6E6]">
           o escribime a{" "}

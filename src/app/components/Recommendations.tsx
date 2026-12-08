@@ -168,14 +168,14 @@ export function Recommendations() {
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
       {/* Dos nebulosas que desbordan la sección: la teal baja desde Sobre mí y la naranja se derrama sobre Contacto.
-          La capa se extiende 260 px arriba y abajo y no corta en el borde; el ancho sí lo limita la página. */}
+          La capa se extiende 480 px arriba y abajo, más que el alcance del degradé (≈345 px), así que se apaga sola sin dejar un corte. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-[260px] -bottom-[260px]"
+        className="pointer-events-none absolute inset-x-0 -top-[480px] -bottom-[480px]"
         style={{
           background: [
-            `radial-gradient(62% 520px at 6% 260px, rgba(${isDark ? "78,207,207" : "2,89,89"},${isDark ? 0.3 : 0.345}), transparent 72%)`,
-            `radial-gradient(62% 520px at 94% calc(100% - 260px), rgba(255,131,0,${isDark ? 0.24 : 0.3}), transparent 72%)`,
+            `radial-gradient(62% 480px at 6% 480px, rgba(${isDark ? "78,207,207" : "2,89,89"},${isDark ? 0.3 : 0.345}), transparent 72%)`,
+            `radial-gradient(62% 480px at 94% calc(100% - 480px), rgba(255,131,0,${isDark ? 0.24 : 0.3}), transparent 72%)`,
           ].join(","),
         }}
       />
