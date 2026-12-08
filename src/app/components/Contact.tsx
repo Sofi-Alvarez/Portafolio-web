@@ -25,8 +25,8 @@ export function Contact() {
       className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      {/* Mismo cielo animado que el Hero (se pausa con "Reducir movimiento") */}
-      <StarTrekBackground isDark={isDark} paused={reduce} focusRef={contentRef} />
+      {/* Solo las estrellas animadas del Hero, sin los velos (se pausa con "Reducir movimiento") */}
+      <StarTrekBackground isDark={isDark} paused={reduce} focusRef={contentRef} veils={false} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

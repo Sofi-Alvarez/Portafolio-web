@@ -15,7 +15,8 @@ import { useEffect, useRef, type RefObject } from "react";
 /* focusRef: el bloque de contenido del hero. Los velos se centran en él y su alto
    queda un 15 % por encima de su primer renglón y un 15 % por debajo de su último.
    En mobile además se estira en horizontal para ocupar todo el ancho de la página. */
-type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null> };
+/* veils=false: solo estrellas, sin los velos ondulantes (Contacto) */
+type Props = { isDark: boolean; paused: boolean; focusRef?: RefObject<HTMLElement | null>; veils?: boolean };
 
 /* Extensión vertical media (en unidades U) de los dos anillos, medida sobre sus ondas */
 const RING_HALF_HEIGHT = 0.41;
@@ -45,7 +46,9 @@ function wrap(a: number) {
   return a;
 }
 
-export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
+export function StarTrekBackground({ isDark, paused, focusRef, veils = true }: Props) {
+  const veilsRef = useRef(veils);
+  veilsRef.current = veils;
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef({ dark: isDark, paused, redraw: () => {}, sync: () => {} });
   live.current.dark = isDark;
@@ -206,7 +209,7 @@ export function StarTrekBackground({ isDark, paused, focusRef }: Props) {
       if (!W) return;
       g!.clearRect(0, 0, W, H);
       drawStars();
-      drawVeils();
+      if (veilsRef.current) drawVeils();
       drawShields();
     }
 
