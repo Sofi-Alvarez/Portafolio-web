@@ -40,7 +40,7 @@ export function About() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: skyStars(isDark) }}
+        style={{ backgroundImage: skyStars(isDark, 2) }}
       />
 
       {/* Empalme con "Cómo encaro un proyecto": arranca con el mismo verde con el que termina esa sección y se funde */}

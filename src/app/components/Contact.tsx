@@ -26,7 +26,7 @@ export function Contact() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: skyStars(isDark) }}
+        style={{ backgroundImage: skyStars(isDark, 3) }}
       />
       {/* Halo naranja que sube desde el borde inferior */}
       <div

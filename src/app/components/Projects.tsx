@@ -96,15 +96,24 @@ const STARS: [number, number, number, number][] = [
 ];
 export const starField = (rgb: string) =>
   STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(${rgb}, ${a}), transparent)`).join(", ");
-/* Cielo de estrellas fijas según el tema. En oscuro, blancas. En claro, las del hero: tinta oscura, teal y naranja,
-   un poco más grandes y más opacas para que se noten sobre el fondo claro. */
-const LIGHT_STAR_RGB = ["10,19,19", "10,19,19", "2,89,89", "232,111,0"];
-export const skyStars = (isDark: boolean) =>
-  STARS.map(([r, x, y, a], i) =>
-    isDark
-      ? `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(255,255,255,${(a * 0.7).toFixed(2)}), transparent)`
-      : `radial-gradient(${(r + 0.9).toFixed(1)}px ${(r + 0.9).toFixed(1)}px at ${x}% ${y}%, rgba(${LIGHT_STAR_RGB[i % 4]},${Math.min(1, a * 1.05).toFixed(2)}), transparent)`,
-  ).join(", ");
+/* Cielo de estrellas fijas según el tema. En oscuro, las 20 blancas de siempre. En claro, más densas (≈ 3 veces más)
+   y con los colores del hero: grises, teal y naranja, más grandes y opacas para que se noten sobre el fondo claro.
+   `seed` hace que cada sección tenga su propio reparto. */
+const LIGHT_STAR_RGB = ["75,90,90", "75,90,90", "120,135,135", "2,89,89", "232,111,0"];
+const LIGHT_STAR_COUNT = 64;
+const lightStars = (seed: number) => {
+  let s = seed * 9301 + 49297;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  return Array.from({ length: LIGHT_STAR_COUNT }, (_, i) => {
+    const r = (1.5 + rnd() * 1.3).toFixed(1);
+    const a = (0.55 + rnd() * 0.4).toFixed(2);
+    return `radial-gradient(${r}px ${r}px at ${(rnd() * 100).toFixed(1)}% ${(rnd() * 100).toFixed(1)}%, rgba(${LIGHT_STAR_RGB[i % 5]},${a}), transparent)`;
+  }).join(", ");
+};
+export const skyStars = (isDark: boolean, seed = 1) =>
+  isDark
+    ? STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(255,255,255,${(a * 0.7).toFixed(2)}), transparent)`).join(", ")
+    : lightStars(seed);
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const HOVER_DELAY_MS = 150;
@@ -355,7 +364,7 @@ export function Projects() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage: skyStars(isDark),
+          backgroundImage: skyStars(isDark, 1),
         }}
       />
       <div

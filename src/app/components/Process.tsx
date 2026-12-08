@@ -583,7 +583,7 @@ export function Process() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: skyStars(isDark) }}
+        style={{ backgroundImage: skyStars(isDark, 4) }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
