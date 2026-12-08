@@ -237,7 +237,7 @@ function StageDetail({
       />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="block text-caption font-semibold tracking-[0.14em] mb-0.5" style={{ color: pal.orangeInk }}>
+          <span className="block text-caption font-semibold tracking-[0.1em] mb-0.5" style={{ color: pal.orangeInk }}>
             ETAPA {index + 1} DE {N}
           </span>
           <h3 className="text-title-sm font-semibold leading-tight m-0">{s.name}</h3>
@@ -266,7 +266,7 @@ function StageDetail({
       <p className="m-0 max-w-[62ch]" style={{ color: pal.ink2 }}>{s.lede}</p>
       {s.back && (
         <p className="m-0 text-body border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
-          <b style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
+          <b className="font-semibold" style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
@@ -593,7 +593,7 @@ export function Process() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 id="process-title" className="text-stat lg:text-title font-extrabold text-ink">
+          <h2 id="process-title" className="text-stat lg:text-title font-extrabold leading-tight text-ink">
             Cómo encaro un proyecto
           </h2>
           <p className="mt-3 mx-auto max-w-[40rem] text-body-lg" style={{ color: pal.ink2 }}>

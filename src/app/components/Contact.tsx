@@ -41,7 +41,7 @@ export function Contact() {
         transition={{ duration: 0.5 }}
         className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
       >
-        <h2 className="text-stat lg:text-title font-extrabold text-ink">
+        <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink">
           Trabajemos juntos
         </h2>
         <p className="text-body-lg text-ink-body max-w-xl">

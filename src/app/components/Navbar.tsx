@@ -215,7 +215,7 @@ export function Navbar() {
                       aria-current={active ? "location" : undefined}
                       className={item.cta
                         ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-full transition-colors bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-[#E8EFEF] dark:ring-offset-[#041010]" : ""}`
-                        : `text-left py-4 text-body-lg border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
+                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
                     >
                       {item.label}
                     </motion.button>

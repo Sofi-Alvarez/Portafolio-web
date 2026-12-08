@@ -108,7 +108,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-brand-teal text-white shadow-[0_10px_28px_rgba(2,89,89,0.30)] hover:bg-[#037070] hover:shadow-[0_14px_32px_rgba(2,89,89,0.40)] dark:bg-brand-teal-light dark:text-[#062020] dark:shadow-[0_10px_28px_rgba(78,207,207,0.25)] dark:hover:bg-[#7ae0e0] dark:hover:shadow-[0_14px_32px_rgba(78,207,207,0.35)]"
+            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-brand-teal text-white shadow-[0_10px_28px_rgba(2,89,89,0.30)] hover:bg-[#037070] hover:shadow-[0_14px_32px_rgba(2,89,89,0.40)] dark:bg-brand-teal-light dark:text-[#0A1313] dark:shadow-[0_10px_28px_rgba(78,207,207,0.25)] dark:hover:bg-[#7ae0e0] dark:hover:shadow-[0_14px_32px_rgba(78,207,207,0.35)]"
             onClick={() => goTo("contact")}
             data-ga-action="cta_click"
             data-ga-category="CTA"

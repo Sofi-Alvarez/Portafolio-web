@@ -180,7 +180,7 @@ export function Recommendations() {
         }}
       />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
-        <h2 id="recs-title" className="text-center text-stat lg:text-title font-extrabold text-ink">
+        <h2 id="recs-title" className="text-center text-stat lg:text-title font-extrabold leading-tight text-ink">
           Cómo es trabajar conmigo
         </h2>
 

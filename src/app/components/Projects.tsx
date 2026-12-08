@@ -379,7 +379,7 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-stat lg:text-title font-extrabold text-ink">
+          <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink">
             Proyectos seleccionados
           </h2>
         </motion.div>

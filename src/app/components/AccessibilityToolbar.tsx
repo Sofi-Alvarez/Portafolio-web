@@ -58,7 +58,7 @@ function Switch({
         <Icon className="w-5 h-5 shrink-0 text-[#025959] dark:text-[#4ECFCF]" aria-hidden="true" />
         <span className="flex flex-col leading-snug">
           <span className="font-semibold text-[#0A1313] dark:text-white">{label}</span>
-          <span className="text-sm text-[#364646] dark:text-[#DCE6E6]">{hint}</span>
+          <span className="text-caption font-normal text-ink-body">{hint}</span>
         </span>
       </span>
       <span
@@ -202,7 +202,7 @@ export function AccessibilityToolbar() {
             className="w-[min(92vw,23.5rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-2xl border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] bg-white dark:bg-[#101C1C] shadow-2xl p-4"
           >
             <div className="flex items-center justify-between gap-2 mb-2">
-              <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-lg font-bold text-[#0A1313] dark:text-white outline-none">
+              <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-body-lg font-semibold text-ink outline-none">
                 Accesibilidad
               </h2>
               <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-full text-[#0A1313] dark:text-white hover:bg-[#025959]/10 dark:hover:bg-white/10 ${FOCUS}`}>
@@ -214,7 +214,7 @@ export function AccessibilityToolbar() {
               <Switch {...MOTION_SWITCH} checked={prefs.motion} onChange={(v) => setPref("motion", v)} />
             </div>
 
-            <h3 className="mt-2 mb-2 text-sm font-bold uppercase tracking-wide text-[#364646] dark:text-[#DCE6E6]">Elegí un perfil</h3>
+            <h3 className="mt-2 mb-2 text-caption font-semibold uppercase tracking-[0.1em] text-ink-body">Elegí un perfil</h3>
             <div className="grid grid-cols-2 gap-2.5">
               {PROFILE_INFO.map(({ id, label, desc, Icon }) => {
                 const on = isProfileOn(id);
@@ -233,18 +233,18 @@ export function AccessibilityToolbar() {
                     <span className="grid place-items-center w-9 h-9 rounded-[10px] mb-0.5 bg-[#025959]/10 dark:bg-white/10 text-[#025959] dark:text-[#4ECFCF]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
-                    <span className="font-bold text-[#0A1313] dark:text-white">{label}</span>
-                    <span className="text-sm leading-snug text-[#364646] dark:text-[#DCE6E6]">{desc}</span>
+                    <span className="font-semibold text-ink">{label}</span>
+                    <span className="text-caption font-normal leading-snug text-ink-body">{desc}</span>
                   </button>
                 );
               })}
             </div>
 
-            <h3 className="mt-4 mb-1 text-sm font-bold uppercase tracking-wide text-[#364646] dark:text-[#DCE6E6]">Ajustes</h3>
+            <h3 className="mt-4 mb-1 text-caption font-semibold uppercase tracking-[0.1em] text-ink-body">Ajustes</h3>
             <div className="flex items-center justify-between gap-3 px-2 py-1.5">
               <span className="flex flex-col leading-snug">
                 <span id={`${panelId}-size`} className="font-semibold text-[#0A1313] dark:text-white">Tamaño del texto</span>
-                <span aria-live="polite" className="text-sm text-[#364646] dark:text-[#DCE6E6]">{pct}%</span>
+                <span aria-live="polite" className="text-caption font-normal text-ink-body">{pct}%</span>
               </span>
               <span role="group" aria-labelledby={`${panelId}-size`} className="flex items-center gap-2">
                 <button type="button" className={stepBtn} disabled={prefs.textStep === 0} onClick={() => setPref("textStep", prefs.textStep - 1)} aria-label="Reducir texto">
@@ -273,7 +273,7 @@ export function AccessibilityToolbar() {
               {read.reading ? <VolumeX className="w-5 h-5" aria-hidden="true" /> : <Volume2 className="w-5 h-5" aria-hidden="true" />}
               {read.reading ? "Detener lectura" : "Leer la página en voz alta"}
             </button>
-            <p role="status" className="text-sm text-[#364646] dark:text-[#DCE6E6] empty:hidden mt-1">{read.msg}</p>
+            <p role="status" className="text-caption font-normal text-ink-body empty:hidden mt-1">{read.msg}</p>
 
             <button
               type="button"
