@@ -34,9 +34,9 @@ html.a11y-reduce-motion *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
-html.a11y-underline a {
-  text-decoration: underline !important;
-  text-underline-offset: 3px;
+html.a11y-font body,
+html.a11y-font body * {
+  font-family: "Atkinson Hyperlegible", "Inter", ui-sans-serif, system-ui, sans-serif !important;
 }
 /* WCAG 1.4.12: interlineado 1.5, letras 0.12em y palabras 0.16em */
 html.a11y-spacing :where(p, li, h1, h2, h3, h4, h5, h6, span, a, button, label, blockquote, figcaption, dd, dt) {
@@ -44,8 +44,67 @@ html.a11y-spacing :where(p, li, h1, h2, h3, h4, h5, h6, span, a, button, label, 
   letter-spacing: 0.12em !important;
   word-spacing: 0.16em !important;
 }
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 4px;
+  background-color: rgba(255, 230, 0, 0.4) !important;
+  color: inherit;
+  border-radius: 4px;
+}
+html.a11y-desat {
+  filter: saturate(0.55);
+}
+html.a11y-cursor,
+html.a11y-cursor * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'><path d='M5 3l14 7-6 2-2 6z' fill='%23025959' stroke='white' stroke-width='1.6' stroke-linejoin='round'/></svg>") 6 4, auto !important;
+}
+/* Alto contraste: negro, blanco y amarillo. Las imágenes y los dibujos no se tocan */
 html.a11y-contrast {
-  filter: contrast(1.35);
+  color-scheme: dark;
+}
+html.a11y-contrast body,
+html.a11y-contrast body :where(div, section, header, footer, nav, main, aside, article, ul, ol, li, form, p, span, h1, h2, h3, h4, h5, h6, label, blockquote, figure, figcaption, summary, details, dl, dt, dd, strong, b, em, i, small, mark, code, cite, q, time, table, thead, tbody, tr, th, td, button, input, textarea, select) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-contrast body :where(a) {
+  color: #ffe600 !important;
+  background-color: #000 !important;
+  border-color: #ffe600 !important;
+}
+html.a11y-contrast body :where(a, button, [role="button"]):focus-visible {
+  outline: 3px solid #ffe600 !important;
+  outline-offset: 3px;
+}
+html.a11y-contrast.a11y-links body :where(a) {
+  color: #000 !important;
+  background-color: #ffe600 !important;
+}
+html.a11y-contrast body a :where(span, b, strong, em, i, small) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+html.a11y-contrast body :where(button, [role="button"]) {
+  border: 2px solid #fff !important;
+}
+/* Botones/enlaces que cubren una tarjeta entera (zona clicable): transparentes para no tapar el contenido */
+html.a11y-contrast body :where(button, a)[class*="inset-0"] {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+html.a11y-contrast body svg {
+  color: #fff !important;
+}
+html.a11y-contrast body a svg {
+  color: #ffe600 !important;
+}
+html.a11y-contrast.a11y-links body a svg {
+  color: #000 !important;
 }
 
 /* Hide scrollbar utility — used in carousels */
