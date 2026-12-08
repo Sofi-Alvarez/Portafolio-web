@@ -167,23 +167,6 @@ export function Recommendations() {
       className="relative overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
-      {/* Mismo cielo de estrellas fijas que Proyectos y "Cómo encaro un proyecto" */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"), opacity: isDark ? 0.7 : 0.5 }}
-      />
-
-      {/* Empalme con "Cómo encaro un proyecto": arranca con el mismo verde con el que termina esa sección y se funde */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[160px]"
-        style={{
-          background: `linear-gradient(to bottom, ${
-            isDark ? "color-mix(in srgb, rgb(78 207 207) 24%, #041010)" : "color-mix(in srgb, rgb(2 89 89) 34%, #E8EFEF)"
-          }, transparent)`,
-        }}
-      />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
         <h2 id="recs-title" className="text-center text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
           Cómo es trabajar conmigo

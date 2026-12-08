@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
 import { useA11y } from "../contexts/AccessibilityContext";
+import { useTheme } from "../contexts/ThemeContext";
+import { starField } from "./Projects";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SiGithub, SiVercel } from "react-icons/si";
@@ -30,10 +32,28 @@ const STACK: Tool[] = [
 
 export function About() {
   const { reduceMotion: reduce } = useA11y();
+  const { isDark } = useTheme();
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section id="about" className="relative overflow-hidden py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
+      {/* Cielo de estrellas fijas, el mismo de Proyectos y "Cómo encaro un proyecto" */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ backgroundImage: starField(isDark ? "255, 255, 255" : "2, 89, 89"), opacity: isDark ? 0.7 : 0.5 }}
+      />
+
+      {/* Empalme con "Cómo encaro un proyecto": arranca con el mismo verde con el que termina esa sección y se funde */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[160px]"
+        style={{
+          background: `linear-gradient(to bottom, ${
+            isDark ? "color-mix(in srgb, rgb(78 207 207) 24%, #041010)" : "color-mix(in srgb, rgb(2 89 89) 34%, #E8EFEF)"
+          }, transparent)`,
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-[5fr_6fr] gap-12 md:gap-16 items-center">
           {/* Izquierda: foto con halo + etiquetas flotantes, y contacto */}
           <motion.div
