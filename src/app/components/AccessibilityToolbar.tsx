@@ -30,6 +30,9 @@ const PROFILE_INFO: { id: ProfileId; label: string; desc: string; Icon: ElementT
   { id: "epilepsia",  label: "Epilepsia",   desc: "Sin movimiento y colores más suaves.",                 Icon: Waves },
 ];
 
+/* Va arriba de todo en el panel: es el control único de pausa del movimiento (WCAG 2.2.2) */
+const MOTION_SWITCH = { label: "Pausar animaciones", hint: "Fondos y recorridos", Icon: Waves };
+
 const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string; hint: string; Icon: ElementType }[] = [
   { key: "font",     label: "Fuente legible",      hint: "Atkinson Hyperlegible",      Icon: Type },
   { key: "spacing",  label: "Espaciado del texto", hint: "Letras, palabras y líneas",  Icon: Type },
@@ -37,7 +40,6 @@ const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string
   { key: "links",    label: "Resaltar enlaces",    hint: "Subrayado y fondo",          Icon: Link2 },
   { key: "cursor",   label: "Cursor grande",       hint: "Más grande y visible",       Icon: MousePointer2 },
   { key: "ruler",    label: "Regla de lectura",    hint: "Resalta la línea que leés",  Icon: Ruler },
-  { key: "motion",   label: "Pausar animaciones",  hint: "Fondos y recorridos",          Icon: Waves },
 ];
 
 /* Interruptor accesible: botón con role="switch" y estado visible (no solo color) */
@@ -206,6 +208,10 @@ export function AccessibilityToolbar() {
               <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-full text-[#0A1313] dark:text-white hover:bg-[#025959]/10 dark:hover:bg-white/10 ${FOCUS}`}>
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
+            </div>
+
+            <div className="mb-3 pb-2 border-b border-[#025959]/20 dark:border-[#4ECFCF]/25">
+              <Switch {...MOTION_SWITCH} checked={prefs.motion} onChange={(v) => setPref("motion", v)} />
             </div>
 
             <h3 className="mt-2 mb-2 text-sm font-bold uppercase tracking-wide text-[#364646] dark:text-[#DCE6E6]">Elegí un perfil</h3>
