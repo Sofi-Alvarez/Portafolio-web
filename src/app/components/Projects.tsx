@@ -96,24 +96,21 @@ const STARS: [number, number, number, number][] = [
 ];
 export const starField = (rgb: string) =>
   STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(${rgb}, ${a}), transparent)`).join(", ");
-/* Cielo de estrellas fijas según el tema. En oscuro, las 20 blancas de siempre. En claro, más densas (≈ 3 veces más)
-   y con los colores del hero: grises, teal y naranja, más grandes y opacas para que se noten sobre el fondo claro.
-   `seed` hace que cada sección tenga su propio reparto. */
+/* Cielo de estrellas fijas según el tema, con la misma densidad en ambos (64 por sección, ≈ 3 veces las 20 de antes).
+   En oscuro son blancas. En claro tienen los colores del hero (grises, teal y naranja) y son más grandes y opacas
+   para que se noten sobre el fondo claro. `seed` hace que cada sección tenga su propio reparto. */
 const LIGHT_STAR_RGB = ["75,90,90", "75,90,90", "120,135,135", "2,89,89", "232,111,0"];
-const LIGHT_STAR_COUNT = 64;
-const lightStars = (seed: number) => {
+const STAR_COUNT = 64;
+export const skyStars = (isDark: boolean, seed = 1) => {
   let s = seed * 9301 + 49297;
   const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-  return Array.from({ length: LIGHT_STAR_COUNT }, (_, i) => {
-    const r = (1.5 + rnd() * 1.3).toFixed(1);
-    const a = (0.55 + rnd() * 0.4).toFixed(2);
-    return `radial-gradient(${r}px ${r}px at ${(rnd() * 100).toFixed(1)}% ${(rnd() * 100).toFixed(1)}%, rgba(${LIGHT_STAR_RGB[i % 5]},${a}), transparent)`;
+  return Array.from({ length: STAR_COUNT }, (_, i) => {
+    const r = (isDark ? 1.1 + rnd() * 1.2 : 1.5 + rnd() * 1.3).toFixed(1);
+    const a = (0.5 + rnd() * 0.45).toFixed(2);
+    const rgb = isDark ? "255,255,255" : LIGHT_STAR_RGB[i % 5];
+    return `radial-gradient(${r}px ${r}px at ${(rnd() * 100).toFixed(1)}% ${(rnd() * 100).toFixed(1)}%, rgba(${rgb},${a}), transparent)`;
   }).join(", ");
 };
-export const skyStars = (isDark: boolean, seed = 1) =>
-  isDark
-    ? STARS.map(([r, x, y, a]) => `radial-gradient(${r}px ${r}px at ${x}% ${y}%, rgba(255,255,255,${(a * 0.7).toFixed(2)}), transparent)`).join(", ")
-    : lightStars(seed);
 const BAR_GRADIENT = ["#014040", "#3D8F86", "#FF8300"];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const HOVER_DELAY_MS = 150;
