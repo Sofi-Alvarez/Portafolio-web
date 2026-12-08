@@ -85,7 +85,7 @@ export function Hero() {
         {/* Description */}
         <motion.p
           data-veil-shield
-          className="mt-8 mx-auto max-w-2xl text-body text-ink-body leading-relaxed"
+          className="mt-8 mx-auto max-w-2xl text-body-lg text-ink-body leading-relaxed"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ export function Hero() {
           animate={paused ? { y: 0 } : { y: [0, 8, 0] }}
           transition={paused ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown className="w-6 h-6 text-brand-teal/70 dark:text-brand-teal-light/70" />
+          <ChevronDown className="w-8 h-8 text-link" />
         </motion.div>
       </motion.div>
     </section>

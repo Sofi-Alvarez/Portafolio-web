@@ -118,9 +118,9 @@ export function StarTrekBackground({ isDark, paused, focusRef, veils = true, dro
         /* Mobile: el anillo se estira (óvalo) hasta ocupar todo el ancho */
         if (W < 820) SX = W / (2 * RING_HALF_HEIGHT * U);
       }
-      /* punto al que convergen las estrellas: el centro, o el chevron de scroll (bottom-8 + mitad de su alto) */
+      /* punto al que convergen las estrellas: el centro, o el chevron de scroll (bottom-8 + mitad de su alto, 32 px) */
       AX = CX; AY = CY;
-      if (dropRef.current) { AX = W / 2; AY = H - 44; }
+      if (dropRef.current) { AX = W / 2; AY = H - 48; }
       tx = mx = CX; ty = my = CY;
       const n = Math.max(130, Math.min(340, Math.round((W * H) / 3200)));
       stars = Array.from({ length: n }, () => { const s = {} as Star; spawn(s, true); return s; });

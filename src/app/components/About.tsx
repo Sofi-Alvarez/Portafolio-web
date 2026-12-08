@@ -128,7 +128,7 @@ export function About() {
               {STACK.map((t) => (
                 <li
                   key={t.name}
-                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-ink font-semibold"
+                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-caption text-ink font-semibold"
                 >
                   {t.icon ? (
                     <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />

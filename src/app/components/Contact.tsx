@@ -44,7 +44,7 @@ export function Contact() {
         <h2 className="text-stat lg:text-title font-extrabold text-ink">
           Trabajemos juntos
         </h2>
-        <p className="text-body text-ink-body max-w-xl">
+        <p className="text-body-lg text-ink-body max-w-xl">
           ¿Tenés un proyecto o una búsqueda abierta? Me encantaría conocerla.
         </p>
 

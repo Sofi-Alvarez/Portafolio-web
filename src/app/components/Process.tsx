@@ -265,17 +265,17 @@ function StageDetail({
       </div>
       <p className="m-0 max-w-[62ch]" style={{ color: pal.ink2 }}>{s.lede}</p>
       {s.back && (
-        <p className="m-0 text-caption border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
+        <p className="m-0 text-body border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
           <b style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border px-3 py-2.5 text-caption" style={{ borderColor: pal.cardLine }}>
+        <div className="rounded-xl border px-3 py-2.5 text-body" style={{ borderColor: pal.cardLine }}>
           <small className="block text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
           <span>{s.decido}</span>
         </div>
         <div
-          className="rounded-xl border px-3 py-2.5 text-caption"
+          className="rounded-xl border px-3 py-2.5 text-body"
           style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
         >
           <small className="flex items-center gap-1 text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.ai }}>
@@ -379,7 +379,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                         </span>
                         <div>
                           <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
-                          <p className="m-0 text-caption" style={{ color: pal.ink }}>{s.decido}</p>
+                          <p className="m-0 text-body" style={{ color: pal.ink }}>{s.decido}</p>
                         </div>
                       </div>
                       <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
@@ -388,7 +388,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                         </span>
                         <div>
                           <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.ai }}>La IA</span>
-                          <p className="m-0 text-caption" style={{ color: pal.ink }}>{s.ia}</p>
+                          <p className="m-0 text-body" style={{ color: pal.ink }}>{s.ia}</p>
                         </div>
                       </div>
                       {s.back && (
@@ -398,7 +398,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                           </span>
                           <div>
                             <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
-                            <p className="m-0 text-caption" style={{ color: pal.ink }}>{s.back}</p>
+                            <p className="m-0 text-body" style={{ color: pal.ink }}>{s.back}</p>
                           </div>
                         </div>
                       )}
@@ -596,7 +596,7 @@ export function Process() {
           <h2 id="process-title" className="text-stat lg:text-title font-extrabold text-ink">
             Cómo encaro un proyecto
           </h2>
-          <p className="mt-3 mx-auto max-w-[40rem] text-body-lg lg:text-lead" style={{ color: pal.ink2 }}>
+          <p className="mt-3 mx-auto max-w-[40rem] text-body-lg" style={{ color: pal.ink2 }}>
             Negocio, producto e IA: dónde decido yo y dónde acelera la IA.
           </p>
         </motion.div>

@@ -120,7 +120,7 @@ const HOVER_DELAY_MS = 150;
 ══════════════════════════════════════════════════════════ */
 function TagChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center h-[26px] px-2.5 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-semibold text-ink-body whitespace-nowrap">
+    <li className="inline-flex items-center h-[26px] px-2.5 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-normal text-ink-muted whitespace-nowrap">
       {label}
     </li>
   );
@@ -307,11 +307,11 @@ function ProjectAccordion() {
                   <span className="sr-only">Resultado: </span>
                   <span className="inline-flex items-center gap-2">
                     <Star className="w-[30px] h-[30px] shrink-0 text-brand-orange" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="text-stat leading-none font-extrabold tracking-tight text-ink">
+                    <span className="text-stat leading-none font-semibold tracking-tight text-ink">
                       {project.result.figure}
                     </span>
                   </span>
-                  <span className="flex-1 basis-[130px] min-w-0 border-l-[3px] border-brand-orange pl-2.5 text-caption font-semibold leading-snug text-ink-body">
+                  <span className="flex-1 basis-[130px] min-w-0 border-l-[3px] border-brand-orange pl-2.5 text-caption font-normal leading-snug text-ink-muted">
                     {project.result.caption}
                   </span>
                 </div>

@@ -235,13 +235,13 @@ export function Recommendations() {
                       href={rec.profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-title-sm font-extrabold leading-tight text-ink underline-offset-4 hover:underline"
+                      className="text-body-lg font-semibold leading-tight text-ink underline-offset-4 hover:underline"
                     >
                       {rec.name}<span className="sr-only"> (abre su perfil de LinkedIn en una pestaña nueva)</span>
                     </a>
-                    <p className="m-0 mt-1 text-body text-ink-muted">{rec.role}</p>
+                    <p className="m-0 mt-1 text-caption font-normal text-ink-muted">{rec.role}</p>
                   </figcaption>
-                  <blockquote className="m-0 mt-5 flex flex-col gap-3 text-body-lg md:text-lead leading-relaxed text-ink-body text-pretty">
+                  <blockquote className={`m-0 mt-5 flex flex-col gap-3 font-normal leading-relaxed text-ink-body text-pretty ${showFull ? "text-body-lg md:text-lead" : "text-lead md:text-title-sm"}`}>
                     {showFull ? (
                       rec.full.map((p) => <p key={p} className="m-0">{p}</p>)
                     ) : (
@@ -300,12 +300,12 @@ export function Recommendations() {
           })}
         </ul>
 
-        <div className="mt-10 flex justify-start">
+        <div className="mt-10 flex justify-center">
           <a
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-body font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light hover:border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
           >
             Ver recomendaciones en LinkedIn
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
