@@ -95,7 +95,7 @@ export function Navbar() {
 
   return (
     <>
-      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-white dark:bg-gray-800 shadow-md"}`}>
+      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-[#E8EFEF] dark:bg-[#041010] shadow-md"}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
@@ -117,7 +117,7 @@ export function Navbar() {
                       key={item.label}
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
-                      className={`min-h-11 px-5 rounded-full font-semibold transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-white dark:ring-offset-gray-800" : ""}`}
+                      className={`min-h-11 px-5 rounded-full font-semibold transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-[#E8EFEF] dark:ring-offset-[#041010]" : ""}`}
                     >
                       {item.label}
                     </button>
@@ -145,7 +145,7 @@ export function Navbar() {
             <div className="flex items-center space-x-4">
               <button
                 onClick={toggleTheme}
-                className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-[#025959]/10 dark:hover:bg-white/10 transition-colors"
                 aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
                 {isDark ? (
@@ -159,7 +159,7 @@ export function Navbar() {
               <button
                 ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                className="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-[#025959]/10 dark:hover:bg-white/10 transition-colors"
                 aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
@@ -200,7 +200,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-64 bg-white dark:bg-gray-800 shadow-xl z-50 md:hidden"
+              className="fixed top-0 right-0 bottom-0 w-64 bg-[#E8EFEF] dark:bg-[#041010] shadow-xl z-50 md:hidden"
             >
               <div className="flex flex-col p-6 pt-20">
                 {menuItems.map((item, index) => {
@@ -214,8 +214,8 @@ export function Navbar() {
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
                       className={item.cta
-                        ? `mt-4 min-h-12 text-center py-3 text-lg font-semibold rounded-full transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-white dark:ring-offset-gray-800" : ""}`
-                        : `text-left py-4 text-lg border-l-4 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-gray-50 dark:hover:bg-gray-700 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-[#025959] dark:text-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-gray-700 dark:text-gray-200"}`}
+                        ? `mt-4 min-h-12 text-center py-3 text-lg font-semibold rounded-full transition-colors bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ecfcf] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${active ? "ring-2 ring-[#FF8300] ring-offset-2 ring-offset-[#E8EFEF] dark:ring-offset-[#041010]" : ""}`
+                        : `text-left py-4 text-lg border-l-4 hover:text-[#025959] dark:hover:text-[#FF8300] hover:bg-[#025959]/10 dark:hover:bg-white/10 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-[#025959] dark:text-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-gray-700 dark:text-gray-200"}`}
                     >
                       {item.label}
                     </motion.button>
