@@ -28,7 +28,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-16 md:py-24"
+      className="relative overflow-hidden py-24 md:py-40"
       style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
     >
       {/* Fondo de estrellas densas, fijas (sin animación) */}
@@ -36,6 +36,12 @@ export function Contact() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{ backgroundImage: DENSE_STARS(isDark ? "255,255,255" : "2,89,89"), opacity: isDark ? 0.7 : 0.5 }}
+      />
+      {/* Halo naranja que sube desde el borde inferior */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(75% 60% at 50% 100%, rgba(255,131,0,${isDark ? 0.24 : 0.32}), transparent 72%)` }}
       />
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 16 }}
