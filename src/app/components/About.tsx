@@ -9,6 +9,7 @@ import sofiaPhoto from "../../imports/foto_sofia.webp";
 import { ToolGlyph } from "./ui/ToolGlyph";
 
 const USEBERRY_AUTHOR = "https://www.useberry.com/blog/author/sof%C3%ADa-%C3%A1lvarez/";
+const USEBERRY_TITLE = "Cómo usé Useberry e IA para construir una app de finanzas";
 
 /* Etiquetas que flotan alrededor de la foto (posición en % del cuadro) */
 const PILLS = [
@@ -156,14 +157,14 @@ export function About() {
           <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
           </span>
-          <p className="flex-1 basis-64 min-w-0 flex flex-col">
+          <p className="flex-1 basis-64 min-w-0 flex flex-col gap-1">
             <span className="text-caption font-semibold uppercase tracking-wider text-white/85">
               Publicada en Useberry
             </span>
-            <span className="text-body-lg md:text-lead font-semibold leading-snug">
-              Cómo usé Useberry e IA para construir una app de finanzas
+            <span className="text-lead md:text-title-sm font-semibold leading-snug">
+              {USEBERRY_TITLE}
             </span>
-            <span className="text-white/90">10 min de lectura</span>
+            <span className="text-caption text-white/90">10 min de lectura</span>
           </p>
           <a
             href={USEBERRY_AUTHOR}
@@ -176,7 +177,7 @@ export function About() {
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
-            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            <span className="sr-only">: {USEBERRY_TITLE} (se abre en una pestaña nueva)</span>
           </a>
         </motion.div>
       </div>
