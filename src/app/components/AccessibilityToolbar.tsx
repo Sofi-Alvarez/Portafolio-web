@@ -37,7 +37,7 @@ const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string
   { key: "links",    label: "Resaltar enlaces",    hint: "Subrayado y fondo",          Icon: Link2 },
   { key: "cursor",   label: "Cursor grande",       hint: "Más grande y visible",       Icon: MousePointer2 },
   { key: "ruler",    label: "Regla de lectura",    hint: "Resalta la línea que leés",  Icon: Ruler },
-  { key: "motion",   label: "Sin movimiento",      hint: "Pausa animaciones",          Icon: Waves },
+  { key: "motion",   label: "Pausar animaciones",  hint: "Fondos y recorridos",          Icon: Waves },
 ];
 
 /* Interruptor accesible: botón con role="switch" y estado visible (no solo color) */

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play, RefreshCw, Sparkles, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, RefreshCw, Sparkles, User } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { skyStars } from "./Projects";
@@ -431,9 +431,8 @@ export function Process() {
 
   const [width, setWidth] = useState(0);
   const [active, setActive] = useState(0);
-  const { reduceMotion } = useA11y();
-  const [paused, setPaused] = useState(prefersReduced);
-  useEffect(() => { if (reduceMotion) setPaused(true); }, [reduceMotion]);
+  /* La animación se pausa desde el panel de accesibilidad o con prefers-reduced-motion (WCAG 2.2.2) */
+  const { reduceMotion: paused } = useA11y();
   const [visible, setVisible] = useState(false);
   const [hz, setHz] = useState<{ w: number; h: number; ox: number; oy: number } | null>(null);
 
@@ -687,19 +686,6 @@ export function Process() {
           )}
         </div>
       </div>
-
-      {/* Control de pausa del recorrido (WCAG 2.2.2) */}
-      {!mobile && (
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? "Reanudar animación del recorrido" : "Pausar animación del recorrido"}
-          className="absolute bottom-5 right-5 z-20 w-11 h-11 rounded-full grid place-items-center border backdrop-blur-sm bg-white/80 dark:bg-gray-900/70 border-[#025959]/25 dark:border-[#4ECFCF]/30 text-[#025959] dark:text-[#4ECFCF]"
-        >
-          {paused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-        </button>
-      )}
     </section>
   );
 }

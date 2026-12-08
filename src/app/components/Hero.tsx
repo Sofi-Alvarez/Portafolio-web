@@ -1,21 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Pause, Play } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { scrollBehavior } from "../utils/motion";
 import { StarTrekBackground } from "./ui/StarTrekBackground";
 
-/* Si la persona pidió reducir el movimiento, el fondo arranca en pausa (puede reanudarlo con el botón) */
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
 export function Hero() {
   const { isDark } = useTheme();
-  /* El fondo es animado de forma continua: se puede pausar (WCAG 2.2.2) */
-  const { reduceMotion } = useA11y();
-  const [paused, setPaused] = useState(prefersReducedMotion);
-  useEffect(() => { if (reduceMotion) setPaused(true); }, [reduceMotion]);
+  /* El fondo es animado de forma continua: se pausa desde el panel de accesibilidad o con prefers-reduced-motion (WCAG 2.2.2) */
+  const { reduceMotion: paused } = useA11y();
   const contentRef = useRef<HTMLDivElement>(null);
 
   const goTo = (id: string) => {
@@ -151,16 +145,6 @@ export function Hero() {
           <ChevronDown className="w-6 h-6 text-[#025959]/70 dark:text-[#4ecfcf]/70" />
         </motion.div>
       </motion.div>
-
-      {/* ── Pausar animaciones decorativas ── */}
-      <button
-        onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
-        aria-label={paused ? "Reanudar animaciones de fondo" : "Pausar animaciones de fondo"}
-        className="absolute bottom-6 right-6 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/80 dark:bg-gray-900/70 border border-[#025959]/25 dark:border-[#4ecfcf]/30 text-[#025959] dark:text-[#4ecfcf] backdrop-blur-sm hover:bg-white dark:hover:bg-gray-900 transition-colors"
-      >
-        {paused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-      </button>
     </section>
   );
 }
