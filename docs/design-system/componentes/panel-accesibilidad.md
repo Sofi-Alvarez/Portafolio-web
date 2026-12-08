@@ -1,0 +1,9 @@
+# Panel de accesibilidad — `AccessibilityToolbar.tsx`
+
+- Disparador: ícono `UniversalAccessIcon` (figura universal), botón flotante `w-14 h-14 rounded-full shadow-xl` abajo a la derecha (`right-4 bottom-4 sm:right-6 sm:bottom-6`), primario teal / cian.
+- **Primer control: "Pausar animaciones"** (`MOTION_SWITCH`), `role="switch"`. Es el único control de movimiento del sitio.
+- Pesos 600 (etiquetas) / 400 (descripciones), tinta con tokens, etiquetas con `tracking-[0.1em]`.
+- Estado compartido vía `useA11y()`; `reduceMotion` es verdadero si el sistema pide reducir movimiento **o** el switch está activo. Agrega la clase `a11y-reduce-motion` al `<html>`.
+- Panel no modal: cierra con `Esc`, con el botón de cerrar (44 px) o al hacer clic afuera, y devuelve el foco al disparador.
+
+Qué lo consume hoy: `Hero` (estrellas y chevrón), `Process` (animaciones del diagrama), `scrollBehavior()`.

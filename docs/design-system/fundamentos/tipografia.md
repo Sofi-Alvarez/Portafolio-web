@@ -1,0 +1,47 @@
+# Tipografía
+
+## Escala (8 pasos, piso de 14 px)
+
+| Token | px | Rol | Ejemplo en el sitio |
+|---|---|---|---|
+| `text-caption` | 14 | Etiquetas, chips, texto secundario | Eyebrows en mayúsculas, pills de stack |
+| `text-body` | 16 | Cuerpo | Párrafos, botón secundario chico |
+| `text-body-lg` | 18 | Cuerpo destacado | Bajada del hero, botones grandes, lead de Proceso |
+| `text-lead` | 20 | Bajadas y citas | Título de tarjeta Useberry (mobile), citas |
+| `text-title-sm` | 24 | Título de tarjeta (h3) | Número de proyecto, título de tarjeta |
+| `text-stat` | 36 | Números destacados y h2 en mobile | Métricas, h2 en mobile |
+| `text-title` | 48 | Título de sección (h2) en desktop | `lg:text-title` |
+| `text-display` | 72 | Título principal (h1) en desktop | Hero |
+
+No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se cambia la maqueta; no se inventa un tamaño.
+
+## Pesos: solo tres
+
+| Peso | Clase | Uso |
+|---|---|---|
+| 400 | `font-normal` | Cuerpo, secundarios |
+| 600 | `font-semibold` | Etiquetas, botones, links de navegación, énfasis dentro de un párrafo (`<b className="font-semibold">`) |
+| 800 | `font-extrabold` | Títulos (h1, h2, h3), números |
+
+> ⚠️ La capa base de `theme.css` todavía le da peso 500 a `h1–h4`, `label` y `button` (`--font-weight-medium`). Por eso **botones y etiquetas llevan el peso explícito**. No se tocó la base porque los casos de estudio todavía dependen de ella; se limpia cuando se migren.
+
+## Roles
+
+| Rol | Clases |
+|---|---|
+| h1 (hero) | `text-stat sm:text-title lg:text-display font-extrabold leading-[1.08] text-ink` |
+| h2 (sección) | `text-stat lg:text-title font-extrabold leading-tight text-ink` |
+| h3 (tarjeta) | `text-title-sm font-extrabold text-ink` |
+| Bajada (lead) | `text-body-lg text-ink-body` (hero y Proceso; ancho máx. `max-w-[40rem]` en Proceso) |
+| Cuerpo | `text-body text-ink-body` |
+| Eyebrow / etiqueta | `text-caption font-semibold uppercase tracking-[0.1em]` + `text-link` o `text-accent-text` |
+| Secundario | `text-caption text-ink-muted` |
+| Botón grande | `text-body-lg font-semibold` |
+| Botón estándar | `text-body font-semibold` |
+
+## Reglas
+
+- Interlineado: títulos `leading-tight` (h1 `1.08`); cuerpo el del navegador por defecto.
+- Mayúsculas solo en etiquetas, siempre con `tracking-[0.1em]` y `font-semibold`.
+- Largo de línea cómodo: bloques de lectura no pasan de ~`40rem`.
+- Un solo `h1` por página; los `h2` son las secciones; no se saltan niveles.
