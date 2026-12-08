@@ -24,14 +24,14 @@ const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
-const TITLE = "mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#4D6060] dark:text-[#A9BDBD]";
+const TITLE = "mb-3 text-caption font-semibold uppercase tracking-[0.1em] text-ink-muted";
 const ITEM =
-  "inline-flex items-center gap-2.5 min-h-11 text-[#0A1313] dark:text-white/90 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
-const ICON = "w-[18px] h-[18px] shrink-0 text-[#025959] dark:text-[#4ECFCF]";
+  "inline-flex items-center gap-2.5 min-h-11 font-normal text-ink hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+const ICON = "w-[18px] h-[18px] shrink-0 text-link";
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#E8EFEF] dark:bg-[#041010] text-[#364646] dark:text-white/90 pt-14 pb-8">
+    <footer className="relative bg-page text-ink-body pt-14 pb-8">
       {/* Separador con Contacto: línea degradé de teal a naranja con las puntas que se pierden */}
       <div
         aria-hidden="true"
@@ -70,7 +70,7 @@ export function Footer() {
           <div>
             <h3 className={TITLE}>Contacto</h3>
             <ul>
-              <li className="inline-flex items-center gap-2.5 min-h-11 text-[#364646] dark:text-white/90">
+              <li className="inline-flex items-center gap-2.5 min-h-11 text-ink-body">
                 <MapPin className={ICON} aria-hidden="true" />
                 Buenos Aires, Argentina
               </li>
@@ -108,13 +108,13 @@ export function Footer() {
         </div>
 
         {/* Barra inferior */}
-        <div className="border-t border-[#025959]/25 dark:border-white/20 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:pr-16 text-sm">
+        <div className="border-t border-brand-teal/25 dark:border-white/20 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:pr-16 text-caption">
           <p className="flex flex-wrap items-center gap-x-2">
-            © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-[#FF8300] text-[#FF8300]" aria-label="amor" /> e implementado con Claude Code
+            © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
           </p>
           <button
             onClick={() => scrollTo("home")}
-            className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-[#025959] dark:text-[#4ECFCF] hover:underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
+            className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-link hover:underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
             Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </button>

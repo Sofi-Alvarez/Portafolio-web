@@ -79,12 +79,57 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* ───────────── Tokens de la landing ─────────────
+   Tinta, links y naranja de texto cambian solos con .dark (no hace falta repetir dark:text-...). */
+:root {
+  --ink: #0A1313;            /* títulos */
+  --ink-body: #364646;       /* cuerpo */
+  --ink-muted: #3F5555;      /* secundario */
+  --link: #025959;           /* links y acentos de texto (teal) */
+  --accent-text: #AD4E00;    /* naranja para texto chico (contraste 4,7 sobre #E8EFEF) */
+  --accent-text-lg: #D96500; /* naranja solo para texto grande, 24 px o más */
+  --page: #E8EFEF;           /* fondo de las secciones */
+}
+.dark {
+  --ink: #FFFFFF;
+  --ink-body: #DCE6E6;
+  --ink-muted: #B7C8C8;
+  --link: #4ECFCF;
+  --accent-text: #FF8300;
+  --accent-text-lg: #FF8300;
+  --page: #041010;
+}
+
+/* Colores de marca (fijos) y escala tipográfica de la landing.
+   Tamaños: 14 · 16 · 18 · 20 · 24 · 36 · 48 · 72. Pesos: 400 · 600 · 800.
+   Se usan como text-caption, text-body, text-body-lg, text-lead, text-title-sm, text-stat, text-title, text-display. */
+@theme {
+  --color-brand-teal: #025959;
+  --color-brand-teal-light: #4ECFCF;
+  --color-brand-orange: #FF8300;
+  --text-caption: 0.875rem;   /* 14: etiquetas, chips, secundario */
+  --text-body: 1rem;          /* 16: cuerpo */
+  --text-body-lg: 1.125rem;   /* 18: cuerpo destacado, botones grandes */
+  --text-lead: 1.25rem;       /* 20: bajadas y citas */
+  --text-title-sm: 1.5rem;    /* 24: título de tarjeta (h3) */
+  --text-stat: 2.25rem;       /* 36: números destacados y h2 en mobile */
+  --text-title: 3rem;         /* 48: título de sección (h2) */
+  --text-display: 4.5rem;     /* 72: título principal (h1) */
+}
+
 /* Tipografía de marca: Inter (cargada en index.html). Sin esto, cada dispositivo usa su fuente del sistema (Roboto en Android) */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+  --color-link: var(--link);
+  --color-accent-text: var(--accent-text);
+  --color-accent-lg: var(--accent-text-lg);
+  --color-page: var(--page);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

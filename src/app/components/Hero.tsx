@@ -55,14 +55,14 @@ export function Hero() {
         {/* Greeting */}
         <motion.p
           data-veil-shield
-          className="text-xl sm:text-2xl text-[#364646] dark:text-[#DCE6E6]"
+          className="text-lead sm:text-title-sm text-ink-body"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           Hola, soy{" "}
-          <span className="font-bold text-[#025959] dark:text-[#4ecfcf]">
+          <span className="font-semibold text-link">
             ¡Sofía!
           </span>
         </motion.p>
@@ -70,22 +70,22 @@ export function Hero() {
         {/* H1 */}
         <motion.h1
           data-veil-shield
-          className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.08] text-[#0A1313] dark:text-white"
+          className="mt-4 text-stat sm:text-title lg:text-display font-extrabold leading-[1.08] text-ink"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="text-[#025959] dark:text-[#4ecfcf]">Product Designer</span>{" "}
-          <span className="text-[#364646] dark:text-white">&amp;</span>
+          <span className="text-link">Product Designer</span>{" "}
+          <span className="text-ink">&amp;</span>
           <br />
-          <span className="text-[#D96500] dark:text-[#FF8300]">UX/UI</span>
+          <span className="text-accent-lg">UX/UI</span>
         </motion.h1>
 
         {/* Description */}
         <motion.p
           data-veil-shield
-          className="mt-8 mx-auto max-w-2xl text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed"
+          className="mt-8 mx-auto max-w-2xl text-body text-ink-body leading-relaxed"
           style={{ textShadow }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent bg-[#025959] text-white shadow-[0_10px_28px_rgba(2,89,89,0.30)] hover:bg-[#037070] hover:shadow-[0_14px_32px_rgba(2,89,89,0.40)] dark:bg-[#4ecfcf] dark:text-[#062020] dark:shadow-[0_10px_28px_rgba(78,207,207,0.25)] dark:hover:bg-[#7ae0e0] dark:hover:shadow-[0_14px_32px_rgba(78,207,207,0.35)]"
+            className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-brand-teal text-white shadow-[0_10px_28px_rgba(2,89,89,0.30)] hover:bg-[#037070] hover:shadow-[0_14px_32px_rgba(2,89,89,0.40)] dark:bg-brand-teal-light dark:text-[#062020] dark:shadow-[0_10px_28px_rgba(78,207,207,0.25)] dark:hover:bg-[#7ae0e0] dark:hover:shadow-[0_14px_32px_rgba(78,207,207,0.35)]"
             onClick={() => goTo("contact")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
@@ -119,7 +119,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-full border-2 px-5 py-3.5 text-[15px] sm:px-8 sm:py-4 sm:text-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8300] focus:ring-offset-2 focus:ring-offset-transparent bg-[#F6F9F9]/20 dark:bg-[#020707]/20 text-[#025959] dark:text-[#4ecfcf] border-[#025959] dark:border-[#4ecfcf] hover:bg-[#025959]/10 dark:hover:bg-[#4ecfcf]/10"
+            className="inline-flex items-center justify-center rounded-full border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-[#F6F9F9]/20 dark:bg-[#020707]/20 text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10"
             onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
@@ -142,7 +142,7 @@ export function Hero() {
           animate={paused ? { y: 0 } : { y: [0, 8, 0] }}
           transition={paused ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown className="w-6 h-6 text-[#025959]/70 dark:text-[#4ecfcf]/70" />
+          <ChevronDown className="w-6 h-6 text-brand-teal/70 dark:text-brand-teal-light/70" />
         </motion.div>
       </motion.div>
     </section>

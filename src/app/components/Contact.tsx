@@ -9,7 +9,7 @@ const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const LINK =
-  "font-semibold text-[#025959] dark:text-[#4ECFCF] underline underline-offset-4 hover:text-[#014040] dark:hover:text-[#7FDDDD] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+  "font-semibold text-link underline underline-offset-4 hover:text-[#014040] dark:hover:text-[#7FDDDD] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
@@ -41,10 +41,10 @@ export function Contact() {
         transition={{ duration: 0.5 }}
         className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
       >
-        <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
+        <h2 className="text-stat lg:text-title font-extrabold text-ink">
           Trabajemos juntos
         </h2>
-        <p className="text-base text-[#364646] dark:text-[#DCE6E6] max-w-xl">
+        <p className="text-body text-ink-body max-w-xl">
           ¿Tenés un proyecto o una búsqueda abierta? Me encantaría conocerla.
         </p>
 
@@ -56,7 +56,7 @@ export function Contact() {
             data-ga-action="linkedin_click"
             data-ga-category="CTA"
             data-ga-label="LinkedIn Contacto"
-            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-xl px-7 py-4 text-lg font-semibold bg-[#025959] text-white hover:bg-[#014040] dark:bg-[#4ECFCF] dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]"
+            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-xl px-7 py-4 text-body-lg font-semibold bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
             <span>Conectar en LinkedIn</span>
@@ -64,7 +64,7 @@ export function Contact() {
           </a>
         </div>
 
-        <p className="text-base text-[#364646] dark:text-[#DCE6E6]">
+        <p className="text-body text-ink-body">
           o escribime a{" "}
           <a
             href={`mailto:${EMAIL}`}

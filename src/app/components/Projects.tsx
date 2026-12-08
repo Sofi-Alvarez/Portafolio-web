@@ -120,7 +120,7 @@ const HOVER_DELAY_MS = 150;
 ══════════════════════════════════════════════════════════ */
 function TagChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center h-[26px] px-2.5 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-xs font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap">
+    <li className="inline-flex items-center h-[26px] px-2.5 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-semibold text-ink-body whitespace-nowrap">
       {label}
     </li>
   );
@@ -241,12 +241,12 @@ function ProjectAccordion() {
             {/* Tira cerrada: número y título vertical, en el color de texto del panel (la barra ocupa 12 px a la izquierda) */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 text-[#111827] dark:text-white transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
+              className={`pointer-events-none absolute inset-0 text-ink transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
             >
-              <span className="absolute left-[34px] top-1/2 -translate-y-1/2 md:left-[calc(50%+6px)] md:-translate-x-1/2 md:top-[18px] md:translate-y-0 text-2xl font-black tabular-nums">
+              <span className="absolute left-[34px] top-1/2 -translate-y-1/2 md:left-[calc(50%+6px)] md:-translate-x-1/2 md:top-[18px] md:translate-y-0 text-title-sm font-extrabold tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="absolute left-[74px] top-1/2 -translate-y-1/2 text-lg font-bold whitespace-nowrap md:left-[calc(50%+6px)] md:top-auto md:bottom-[22px] md:-translate-x-1/2 md:translate-y-0 md:[writing-mode:vertical-rl] md:rotate-180">
+              <span className="absolute left-[74px] top-1/2 -translate-y-1/2 text-body-lg font-semibold whitespace-nowrap md:left-[calc(50%+6px)] md:top-auto md:bottom-[22px] md:-translate-x-1/2 md:translate-y-0 md:[writing-mode:vertical-rl] md:rotate-180">
                 {project.title.split(":")[0]}
               </span>
             </div>
@@ -258,7 +258,7 @@ function ProjectAccordion() {
                 aria-expanded={false}
                 aria-controls={contentId}
                 onClick={() => openPanel(i, true)}
-                className="absolute inset-0 z-20 rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8300] focus-visible:ring-inset"
+                className="absolute inset-0 z-20 rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
               >
                 <span className="sr-only">Abrir {project.title}</span>
               </button>
@@ -296,22 +296,22 @@ function ProjectAccordion() {
                 <h3
                   ref={(el) => { titleRefs.current[i] = el; }}
                   tabIndex={-1}
-                  className="text-2xl md:text-3xl font-semibold leading-tight text-[#111827] dark:text-white outline-none"
+                  className="text-title-sm font-semibold leading-tight text-ink outline-none"
                 >
                   {project.title}
                 </h3>
-                <p className="text-base leading-relaxed text-[#1F2937]/90 dark:text-[#E5E7EB]/90">
+                <p className="text-body leading-relaxed text-ink-body">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 w-full min-w-0 mt-4">
                   <span className="sr-only">Resultado: </span>
                   <span className="inline-flex items-center gap-2">
-                    <Star className="w-[30px] h-[30px] shrink-0 text-[#FF8300]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="text-[2.3rem] leading-none font-extrabold tracking-tight text-[#111827] dark:text-white">
+                    <Star className="w-[30px] h-[30px] shrink-0 text-brand-orange" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="text-stat leading-none font-extrabold tracking-tight text-ink">
                       {project.result.figure}
                     </span>
                   </span>
-                  <span className="flex-1 basis-[130px] min-w-0 border-l-[3px] border-[#FF8300] pl-2.5 text-[0.85rem] font-semibold leading-snug text-[#1F2937] dark:text-[#E5E7EB]">
+                  <span className="flex-1 basis-[130px] min-w-0 border-l-[3px] border-brand-orange pl-2.5 text-caption font-semibold leading-snug text-ink-body">
                     {project.result.caption}
                   </span>
                 </div>
@@ -327,10 +327,10 @@ function ProjectAccordion() {
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="group inline-flex items-center gap-2 text-[15.5px] font-bold text-[#111827] dark:text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8300] focus-visible:ring-offset-2"
+                  className="group inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   Ver caso
-                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-[#FF8300] text-[#1b0f00] transition-[box-shadow,transform,background-color] duration-300 group-hover:bg-[#FF9A33] group-hover:scale-110 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-brand-orange text-[#1b0f00] transition-[box-shadow,transform,background-color] duration-300 group-hover:bg-[#FF9A33] group-hover:scale-110 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                     <ArrowUpRight className="w-[1em] h-[1em] transition-transform duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" strokeWidth={2.4} aria-hidden="true" />
                   </span>
                 </Link>
@@ -379,7 +379,7 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
+          <h2 className="text-stat lg:text-title font-extrabold text-ink">
             Proyectos seleccionados
           </h2>
         </motion.div>

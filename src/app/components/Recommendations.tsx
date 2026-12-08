@@ -130,7 +130,7 @@ const STACK: Record<number, { transform: string; filter: string; zIndex: number 
 const STACK_HIDDEN = { transform: "rotate(0deg) scale(.86)", filter: "none", zIndex: 0 };
 
 const ARROW_BTN =
-  "w-11 h-11 rounded-full grid place-items-center p-0 text-[#0A1313] dark:text-white bg-[#025959]/10 hover:bg-[#025959]/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+  "w-11 h-11 rounded-full grid place-items-center p-0 text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 export function Recommendations() {
   const { isDark } = useTheme();
@@ -180,7 +180,7 @@ export function Recommendations() {
         }}
       />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
-        <h2 id="recs-title" className="text-center text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white">
+        <h2 id="recs-title" className="text-center text-stat lg:text-title font-extrabold text-ink">
           Cómo es trabajar conmigo
         </h2>
 
@@ -203,7 +203,7 @@ export function Recommendations() {
                   className="absolute inset-[6%] rounded-[28px] grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
-                  <span className="text-[clamp(48px,7vw,76px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
+                  <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
                   <span
                     className="pointer-events-none absolute inset-0"
                     style={{ background: "radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.22), transparent 55%)" }}
@@ -235,13 +235,13 @@ export function Recommendations() {
                       href={rec.profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-2xl md:text-3xl font-extrabold leading-tight text-[#0A1313] dark:text-white underline-offset-4 hover:underline"
+                      className="text-title-sm font-extrabold leading-tight text-ink underline-offset-4 hover:underline"
                     >
                       {rec.name}<span className="sr-only"> (abre su perfil de LinkedIn en una pestaña nueva)</span>
                     </a>
-                    <p className="m-0 mt-1 text-[15px] text-[#4D6060] dark:text-gray-400">{rec.role}</p>
+                    <p className="m-0 mt-1 text-body text-ink-muted">{rec.role}</p>
                   </figcaption>
-                  <blockquote className="m-0 mt-5 flex flex-col gap-3 text-lg md:text-xl leading-relaxed text-[#364646] dark:text-gray-200 text-pretty">
+                  <blockquote className="m-0 mt-5 flex flex-col gap-3 text-body-lg md:text-lead leading-relaxed text-ink-body text-pretty">
                     {showFull ? (
                       rec.full.map((p) => <p key={p} className="m-0">{p}</p>)
                     ) : (
@@ -256,7 +256,7 @@ export function Recommendations() {
                   type="button"
                   onClick={() => setExpanded((e) => !e)}
                   aria-expanded={expanded}
-                  className="mt-3 text-sm font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] transition-colors"
+                  className="mt-3 text-caption font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors"
                 >
                   {expanded ? "Ver solo el fragmento" : "Leer completo"}
                 </button>
@@ -266,7 +266,7 @@ export function Recommendations() {
             {/* Mobile: flecha, 1 / 7 y flecha en la misma fila (en escritorio van los costados y los puntos) */}
             <div className="mt-6 flex items-center justify-center gap-3 md:hidden">
               {arrow(-1)}
-              <span className="min-w-[3.5rem] text-center text-sm font-semibold tabular-nums text-[#4D6060] dark:text-gray-400" aria-hidden="true">
+              <span className="min-w-[3.5rem] text-center text-caption font-semibold tabular-nums text-ink-muted" aria-hidden="true">
                 {active + 1} / {N}
               </span>
               {arrow(1)}
@@ -290,7 +290,7 @@ export function Recommendations() {
                   <span
                     aria-hidden="true"
                     className={`block h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                      on ? "w-6 bg-[#FF8300]" : "w-2.5 bg-[#025959]/25 dark:bg-white/25"
+                      on ? "w-6 bg-brand-orange" : "w-2.5 bg-brand-teal/25 dark:bg-white/25"
                     }`}
                   />
                   <span className="sr-only">{r.name}</span>
@@ -305,7 +305,7 @@ export function Recommendations() {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[15px] font-semibold text-[#0A1313] dark:text-white border-b border-[#025959] dark:border-[#4ECFCF] pb-0.5 hover:text-[#025959] dark:hover:text-[#4ECFCF] hover:border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8300] group"
+            className="inline-flex items-center gap-1 text-body font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light hover:border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
           >
             Ver recomendaciones en LinkedIn
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />

@@ -35,7 +35,7 @@ export function About() {
   const { isDark } = useTheme();
 
   return (
-    <section id="about" className="relative overflow-hidden py-16 md:py-24 bg-[#E8EFEF] dark:bg-[#041010]">
+    <section id="about" className="relative overflow-hidden py-16 md:py-24 bg-page">
       {/* Cielo de estrellas fijas, el mismo de Proyectos y "Cómo encaro un proyecto" */}
       <div
         aria-hidden="true"
@@ -84,7 +84,7 @@ export function About() {
                     <motion.span
                       animate={reduce ? undefined : { y: [0, -9, 0, 9, 0] }}
                       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
-                      className="block whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#0A1313] dark:text-white bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] shadow-md"
+                      className="block whitespace-nowrap px-3 py-1.5 rounded-full text-caption font-semibold text-ink bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.35)] dark:border-[rgba(78,207,207,.40)] shadow-md"
                     >
                       {p.label}
                     </motion.span>
@@ -101,33 +101,33 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-[#0A1313] dark:text-white mb-6">
+            <h2 className="text-stat lg:text-title font-extrabold text-ink mb-6">
               Sobre mí
             </h2>
-            <p className="text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-4">
+            <p className="text-body text-ink-body leading-relaxed mb-4">
               Diseño productos digitales end-to-end y los llevo a producción combinando
               spec-driven development, accesibilidad (WCAG) y research. Traduzco una visión de
               producto en una especificación precisa y, con eso, dirijo el desarrollo con Claude
               Code. Las decisiones de diseño las tomo yo y las valido con research y testeo con
               usuarios.
             </p>
-            <p className="text-base text-[#364646] dark:text-[#DCE6E6] leading-relaxed mb-8">
+            <p className="text-body text-ink-body leading-relaxed mb-8">
               Mi diferencial está en cómo conecto el producto con mi flujo de trabajo con IA sin
               perder de vista la accesibilidad. Trabajé como profesora con personas con
               discapacidad cognitiva y esa experiencia de primera mano me dio una mirada más
               empática para diseñar experiencias digitales accesibles (
-              <strong className="text-[#025959] dark:text-[#4ECFCF]">WCAG</strong>) para la mayor
+              <strong className="font-semibold text-link">WCAG</strong>) para la mayor
               cantidad de personas posible.
             </p>
 
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#025959] dark:text-[#4ECFCF] mb-3">
+            <h3 className="text-caption font-semibold uppercase tracking-wider text-link mb-3">
               Mi stack
             </h3>
             <ul className="flex flex-wrap gap-2.5">
               {STACK.map((t) => (
                 <li
                   key={t.name}
-                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-[#0A1313] dark:text-white font-medium"
+                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-full bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)] text-ink font-semibold"
                 >
                   {t.icon ? (
                     <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />
@@ -157,10 +157,10 @@ export function About() {
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
           </span>
           <p className="flex-1 basis-64 min-w-0 flex flex-col">
-            <span className="text-xs font-bold uppercase tracking-wider text-white/85">
+            <span className="text-caption font-semibold uppercase tracking-wider text-white/85">
               Publicada en Useberry
             </span>
-            <span className="text-lg md:text-xl font-bold leading-snug">
+            <span className="text-body-lg md:text-lead font-semibold leading-snug">
               Cómo usé Useberry e IA para construir una app de finanzas
             </span>
             <span className="text-white/90">10 min de lectura</span>
@@ -172,7 +172,7 @@ export function About() {
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold bg-white text-[#025959] hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
