@@ -1,0 +1,377 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Moon, Sun, ArrowUpRight } from "lucide-react";
+import { useTheme } from "../contexts/ThemeContext";
+import { skyStars } from "./Projects";
+
+/* Página viva del design system. Usa los mismos tokens y clases que la landing.
+   La documentación escrita está en docs/design-system/ (fuente de verdad). */
+
+const SECTIONS = [
+  ["color", "Color"],
+  ["tipografia", "Tipografía"],
+  ["forma", "Forma y espacio"],
+  ["botones", "Botones y chips"],
+  ["tarjetas", "Tarjetas"],
+  ["fondos", "Fondos"],
+  ["accesibilidad", "Accesibilidad"],
+] as const;
+
+/* Contraste WCAG entre dos colores "#rrggbb" o "rgb(r, g, b)" */
+function rgb(c: string): [number, number, number] | null {
+  const s = c.trim();
+  const h = s.match(/^#([0-9a-f]{6})$/i);
+  if (h) return [0, 2, 4].map((i) => parseInt(h[1].slice(i, i + 2), 16)) as [number, number, number];
+  const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  return m ? [+m[1], +m[2], +m[3]] : null;
+}
+function lum([r, g, b]: [number, number, number]) {
+  const f = (v: number) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function ratio(a: string, b: string) {
+  const A = rgb(a), B = rgb(b);
+  if (!A || !B) return null;
+  const [hi, lo] = [lum(A), lum(B)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/* Lee el valor real de una variable CSS del tema activo */
+function useVar(name: string, isDark: boolean) {
+  const [v, setV] = useState("");
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setV(getComputedStyle(document.documentElement).getPropertyValue(name).trim()));
+    return () => cancelAnimationFrame(id);
+  }, [name, isDark]);
+  return v;
+}
+
+const H2 = "text-stat lg:text-title font-extrabold leading-tight text-ink";
+const EYEBROW = "text-caption font-semibold uppercase tracking-[0.1em]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+
+function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: string; title: string; lead: string; children: ReactNode }) {
+  return (
+    <section id={id} className="relative py-16 md:py-24 border-t border-brand-teal/20 dark:border-brand-teal-light/20 scroll-mt-24">
+      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+        <p className={`${EYEBROW} text-link`}>{eyebrow}</p>
+        <h2 className={`${H2} mt-3`}>{title}</h2>
+        <p className="text-body-lg text-ink-body mt-4 max-w-[40rem]">{lead}</p>
+        <div className="mt-12 flex flex-col gap-12">{children}</div>
+      </div>
+    </section>
+  );
+}
+const Sub = ({ children }: { children: ReactNode }) => <h3 className="text-title-sm font-extrabold text-ink mb-5">{children}</h3>;
+const Code = ({ children }: { children: ReactNode }) => (
+  <code className="font-mono text-caption text-ink-body bg-brand-teal/10 dark:bg-white/10 rounded px-1.5 py-0.5">{children}</code>
+);
+
+/* ── Color ─────────────────────────────────────────────── */
+function Token({ name, util, cls, cssVar, isDark, note }: { name: string; util: string; cls: string; cssVar: string; isDark: boolean; note: string }) {
+  const hex = useVar(cssVar, isDark);
+  const page = useVar("--page", isDark);
+  const r = hex && page ? ratio(hex, page) : null;
+  return (
+    <li className="rounded-2xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-5 flex flex-col gap-3">
+      <span className={`text-title-sm font-extrabold ${cls}`}>Aa</span>
+      <div>
+        <p className="text-body font-semibold text-ink">{name}</p>
+        <p className="text-caption text-ink-muted"><Code>{util}</Code></p>
+      </div>
+      <p className="text-caption text-ink-muted">
+        {hex || "…"}{r ? ` · ${r.toFixed(2)}:1 sobre el fondo` : ""}
+      </p>
+      <p className="text-caption text-ink-body">{note}</p>
+    </li>
+  );
+}
+
+function ColorSection({ isDark }: { isDark: boolean }) {
+  const tokens = [
+    ["Título", "text-ink", "text-ink", "--ink", "h1–h3 y números."],
+    ["Cuerpo", "text-ink-body", "text-ink-body", "--ink-body", "Párrafos."],
+    ["Secundario", "text-ink-muted", "text-ink-muted", "--ink-muted", "Metadatos y pies."],
+    ["Link / teal", "text-link", "text-link", "--link", "Links, etiquetas y acciones."],
+    ["Naranja chico", "text-accent-text", "text-accent-text", "--accent-text", "Solo texto menor a 24 px."],
+    ["Naranja grande", "text-accent-lg", "text-accent-lg", "--accent-text-lg", "Solo texto de 24 px o más."],
+  ] as const;
+  return (
+    <Block id="color" eyebrow="Fundamentos" title="Color" lead="Los tokens cambian solos con el tema. Los valores y contrastes de abajo se leen en vivo del tema activo: cambiá a oscuro y se actualizan.">
+      <div>
+        <Sub>Texto</Sub>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {tokens.map(([n, u, c, v, note]) => <Token key={u} name={n} util={u} cls={c} cssVar={v} isDark={isDark} note={note} />)}
+        </ul>
+      </div>
+      <div>
+        <Sub>Marca (no cambia con el tema)</Sub>
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {[
+            ["brand-teal", "#025959", "bg-brand-teal", "text-white"],
+            ["brand-teal-light", "#4ECFCF", "bg-brand-teal-light", "text-[#0A1313]"],
+            ["brand-orange", "#FF8300", "bg-brand-orange", "text-[#0A1313]"],
+          ].map(([n, hex, bg, fg]) => (
+            <li key={n} className={`rounded-2xl p-5 h-28 flex flex-col justify-end ${bg} ${fg}`}>
+              <p className="text-body font-semibold">{n}</p>
+              <p className="text-caption">{hex}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Tipografía ────────────────────────────────────────── */
+function TypeSection() {
+  const scale = [
+    ["text-caption", "14", "Etiquetas, chips, secundario"],
+    ["text-body", "16", "Cuerpo"],
+    ["text-body-lg", "18", "Cuerpo destacado, botones grandes"],
+    ["text-lead", "20", "Bajadas y citas"],
+    ["text-title-sm", "24", "Título de tarjeta (h3)"],
+    ["text-stat", "36", "Números y h2 en mobile"],
+    ["text-title", "48", "h2 en desktop"],
+    ["text-display", "72", "h1 en desktop"],
+  ] as const;
+  return (
+    <Block id="tipografia" eyebrow="Fundamentos" title="Tipografía" lead="Ocho tamaños con piso de 14 px y tres pesos: 400, 600 y 800. No hay valores intermedios.">
+      <div>
+        <Sub>Escala</Sub>
+        <ul className="divide-y divide-brand-teal/20 dark:divide-brand-teal-light/20 border-y border-brand-teal/20 dark:border-brand-teal-light/20">
+          {scale.map(([cls, px, use]) => (
+            <li key={cls} className="py-4 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
+              <div className="md:w-56 shrink-0"><Code>{cls}</Code> <span className="text-caption text-ink-muted">· {px} px</span></div>
+              <p className={`${cls} font-extrabold text-ink leading-tight min-w-0 break-words`}>Product Designer</p>
+              <p className="text-caption text-ink-muted md:ml-auto md:text-right">{use}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <Sub>Pesos</Sub>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[["font-normal", "400", "Cuerpo"], ["font-semibold", "600", "Etiquetas, botones, énfasis"], ["font-extrabold", "800", "Títulos y números"]].map(([c, w, u]) => (
+            <div key={c} className="rounded-2xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-5">
+              <p className={`text-title-sm ${c} text-ink`}>Diseño con criterio</p>
+              <p className="text-caption text-ink-muted mt-2"><Code>{c}</Code> · {w} · {u}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <Sub>Roles</Sub>
+        <div className="rounded-3xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-6 md:p-10 flex flex-col gap-5">
+          <p className={`${EYEBROW} text-link`}>Eyebrow · text-caption semibold, 0,1em</p>
+          <h2 className={H2}>Título de sección (h2)</h2>
+          <p className="text-body-lg text-ink-body max-w-[40rem]">Bajada: text-body-lg en tinta de cuerpo, con ancho máximo de 40 rem para que se lea cómodo.</p>
+          <p className="text-body text-ink-body max-w-[40rem]">Cuerpo: text-body. Un párrafo común, con <b className="font-semibold">énfasis en semibold</b> cuando haga falta.</p>
+          <p className="text-caption text-ink-muted">Secundario: text-caption en tinta apagada.</p>
+          <p className={`${EYEBROW} text-accent-text`}>Eyebrow naranja · text-accent-text</p>
+          <p className="text-title-sm font-extrabold text-accent-lg">Naranja grande: solo desde 24 px</p>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Forma y espacio ───────────────────────────────────── */
+function ShapeSection() {
+  return (
+    <Block id="forma" eyebrow="Fundamentos" title="Forma y espacio" lead="Un botón es siempre pill. Las tarjetas tienen dos niveles según su rol: estándar si se repite, protagonista si es una pieza única.">
+      <div>
+        <Sub>Radios</Sub>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["rounded-full", "Botón y chip", "rounded-full"],
+            ["rounded-2xl · 16 px", "Tarjeta estándar", "rounded-2xl"],
+            ["rounded-3xl · 24 px", "Tarjeta protagonista", "rounded-3xl"],
+            ["rounded-xl · 12 px", "Contenido interno", "rounded-xl"],
+          ].map(([label, role, cls]) => (
+            <li key={label} className="flex flex-col gap-3">
+              <div className={`h-24 border-2 border-brand-teal dark:border-brand-teal-light bg-brand-teal/10 dark:bg-brand-teal-light/10 ${cls}`} />
+              <div><p className="text-body font-semibold text-ink">{role}</p><p className="text-caption text-ink-muted"><Code>{label}</Code></p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="grid gap-8 md:grid-cols-2">
+        <div>
+          <Sub>Contenedores</Sub>
+          <ul className="text-body text-ink-body flex flex-col gap-2">
+            <li><Code>max-w-6xl</Code> Proyectos, Proceso, Recomendaciones</li>
+            <li><Code>max-w-7xl</Code> Navbar, Sobre mí, Contacto, Footer</li>
+            <li><Code>mx-auto px-6 lg:px-12</Code> gutter de 24 / 48 px</li>
+          </ul>
+        </div>
+        <div>
+          <Sub>Ritmo vertical</Sub>
+          <ul className="text-body text-ink-body flex flex-col gap-2">
+            <li><Code>py-16 md:py-24</Code> sección estándar</li>
+            <li><Code>py-24 md:py-40</Code> Contacto (cierre)</li>
+            <li><Code>pt-14 pb-8</Code> Footer</li>
+            <li><Code>min-h-11</Code> todo target táctil (44 px)</li>
+          </ul>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Botones y chips ───────────────────────────────────── */
+const BTN = "inline-flex items-center justify-center rounded-full px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold whitespace-nowrap transition-colors";
+const PRIMARY = `${BTN} bg-brand-teal text-white hover:bg-[#014040] dark:bg-brand-teal-light dark:text-[#0A1313] dark:hover:bg-[#7FDDDD] ${FOCUS}`;
+const SECONDARY = `${BTN} border-2 text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 ${FOCUS}`;
+
+function ButtonsSection() {
+  return (
+    <Block id="botones" eyebrow="Componentes" title="Botones y chips" lead="Todos son pill, de 44 px de alto como mínimo. Pasá el mouse o usá el teclado para ver hover y foco reales.">
+      <div className="grid gap-8 md:grid-cols-2">
+        <div className="rounded-3xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-6 flex flex-col gap-5">
+          <p className="text-body font-semibold text-ink">Primario y secundario</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className={PRIMARY}>Ver proyectos</button>
+            <button type="button" className={SECONDARY}>Contacto</button>
+          </div>
+          <p className="text-caption text-ink-muted">Teal en claro, cian en oscuro. Foco: anillo naranja de 2 px.</p>
+        </div>
+        <div className="rounded-3xl p-6 flex flex-col gap-5 text-white border border-white/20 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
+          <p className="text-body font-semibold">Sobre fondo de marca</p>
+          <button type="button" className={`self-start inline-flex items-center gap-2 rounded-full px-5 py-3 min-h-11 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}>
+            Leer el artículo <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="rounded-3xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-6 flex flex-col gap-5">
+          <p className="text-body font-semibold text-ink">Botón de ícono</p>
+          <button type="button" aria-label="Ejemplo de botón de ícono" className={`w-11 h-11 rounded-full grid place-items-center text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors ${FOCUS}`}>
+            <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <p className="text-caption text-ink-muted">Siempre con aria-label.</p>
+        </div>
+        <div className="rounded-3xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-6 flex flex-col gap-5">
+          <p className="text-body font-semibold text-ink">Chips y link de texto</p>
+          <div className="flex flex-wrap gap-2">
+            {["Research", "Testing", "Spec-driven"].map((t) => (
+              <span key={t} className="inline-flex items-center rounded-full px-3 py-1.5 text-caption font-semibold text-ink bg-white dark:bg-[#101C1C] border border-[rgba(2,89,89,.24)] dark:border-[rgba(78,207,207,.30)]">{t}</span>
+            ))}
+          </div>
+          <a href="#botones" className={`inline-flex items-center gap-1.5 min-h-11 self-start font-semibold text-link hover:underline underline-offset-4 rounded ${FOCUS}`}>Link de texto</a>
+          <p className="text-caption text-ink-muted">Los chips no son interactivos.</p>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Tarjetas ──────────────────────────────────────────── */
+function CardsSection() {
+  return (
+    <Block id="tarjetas" eyebrow="Componentes" title="Tarjetas" lead="Estándar de 16 px para lo que se repite en una lista. Protagonista de 24 px para una pieza única que se destaca. Lo de adentro baja a 12 px.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <article className="rounded-2xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-5 sm:px-6 flex flex-col gap-3.5">
+          <p className={`${EYEBROW} text-link`}>Estándar · 16 px</p>
+          <h3 className="text-title-sm font-extrabold text-ink">Etapa de Proceso</h3>
+          <p className="text-body text-ink-body">Tarjeta de contenido que se repite. Fondo blanco en claro y <Code>#101C1C</Code> en oscuro, borde teal translúcido.</p>
+          <div className="rounded-xl border border-brand-teal/25 dark:border-brand-teal-light/30 px-3 py-2.5 text-body text-ink-body">Caja interna · 12 px</div>
+        </article>
+        <article className="rounded-3xl p-5 md:px-7 md:py-6 text-white border border-white/20 flex flex-col gap-3 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
+          <p className={`${EYEBROW} text-white`}>Protagonista · 24 px</p>
+          <h3 className="text-lead md:text-title-sm font-extrabold">Tarjeta Useberry</h3>
+          <p className="text-body">Pieza única con degradé de marca. El degradé se oscurece lo justo para sostener texto blanco.</p>
+        </article>
+      </div>
+      <p className="text-body text-ink-body max-w-[40rem]">Las tarjetas de proyecto (acordeón con barra de degradé de 12 px) y la de recomendación están documentadas en <Code>docs/design-system/componentes/tarjetas.md</Code>; se ven en la landing.</p>
+    </Block>
+  );
+}
+
+/* ── Fondos ────────────────────────────────────────────── */
+function BackgroundsSection({ isDark }: { isDark: boolean }) {
+  return (
+    <Block id="fondos" eyebrow="Patrones" title="Fondos" lead="Estrellas determinísticas por sección, halos y nebulosas. Son decoración: nunca reciben foco y nunca bajan el contraste del texto.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="relative overflow-hidden rounded-2xl h-56 bg-page border border-brand-teal/25 dark:border-brand-teal-light/30">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 3) }} />
+          <p className="relative p-5 text-body font-semibold text-ink">Estrellas · skyStars(isDark, seed)</p>
+        </div>
+        <div className="relative overflow-hidden rounded-2xl h-56 bg-page border border-brand-teal/25 dark:border-brand-teal-light/30">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 3) }} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(75% 60% at 50% 100%, rgba(255,131,0,${isDark ? 0.24 : 0.32}), transparent 72%)` }} />
+          <p className="relative p-5 text-body font-semibold text-ink">Halo naranja · Contacto</p>
+        </div>
+      </div>
+      <div>
+        <Sub>Separador del footer</Sub>
+        <div aria-hidden="true" className="h-0.5 w-full" style={{ background: "linear-gradient(90deg,#025959,#4ECFCF 45%,#FF8300)", clipPath: "polygon(0 50%, 4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%)" }} />
+      </div>
+    </Block>
+  );
+}
+
+/* ── Accesibilidad ─────────────────────────────────────── */
+function A11ySection() {
+  const items = [
+    ["Contraste", "Texto 4,5:1; texto grande y componentes 3:1. Se mide con el color efectivo, degradés incluidos."],
+    ["Foco", "Outline global de 2 px (teal / cian); naranja sobre fondos propios. Nunca se quita sin reemplazo."],
+    ["Teclado", "Orden de tab igual al visual. Acordeón con aria-expanded; interruptores con role=switch."],
+    ["Movimiento", "Un solo control, “Pausar animaciones”, al tope del panel de accesibilidad. Respeta prefers-reduced-motion."],
+    ["Targets", "44 × 44 px como mínimo en todo lo interactivo."],
+    ["Semántica", "Un h1 por página, h2 por sección, h3 por tarjeta. La decoración va con aria-hidden."],
+  ];
+  return (
+    <Block id="accesibilidad" eyebrow="Fundamentos" title="Accesibilidad" lead="Objetivo WCAG 2.2 AA. Es requisito para los casos de estudio. El detalle y la lista de migración están en docs/design-system.">
+      <dl className="grid gap-4 md:grid-cols-2">
+        {items.map(([t, d]) => (
+          <div key={t} className="rounded-2xl border border-brand-teal/25 dark:border-brand-teal-light/30 bg-white dark:bg-[#101C1C] p-5">
+            <dt className="text-body font-semibold text-ink">{t}</dt>
+            <dd className="text-body text-ink-body mt-1">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </Block>
+  );
+}
+
+export function DesignSystemPage() {
+  const { isDark, toggleTheme } = useTheme();
+
+  /* Página interna: no se indexa. Se restaura al salir */
+  useEffect(() => {
+    const prev = document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "index, follow";
+    const meta = document.querySelector('meta[name="robots"]');
+    meta?.setAttribute("content", "noindex, nofollow");
+    return () => { meta?.setAttribute("content", prev); };
+  }, []);
+
+  return (
+    <main id="main" tabIndex={-1} className="min-h-screen bg-page text-ink-body outline-none">
+      <header className="sticky top-0 z-40 bg-page/95 backdrop-blur border-b border-brand-teal/20 dark:border-brand-teal-light/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
+          <a href="/" className={`text-body font-semibold text-ink min-h-11 inline-flex items-center rounded ${FOCUS}`}>Sofía Álvarez</a>
+          <nav aria-label="Secciones del design system" className="hidden lg:flex items-center gap-1">
+            {SECTIONS.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={`min-h-11 px-3 inline-flex items-center rounded-full text-body font-semibold text-ink-body hover:text-link ${FOCUS}`}>{label}</a>
+            ))}
+          </nav>
+          <button type="button" onClick={toggleTheme} aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"} className={`min-w-11 h-11 grid place-items-center rounded-full text-ink-body hover:bg-brand-teal/10 dark:hover:bg-white/10 ${FOCUS}`}>
+            {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
+
+      <div className="max-w-6xl mx-auto px-6 lg:px-12 pt-16 md:pt-24 pb-4">
+        <p className={`${EYEBROW} text-link`}>Design system</p>
+        <h1 className="text-stat sm:text-title lg:text-display font-extrabold leading-[1.08] text-ink mt-3">Interfaz del <span className="text-accent-lg">portfolio</span></h1>
+        <p className="text-body-lg text-ink-body mt-5 max-w-[40rem]">Los tokens, componentes y patrones de la landing, renderizados con el mismo código. La referencia escrita vive en <Code>docs/design-system/</Code>.</p>
+      </div>
+
+      <ColorSection isDark={isDark} />
+      <TypeSection />
+      <ShapeSection />
+      <ButtonsSection />
+      <CardsSection />
+      <BackgroundsSection isDark={isDark} />
+      <A11ySection />
+    </main>
+  );
+}

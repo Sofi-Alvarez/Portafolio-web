@@ -22,11 +22,13 @@ const IUPICaseStudy      = lazy(() => import("./components/ui/IUPICaseStudy").th
 const BookieCaseStudy    = lazy(() => import("./components/ui/BookieCaseStudy").then((m) => ({ default: m.BookieCaseStudy })));
 const BankCaseStudy      = lazy(() => import("./components/ui/BankCaseStudy").then((m) => ({ default: m.BankCaseStudy })));
 const PortfolioCaseStudy = lazy(() => import("./components/ui/PortfolioCaseStudy").then((m) => ({ default: m.PortfolioCaseStudy })));
+const DesignSystemPage   = lazy(() => import("./components/DesignSystemPage").then((m) => ({ default: m.DesignSystemPage })));
 const MilestoneCaseStudy = lazy(() => import("./components/ui/MilestoneCaseStudy").then((m) => ({ default: m.MilestoneCaseStudy })));
 
 /* Título de la pestaña por ruta: orienta en pestañas, historial y lector de pantalla */
 const PAGE_TITLES: Record<string, string> = {
   "/":                     "Sofía Álvarez — Product Designer",
+  "/design-system":        "Design system — Sofía Álvarez",
   "/case-study/milestone": "Milestone, caso de estudio — Sofía Álvarez",
   "/case-study/iupi":      "IUPI, caso de estudio — Sofía Álvarez",
   "/case-study/portfolio": "Portfolio Web, caso de estudio — Sofía Álvarez",
@@ -149,6 +151,7 @@ function AnimatedRoutes() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/"                   element={<PageTransition><MainPage /></PageTransition>} />
+          <Route path="/design-system"      element={<PageTransition><DesignSystemPage /></PageTransition>} />
           <Route path="/case-study/iupi"    element={<PageTransition><IUPICaseStudy /></PageTransition>} />
           <Route path="/case-study/bookie"  element={<PageTransition><BookieCaseStudy /></PageTransition>} />
           <Route path="/case-study/+bank"      element={<PageTransition><BankCaseStudy /></PageTransition>} />
