@@ -20,13 +20,13 @@ Ver [color](color.md). Texto 4,5:1 · texto grande y componentes de interfaz 3:1
 Control único "Pausar animaciones", último interruptor de Ajustes en el panel de accesibilidad; respeta además `prefers-reduced-motion`. No hay botones de pausa sueltos dentro de las secciones.
 
 ## Targets
-Mínimo 44 × 44 px.
+Área clickeable mínima de 44 × 44 px (48 recomendado en mobile para acciones primarias). Detalle y la clase `hit-44` en [espacio y layout](espacio-y-layout.md).
 
 ## Semántica
 - `nav aria-label="Principal"`.
 - Un `h1`; `h2` por sección; `h3` por tarjeta.
 - Decoración (`StarTrekBackground`, nebulosas, halos): `aria-hidden` y sin foco.
-- Imágenes informativas con `alt`; las decorativas con `alt=""`.
+- Imágenes: la foto de Sofía lleva `alt`. Las portadas de los proyectos llevan `alt=""` porque el enlace de la tarjeta ya nombra el proyecto; si una imagen aporta información que el texto no da, lleva `alt`.
 
 ## Panel de accesibilidad
 Ícono `UniversalAccessIcon` (figura universal). Ver [panel](../componentes/panel-accesibilidad.md).

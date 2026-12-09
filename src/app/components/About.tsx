@@ -66,7 +66,7 @@ export function About() {
           >
             <div className="relative aspect-square">
               <VeilsHalo />
-              <div className="absolute inset-[27%] rounded-full overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
+              <div className="absolute inset-[27%] rounded-control overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -154,7 +154,7 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-card-featured p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#0E8484_0%,#0E8484_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#B05400_0%,#B05400_25%,#A34900_58%,#7A3500_100%)]"
         >
-          <span className="shrink-0 rounded-[10px] bg-white p-[3px]">
+          <span className="shrink-0 rounded-inner bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
           </span>
           <p className="flex-1 basis-64 min-w-0 flex flex-col gap-1">

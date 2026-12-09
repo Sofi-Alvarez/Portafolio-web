@@ -109,8 +109,8 @@ function ColorSection({ isDark }: { isDark: boolean }) {
     ["Cuerpo", "text-ink-body", "text-ink-body", "--ink-body", "Párrafos."],
     ["Secundario", "text-ink-muted", "text-ink-muted", "--ink-muted", "Metadatos y pies."],
     ["Link / teal", "text-link", "text-link", "--link", "Links, etiquetas y acciones."],
-    ["Naranja chico", "text-accent-text", "text-accent-text", "--accent-text", "Solo texto menor a 24 px."],
-    ["Naranja grande", "text-accent-lg", "text-accent-lg", "--accent-text-lg", "Solo texto de 24 px o más."],
+    ["Naranja chico", "text-accent-text", "text-accent-text", "--accent-text", "Menos de 24 px. Hoy: etapa en Proceso."],
+    ["Naranja grande", "text-accent-lg", "text-accent-lg", "--accent-text-lg", "24 px o más. Hoy: “UX/UI” del título."],
   ] as const;
   return (
     <Block id="color" eyebrow="Fundamentos" title="Color" lead="Los tokens cambian solos con el tema. Los valores y contrastes de abajo se leen en vivo del tema activo: cambiá a oscuro y se actualizan.">
@@ -223,6 +223,27 @@ function ShapeSection() {
             <li key={label} className="flex flex-col gap-3">
               <div className={`h-24 border-2 border-brand-teal dark:border-brand-teal-light bg-brand-teal/10 dark:bg-brand-teal-light/10 ${cls}`} />
               <div><p className="text-body font-semibold text-ink">{role}</p><p className="text-caption text-ink-muted"><Code>{label}</Code></p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <Sub>Sombras</Sub>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {([
+            ["shadow-md", "Navbar con scroll, etiquetas de órbita", "shadow-md"],
+            ["shadow-lg", "Foto de perfil", "shadow-lg"],
+            ["shadow-xl", "Menú móvil, botón de accesibilidad", "shadow-xl"],
+            ["shadow-2xl", "Panel de accesibilidad", "shadow-2xl"],
+            ["shadow-raise", "Pestañas del diagrama de Proceso", "shadow-raise"],
+            ["shadow-lift", "Botón circular de “Ver caso” (hover)", "shadow-lift"],
+            ["shadow-float", "Tarjeta de recomendación", "shadow-float"],
+            ["shadow-capture", "Capturas de proyecto", "shadow-capture"],
+            ["shadow-glow", "Botones del hero", "shadow-glow"],
+          ] as const).map(([name, use, cls]) => (
+            <li key={name} className="flex flex-col gap-3">
+              <div className={`h-20 rounded-card bg-surface border border-line ${cls}`} />
+              <div><p className="text-body font-semibold text-ink"><Code>{name}</Code></p><p className="text-caption text-ink-muted">{use}</p></div>
             </li>
           ))}
         </ul>
@@ -347,7 +368,7 @@ function A11ySection() {
     ["Foco", "Outline global de 2 px (teal / cian); naranja sobre fondos propios. Nunca se quita sin reemplazo."],
     ["Teclado", "Orden de tab igual al visual. Acordeón con aria-expanded; interruptores con role=switch."],
     ["Movimiento", "Un solo control, “Pausar animaciones”, en Ajustes del panel de accesibilidad. Respeta prefers-reduced-motion."],
-    ["Targets", "44 × 44 px como mínimo en todo lo interactivo."],
+    ["Targets", "Área clickeable de 44 × 44 px como mínimo (48 recomendado en mobile). Se logra con min-h-11 o con la clase hit-44, sin cambiar cómo se ve."],
     ["Semántica", "Un h1 por página, h2 por sección, h3 por tarjeta. La decoración va con aria-hidden."],
   ];
   return (
@@ -382,10 +403,10 @@ export function DesignSystemPage() {
           <a href="/" className={`text-body font-semibold text-ink min-h-11 inline-flex items-center rounded ${FOCUS}`}>Sofía Álvarez</a>
           <nav aria-label="Secciones del design system" className="hidden lg:flex items-center gap-1">
             {SECTIONS.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className={`min-h-11 px-3 inline-flex items-center rounded-full text-body font-semibold text-ink-body hover:text-link ${FOCUS}`}>{label}</a>
+              <a key={id} href={`#${id}`} className={`min-h-11 px-3 inline-flex items-center rounded-control text-body font-semibold text-ink-body hover:text-link ${FOCUS}`}>{label}</a>
             ))}
           </nav>
-          <button type="button" onClick={toggleTheme} aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"} className={`min-w-11 h-11 grid place-items-center rounded-full text-ink-body hover:bg-brand-teal/10 dark:hover:bg-white/10 ${FOCUS}`}>
+          <button type="button" onClick={toggleTheme} aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"} className={`min-w-11 h-11 grid place-items-center rounded-control text-ink-body hover:bg-brand-teal/10 dark:hover:bg-white/10 ${FOCUS}`}>
             {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>

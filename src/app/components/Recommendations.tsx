@@ -200,7 +200,7 @@ export function Recommendations() {
               return (
                 <div
                   key={r.name}
-                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] transition-[transform,opacity,filter] duration-[600ms] ease-standard motion-reduce:transition-none"
+                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-float transition-[transform,opacity,filter] duration-[600ms] ease-standard motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
                   <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
@@ -235,7 +235,7 @@ export function Recommendations() {
                       href={rec.profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-body-lg font-semibold leading-tight text-ink underline-offset-4 hover:underline"
+                      className="relative hit-44 text-body-lg font-semibold leading-tight text-ink underline-offset-4 hover:underline"
                     >
                       {rec.name}<span className="sr-only"> (abre su perfil de LinkedIn en una pestaña nueva)</span>
                     </a>
@@ -256,7 +256,7 @@ export function Recommendations() {
                   type="button"
                   onClick={() => setExpanded((e) => !e)}
                   aria-expanded={expanded}
-                  className="mt-3 text-caption font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors"
+                  className="relative hit-44 mt-3 text-caption font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors"
                 >
                   {expanded ? "Ver solo el fragmento" : "Leer completo"}
                 </button>
@@ -285,11 +285,11 @@ export function Recommendations() {
                   type="button"
                   onClick={() => go(i)}
                   aria-current={on ? "true" : undefined}
-                  className="w-6 h-6 grid place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF8300]"
+                  className="w-11 h-11 grid place-items-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-orange"
                 >
                   <span
                     aria-hidden="true"
-                    className={`block h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                    className={`block h-2.5 rounded-control transition-all duration-300 motion-reduce:transition-none ${
                       on ? "w-6 bg-brand-orange" : "w-2.5 bg-brand-teal/25 dark:bg-white/25"
                     }`}
                   />

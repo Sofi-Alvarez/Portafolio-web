@@ -9,7 +9,7 @@ const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const LINK =
-  "font-semibold text-link underline underline-offset-4 hover:text-action-hover transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "relative hit-44 font-semibold text-link underline underline-offset-4 hover:text-action-hover transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {

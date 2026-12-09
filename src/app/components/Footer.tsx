@@ -26,7 +26,7 @@ const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const TITLE = "mb-3 text-caption font-semibold uppercase tracking-[0.1em] text-ink-muted";
 const ITEM =
-  "inline-flex items-center gap-2.5 min-h-11 font-normal text-ink hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal text-ink hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 const ICON = "w-[18px] h-[18px] shrink-0 text-link";
 
 export function Footer() {

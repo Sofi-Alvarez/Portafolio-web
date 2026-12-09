@@ -213,12 +213,12 @@ const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
    DETALLE DE LA ETAPA (panel opaco, "Yo y la IA en paralelo")
 ══════════════════════════════════════════════════════════ */
 const ARROW_BTN =
-  "w-10 h-10 shrink-0 rounded-full border-[1.5px] grid place-items-center p-0 transition-colors duration-200 " +
+  "relative hit-44 w-10 h-10 shrink-0 rounded-control border-[1.5px] grid place-items-center p-0 transition-colors duration-200 " +
   "border-brand-teal text-link dark:border-brand-teal-light " +
   "[&:not([aria-disabled=true])]:hover:bg-brand-teal [&:not([aria-disabled=true])]:hover:text-white " +
   "dark:[&:not([aria-disabled=true])]:hover:bg-brand-teal-light dark:[&:not([aria-disabled=true])]:hover:text-[#041010] " +
   "aria-disabled:opacity-35 aria-disabled:cursor-default " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 function StageDetail({
   index, pal, onPrev, onNext, notchLeft,
@@ -306,7 +306,7 @@ function MobileStages({ pal }: { pal: Pal }) {
             )}
             <span
               aria-hidden="true"
-              className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-full border-[1.5px] grid place-items-center text-caption font-semibold tabular-nums"
+              className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-control border-[1.5px] grid place-items-center text-caption font-semibold tabular-nums"
               style={{
                 borderColor: on ? "#FF8300" : pal.teal,
                 background: on ? "#FF8300" : pal.sectionBg,
@@ -374,7 +374,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                     {/* Tres filas con ícono: quién decide y cuándo se vuelve a la etapa */}
                     <div className="flex flex-col gap-3">
                       <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
-                        <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: `color-mix(in srgb, ${pal.teal} 12%, transparent)`, color: pal.teal }}>
+                        <span className="grid place-items-center w-[26px] h-[26px] rounded-control" style={{ background: `color-mix(in srgb, ${pal.teal} 12%, transparent)`, color: pal.teal }}>
                           <User className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                         </span>
                         <div>
@@ -383,7 +383,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                         </div>
                       </div>
                       <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
-                        <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: pal.aiSoft, color: pal.ai }}>
+                        <span className="grid place-items-center w-[26px] h-[26px] rounded-control" style={{ background: pal.aiSoft, color: pal.ai }}>
                           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" strokeWidth={0} />
                         </span>
                         <div>
@@ -393,7 +393,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                       </div>
                       {s.back && (
                         <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 items-start">
-                          <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: "color-mix(in srgb, #FF8300 16%, transparent)", color: pal.orangeInk }}>
+                          <span className="grid place-items-center w-[26px] h-[26px] rounded-control" style={{ background: "color-mix(in srgb, #FF8300 16%, transparent)", color: pal.orangeInk }}>
                             <RefreshCw className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                           </span>
                           <div>
@@ -637,7 +637,7 @@ export function Process() {
                             aria-current={on ? "step" : undefined}
                             tabIndex={-1} /* con Tab se navega solo con las flechas de la tarjeta */
                             aria-label={`Etapa ${i + 1}: ${STAGES[i].name}`}
-                            className="proc-dot absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 grid place-items-center text-caption font-semibold tabular-nums p-0 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.35)] transition-[box-shadow,background-color,border-color,color] duration-300 "
+                            className="proc-dot hit-44 absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-control border-2 grid place-items-center text-caption font-semibold tabular-nums p-0 shadow-raise transition-[box-shadow,background-color,border-color,color] duration-300 "
                             style={{
                               width: nd.r * 2 + 8,
                               height: nd.r * 2 + 8,

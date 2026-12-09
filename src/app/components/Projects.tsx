@@ -120,7 +120,7 @@ const HOVER_DELAY_MS = 150;
 ══════════════════════════════════════════════════════════ */
 function TagChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center h-[26px] px-2.5 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-normal text-ink-muted whitespace-nowrap">
+    <li className="inline-flex items-center h-[26px] px-2.5 rounded-control border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-normal text-ink-muted whitespace-nowrap">
       {label}
     </li>
   );
@@ -327,10 +327,10 @@ function ProjectAccordion() {
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="group inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                  className="group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   Ver caso
-                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-full bg-brand-orange text-[#1b0f00] transition-[box-shadow,transform,background-color] duration-300 group-hover:bg-[#FF9A33] group-hover:scale-110 group-hover:shadow-[0_10px_20px_-10px_rgba(0,0,0,0.5)] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-control bg-brand-orange text-[#1b0f00] transition-[box-shadow,transform,background-color] duration-300 group-hover:bg-[#FF9A33] group-hover:scale-110 group-hover:shadow-lift motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                     <ArrowUpRight className="w-[1em] h-[1em] transition-transform duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" strokeWidth={2.4} aria-hidden="true" />
                   </span>
                 </Link>

@@ -101,7 +101,7 @@ export function Navbar() {
             {/* Logo */}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
-              className="flex items-center justify-center min-w-11 h-11 rounded-lg"
+              className="flex items-center justify-center min-w-11 h-11 rounded-inner"
               aria-label="Ir al inicio"
             >
               <Logo height={40} />
@@ -128,13 +128,13 @@ export function Navbar() {
                     key={item.label}
                     onClick={() => scrollToSection(item.href)}
                     aria-current={active ? "location" : undefined}
-                    className={`relative min-h-11 px-2 rounded-lg font-semibold transition-all motion-safe:hover:scale-110 duration-200 hover:text-brand-teal dark:hover:text-brand-orange ${active ? "text-link" : "text-ink-body"}`}
+                    className={`relative min-h-11 min-w-11 px-2 rounded-inner font-semibold transition-all motion-safe:hover:scale-110 duration-200 hover:text-brand-teal dark:hover:text-brand-orange ${active ? "text-link" : "text-ink-body"}`}
                   >
                     {item.label}
                     {/* Indicador de la sección actual */}
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-full bg-brand-orange origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
+                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-control bg-brand-orange origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
                     />
                   </button>
                 );
@@ -145,7 +145,7 @@ export function Navbar() {
             <div className="flex items-center space-x-4">
               <button
                 onClick={toggleTheme}
-                className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+                className="w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
                 aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
                 {isDark ? (
@@ -159,7 +159,7 @@ export function Navbar() {
               <button
                 ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+                className="md:hidden w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
                 aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
@@ -214,8 +214,8 @@ export function Navbar() {
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
                       className={item.cta
-                        ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-full transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
-                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-lg transition-colors ${active ? "border-[#FF8300] text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
+                        ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-control transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
+                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
                     >
                       {item.label}
                     </motion.button>

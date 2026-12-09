@@ -21,7 +21,7 @@ Botón blanco: `bg-white text-brand-teal hover:bg-[#F0F7F7] rounded-control px-5
 `w-11 h-11 rounded-control grid place-items-center` con `bg-brand-teal/10 hover:bg-brand-teal/20` (oscuro `bg-white/12 hover:bg-white/22`). Siempre con `aria-label`.
 
 ## Navegación
-- Ítem de navbar: `min-h-11 px-2 rounded-lg font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
+- Ítem de navbar: `min-h-11 min-w-11 px-2 rounded-inner font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
 - CTA de navbar: primario pill `min-h-11 px-5`.
 
 ## Link de texto

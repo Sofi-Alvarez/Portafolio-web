@@ -16,6 +16,7 @@ Gutter: **24 px** en mobile, **48 px** desde `lg`.
 |---|---|
 | Estándar | `py-16 md:py-24` |
 | Recomendaciones | `py-16 md:py-24` + `relative z-[2]` (capa de nebulosa debajo) |
+| Hero | `min-h-screen pt-36 sm:pt-40 pb-32`, contenido `max-w-5xl px-6` centrado |
 | Contacto | `py-24 md:py-40` (cierre, más aire) |
 | Footer | `pt-14 pb-8` |
 
@@ -39,7 +40,14 @@ Se verifica siempre en mobile (~390 px) y desktop (~1440 px), en claro y oscuro.
 
 ## Targets táctiles
 
-Todo elemento interactivo mide **al menos 44 × 44 px** (`min-h-11`, y `min-w-11` en botones de ícono). Si el texto es más chico, el área clickeable igual llega a 44.
+Todo elemento interactivo tiene un **área clickeable de al menos 44 × 44 px** (WCAG 2.5.5 y Apple HIG). En mobile, para acciones primarias se recomienda **48 × 48 px** (Material); no es obligatorio. El mínimo de WCAG 2.2 AA (2.5.8) es 24 px: nuestra regla es más exigente a propósito.
+
+Cómo se cumple sin cambiar cómo se ve el elemento:
+- Elementos con altura propia: `min-h-11` y, si el texto es corto, `min-w-11`.
+- Elementos chicos que no pueden crecer (pestañas del diagrama, flechas, enlaces en línea, "Ver caso", "Leer completo"): clase **`hit-44`** junto con `relative` (o `absolute`). Agrega un área invisible de 44 × 44 centrada en el elemento.
+- Elementos pegados entre sí (puntos del carrusel): el botón mismo mide 44 px y el punto visible queda centrado.
+
+**Excepción conocida:** en mobile, el email y el CV de Contacto quedan en líneas consecutivas y sus áreas de 44 px se superponen unos 16 px.
 
 ## Reglas
 

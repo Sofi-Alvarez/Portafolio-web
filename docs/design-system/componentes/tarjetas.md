@@ -17,7 +17,7 @@
 - Jerarquía: eyebrow y meta (14 px, blanco) · título `text-lead md:text-title-sm` · botón blanco `text-brand-teal`.
 
 ## Tarjeta de recomendación — `Recommendations.tsx`
-Carrusel con puntos (`h-2.5 rounded-full`, área de 24 px) y flechas de 44 px (botón de ícono). Cita en `text-lead`, autor en `font-semibold`, rol en `text-caption text-ink-muted`. Botón secundario "LinkedIn" centrado debajo.
+Carrusel con puntos (botón de 44 px con el punto de `h-2.5` centrado; solo md+) y flechas de 44 px (botón de ícono). Cita en `text-lead`, autor en `font-semibold`, rol en `text-caption text-ink-muted`. Botón secundario "LinkedIn" centrado debajo.
 
 ## Reglas comunes
 - Una tarjeta = un único destino o acción principal.

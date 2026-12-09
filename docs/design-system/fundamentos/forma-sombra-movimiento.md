@@ -11,7 +11,7 @@ Convención: el botón es siempre pill. La tarjeta se clasifica por **rol**, no 
 | Tarjeta protagonista | `rounded-card-featured` | 24 px | Piezas únicas destacadas: tarjeta Useberry, tarjeta de recomendación |
 | Contenido interno | `rounded-inner` | 12 px | Capturas dentro de una tarjeta de proyecto, cajas internas de Proceso |
 
-> ⚠️ En este proyecto `rounded-xl` vale **14 px** (el tema heredado lo redefine) y no 12. Para lo interno usá `rounded-inner`.
+> ⚠️ En este proyecto `rounded-lg` vale **10 px** y `rounded-xl` **14 px** (el tema heredado los redefine). No se usan en componentes nuevos. Para lo interno usá `rounded-inner`.
 
 Antes de crear una tarjeta nueva: ¿se repite en una lista? → estándar. ¿Es una pieza única que debe destacar? → protagonista.
 El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.
@@ -22,14 +22,21 @@ El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.
 - Botón secundario: `border-2` con `text-link`.
 - Barra lateral de tarjeta de proyecto: 12 px con `BAR_GRADIENT` (arriba en mobile cuando está abierta).
 
-## Sombras
+## Sombras (escala de elevación)
 
-| Uso | Valor |
-|---|---|
-| Navbar con scroll | `shadow-md` (transparente sin sombra en el hero) |
-| Captura de proyecto (md+) | `shadow-capture` = `0 24px 50px -20px rgba(0,0,0,0.45)` |
+| Token (utilidad) | Valor | Dónde se usa |
+|---|---|---|
+| `shadow-md` | Tailwind md | Navbar con scroll, etiquetas flotantes de la órbita (Sobre mí) |
+| `shadow-lg` | Tailwind lg | Foto de perfil (Sobre mí) |
+| `shadow-xl` | Tailwind xl | Menú móvil, botón flotante de accesibilidad |
+| `shadow-2xl` | Tailwind 2xl | Panel de accesibilidad |
+| `shadow-raise` | `0 4px 12px -4px rgba(0,0,0,.35)` | Pestañas del diagrama de Proceso |
+| `shadow-lift` | `0 10px 20px -10px rgba(0,0,0,.5)` | Botón circular de "Ver caso" en hover |
+| `shadow-float` | `0 18px 40px -18px rgba(0,0,0,.5)` | Tarjeta de recomendación |
+| `shadow-capture` | `0 24px 50px -20px rgba(0,0,0,.45)` | Capturas de proyecto (md+) |
+| `shadow-glow` / `hover:shadow-glow-hover` | teal 30 % → 40 % (claro), cian 25 % → 35 % (oscuro) | Botones del hero |
 
-El resto del sistema es plano: la jerarquía la dan color y borde, no elevación.
+Las sombras de Tailwind (`md`–`2xl`) son parte de la escala; no se inventan valores nuevos entre medio. El resto de las superficies es plano: la jerarquía la dan color y borde.
 
 ## Movimiento
 

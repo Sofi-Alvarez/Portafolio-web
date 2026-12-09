@@ -96,14 +96,14 @@ export function Feedback() {
           {/* Navigation Arrows */}
           <button
             onClick={prev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 bg-white rounded-control shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
             aria-label="Previous"
           >
             <ChevronLeft className="w-6 h-6 text-gray-700 dark:text-[#FF8300]" />
           </button>
           <button
             onClick={next}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 bg-white rounded-control shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
             aria-label="Next"
           >
             <ChevronRight className="w-6 h-6 text-gray-700 dark:text-[#FF8300]" />
@@ -128,14 +128,14 @@ export function Feedback() {
           <div className="flex justify-center gap-4 mt-8">
             <button
               onClick={prev}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
+              className="w-12 h-12 bg-white rounded-control shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
               aria-label="Previous"
             >
               <ChevronLeft className="w-6 h-6 text-gray-700 dark:text-[#FF8300]" />
             </button>
             <button
               onClick={next}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
+              className="w-12 h-12 bg-white rounded-control shadow-lg flex items-center justify-center hover:bg-[#025959] hover:text-white transition-colors"
               aria-label="Next"
             >
               <ChevronRight className="w-6 h-6 text-gray-700 dark:text-[#FF8300]" />
@@ -148,7 +148,7 @@ export function Feedback() {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
+                className={`w-2 h-2 rounded-control transition-all ${
                   index === currentIndex ? "bg-[#025959] w-8" : "bg-gray-300"
                 }`}
                 aria-label={`Go to slide ${index + 1}`}

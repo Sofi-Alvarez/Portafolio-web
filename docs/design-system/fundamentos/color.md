@@ -25,6 +25,7 @@ Los tokens cambian solos con la clase `.dark` (variables CSS en `theme.css`). En
 | `bg-action` / `border-action` | `#025959` | `#4ECFCF` | Botón primario |
 | `hover:bg-action-hover` | `#014040` | `#7FDDDD` | Hover del botón primario y de links de acción |
 | `text-on-action` | `#FFFFFF` | `#0A1313` | Texto sobre el botón primario |
+| `border-switch-off` / `bg-switch-off` | `#4D6060` | `#A9BDBD` | Interruptor apagado (borde y perilla) |
 
 Hero (degradé de fondo): `#F6F9F9 → #E8EFEF` en claro y `#020707 → #041010` en oscuro. Se mantiene en el componente.
 
@@ -52,3 +53,16 @@ Degradé del separador del footer: `#025959 → #4ECFCF (45%) → #FF8300`.
 - ✅ `text-ink-body` para párrafos · ❌ `text-gray-600`
 - ✅ `text-link` para un link · ❌ `text-teal-700` o `#025959` pegado
 - ✅ `text-accent-lg` en el "UX/UI" del título (72 px) · ❌ en un párrafo de 16 px
+
+## Los dos naranjas de texto: cuál usar
+
+| | `text-accent-text` | `text-accent-lg` |
+|---|---|---|
+| Tamaño | Menos de 24 px | 24 px o más |
+| Contraste en claro | 4,7:1 (AA) | 3,1:1 (AA solo para texto grande) |
+| Dónde se usa hoy | Etiqueta de etapa en Proceso (14 px, semibold). En el código sale de la paleta de `Process.tsx` (`orangeInk`), que tiene el mismo valor | "UX/UI" del título principal (72 px) |
+| En oscuro | `#FF8300` | `#FF8300` (los dos coinciden) |
+
+Regla: si el texto mide menos de 24 px, siempre `accent-text`. `accent-lg` nunca en cuerpo ni etiquetas.
+
+Texto oscuro **sobre** fondo naranja (botón circular de "Ver caso", pestaña activa de Proceso, botón activo del panel): hoy se usan tres oscuros distintos (`#1B0F00`, `#111827`, `#041010`). Pendiente de unificar.

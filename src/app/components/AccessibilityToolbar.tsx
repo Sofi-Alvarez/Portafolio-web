@@ -21,7 +21,7 @@ function UniversalAccessIcon({ className }: { className?: string }) {
 }
 
 const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8300]";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 const PROFILE_INFO: { id: ProfileId; label: string; desc: string; Icon: ElementType }[] = [
   { id: "dislexia",   label: "Dislexia",    desc: "Fuente legible y más espacio entre letras y líneas.", Icon: Type },
@@ -62,13 +62,13 @@ function Switch({
       </span>
       <span
         aria-hidden="true"
-        className={`relative shrink-0 w-12 h-7 rounded-full border-2 transition-colors ${
-          checked ? "bg-[#025959] border-[#025959] dark:bg-[#4ECFCF] dark:border-[#4ECFCF]" : "bg-transparent border-[#4D6060] dark:border-[#A9BDBD]"
+        className={`relative shrink-0 w-12 h-7 rounded-control border-2 transition-colors ${
+          checked ? "bg-action border-action" : "bg-transparent border-switch-off"
         }`}
       >
         <span
-          className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-transform ${
-            checked ? "translate-x-5 bg-white dark:bg-[#0A1313]" : "bg-[#4D6060] dark:bg-[#A9BDBD]"
+          className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-control transition-transform ${
+            checked ? "translate-x-5 bg-on-action" : "bg-switch-off"
           }`}
         />
       </span>
@@ -102,7 +102,7 @@ function ReadingRuler() {
   return (
     <div
       aria-hidden="true"
-      className="fixed left-0 right-0 z-30 h-14 pointer-events-none border-y-[3px] border-[#FF8300]"
+      className="fixed left-0 right-0 z-30 h-14 pointer-events-none border-y-[3px] border-brand-orange"
       style={{ top: Math.max(0, y - 28), boxShadow: "0 0 0 100vmax rgba(0,0,0,.5)" }}
     />
   );
@@ -221,7 +221,7 @@ export function AccessibilityToolbar() {
                     onClick={() => toggleProfile(id)}
                     className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors ${FOCUS} ${
                       on
-                        ? "border-[#FF8300] bg-[#FF8300]/10"
+                        ? "border-brand-orange bg-brand-orange/10"
                         : "border-line hover:border-[#025959] dark:hover:border-[#4ECFCF]"
                     }`}
                   >
@@ -261,7 +261,7 @@ export function AccessibilityToolbar() {
               onClick={read.toggle}
               className={`${wideBtn} mt-2 ${
                 read.reading
-                  ? "bg-[#FF8300] border-[#FF8300] text-[#111827]"
+                  ? "bg-brand-orange border-brand-orange text-[#111827]"
                   : "border-action text-link hover:bg-[#025959]/8 dark:hover:bg-white/10"
               }`}
             >
