@@ -346,7 +346,7 @@ function A11ySection() {
     ["Contraste", "Texto 4,5:1; texto grande y componentes 3:1. Se mide con el color efectivo, degradés incluidos."],
     ["Foco", "Outline global de 2 px (teal / cian); naranja sobre fondos propios. Nunca se quita sin reemplazo."],
     ["Teclado", "Orden de tab igual al visual. Acordeón con aria-expanded; interruptores con role=switch."],
-    ["Movimiento", "Un solo control, “Pausar animaciones”, al tope del panel de accesibilidad. Respeta prefers-reduced-motion."],
+    ["Movimiento", "Un solo control, “Pausar animaciones”, en Ajustes del panel de accesibilidad. Respeta prefers-reduced-motion."],
     ["Targets", "44 × 44 px como mínimo en todo lo interactivo."],
     ["Semántica", "Un h1 por página, h2 por sección, h3 por tarjeta. La decoración va con aria-hidden."],
   ];

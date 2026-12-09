@@ -17,7 +17,7 @@ Ver [color](color.md). Texto 4,5:1 · texto grande y componentes de interfaz 3:1
 - Interruptores del panel: `role="switch"` con `aria-checked`.
 
 ## Movimiento
-Control único "Pausar animaciones" al tope del panel de accesibilidad; respeta además `prefers-reduced-motion`. No hay botones de pausa sueltos dentro de las secciones.
+Control único "Pausar animaciones", último interruptor de Ajustes en el panel de accesibilidad; respeta además `prefers-reduced-motion`. No hay botones de pausa sueltos dentro de las secciones.
 
 ## Targets
 Mínimo 44 × 44 px.

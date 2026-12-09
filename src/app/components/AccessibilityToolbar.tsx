@@ -30,9 +30,6 @@ const PROFILE_INFO: { id: ProfileId; label: string; desc: string; Icon: ElementT
   { id: "epilepsia",  label: "Epilepsia",   desc: "Sin movimiento y colores más suaves.",                 Icon: Waves },
 ];
 
-/* Va arriba de todo en el panel: es el control único de pausa del movimiento (WCAG 2.2.2) */
-const MOTION_SWITCH = { label: "Pausar animaciones", hint: "Fondos y recorridos", Icon: Waves };
-
 const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string; hint: string; Icon: ElementType }[] = [
   { key: "font",     label: "Fuente legible",      hint: "Atkinson Hyperlegible",      Icon: Type },
   { key: "spacing",  label: "Espaciado del texto", hint: "Letras, palabras y líneas",  Icon: Type },
@@ -40,6 +37,8 @@ const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string
   { key: "links",    label: "Resaltar enlaces",    hint: "Subrayado y fondo",          Icon: Link2 },
   { key: "cursor",   label: "Cursor grande",       hint: "Más grande y visible",       Icon: MousePointer2 },
   { key: "ruler",    label: "Regla de lectura",    hint: "Resalta la línea que leés",  Icon: Ruler },
+  /* Control único de pausa del movimiento (WCAG 2.2.2) */
+  { key: "motion",   label: "Pausar animaciones",  hint: "Fondos y recorridos",        Icon: Waves },
 ];
 
 /* Interruptor accesible: botón con role="switch" y estado visible (no solo color) */
@@ -52,7 +51,7 @@ function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-xl px-2 py-2 text-left hover:bg-[#025959]/8 dark:hover:bg-white/10 transition-colors ${FOCUS}`}
+      className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-[#025959]/8 dark:hover:bg-white/10 transition-colors ${FOCUS}`}
     >
       <span className="flex items-center gap-2.5">
         <Icon className="w-5 h-5 shrink-0 text-link" aria-hidden="true" />
@@ -182,7 +181,7 @@ export function AccessibilityToolbar() {
 
   const pct = TEXT_STEPS[prefs.textStep];
   const stepBtn =
-    `w-11 h-11 grid place-items-center rounded-full border-2 border-action text-link hover:bg-action hover:text-on-action disabled:opacity-40 disabled:pointer-events-none transition-colors ${FOCUS}`;
+    `w-11 h-11 grid place-items-center rounded-control border-2 border-action text-link hover:bg-action hover:text-on-action disabled:opacity-40 disabled:pointer-events-none transition-colors ${FOCUS}`;
   const wideBtn =
     `w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-control border-2 px-3.5 py-2 font-semibold transition-colors ${FOCUS}`;
 
@@ -205,13 +204,9 @@ export function AccessibilityToolbar() {
               <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-body-lg font-semibold text-ink outline-none">
                 Accesibilidad
               </h2>
-              <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-full text-ink hover:bg-[#025959]/10 dark:hover:bg-white/10 ${FOCUS}`}>
+              <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-control text-ink hover:bg-[#025959]/10 dark:hover:bg-white/10 ${FOCUS}`}>
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
-            </div>
-
-            <div className="mb-3 pb-2 border-b border-[#025959]/20 dark:border-[#4ECFCF]/25">
-              <Switch {...MOTION_SWITCH} checked={prefs.motion} onChange={(v) => setPref("motion", v)} />
             </div>
 
             <h3 className="mt-2 mb-2 text-caption font-semibold uppercase tracking-[0.1em] text-ink-body">Elegí un perfil</h3>
@@ -224,13 +219,13 @@ export function AccessibilityToolbar() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleProfile(id)}
-                    className={`flex flex-col items-start gap-1 rounded-2xl border-2 p-3 text-left transition-colors ${FOCUS} ${
+                    className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors ${FOCUS} ${
                       on
                         ? "border-[#FF8300] bg-[#FF8300]/10"
                         : "border-line hover:border-[#025959] dark:hover:border-[#4ECFCF]"
                     }`}
                   >
-                    <span className="grid place-items-center w-9 h-9 rounded-[10px] mb-0.5 bg-[#025959]/10 dark:bg-white/10 text-link">
+                    <span className="grid place-items-center w-9 h-9 rounded-inner mb-0.5 bg-[#025959]/10 dark:bg-white/10 text-link">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="font-semibold text-ink">{label}</span>
