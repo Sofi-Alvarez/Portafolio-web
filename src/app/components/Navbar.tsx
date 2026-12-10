@@ -225,10 +225,11 @@ export function Navbar() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
+                        size="xl"
                         fullWidth
                         onClick={() => scrollToSection(item.href)}
                         aria-current={active ? "location" : undefined}
-                        className={`mt-4 ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
+                        className={`mt-4 py-3 ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
                       >
                         {item.label}
                       </MotionButton>

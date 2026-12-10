@@ -6,13 +6,14 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
  *
  * - variant: primary (acción principal), secondary (borde, sobre fondo de página),
  *   on-brand (blanco, solo sobre superficies de marca como el banner de Useberry).
- * - size: lg (CTA de sección) o md (barra, banners). Los dos miden al menos 44 px de alto.
+ * - size: lg (CTA de sección; texto body y body-lg desde sm), xl (botón grande, siempre body-lg) o md (barra,
+ *   banners; texto body). Los tres miden al menos 44 px de alto.
  * - fullWidth: ocupa todo el ancho de su contenedor.
  * - glow: halo de marca, solo para el CTA del hero.
  * - Con `href` se renderiza como <a>; sin `href`, como <button>.
  */
 export type ButtonVariant = "primary" | "secondary" | "on-brand";
-export type ButtonSize = "lg" | "md";
+export type ButtonSize = "xl" | "lg" | "md";
 
 const BASE =
   "inline-flex items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap " +
@@ -31,7 +32,8 @@ const VARIANT: Record<ButtonVariant, string> = {
 
 const SIZE: Record<ButtonSize, string> = {
   lg: "min-h-11 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg",
-  md: "min-h-11 px-5 py-2.5 text-body",
+  xl: "min-h-11 px-7 text-body-lg",
+  md: "min-h-11 px-5 text-body",
 };
 
 type CommonProps = {

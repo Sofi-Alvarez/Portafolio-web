@@ -176,6 +176,7 @@ export function About() {
             data-ga-label="Useberry Sobre mí"
             variant="on-brand"
             size="md"
+            className="py-3"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />

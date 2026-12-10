@@ -6,7 +6,7 @@ Es la única fuente de los botones de texto. Se usa en la landing y en `/design-
 | Prop | Valores | Uso |
 |---|---|---|
 | `variant` | `primary` (default), `secondary`, `on-brand` | acción principal, contorno, blanco sobre marca |
-| `size` | `lg` (default), `md` | `lg` CTA de sección; `md` barra y banners |
+| `size` | `lg` (default), `xl`, `md` | `lg` CTA de sección; `xl` botón grande (Contacto, menú mobile); `md` barra y banners |
 | `fullWidth` | boolean | ocupa el ancho del contenedor (Contacto, menú mobile) |
 | `glow` | boolean | halo de marca, solo CTA del hero |
 | `href` | string | se renderiza como `<a>`; sin `href`, `<button type="button">` |
@@ -14,9 +14,10 @@ Es la única fuente de los botones de texto. Se usa en la landing y en `/design-
 
 Para animar con Motion: `motion.create(Button)` (hero y menú mobile).
 
-**Tamaños** (los dos miden al menos 44 px de alto):
+**Tamaños** (los tres miden al menos 44 px de alto; el tamaño de letra sale de la escala de tipografía):
 - `lg`: `px-5 py-3.5 text-body`, desde `sm`: `px-8 py-4 text-body-lg`.
-- `md`: `px-5 py-2.5 text-body`.
+- `xl`: `px-7 text-body-lg` (siempre 18 px). El alto sale del `py` que se pasa por contexto: `py-4` en Contacto, `py-3` en el menú mobile.
+- `md`: `px-5 text-body`, alto mínimo 44 px. El banner de Useberry le suma `py-3` (48 px).
 
 **Variantes**
 | | Claro | Oscuro |

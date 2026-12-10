@@ -56,7 +56,8 @@ export function Contact() {
             data-ga-action="linkedin_click"
             data-ga-category="CTA"
             data-ga-label="LinkedIn Contacto"
-            className="max-w-md"
+            size="xl"
+            className="max-w-md py-4"
             fullWidth
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />

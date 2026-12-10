@@ -5,8 +5,8 @@
 | Token | px | Rol | Ejemplo en el sitio |
 |---|---|---|---|
 | `text-caption` | 14 | Etiquetas, chips, texto secundario | Eyebrows en mayúsculas, pills de stack |
-| `text-body` | 16 | Cuerpo | Párrafos, botón secundario chico |
-| `text-body-lg` | 18 | Cuerpo destacado | Bajada del hero, botones grandes, lead de Proceso |
+| `text-body` | 16 | Cuerpo | Párrafos, botones `md`, botones `lg` en mobile |
+| `text-body-lg` | 18 | Cuerpo destacado | Bajada del hero, botones `xl` (Contacto, menú mobile) y `lg` desde `sm`, lead de Proceso |
 | `text-lead` | 20 | Bajadas y citas | Título de tarjeta Useberry (mobile), citas |
 | `text-title-sm` | 24 | Título de tarjeta (h3) | Número de proyecto, título de tarjeta |
 | `text-stat` | 36 | Números destacados y h2 en mobile | Métricas, h2 en mobile |

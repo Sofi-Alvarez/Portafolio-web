@@ -303,15 +303,16 @@ function ButtonsSection() {
             <Button variant="secondary">Contacto</Button>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <Button size="xl">Tamaño xl</Button>
             <Button size="md">Tamaño md</Button>
             <Button size="md" variant="secondary">Tamaño md</Button>
             <Button size="md" disabled>Deshabilitado</Button>
           </div>
-          <p className="text-caption text-ink-muted">Componente real: <code>ds/Button</code>. lg para CTA de sección, md para barra y banners. Foco: contorno naranja de 2 px.</p>
+          <p className="text-caption text-ink-muted">Componente real: <code>ds/Button</code>. lg para CTA de sección, xl para botón grande, md para barra y banners. Foco: contorno naranja de 2 px.</p>
         </div>
         <div className="rounded-card p-6 flex flex-col gap-5 text-white border border-white/20 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
           <p className="text-body font-semibold">Sobre fondo de marca</p>
-          <Button variant="on-brand" size="md" className="self-start">
+          <Button variant="on-brand" size="md" className="self-start py-3">
             Leer el artículo <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
