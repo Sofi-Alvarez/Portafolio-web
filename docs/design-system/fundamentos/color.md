@@ -65,4 +65,4 @@ Degradé del separador del footer: `#025959 → #4ECFCF (45%) → #FF8300`.
 
 Regla: si el texto mide menos de 24 px, siempre `accent-text`. `accent-lg` nunca en cuerpo ni etiquetas.
 
-Texto oscuro **sobre** fondo naranja (botón circular de "Ver caso", pestaña activa de Proceso, botón activo del panel): hoy se usan tres oscuros distintos (`#1B0F00`, `#111827`, `#041010`). Pendiente de unificar.
+Texto oscuro **sobre** fondo naranja de marca: un solo token, `text-on-orange` (`#1B0F00`, igual en claro y oscuro). Da **7,62:1** sobre `#FF8300` y 8,9:1 sobre el hover `#FF9A33`. Se usa en el botón circular de "Ver caso", la pestaña activa de Proceso (`var(--color-on-orange)`) y el botón activo del panel de accesibilidad. El botón primario del hero no lleva naranja: usa `bg-action text-on-action`.

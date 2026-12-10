@@ -64,18 +64,18 @@ export function Contact() {
           </a>
         </div>
 
-        <p className="text-body text-ink-body">
-          o escribime a{" "}
+        <p className="text-body text-ink-body flex flex-col items-center sm:block">
+          <span>o escribime a{" "}</span>
           <a
             href={`mailto:${EMAIL}`}
             data-ga-action="email_click"
             data-ga-category="CTA"
             data-ga-label="Email Contacto"
-            className={LINK}
+            className={`${LINK} max-sm:inline-flex max-sm:min-h-11 max-sm:items-center`}
           >
             {EMAIL}
           </a>
-          {" · "}
+          <span aria-hidden="true" className="hidden sm:inline">{" · "}</span>
           <a
             href={CV}
             target="_blank"
@@ -83,7 +83,7 @@ export function Contact() {
             data-ga-action="download_cv"
             data-ga-category="CTA"
             data-ga-label="Obtener currículum"
-            className={LINK}
+            className={`${LINK} max-sm:inline-flex max-sm:min-h-11 max-sm:items-center`}
           >
             Obtener currículum
             <span className="sr-only"> (se abre en una pestaña nueva)</span>

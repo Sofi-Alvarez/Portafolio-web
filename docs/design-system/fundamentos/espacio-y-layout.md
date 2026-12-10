@@ -47,7 +47,7 @@ Cómo se cumple sin cambiar cómo se ve el elemento:
 - Elementos chicos que no pueden crecer (pestañas del diagrama, flechas, enlaces en línea, "Ver caso", "Leer completo"): clase **`hit-44`** junto con `relative` (o `absolute`). Agrega un área invisible de 44 × 44 centrada en el elemento.
 - Elementos pegados entre sí (puntos del carrusel): el botón mismo mide 44 px y el punto visible queda centrado.
 
-**Excepción conocida:** en mobile, el email y el CV de Contacto quedan en líneas consecutivas y sus áreas de 44 px se superponen unos 16 px.
+**Contacto en mobile:** el email y el CV van en filas separadas de 44 px (`max-sm:inline-flex max-sm:min-h-11`); desde `sm` siguen en una línea con `hit-44`.
 
 ## Reglas
 

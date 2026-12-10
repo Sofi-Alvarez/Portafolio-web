@@ -127,6 +127,7 @@
   --color-brand-teal: #025959;
   --color-brand-teal-light: #4ECFCF;
   --color-brand-orange: #FF8300;
+  --color-on-orange: #1B0F00; /* texto/íconos sobre fondo naranja de marca (7,62:1 sobre #FF8300) */
   /* Forma: botón siempre pill; tarjeta estándar (se repite) y protagonista (pieza única); radio interno */
   --radius-control: 9999px;
   --radius-card: 1rem;           /* 16 */

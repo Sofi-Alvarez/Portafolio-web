@@ -310,7 +310,7 @@ function MobileStages({ pal }: { pal: Pal }) {
               style={{
                 borderColor: on ? "#FF8300" : pal.teal,
                 background: on ? "#FF8300" : pal.sectionBg,
-                color: on ? "#1b0f00" : pal.teal,
+                color: on ? "var(--color-on-orange)" : pal.teal,
                 transition: reduced ? "none" : "background-color .25s, color .25s, border-color .25s",
               }}
             >
@@ -643,7 +643,7 @@ export function Process() {
                               height: nd.r * 2 + 8,
                               borderColor: on ? "#FF8300" : pal.teal,
                               background: on ? "#FF8300" : pal.solid,
-                              color: on ? "#1b0f00" : pal.teal,
+                              color: on ? "var(--color-on-orange)" : pal.teal,
                               ["--hv-bg" as string]: pal.teal,
                               ["--hv-fg" as string]: pal.solid,
                             }}

@@ -261,7 +261,7 @@ export function AccessibilityToolbar() {
               onClick={read.toggle}
               className={`${wideBtn} mt-2 ${
                 read.reading
-                  ? "bg-brand-orange border-brand-orange text-[#111827]"
+                  ? "bg-brand-orange border-brand-orange text-on-orange"
                   : "border-action text-link hover:bg-[#025959]/8 dark:hover:bg-white/10"
               }`}
             >
