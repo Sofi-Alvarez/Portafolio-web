@@ -22,6 +22,11 @@
   --on-action: #FFFFFF;      /* texto sobre el botón primario */
   --switch-off: #4D6060;     /* interruptor apagado (borde y perilla) */
   --tint: rgba(2,89,89,.10); /* fondo al pasar el mouse sobre botones y filas sin relleno */
+  --success: #17693A;        /* estado: éxito (6,7:1 sobre tarjeta) */
+  --error: #B42318;          /* estado: error (6,6:1 sobre tarjeta) */
+  --warning: var(--accent-text); /* estado: advertencia = naranja de texto de marca */
+  --info: var(--link);       /* estado: información = teal de marca */
+  --field-border: #6A8484;   /* contorno de campos de formulario (3,4:1 sobre el fondo, WCAG 1.4.11) */
   --glow: 0 10px 28px rgba(2,89,89,.30);        /* brillo de los botones del hero */
   --glow-hover: 0 14px 32px rgba(2,89,89,.40);
 }
@@ -43,6 +48,9 @@
   --on-action: #0A1313;
   --switch-off: #A9BDBD;
   --tint: rgba(255,255,255,.10);
+  --success: #5FD38A;
+  --error: #FF8A80;
+  --field-border: #5E8080;
   --glow: 0 10px 28px rgba(78,207,207,.25);
   --glow-hover: 0 14px 32px rgba(78,207,207,.35);
 }
@@ -139,6 +147,11 @@
   --color-on-action: var(--on-action);
   --color-switch-off: var(--switch-off);
   --color-tint: var(--tint);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-field-border: var(--field-border);
   --shadow-glow: var(--glow);
   --shadow-glow-hover: var(--glow-hover);
 }

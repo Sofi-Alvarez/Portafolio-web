@@ -12,6 +12,7 @@ const SECTIONS = [
   ["forma", "Forma y espacio"],
   ["estructura", "Movimiento y capas"],
   ["botones", "Botones y chips"],
+  ["formularios", "Campos y mensajes"],
   ["tarjetas", "Tarjetas"],
   ["fondos", "Fondos"],
   ["accesibilidad", "Accesibilidad"],
@@ -153,6 +154,18 @@ function ColorSection({ isDark }: { isDark: boolean }) {
             </li>
           ))}
         </ul>
+      </div>
+      <div>
+        <Sub>Estados</Sub>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ["Éxito", "text-success", "--success", "bg-success"],
+            ["Error", "text-error", "--error", "bg-error"],
+            ["Advertencia", "text-warning", "--warning", "bg-warning"],
+            ["Información", "text-info", "--info", "bg-info"],
+          ] as const).map(([n, u, v, cls]) => <Surface key={u} name={n} util={u} cssVar={v} cls={cls} isDark={isDark} />)}
+        </ul>
+        <p className="text-body text-ink-body mt-4 max-w-[40rem]">Advertencia e información reutilizan el naranja de texto y el teal de marca. Nunca se comunica un estado solo con color: va con ícono y texto.</p>
       </div>
     </Block>
   );
@@ -321,6 +334,62 @@ function ButtonsSection() {
   );
 }
 
+/* ── Campos y mensajes ─────────────────────────────────── */
+const FIELD_LABEL = "text-caption font-semibold text-ink";
+const FIELD_INPUT = "min-h-11 w-full rounded-inner border border-field-border bg-surface px-3.5 text-body text-ink placeholder:text-ink-muted aria-invalid:border-2 aria-invalid:border-error focus-visible:border-action disabled:opacity-(--opacity-disabled) disabled:pointer-events-none";
+const ALERT = "flex gap-2.5 items-start rounded-inner border px-3 py-2.5 text-caption text-ink";
+
+function Alert({ tone, children }: { tone: "success" | "error" | "warning" | "info"; children: ReactNode }) {
+  const t = {
+    success: "border-success/55 bg-[color-mix(in_srgb,var(--success)_12%,var(--surface))] [--tone:var(--success)]",
+    error: "border-error/55 bg-[color-mix(in_srgb,var(--error)_12%,var(--surface))] [--tone:var(--error)]",
+    warning: "border-warning/55 bg-[color-mix(in_srgb,var(--warning)_12%,var(--surface))] [--tone:var(--warning)]",
+    info: "border-info/55 bg-[color-mix(in_srgb,var(--info)_12%,var(--surface))] [--tone:var(--info)]",
+  }[tone];
+  return (
+    <div className={`${ALERT} ${t}`} role={tone === "error" ? "alert" : "status"}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-5 h-5 shrink-0 mt-px" style={{ color: "var(--tone)" }}>
+        {tone === "success" && (<><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></>)}
+        {tone === "error" && (<><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.3v.2" /></>)}
+        {tone === "warning" && (<><path d="M12 4 3.5 19h17L12 4Z" /><path d="M12 10v4M12 16.8v.2" /></>)}
+        {tone === "info" && (<><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.8v.2" /></>)}
+      </svg>
+      <span className="min-w-0">{children}</span>
+    </div>
+  );
+}
+
+function FormsSection() {
+  return (
+    <Block id="formularios" eyebrow="Componentes" title="Campos y mensajes" lead="Campos de 44 px de alto con esquinas de 12 px (rounded-inner). El contorno cumple 3:1 contra el fondo. Los estados se comunican con ícono y texto, no solo con color.">
+      <div className="grid gap-8 md:grid-cols-2">
+        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="ds-f1" className={FIELD_LABEL}>Correo</label>
+            <input id="ds-f1" type="email" placeholder="nombre@correo.com" className={FIELD_INPUT} />
+            <span className="text-caption text-ink-muted">Solo para responderte.</span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="ds-f2" className={FIELD_LABEL}>Correo con error</label>
+            <input id="ds-f2" type="email" defaultValue="nombre@correo" aria-invalid="true" aria-describedby="ds-f2-e" className={FIELD_INPUT} />
+            <span id="ds-f2-e" className="text-caption font-semibold text-error">Falta el dominio, por ejemplo .com</span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="ds-f3" className={FIELD_LABEL}>Deshabilitado</label>
+            <input id="ds-f3" type="text" placeholder="No disponible" disabled className={FIELD_INPUT} />
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          <Alert tone="success"><b className="font-extrabold text-success">Enviado.</b> Te respondo en un par de días.</Alert>
+          <Alert tone="error"><b className="font-extrabold text-error">No se pudo enviar.</b> Revisá el correo e intentá de nuevo.</Alert>
+          <Alert tone="warning"><b className="font-extrabold text-warning">Atención.</b> El PDF pesa más de 5 MB.</Alert>
+          <Alert tone="info"><b className="font-extrabold text-info">Dato.</b> Respondo de lunes a viernes.</Alert>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
 /* ── Tarjetas ──────────────────────────────────────────── */
 function CardsSection() {
   return (
@@ -459,6 +528,7 @@ export function DesignSystemPage() {
       <ShapeSection />
       <StructureSection />
       <ButtonsSection />
+      <FormsSection />
       <CardsSection />
       <BackgroundsSection isDark={isDark} />
       <A11ySection />

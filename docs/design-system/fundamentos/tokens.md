@@ -10,6 +10,8 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 | Superficies y bordes | `page`, `page-top`, `surface`, `line`, `line-strong`, `divider`, `tint` (fondo de hover) | [Color](color.md) |
 | Acción | `action`, `action-hover`, `on-action` | [Color](color.md) |
 | Interruptor | `switch-off` | [Color](color.md) |
+| Estados | `success`, `error`, `warning` (= `accent-text`), `info` (= `link`) | [Campos y mensajes](../componentes/campos-y-mensajes.md) |
+| Campos | `field-border` (contorno, 3:1) | [Campos y mensajes](../componentes/campos-y-mensajes.md) |
 | Marca | `brand-teal`, `brand-teal-light`, `brand-orange`, `brand-orange-hover`, `on-brand-hover`, `capture` | [Color](color.md) |
 | Tipografía | `text-caption` … `text-display` (8) | [Tipografía](tipografia.md) |
 | Radios | `rounded-control`, `rounded-card`, `rounded-card-featured`, `rounded-inner` | [Forma](forma-sombra-movimiento.md) |
