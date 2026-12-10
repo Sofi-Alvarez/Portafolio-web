@@ -48,7 +48,7 @@ export function Hero() {
       />
 
       {/* ── Hero content ── */}
-      <div ref={contentRef} className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+      <div ref={contentRef} className="relative z-(--z-content) mx-auto max-w-5xl px-6 text-center">
 
         {/* Greeting */}
         <motion.p
@@ -130,7 +130,7 @@ export function Hero() {
 
       {/* ── Scroll indicator ── */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-(--z-content)"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}

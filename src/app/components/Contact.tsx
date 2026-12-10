@@ -38,7 +38,7 @@ export function Contact() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5 }}
-        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
+        className="relative z-(--z-content) max-w-content mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
       >
         <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink">
           Trabajemos juntos

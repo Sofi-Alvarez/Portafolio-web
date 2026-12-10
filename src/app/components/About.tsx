@@ -54,7 +54,7 @@ export function About() {
           }, transparent)`,
         }}
       />
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="relative z-(--z-content) max-w-content mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-[5fr_6fr] gap-12 md:gap-16 items-center">
           {/* Izquierda: foto con halo + etiquetas flotantes, y contacto */}
           <motion.div
@@ -121,7 +121,7 @@ export function About() {
               cantidad de personas posible.
             </p>
 
-            <h3 className="text-caption font-semibold uppercase tracking-[0.1em] text-link mb-3">
+            <h3 className="text-caption font-semibold uppercase tracking-eyebrow text-link mb-3">
               Mi stack
             </h3>
             <ul className="flex flex-wrap gap-2.5">
@@ -158,7 +158,7 @@ export function About() {
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
           </span>
           <p className="flex-1 basis-64 min-w-0 flex flex-col gap-1">
-            <span className="text-caption font-semibold uppercase tracking-[0.1em] text-white">
+            <span className="text-caption font-semibold uppercase tracking-eyebrow text-white">
               Publicada en Useberry
             </span>
             <span className="text-lead md:text-title-sm font-semibold leading-snug">

@@ -4,9 +4,9 @@
 
 | Contenedor | Clases | Dónde |
 |---|---|---|
-| Estándar | `max-w-6xl mx-auto px-6 lg:px-12` | Proyectos, Proceso, Recomendaciones |
-| Ancho | `max-w-7xl mx-auto px-6 lg:px-12` | Navbar, Sobre mí, Contacto, Footer |
-| Lectura | `max-w-[40rem]` | Bajada de Proceso |
+| Estándar | `max-w-narrow mx-auto px-6 lg:px-12` (`--container-narrow`, 72 rem) | Proyectos, Proceso, Recomendaciones |
+| Ancho | `max-w-content mx-auto px-6 lg:px-12` (`--container-content`, 80 rem) | Navbar, Sobre mí, Contacto, Footer |
+| Lectura | `max-w-measure` (`--container-measure`, 62 caracteres) | Párrafos largos |
 
 Gutter: **24 px** en mobile, **48 px** desde `lg`.
 
@@ -21,6 +21,30 @@ Gutter: **24 px** en mobile, **48 px** desde `lg`.
 | Footer | `pt-14 pb-8` |
 
 Todas las secciones son `relative overflow-hidden` para contener estrellas y nebulosas.
+
+## Escala de espaciado
+
+Base de 4 px (`--spacing` de Tailwind). **Pasos permitidos:** 0,5 · 1 · 1,5 · 2 · 2,5 · 3 · 3,5 · 4 · 5 · 6 · 8 · 10 · 16 · 24 · 40 (2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 20 · 24 · 32 · 40 · 64 · 96 · 160 px). Son los que la landing usa hoy; no se inventan valores entre medio ni se escriben `p-[13px]`.
+
+## Capas (z-index)
+
+| Token | Valor | Para qué |
+|---|---|---|
+| `--z-content` | 10 | Contenido sobre los fondos decorativos (estrellas, nebulosas) |
+| `--z-raised` | 20 | Zonas clicables y piezas sobre el contenido |
+| `--z-guide` | 30 | Regla de lectura |
+| `--z-overlay` | 40 | Velo del menú móvil y panel de accesibilidad |
+| `--z-nav` | 50 | Barra de navegación y menú desplegable |
+
+En una clase: `z-(--z-nav)`. Los `z-[1]` y `z-[2]` de Proceso y Recomendaciones son apilamiento local dentro de la sección.
+
+## Tamaños
+
+| Token | Valor | Para qué |
+|---|---|---|
+| `--size-target` | 44 px | Área táctil mínima (la usa `hit-44`) |
+| `--size-target-lg` | 48 px | Recomendado en mobile para acciones principales |
+| `--size-icon-sm` / `--size-icon` / `--size-icon-lg` | 16 / 20 / 24 px | Íconos de lucide (`w-4`, `w-5`, `w-6`); 20 px es el estándar de botón |
 
 ## Breakpoints (Tailwind v4 por defecto)
 

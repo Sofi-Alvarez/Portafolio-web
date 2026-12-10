@@ -5,8 +5,12 @@ Objetivo: **WCAG 2.2 AA**. Todo lo de abajo ya está implementado en la landing 
 ## Contraste
 Ver [color](color.md). Texto 4,5:1 · texto grande y componentes de interfaz 3:1.
 
+## Estados
+- **Deshabilitado:** `disabled:opacity-(--opacity-disabled)` (0,4) más `disabled:pointer-events-none`.
+- **Velo** detrás de un menú o diálogo: `bg-scrim`, con `z-(--z-overlay)`.
+
 ## Foco
-- Global: `:focus-visible { outline: 2px solid #025959 }` (oscuro `#4ECFCF`).
+- Global: `:focus-visible` con `--focus-width` (2 px) y `--focus-offset` (2 px), color `--action` (teal en claro, cian en oscuro).
 - Componentes con fondo propio (tarjetas, botones sobre degradé): anillo naranja `focus-visible:outline-brand-orange` / `ring-4 ring-brand-orange`.
 - Nunca `outline: none` sin reemplazo.
 - Al navegar a una sección con el menú, el foco se mueve a la sección (`tabindex=-1` + `focus({preventScroll:true})`).

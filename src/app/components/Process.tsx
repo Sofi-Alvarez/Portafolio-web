@@ -216,7 +216,7 @@ const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
    DETALLE DE LA ETAPA (panel opaco, "Yo y la IA en paralelo")
 ══════════════════════════════════════════════════════════ */
 const ARROW_BTN =
-  "relative hit-44 w-10 h-10 shrink-0 rounded-control border-[1.5px] grid place-items-center p-0 transition-colors duration-200 " +
+  "relative hit-44 w-10 h-10 shrink-0 rounded-control border-[1.5px] grid place-items-center p-0 transition-colors duration-(--duration-fast) " +
   "border-action text-link " +
   "[&:not([aria-disabled=true])]:hover:bg-action [&:not([aria-disabled=true])]:hover:text-white " +
   "dark:[&:not([aria-disabled=true])]:hover:text-[#041010] " +
@@ -240,7 +240,7 @@ function StageDetail({
       />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="block text-caption font-semibold tracking-[0.1em] mb-0.5" style={{ color: pal.orangeInk }}>
+          <span className="block text-caption font-semibold tracking-eyebrow mb-0.5" style={{ color: pal.orangeInk }}>
             ETAPA {index + 1} DE {N}
           </span>
           <h3 className="text-title-sm font-semibold leading-tight m-0">{s.name}</h3>
@@ -266,7 +266,7 @@ function StageDetail({
           </button>
         </div>
       </div>
-      <p className="m-0 max-w-[62ch]" style={{ color: pal.ink2 }}>{s.lede}</p>
+      <p className="m-0 max-w-measure" style={{ color: pal.ink2 }}>{s.lede}</p>
       {s.back && (
         <p className="m-0 text-body border-l-2 pl-2.5" style={{ color: pal.ink2, borderColor: pal.teal }}>
           <b className="font-semibold" style={{ color: pal.teal }}>{s.backLabel ?? "Itero cuando"}{s.backLabel ? ":" : ""}</b> {s.back}
@@ -274,14 +274,14 @@ function StageDetail({
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-inner border px-3 py-2.5 text-body" style={{ borderColor: pal.cardLine }}>
-          <small className="block text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
+          <small className="block text-caption tracking-eyebrow uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
           <span>{s.decido}</span>
         </div>
         <div
           className="rounded-inner border px-3 py-2.5 text-body"
           style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
         >
-          <small className="flex items-center gap-1 text-caption tracking-[0.1em] uppercase font-semibold mb-0.5" style={{ color: pal.ai }}>
+          <small className="flex items-center gap-1 text-caption tracking-eyebrow uppercase font-semibold mb-0.5" style={{ color: pal.ai }}>
             <Sparkles className="w-[11px] h-[11px]" aria-hidden="true" fill="currentColor" /> La IA
           </small>
           <span>{s.ia}</span>
@@ -381,7 +381,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                           <User className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                         </span>
                         <div>
-                          <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
+                          <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
                           <p className="m-0 text-body" style={{ color: pal.ink }}>{s.decido}</p>
                         </div>
                       </div>
@@ -390,7 +390,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" strokeWidth={0} />
                         </span>
                         <div>
-                          <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.ai }}>La IA</span>
+                          <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.ai }}>La IA</span>
                           <p className="m-0 text-body" style={{ color: pal.ink }}>{s.ia}</p>
                         </div>
                       </div>
@@ -400,7 +400,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                             <RefreshCw className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                           </span>
                           <div>
-                            <span className="block text-caption tracking-[0.1em] uppercase font-semibold mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
+                            <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
                             <p className="m-0 text-body" style={{ color: pal.ink }}>{s.back}</p>
                           </div>
                         </div>
@@ -588,7 +588,7 @@ export function Process() {
         style={{ backgroundImage: skyStars(isDark, 4) }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
+      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -640,7 +640,7 @@ export function Process() {
                             aria-current={on ? "step" : undefined}
                             tabIndex={-1} /* con Tab se navega solo con las flechas de la tarjeta */
                             aria-label={`Etapa ${i + 1}: ${STAGES[i].name}`}
-                            className="proc-dot hit-44 absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-control border-2 grid place-items-center text-caption font-semibold tabular-nums p-0 shadow-raise transition-[box-shadow,background-color,border-color,color] duration-300 "
+                            className="proc-dot hit-44 absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-control border-2 grid place-items-center text-caption font-semibold tabular-nums p-0 shadow-raise transition-[box-shadow,background-color,border-color,color] duration-(--duration-base) "
                             style={{
                               width: nd.r * 2 + 8,
                               height: nd.r * 2 + 8,

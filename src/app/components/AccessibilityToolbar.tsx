@@ -102,7 +102,7 @@ function ReadingRuler() {
   return (
     <div
       aria-hidden="true"
-      className="fixed left-0 right-0 z-30 h-14 pointer-events-none border-y-[3px] border-brand-orange"
+      className="fixed left-0 right-0 z-(--z-guide) h-14 pointer-events-none border-y-[3px] border-brand-orange"
       style={{ top: Math.max(0, y - 28), boxShadow: "0 0 0 100vmax rgba(0,0,0,.5)" }}
     />
   );
@@ -181,7 +181,7 @@ export function AccessibilityToolbar() {
 
   const pct = TEXT_STEPS[prefs.textStep];
   const stepBtn =
-    `w-11 h-11 grid place-items-center rounded-control border-2 border-action text-link hover:bg-action hover:text-on-action disabled:opacity-40 disabled:pointer-events-none transition-colors ${FOCUS}`;
+    `w-11 h-11 grid place-items-center rounded-control border-2 border-action text-link hover:bg-action hover:text-on-action disabled:opacity-(--opacity-disabled) disabled:pointer-events-none transition-colors ${FOCUS}`;
   const wideBtn =
     `w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-control border-2 px-3.5 py-2 font-semibold transition-colors ${FOCUS}`;
 
@@ -190,7 +190,7 @@ export function AccessibilityToolbar() {
       {prefs.ruler && <ReadingRuler />}
       <div
         ref={wrapRef}
-        className="fixed z-40 right-4 bottom-4 sm:right-6 sm:bottom-6 flex flex-col items-end gap-3"
+        className="fixed z-(--z-overlay) right-4 bottom-4 sm:right-6 sm:bottom-6 flex flex-col items-end gap-3"
         style={{ paddingBottom: "env(safe-area-inset-bottom)", paddingRight: "env(safe-area-inset-right)" }}
       >
         {open && (
@@ -209,7 +209,7 @@ export function AccessibilityToolbar() {
               </button>
             </div>
 
-            <h3 className="mt-2 mb-2 text-caption font-semibold uppercase tracking-[0.1em] text-ink-body">Elegí un perfil</h3>
+            <h3 className="mt-2 mb-2 text-caption font-semibold uppercase tracking-eyebrow text-ink-body">Elegí un perfil</h3>
             <div className="grid grid-cols-2 gap-2.5">
               {PROFILE_INFO.map(({ id, label, desc, Icon }) => {
                 const on = isProfileOn(id);
@@ -235,7 +235,7 @@ export function AccessibilityToolbar() {
               })}
             </div>
 
-            <h3 className="mt-4 mb-1 text-caption font-semibold uppercase tracking-[0.1em] text-ink-body">Ajustes</h3>
+            <h3 className="mt-4 mb-1 text-caption font-semibold uppercase tracking-eyebrow text-ink-body">Ajustes</h3>
             <div className="flex items-center justify-between gap-3 px-2 py-1.5">
               <span className="flex flex-col leading-snug">
                 <span id={`${panelId}-size`} className="font-semibold text-ink">Tamaño del texto</span>
@@ -274,7 +274,7 @@ export function AccessibilityToolbar() {
               type="button"
               onClick={() => { read.stop(); reset(); }}
               disabled={isDefault}
-              className={`${wideBtn} mt-2 border-line-strong text-ink-body hover:bg-tint disabled:opacity-40 disabled:pointer-events-none`}
+              className={`${wideBtn} mt-2 border-line-strong text-ink-body hover:bg-tint disabled:opacity-(--opacity-disabled) disabled:pointer-events-none`}
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Restablecer

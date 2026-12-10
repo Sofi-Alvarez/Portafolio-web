@@ -40,11 +40,21 @@ Las sombras de Tailwind (`md`–`2xl`) son parte de la escala; no se inventan va
 
 ## Movimiento
 
-| Token | Valor |
+| Token | Valor | Uso |
+|---|---|---|
+| `ease-standard` | `cubic-bezier(0.22, 1, 0.36, 1)` (en Motion: `ease: [0.22,1,0.36,1]`) | Todas las transiciones |
+| `--duration-fast` | 200 ms | Color, borde y foco; controles chicos |
+| `--duration-base` | 300 ms | Hover de botones y tarjetas |
+| `--duration-slow` | 400 ms | Desplazamientos y capturas |
+| `--duration-slower` | 600 ms | Entradas de sección |
+
+En una clase: `duration-(--duration-base)`. No se escriben milisegundos sueltos.
+
+Otros tiempos de la landing:
+
+| Qué | Valor |
 |---|---|
-| Easing estándar | `ease-standard` = `cubic-bezier(0.22, 1, 0.36, 1)` (en Motion: `ease: [0.22,1,0.36,1]`) |
-| Hover/color | `duration-300` (`duration-200` en controles chicos) |
-| Apertura de tarjeta | `duration-[400ms]`, contenido con `delay-[250ms]` |
+| Apertura de tarjeta | `duration-(--duration-slow)`, contenido con `delay-[250ms]` |
 | Entrada del hero | 0,7–0,9 s, escalonada con delays 0,10 / 0,18 / 0,26 / 0,36 s |
 | Chevrón del hero | rebote infinito de 2 s |
 | Retraso de hover en acordeón | 150 ms (`HOVER_DELAY_MS`), evita aperturas accidentales |

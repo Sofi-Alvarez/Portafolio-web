@@ -16,10 +16,14 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 | Texto sobre naranja | `text-on-orange` (`#1B0F00`) | [Color](color.md) |
 | Sombra | `shadow-raise`, `shadow-lift`, `shadow-float`, `shadow-capture`, `shadow-glow`, `shadow-glow-hover` (+ `md`–`2xl` de Tailwind) | [Forma](forma-sombra-movimiento.md) |
 | Utilidades | `hit-44` (área táctil de 44 px), `bg-brand-line` (línea de marca teal → cian → naranja) | [Espacio](espacio-y-layout.md) |
-| Movimiento | `ease-standard` | [Forma](forma-sombra-movimiento.md) |
+| Movimiento | `ease-standard`, `--duration-fast` / `base` / `slow` / `slower` | [Forma](forma-sombra-movimiento.md) |
+| Capas | `--z-content`, `--z-raised`, `--z-guide`, `--z-overlay`, `--z-nav` | [Espacio](espacio-y-layout.md) |
+| Tamaños | `--size-target`, `--size-target-lg`, `--size-icon-sm` / `icon` / `icon-lg` | [Espacio](espacio-y-layout.md) |
+| Contenedores | `max-w-content`, `max-w-narrow`, `max-w-measure` | [Espacio](espacio-y-layout.md) |
+| Letra | `tracking-eyebrow` (0,1 em, etiquetas en mayúsculas), `font-legible` (Atkinson, panel de accesibilidad) | [Tipografía](tipografia.md) |
+| Estados | `--opacity-disabled` (0,4), `bg-scrim` (velo del menú móvil), `--focus-width` y `--focus-offset` (2 px) | [Accesibilidad](accesibilidad.md) |
 
 ## Qué todavía NO es token
-- **Duraciones** (200 / 300 / 400 ms): se usan las utilidades de Tailwind `duration-200/300` y `duration-[400ms]`.
 - **Paletas dentro de JavaScript:** `palette()` de Process lee del tema tinta, texto, teal, naranja de texto y fondo; le quedan escritos a mano el violeta de la IA, los haces y los planetas. También siguen escritos en el código las estrellas (`skyStars`) y los degradés de Useberry y de la barra de proyectos.
 - **Escala de espaciado:** se usan las utilidades de Tailwind; no hay tokens propios.
 - **Colores con opacidad** (`/10`, `/20`) y unos pocos hex puntuales dentro de degradés y de la paleta de Proceso.

@@ -24,7 +24,7 @@ const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
-const TITLE = "mb-3 text-caption font-semibold uppercase tracking-[0.1em] text-ink-muted";
+const TITLE = "mb-3 text-caption font-semibold uppercase tracking-eyebrow text-ink-muted";
 const ITEM =
   "inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal text-ink hover:text-link transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 const ICON = "w-[18px] h-[18px] shrink-0 text-link";
@@ -40,7 +40,7 @@ export function Footer() {
           clipPath: "polygon(0 50%, 10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%)",
         }}
       />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="max-w-content mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-[1.4fr_1fr_1.2fr] gap-10 mb-10">
 
           {/* Marca */}

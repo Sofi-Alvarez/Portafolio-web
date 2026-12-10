@@ -229,19 +229,19 @@ function ProjectAccordion() {
                 mientras la tira está cerrada y, al abrirse, pasa arriba (barra horizontal). */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute z-10 left-0 top-0 h-full w-3 transition-opacity duration-[400ms] ${open ? "opacity-0 md:opacity-100" : "opacity-100"}`}
+              className={`pointer-events-none absolute z-(--z-content) left-0 top-0 h-full w-3 transition-opacity duration-(--duration-slow) ${open ? "opacity-0 md:opacity-100" : "opacity-100"}`}
               style={{ background: `linear-gradient(to bottom, ${BAR_GRADIENT.join(", ")})` }}
             />
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute z-10 left-0 top-0 h-3 w-full md:hidden transition-opacity duration-[400ms] ${open ? "opacity-100" : "opacity-0"}`}
+              className={`pointer-events-none absolute z-(--z-content) left-0 top-0 h-3 w-full md:hidden transition-opacity duration-(--duration-slow) ${open ? "opacity-100" : "opacity-0"}`}
               style={{ background: `linear-gradient(to right, ${BAR_GRADIENT.join(", ")})` }}
             />
 
             {/* Tira cerrada: número y título vertical, en el color de texto del panel (la barra ocupa 12 px a la izquierda) */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 text-ink transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}
+              className={`pointer-events-none absolute inset-0 text-ink transition-opacity duration-(--duration-base) ${open ? "opacity-0" : "opacity-100"}`}
             >
               <span className="absolute left-[34px] top-1/2 -translate-y-1/2 md:left-[calc(50%+6px)] md:-translate-x-1/2 md:top-[18px] md:translate-y-0 text-title-sm font-extrabold tabular-nums">
                 {String(i + 1).padStart(2, "0")}
@@ -258,7 +258,7 @@ function ProjectAccordion() {
                 aria-expanded={false}
                 aria-controls={contentId}
                 onClick={() => openPanel(i, true)}
-                className="absolute inset-0 z-20 rounded-card cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
+                className="absolute inset-0 z-(--z-raised) rounded-card cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange focus-visible:ring-inset"
               >
                 <span className="sr-only">Abrir {project.title}</span>
               </button>
@@ -271,7 +271,7 @@ function ProjectAccordion() {
               aria-hidden={!open}
               className={[
                 "flex flex-col md:absolute md:inset-y-0 md:left-0 md:py-9 md:pl-11 md:pr-9 md:gap-5",
-                `transition-opacity duration-[400ms] ${open ? "opacity-100 delay-[250ms]" : "opacity-0 pointer-events-none"}`,
+                `transition-opacity duration-(--duration-slow) ${open ? "opacity-100 delay-[250ms]" : "opacity-0 pointer-events-none"}`,
               ].join(" ")}
               style={{ width: isDesktop ? openWidth : undefined }}
             >
@@ -327,11 +327,11 @@ function ProjectAccordion() {
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+                  className="group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-(--duration-base) hover:-translate-y-0.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   Ver caso
-                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-control bg-brand-orange text-on-orange transition-[box-shadow,transform,background-color] duration-300 group-hover:bg-brand-orange-hover group-hover:scale-110 group-hover:shadow-lift motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                    <ArrowUpRight className="w-[1em] h-[1em] transition-transform duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" strokeWidth={2.4} aria-hidden="true" />
+                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-control bg-brand-orange text-on-orange transition-[box-shadow,transform,background-color] duration-(--duration-base) group-hover:bg-brand-orange-hover group-hover:scale-110 group-hover:shadow-lift motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                    <ArrowUpRight className="w-[1em] h-[1em] transition-transform duration-(--duration-base) group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" strokeWidth={2.4} aria-hidden="true" />
                   </span>
                 </Link>
               </div>
@@ -368,7 +368,7 @@ export function Projects() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[130px]"
         style={{ background: "linear-gradient(to bottom, var(--page), transparent)" }}
       />
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
+      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
 
         {/* Section header */}
         <motion.div

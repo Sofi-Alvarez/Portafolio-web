@@ -37,7 +37,7 @@ html.a11y-reduce-motion *::after {
 }
 html.a11y-font body,
 html.a11y-font body * {
-  font-family: "Atkinson Hyperlegible", "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-legible) !important;
 }
 /* WCAG 1.4.12: interlineado 1.5, letras 0.12em y palabras 0.16em */
 html.a11y-spacing :where(p, li, h1, h2, h3, h4, h5, h6, span, a, button, label, blockquote, figcaption, dd, dt) {

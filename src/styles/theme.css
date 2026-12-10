@@ -47,6 +47,34 @@
   --glow-hover: 0 14px 32px rgba(78,207,207,.35);
 }
 
+/* ───────────── Tokens estructurales (no cambian con el tema) ─────────────
+   Valores tomados de lo que la landing ya usa. En componentes: duration-(--duration-base),
+   z-(--z-nav), disabled:opacity-(--opacity-disabled), etc. */
+:root {
+  /* Movimiento */
+  --duration-fast: 200ms;    /* color, borde, foco */
+  --duration-base: 300ms;    /* hover de botones y tarjetas */
+  --duration-slow: 400ms;    /* desplazamientos y capturas */
+  --duration-slower: 600ms;  /* entradas de sección */
+  /* Capas (z-index). Las decoraciones de fondo quedan por debajo de --z-content */
+  --z-content: 10;           /* contenido sobre los fondos decorativos */
+  --z-raised: 20;            /* zonas clicables y piezas que van sobre el contenido */
+  --z-guide: 30;             /* regla de lectura */
+  --z-overlay: 40;           /* velo del menú y panel de accesibilidad */
+  --z-nav: 50;               /* barra de navegación y menú desplegable */
+  /* Estados */
+  --opacity-disabled: 0.4;
+  /* Tamaños */
+  --size-target: 2.75rem;    /* 44 px: área táctil mínima */
+  --size-target-lg: 3rem;    /* 48 px: recomendado en mobile para acciones principales */
+  --size-icon-sm: 1rem;      /* 16 */
+  --size-icon: 1.25rem;      /* 20: ícono estándar de botón */
+  --size-icon-lg: 1.5rem;    /* 24 */
+  /* Foco (WCAG 2.4.7) */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
 /* Colores de marca (fijos) y escala tipográfica de la landing.
    Tamaños: 14 · 16 · 18 · 20 · 24 · 36 · 48 · 72. Pesos: 400 · 600 · 800.
    Se usan como text-caption, text-body, text-body-lg, text-lead, text-title-sm, text-stat, text-title, text-display. */
@@ -78,11 +106,19 @@
   --text-stat: 2.25rem;       /* 36: números destacados y h2 en mobile */
   --text-title: 3rem;         /* 48: título de sección (h2) */
   --text-display: 4.5rem;     /* 72: título principal (h1) */
+  /* Letra y contenedores */
+  --tracking-eyebrow: 0.1em;  /* etiquetas en mayúsculas */
+  --container-content: 80rem; /* ancho máximo del contenido (navbar, secciones, footer) */
+  --container-narrow: 72rem;  /* secciones más angostas */
+  --container-measure: 62ch;  /* ancho de lectura de un párrafo (max-w-measure) */
+  --color-scrim: rgba(0, 0, 0, 0.5); /* velo detrás del menú móvil */
 }
 
 /* Tipografía de marca: Inter (cargada en index.html). Sin esto, cada dispositivo usa su fuente del sistema (Roboto en Android) */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Fuente legible del panel de accesibilidad ("Fuente legible") */
+  --font-legible: "Atkinson Hyperlegible", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -110,8 +146,8 @@
 @layer base {
   /* Foco visible para teclado en todo el sitio (WCAG 2.4.7) */
   :focus-visible {
-    outline: 2px solid var(--action);
-    outline-offset: 2px;
+    outline: var(--focus-width) solid var(--action);
+    outline-offset: var(--focus-offset);
   }
   [tabindex="-1"]:focus {
     outline: none;
@@ -130,8 +166,8 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: max(100%, 44px);
-    height: max(100%, 44px);
+    width: max(100%, var(--size-target));
+    height: max(100%, var(--size-target));
     transform: translate(-50%, -50%);
   }
 }

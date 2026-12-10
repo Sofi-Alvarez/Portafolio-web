@@ -95,8 +95,8 @@ export function Navbar() {
 
   return (
     <>
-      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent shadow-none" : "bg-page shadow-md"}`}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <nav aria-label="Principal" className={`fixed top-0 left-0 right-0 z-(--z-nav) transition-colors duration-(--duration-base) ${transparent ? "bg-transparent shadow-none" : "bg-page shadow-md"}`}>
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <button
@@ -128,13 +128,13 @@ export function Navbar() {
                     key={item.label}
                     onClick={() => scrollToSection(item.href)}
                     aria-current={active ? "location" : undefined}
-                    className={`relative min-h-11 min-w-11 px-2 rounded-inner font-semibold transition-all motion-safe:hover:scale-110 duration-200 hover:text-brand-teal dark:hover:text-brand-orange ${active ? "text-link" : "text-ink-body"}`}
+                    className={`relative min-h-11 min-w-11 px-2 rounded-inner font-semibold transition-all motion-safe:hover:scale-110 duration-(--duration-fast) hover:text-brand-teal dark:hover:text-brand-orange ${active ? "text-link" : "text-ink-body"}`}
                   >
                     {item.label}
                     {/* Indicador de la sección actual */}
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-control bg-brand-orange origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
+                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-control bg-brand-orange origin-left transition-transform duration-(--duration-base) ${active ? "scale-x-100" : "scale-x-0"}`}
                     />
                   </button>
                 );
@@ -186,7 +186,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
               aria-hidden="true"
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              className="fixed inset-0 bg-scrim z-(--z-overlay) md:hidden"
             />
 
             {/* Drawer */}
@@ -200,7 +200,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-64 bg-page shadow-xl z-50 md:hidden"
+              className="fixed top-0 right-0 bottom-0 w-64 bg-page shadow-xl z-(--z-nav) md:hidden"
             >
               {/* El panel tapa el botón de la barra: este cierra el menú desde la misma posición */}
               <button

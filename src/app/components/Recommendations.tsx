@@ -178,7 +178,7 @@ export function Recommendations() {
           ].join(","),
         }}
       />
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
+      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
         <h2 id="recs-title" className="text-center text-stat lg:text-title font-extrabold leading-tight text-ink">
           Cómo es trabajar conmigo
         </h2>
@@ -199,7 +199,7 @@ export function Recommendations() {
               return (
                 <div
                   key={r.name}
-                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-float transition-[transform,opacity,filter] duration-[600ms] ease-standard motion-reduce:transition-none"
+                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-float transition-[transform,opacity,filter] duration-(--duration-slower) ease-standard motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
                   <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
@@ -288,7 +288,7 @@ export function Recommendations() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`block h-2.5 rounded-control transition-all duration-300 motion-reduce:transition-none ${
+                    className={`block h-2.5 rounded-control transition-all duration-(--duration-base) motion-reduce:transition-none ${
                       on ? "w-6 bg-brand-orange" : "w-2.5 bg-brand-teal/25 dark:bg-white/25"
                     }`}
                   />
@@ -307,7 +307,7 @@ export function Recommendations() {
             className="inline-flex items-center justify-center gap-2 rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-action hover:bg-action/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
           >
             Ver recomendaciones en LinkedIn
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
         </div>

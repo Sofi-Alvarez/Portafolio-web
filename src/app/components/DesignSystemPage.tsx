@@ -10,6 +10,7 @@ const SECTIONS = [
   ["color", "Color"],
   ["tipografia", "Tipografía"],
   ["forma", "Forma y espacio"],
+  ["estructura", "Movimiento y capas"],
   ["botones", "Botones y chips"],
   ["tarjetas", "Tarjetas"],
   ["fondos", "Fondos"],
@@ -49,13 +50,13 @@ function useVar(name: string, isDark: boolean) {
 }
 
 const H2 = "text-stat lg:text-title font-extrabold leading-tight text-ink";
-const EYEBROW = "text-caption font-semibold uppercase tracking-[0.1em]";
+const EYEBROW = "text-caption font-semibold uppercase tracking-eyebrow";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: string; title: string; lead: string; children: ReactNode }) {
   return (
     <section id={id} className="relative py-16 md:py-24 border-t border-action/20 scroll-mt-24">
-      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+      <div className="max-w-narrow mx-auto px-6 lg:px-12">
         <p className={`${EYEBROW} text-link`}>{eyebrow}</p>
         <h2 className={`${H2} mt-3`}>{title}</h2>
         <p className="text-body-lg text-ink-body mt-4 max-w-[40rem]">{lead}</p>
@@ -256,8 +257,8 @@ function ShapeSection() {
         <div>
           <Sub>Contenedores</Sub>
           <ul className="text-body text-ink-body flex flex-col gap-2">
-            <li><Code>max-w-6xl</Code> Proyectos, Proceso, Recomendaciones</li>
-            <li><Code>max-w-7xl</Code> Navbar, Sobre mí, Contacto, Footer</li>
+            <li><Code>max-w-narrow</Code> Proyectos, Proceso, Recomendaciones</li>
+            <li><Code>max-w-content</Code> Navbar, Sobre mí, Contacto, Footer</li>
             <li><Code>mx-auto px-6 lg:px-12</Code> gutter de 24 / 48 px</li>
           </ul>
         </div>
@@ -365,6 +366,37 @@ function BackgroundsSection({ isDark }: { isDark: boolean }) {
   );
 }
 
+/* ── Movimiento, capas y tamaños ───────────────────────── */
+function StructureSection() {
+  const durations = [["--duration-fast", "200 ms", "Color, borde y foco"], ["--duration-base", "300 ms", "Hover de botones y tarjetas"], ["--duration-slow", "400 ms", "Desplazamientos y capturas"], ["--duration-slower", "600 ms", "Entradas de sección"]] as const;
+  const layers = [["--z-content", "10", "Contenido sobre los fondos decorativos"], ["--z-raised", "20", "Zonas clicables y piezas sobre el contenido"], ["--z-guide", "30", "Regla de lectura"], ["--z-overlay", "40", "Velo del menú y panel de accesibilidad"], ["--z-nav", "50", "Barra de navegación y menú desplegable"]] as const;
+  const sizes = [["--size-target", "44 px", "Área táctil mínima"], ["--size-target-lg", "48 px", "Acciones principales en mobile"], ["--size-icon-sm", "16 px", "Ícono chico"], ["--size-icon", "20 px", "Ícono estándar de botón"], ["--size-icon-lg", "24 px", "Ícono grande"]] as const;
+  const Table = ({ rows }: { rows: ReadonlyArray<readonly [string, string, string]> }) => (
+    <ul className="divide-y divide-line border-y border-line">
+      {rows.map(([t, v, u]) => (
+        <li key={t} className="py-3 grid gap-1 sm:grid-cols-[14rem_6rem_1fr] sm:gap-4 items-baseline">
+          <Code>{t}</Code><span className="text-body font-semibold text-ink">{v}</span><span className="text-body text-ink-body">{u}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <Block id="estructura" eyebrow="Fundamentos" title="Movimiento, capas y tamaños" lead="Valores que se repiten en todo el sitio. En una clase se escriben con su token: duration-(--duration-base), z-(--z-nav).">
+      <div><Sub>Duraciones</Sub><Table rows={durations} /><p className="text-body text-ink-body mt-4">Curva única: <Code>ease-standard</Code> = cubic-bezier(0.22, 1, 0.36, 1).</p></div>
+      <div><Sub>Capas (z-index)</Sub><Table rows={layers} /></div>
+      <div><Sub>Tamaños</Sub><Table rows={sizes} /></div>
+      <div>
+        <Sub>Otros</Sub>
+        <ul className="divide-y divide-line border-y border-line">
+          {([["tracking-eyebrow", "0,1 em", "Etiquetas en mayúsculas"], ["--opacity-disabled", "0,4", "Elemento deshabilitado"], ["bg-scrim", "negro 50 %", "Velo detrás del menú móvil"], ["max-w-content / narrow / measure", "80 rem / 72 rem / 62 ch", "Contenedores y ancho de lectura"], ["--focus-width / --focus-offset", "2 px / 2 px", "Contorno de foco global"]] as const).map(([t, v, u]) => (
+            <li key={t} className="py-3 grid gap-1 sm:grid-cols-[14rem_10rem_1fr] sm:gap-4 items-baseline"><Code>{t}</Code><span className="text-body font-semibold text-ink">{v}</span><span className="text-body text-ink-body">{u}</span></li>
+          ))}
+        </ul>
+      </div>
+    </Block>
+  );
+}
+
 /* ── Accesibilidad ─────────────────────────────────────── */
 function A11ySection() {
   const items = [
@@ -402,8 +434,8 @@ export function DesignSystemPage() {
 
   return (
     <main id="main" tabIndex={-1} className="min-h-screen bg-page text-ink-body outline-none">
-      <header className="sticky top-0 z-40 bg-page/95 backdrop-blur border-b border-action/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-(--z-overlay) bg-page/95 backdrop-blur border-b border-action/20">
+        <div className="max-w-content mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
           <a href="/" className={`text-body font-semibold text-ink min-h-11 inline-flex items-center rounded ${FOCUS}`}>Sofía Álvarez</a>
           <nav aria-label="Secciones del design system" className="hidden lg:flex items-center gap-1">
             {SECTIONS.map(([id, label]) => (
@@ -416,7 +448,7 @@ export function DesignSystemPage() {
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-12 pt-16 md:pt-24 pb-4">
+      <div className="max-w-narrow mx-auto px-6 lg:px-12 pt-16 md:pt-24 pb-4">
         <p className={`${EYEBROW} text-link`}>Design system</p>
         <h1 className="text-stat sm:text-title lg:text-display font-extrabold leading-[1.08] text-ink mt-3">Interfaz del <span className="text-accent-lg">portfolio</span></h1>
         <p className="text-body-lg text-ink-body mt-5 max-w-[40rem]">Los tokens, componentes y patrones de la landing, renderizados con el mismo código. La referencia escrita vive en <Code>docs/design-system/</Code>.</p>
@@ -425,6 +457,7 @@ export function DesignSystemPage() {
       <ColorSection isDark={isDark} />
       <TypeSection />
       <ShapeSection />
+      <StructureSection />
       <ButtonsSection />
       <CardsSection />
       <BackgroundsSection isDark={isDark} />
