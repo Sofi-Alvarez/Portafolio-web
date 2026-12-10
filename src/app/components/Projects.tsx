@@ -353,8 +353,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden py-16 md:py-24"
-      style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
+      className="relative overflow-hidden py-16 md:py-24 bg-page"
     >
       {/* Fondo: campo de estrellas denso y fijo (sin animación), con un fundido arriba para empalmar con el hero */}
       <div
@@ -367,7 +366,7 @@ export function Projects() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[130px]"
-        style={{ background: `linear-gradient(to bottom, ${isDark ? "#041010" : "#E8EFEF"}, transparent)` }}
+        style={{ background: "linear-gradient(to bottom, var(--page), transparent)" }}
       />
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
 

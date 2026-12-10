@@ -1,6 +1,7 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './legacy-casos.css';
 
 /* Smooth Scrolling */
 html {
@@ -107,29 +108,20 @@ html.a11y-contrast.a11y-links body a svg {
   color: #000 !important;
 }
 
-/* Hide scrollbar utility — used in carousels */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE / Edge */
-  scrollbar-width: none;     /* Firefox */
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;             /* Chrome / Safari */
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #025959;
+  background: var(--action);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF8300;
+  background: var(--color-brand-orange);
 }

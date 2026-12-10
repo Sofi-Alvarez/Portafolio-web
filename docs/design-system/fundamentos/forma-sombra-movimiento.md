@@ -11,7 +11,7 @@ Convención: el botón es siempre pill. La tarjeta se clasifica por **rol**, no 
 | Tarjeta protagonista | `rounded-card-featured` | 24 px | Piezas únicas destacadas: tarjeta Useberry, tarjeta de recomendación |
 | Contenido interno | `rounded-inner` | 12 px | Capturas dentro de una tarjeta de proyecto, cajas internas de Proceso |
 
-> ⚠️ En este proyecto `rounded-lg` vale **10 px** y `rounded-xl` **14 px** (el tema heredado los redefine). No se usan en componentes nuevos. Para lo interno usá `rounded-inner`.
+> `rounded-lg` (10 px) y `rounded-xl` (14 px) son del legado de los casos de estudio y **no forman parte del sistema**: no se usan en componentes nuevos. Para lo interno usá `rounded-inner`.
 
 Antes de crear una tarjeta nueva: ¿se repite en una lista? → estándar. ¿Es una pieza única que debe destacar? → protagonista.
 El radio base del tema (`--radius: 0.625rem`) lo usan los componentes heredados.

@@ -23,7 +23,7 @@ No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se ca
 | 600 | `font-semibold` | Etiquetas, botones, links de navegación, énfasis dentro de un párrafo (`<b className="font-semibold">`) |
 | 800 | `font-extrabold` | Títulos (h1, h2, h3), números |
 
-> ⚠️ La capa base de `theme.css` todavía le da peso 500 a `h1–h4`, `label` y `button` (`--font-weight-medium`). Por eso **botones y etiquetas llevan el peso explícito**. No se tocó la base porque los casos de estudio todavía dependen de ella; se limpia cuando se migren.
+> Botones, etiquetas y títulos llevan **siempre el peso y el tamaño explícitos**. La landing no depende de los estilos base por elemento (verificado quitando `legacy-casos.css`: ningún título, botón ni etiqueta cambia). El peso 500 y los tamaños de `h1–h4` viven en ese archivo y solo afectan a los casos viejos.
 
 ## Roles
 

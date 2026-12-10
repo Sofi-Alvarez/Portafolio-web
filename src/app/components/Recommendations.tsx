@@ -164,8 +164,7 @@ export function Recommendations() {
     <section
       id="recommendations"
       aria-labelledby="recs-title"
-      className="relative z-[2] py-16 md:py-24"
-      style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
+      className="relative z-[2] py-16 md:py-24 bg-page"
     >
       {/* Dos nebulosas que desbordan la sección: la teal baja desde Sobre mí y la naranja se derrama sobre Contacto.
           La capa se extiende 480 px arriba y abajo, más que el alcance del degradé (≈215 px), así que se apaga sola sin dejar un corte. */}
@@ -256,7 +255,7 @@ export function Recommendations() {
                   type="button"
                   onClick={() => setExpanded((e) => !e)}
                   aria-expanded={expanded}
-                  className="relative hit-44 mt-3 text-caption font-semibold text-ink border-b border-brand-teal dark:border-brand-teal-light pb-0.5 hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors"
+                  className="relative hit-44 mt-3 text-caption font-semibold text-ink border-b border-action pb-0.5 hover:text-link transition-colors"
                 >
                   {expanded ? "Ver solo el fragmento" : "Leer completo"}
                 </button>
@@ -305,7 +304,7 @@ export function Recommendations() {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
+            className="inline-flex items-center justify-center gap-2 rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-action hover:bg-action/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
           >
             Ver recomendaciones en LinkedIn
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />

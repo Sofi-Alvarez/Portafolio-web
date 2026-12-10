@@ -14,7 +14,7 @@ import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav
 import bankPort from "../../../imports/+bank port.jpg";
 import masbank1 from "../../../imports/Masbank1.svg";
 import masbank2 from "../../../imports/Masbank2.svg";
-import { ToolBadge as SharedToolBadge } from "./ToolGlyph";
+import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */

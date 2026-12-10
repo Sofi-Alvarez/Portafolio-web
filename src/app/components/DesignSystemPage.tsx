@@ -54,7 +54,7 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: string; title: string; lead: string; children: ReactNode }) {
   return (
-    <section id={id} className="relative py-16 md:py-24 border-t border-brand-teal/20 dark:border-brand-teal-light/20 scroll-mt-24">
+    <section id={id} className="relative py-16 md:py-24 border-t border-action/20 scroll-mt-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
         <p className={`${EYEBROW} text-link`}>{eyebrow}</p>
         <h2 className={`${H2} mt-3`}>{title}</h2>
@@ -66,7 +66,7 @@ function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: st
 }
 const Sub = ({ children }: { children: ReactNode }) => <h3 className="text-title-sm font-extrabold text-ink mb-5">{children}</h3>;
 const Code = ({ children }: { children: ReactNode }) => (
-  <code className="font-mono text-caption text-ink-body bg-brand-teal/10 dark:bg-white/10 rounded px-1.5 py-0.5">{children}</code>
+  <code className="font-mono text-caption text-ink-body bg-tint rounded px-1.5 py-0.5">{children}</code>
 );
 
 /* ── Color ─────────────────────────────────────────────── */
@@ -133,6 +133,8 @@ function ColorSection({ isDark }: { isDark: boolean }) {
             ["Acción (hover)", "bg-action-hover", "--action-hover", "bg-action-hover"],
             ["Texto sobre acción", "text-on-action", "--on-action", "bg-action text-on-action"],
             ["Texto sobre naranja", "text-on-orange", "--color-on-orange", "bg-brand-orange text-on-orange"],
+            ["Interruptor apagado", "bg-switch-off", "--switch-off", "bg-switch-off"],
+            ["Tinte de hover", "bg-tint", "--tint", "bg-tint border border-line"],
           ] as const).map(([n, u, v, cls]) => <Surface key={u} name={n} util={u} cssVar={v} cls={cls} isDark={isDark} />)}
         </ul>
       </div>
@@ -171,7 +173,7 @@ function TypeSection() {
     <Block id="tipografia" eyebrow="Fundamentos" title="Tipografía" lead="Ocho tamaños con piso de 14 px y tres pesos: 400, 600 y 800. No hay valores intermedios.">
       <div>
         <Sub>Escala</Sub>
-        <ul className="divide-y divide-brand-teal/20 dark:divide-brand-teal-light/20 border-y border-brand-teal/20 dark:border-brand-teal-light/20">
+        <ul className="divide-y divide-action/20 border-y border-action/20">
           {scale.map(([cls, px, use]) => (
             <li key={cls} className="py-4 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
               <div className="md:w-56 shrink-0"><Code>{cls}</Code> <span className="text-caption text-ink-muted">· {px} px</span></div>
@@ -222,7 +224,7 @@ function ShapeSection() {
             ["rounded-inner · 12 px", "Contenido interno", "rounded-inner"],
           ].map(([label, role, cls]) => (
             <li key={label} className="flex flex-col gap-3">
-              <div className={`h-24 border-2 border-brand-teal dark:border-brand-teal-light bg-brand-teal/10 dark:bg-brand-teal-light/10 ${cls}`} />
+              <div className={`h-24 border-2 border-action bg-action/10 ${cls}`} />
               <div><p className="text-body font-semibold text-ink">{role}</p><p className="text-caption text-ink-muted"><Code>{label}</Code></p></div>
             </li>
           ))}
@@ -241,6 +243,7 @@ function ShapeSection() {
             ["shadow-float", "Tarjeta de recomendación", "shadow-float"],
             ["shadow-capture", "Capturas de proyecto", "shadow-capture"],
             ["shadow-glow", "Botones del hero", "shadow-glow"],
+            ["shadow-glow-hover", "Botones del hero (hover)", "shadow-glow-hover"],
           ] as const).map(([name, use, cls]) => (
             <li key={name} className="flex flex-col gap-3">
               <div className={`h-20 rounded-card bg-surface border border-line ${cls}`} />
@@ -275,7 +278,7 @@ function ShapeSection() {
 /* ── Botones y chips ───────────────────────────────────── */
 const BTN = "inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold whitespace-nowrap transition-colors";
 const PRIMARY = `${BTN} bg-action text-on-action hover:bg-action-hover ${FOCUS}`;
-const SECONDARY = `${BTN} border-2 text-link border-brand-teal dark:border-brand-teal-light hover:bg-brand-teal/10 dark:hover:bg-brand-teal-light/10 ${FOCUS}`;
+const SECONDARY = `${BTN} border-2 text-link border-action hover:bg-action/10 ${FOCUS}`;
 
 function ButtonsSection() {
   return (
@@ -356,7 +359,7 @@ function BackgroundsSection({ isDark }: { isDark: boolean }) {
       </div>
       <div>
         <Sub>Separador del footer</Sub>
-        <div aria-hidden="true" className="h-0.5 w-full" style={{ background: "linear-gradient(90deg,#025959,#4ECFCF 45%,#FF8300)", clipPath: "polygon(0 50%, 4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%)" }} />
+        <div aria-hidden="true" className="h-0.5 w-full bg-brand-line" style={{ clipPath: "polygon(0 50%, 4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%)" }} />
       </div>
     </Block>
   );
@@ -368,7 +371,7 @@ function A11ySection() {
     ["Contraste", "Texto 4,5:1; texto grande y componentes 3:1. Se mide con el color efectivo, degradés incluidos."],
     ["Foco", "Outline global de 2 px (teal / cian); naranja sobre fondos propios. Nunca se quita sin reemplazo."],
     ["Teclado", "Orden de tab igual al visual. Acordeón con aria-expanded; interruptores con role=switch."],
-    ["Movimiento", "Un solo control, “Pausar animaciones”, en Ajustes del panel de accesibilidad. Respeta prefers-reduced-motion."],
+    ["Movimiento", "Curva estándar ease-standard (cubic-bezier .22, 1, .36, 1) en las transiciones. Un solo control, “Pausar animaciones”, en Ajustes del panel de accesibilidad; respeta prefers-reduced-motion."],
     ["Targets", "Área clickeable de 44 × 44 px como mínimo (48 recomendado en mobile). Se logra con min-h-11 o con la clase hit-44, sin cambiar cómo se ve."],
     ["Semántica", "Un h1 por página, h2 por sección, h3 por tarjeta. La decoración va con aria-hidden."],
   ];
@@ -399,7 +402,7 @@ export function DesignSystemPage() {
 
   return (
     <main id="main" tabIndex={-1} className="min-h-screen bg-page text-ink-body outline-none">
-      <header className="sticky top-0 z-40 bg-page/95 backdrop-blur border-b border-brand-teal/20 dark:border-brand-teal-light/20">
+      <header className="sticky top-0 z-40 bg-page/95 backdrop-blur border-b border-action/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
           <a href="/" className={`text-body font-semibold text-ink min-h-11 inline-flex items-center rounded ${FOCUS}`}>Sofía Álvarez</a>
           <nav aria-label="Secciones del design system" className="hidden lg:flex items-center gap-1">

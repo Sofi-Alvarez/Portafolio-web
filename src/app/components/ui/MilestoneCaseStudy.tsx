@@ -21,7 +21,7 @@ import { MilestoneTestingExplorer } from "./MilestoneTestingExplorer";
 import { SiFigma, SiFlutter, SiFirebase } from "react-icons/si";
 import { useTheme } from "../../contexts/ThemeContext";
 import { Logo } from "./Logo";
-import { ToolBadge as SharedToolBadge } from "./ToolGlyph";
+import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
 import { scrollBehavior } from "../../utils/motion";
 import { useDialogFocus } from "../../utils/useDialogFocus";
 

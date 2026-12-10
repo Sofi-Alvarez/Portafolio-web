@@ -22,7 +22,7 @@ import iupiMercado from "../../../imports/iupi-mercado.webp";
 import iupiCripto from "../../../imports/iupi-cripto.webp";
 import iupiComunidad from "../../../imports/iupi-comunidad.webp";
 import iupiCertificado from "../../../imports/iupi-certificado.png";
-import { ToolBadge as SharedToolBadge } from "./ToolGlyph";
+import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
 import { scrollBehavior } from "../../utils/motion";
 import { readableTextOn } from "../../utils/color";
 

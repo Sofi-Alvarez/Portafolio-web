@@ -16,7 +16,7 @@ import bookieLocalizacion from "../../../imports/bookie-localizacion.svg";
 import bookie1 from "../../../imports/Bookie1.svg";
 import bookie2 from "../../../imports/Bookie2.svg";
 import bookieCertificado  from "../../../imports/bookie-certificado.png";
-import { ToolBadge as SharedToolBadge } from "./ToolGlyph";
+import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
 import { scrollBehavior } from "../../utils/motion";
 import { readableTextOn } from "../../utils/color";
 

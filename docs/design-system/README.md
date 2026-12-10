@@ -26,12 +26,15 @@ La versión visual con componentes reales vive en la ruta `/design-system` (no i
 | Qué | Archivo |
 |---|---|
 | Tokens (color, tamaños, radios) | `src/styles/theme.css` |
+| Legado de los casos de estudio (fuera del sistema, se borra al rehacerlos) | `src/styles/legacy-casos.css`, `ui/LegacyToolBadge.tsx` |
 | Fondo de estrellas / velo | `src/app/components/ui/StarTrekBackground.tsx` |
 | Estrellas por sección (`skyStars`) | `src/app/components/Projects.tsx` |
 | Estado de accesibilidad (`useA11y`) | `src/app/components/AccessibilityToolbar.tsx` |
 | Secciones de la landing | `src/app/components/{Hero,About,Projects,Process,Recommendations,Contact,Footer,Navbar}.tsx` |
 
 ## Cómo mantenerlo
+
+- **Alcance:** el design system se define solo con lo que existe en la landing. Nada que solo use un caso de estudio entra al sistema.
 
 - Cambio de token → editar `theme.css` **y** el documento de fundamentos correspondiente.
 - Componente nuevo → agregarlo a `/design-system` con sus variantes y estados, y documentarlo en `componentes/`.

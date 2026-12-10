@@ -214,9 +214,9 @@ const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
 ══════════════════════════════════════════════════════════ */
 const ARROW_BTN =
   "relative hit-44 w-10 h-10 shrink-0 rounded-control border-[1.5px] grid place-items-center p-0 transition-colors duration-200 " +
-  "border-brand-teal text-link dark:border-brand-teal-light " +
-  "[&:not([aria-disabled=true])]:hover:bg-brand-teal [&:not([aria-disabled=true])]:hover:text-white " +
-  "dark:[&:not([aria-disabled=true])]:hover:bg-brand-teal-light dark:[&:not([aria-disabled=true])]:hover:text-[#041010] " +
+  "border-action text-link " +
+  "[&:not([aria-disabled=true])]:hover:bg-action [&:not([aria-disabled=true])]:hover:text-white " +
+  "dark:[&:not([aria-disabled=true])]:hover:text-[#041010] " +
   "aria-disabled:opacity-35 aria-disabled:cursor-default " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 

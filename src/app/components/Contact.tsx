@@ -19,8 +19,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-24 md:py-40"
-      style={{ backgroundColor: isDark ? "#041010" : "#E8EFEF" }}
+      className="relative overflow-hidden py-24 md:py-40 bg-page"
     >
       {/* Fondo de estrellas fijas (sin animación); en claro cambian de color para notarse */}
       <div

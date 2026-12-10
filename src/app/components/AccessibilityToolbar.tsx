@@ -51,7 +51,7 @@ function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-[#025959]/8 dark:hover:bg-white/10 transition-colors ${FOCUS}`}
+      className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-tint transition-colors ${FOCUS}`}
     >
       <span className="flex items-center gap-2.5">
         <Icon className="w-5 h-5 shrink-0 text-link" aria-hidden="true" />
@@ -204,7 +204,7 @@ export function AccessibilityToolbar() {
               <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-body-lg font-semibold text-ink outline-none">
                 Accesibilidad
               </h2>
-              <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-control text-ink hover:bg-[#025959]/10 dark:hover:bg-white/10 ${FOCUS}`}>
+              <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-control text-ink hover:bg-tint ${FOCUS}`}>
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
@@ -222,10 +222,10 @@ export function AccessibilityToolbar() {
                     className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors ${FOCUS} ${
                       on
                         ? "border-brand-orange bg-brand-orange/10"
-                        : "border-line hover:border-[#025959] dark:hover:border-[#4ECFCF]"
+                        : "border-line hover:border-action"
                     }`}
                   >
-                    <span className="grid place-items-center w-9 h-9 rounded-inner mb-0.5 bg-[#025959]/10 dark:bg-white/10 text-link">
+                    <span className="grid place-items-center w-9 h-9 rounded-inner mb-0.5 bg-tint text-link">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="font-semibold text-ink">{label}</span>
@@ -262,7 +262,7 @@ export function AccessibilityToolbar() {
               className={`${wideBtn} mt-2 ${
                 read.reading
                   ? "bg-brand-orange border-brand-orange text-on-orange"
-                  : "border-action text-link hover:bg-[#025959]/8 dark:hover:bg-white/10"
+                  : "border-action text-link hover:bg-tint"
               }`}
             >
               {read.reading ? <VolumeX className="w-5 h-5" aria-hidden="true" /> : <Volume2 className="w-5 h-5" aria-hidden="true" />}
@@ -274,7 +274,7 @@ export function AccessibilityToolbar() {
               type="button"
               onClick={() => { read.stop(); reset(); }}
               disabled={isDefault}
-              className={`${wideBtn} mt-2 border-line-strong text-ink-body hover:bg-[#025959]/8 dark:hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none`}
+              className={`${wideBtn} mt-2 border-line-strong text-ink-body hover:bg-tint disabled:opacity-40 disabled:pointer-events-none`}
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Restablecer

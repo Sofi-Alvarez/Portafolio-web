@@ -1,6 +1,6 @@
 # Checklist de migración — casos de estudio
 
-Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la interfaz anterior. Para cada uno:
+Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la interfaz anterior y se rehacen **con el sistema de la landing**. Su estilo heredado está aislado en `src/styles/legacy-casos.css` y `ui/LegacyToolBadge.tsx`. Cuando el último caso esté migrado, borrar esos dos archivos y la línea `@import './legacy-casos.css'` de `index.css`. Para cada caso:
 
 ## 1. Fundamentos
 - [ ] Sin `#hex` ni `text-gray-*` sueltos: usar `text-ink / ink-body / ink-muted / link / accent-text`.

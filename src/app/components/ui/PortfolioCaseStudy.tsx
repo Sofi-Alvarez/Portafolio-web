@@ -13,7 +13,7 @@ import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav
 import { portfolioPort } from "../../../imports/portfolioPortImage";
 import vibeDesign1 from "../../../imports/Portfolio vibe-design1.webp";
 import vibeDesign2 from "../../../imports/Portfolio vibe-design2.webp";
-import { ToolBadge as SharedToolBadge } from "./ToolGlyph";
+import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */

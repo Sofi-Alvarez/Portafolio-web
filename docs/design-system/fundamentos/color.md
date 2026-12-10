@@ -9,7 +9,8 @@ Los tokens cambian solos con la clase `.dark` (variables CSS en `theme.css`). En
 | `text-ink` | `#0A1313` | `#FFFFFF` | Títulos (h1–h3), números |
 | `text-ink-body` | `#364646` | `#DCE6E6` | Párrafos y cuerpo |
 | `text-ink-muted` | `#3F5555` | `#B7C8C8` | Secundario: metadatos, pie de tarjeta |
-| `text-link` | `#025959` | `#4ECFCF` | Links, etiquetas en teal, íconos de acción |
+| `text-link` | `#025959` | `#4ECFCF` | Links, etiquetas en teal, íconos de acción (alias de `action`) |
+| `bg-tint` | `rgba(2,89,89,.10)` | `rgba(255,255,255,.10)` | Fondo al pasar el mouse sobre botones y filas sin relleno |
 | `text-accent-text` | `#AD4E00` | `#FF8300` | Naranja en texto **chico** (< 24 px). 4,7:1 sobre `#E8EFEF` |
 | `text-accent-lg` | `#D96500` | `#FF8300` | Naranja **solo** en texto de 24 px o más (3,1:1: pasa solo como texto grande) |
 

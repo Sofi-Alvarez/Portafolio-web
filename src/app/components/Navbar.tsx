@@ -145,7 +145,7 @@ export function Navbar() {
             <div className="flex items-center space-x-4">
               <button
                 onClick={toggleTheme}
-                className="w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+                className="w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
                 aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
                 {isDark ? (
@@ -159,7 +159,7 @@ export function Navbar() {
               <button
                 ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+                className="md:hidden w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
                 aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
@@ -207,7 +207,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => { setIsMenuOpen(false); menuButtonRef.current?.focus(); }}
                 aria-label="Cerrar menú"
-                className="absolute top-2.5 right-6 w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+                className="absolute top-2.5 right-6 w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
               >
                 <X className="w-6 h-6 text-ink-body" aria-hidden="true" />
               </button>
@@ -224,7 +224,7 @@ export function Navbar() {
                       aria-current={active ? "location" : undefined}
                       className={item.cta
                         ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-control transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
-                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-brand-teal/10 dark:hover:bg-white/10 px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
+                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
                     >
                       {item.label}
                     </motion.button>
