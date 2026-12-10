@@ -71,8 +71,8 @@ export function Navbar() {
         menuButtonRef.current?.focus();
         return;
       }
-      if (e.key !== "Tab" || !drawerRef.current || !menuButtonRef.current) return;
-      const focusables = [menuButtonRef.current, ...drawerRef.current.querySelectorAll<HTMLElement>("button")];
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusables = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("button"));
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -202,6 +202,15 @@ export function Navbar() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed top-0 right-0 bottom-0 w-64 bg-page shadow-xl z-50 md:hidden"
             >
+              {/* El panel tapa el botón de la barra: este cierra el menú desde la misma posición */}
+              <button
+                type="button"
+                onClick={() => { setIsMenuOpen(false); menuButtonRef.current?.focus(); }}
+                aria-label="Cerrar menú"
+                className="absolute top-2.5 right-6 w-11 h-11 flex items-center justify-center rounded-inner hover:bg-brand-teal/10 dark:hover:bg-white/10 transition-colors"
+              >
+                <X className="w-6 h-6 text-ink-body" aria-hidden="true" />
+              </button>
               <div className="flex flex-col p-6 pt-20">
                 {menuItems.map((item, index) => {
                   const active = activeHref === item.href;
