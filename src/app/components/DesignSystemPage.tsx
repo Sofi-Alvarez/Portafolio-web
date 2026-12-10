@@ -93,7 +93,7 @@ function Surface({ name, util, cssVar, cls, isDark }: { name: string; util: stri
   const val = useVar(cssVar, isDark);
   return (
     <li className="flex flex-col gap-3">
-      <div className={`h-20 rounded-card grid place-items-center text-body font-semibold ${cls}`}>{util === "text-on-action" ? "Aa" : ""}</div>
+      <div className={`h-20 rounded-card grid place-items-center text-body font-semibold ${cls}`}>{util.startsWith("text-on-") ? "Aa" : ""}</div>
       <div>
         <p className="text-body font-semibold text-ink">{name}</p>
         <p className="text-caption text-ink-muted"><Code>{util}</Code></p>
@@ -132,6 +132,7 @@ function ColorSection({ isDark }: { isDark: boolean }) {
             ["Acción", "bg-action", "--action", "bg-action"],
             ["Acción (hover)", "bg-action-hover", "--action-hover", "bg-action-hover"],
             ["Texto sobre acción", "text-on-action", "--on-action", "bg-action text-on-action"],
+            ["Texto sobre naranja", "text-on-orange", "--color-on-orange", "bg-brand-orange text-on-orange"],
           ] as const).map(([n, u, v, cls]) => <Surface key={u} name={n} util={u} cssVar={v} cls={cls} isDark={isDark} />)}
         </ul>
       </div>
