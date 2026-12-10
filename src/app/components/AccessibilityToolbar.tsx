@@ -288,7 +288,7 @@ export function AccessibilityToolbar() {
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           onClick={() => setOpen((o) => !o)}
-          className={`w-14 h-14 grid place-items-center rounded-control shadow-xl bg-action text-on-action hover:bg-action-hover border-2 border-white dark:border-[#041010] transition-colors ${FOCUS}`}
+          className={`w-14 h-14 grid place-items-center rounded-control shadow-xl bg-action text-on-action hover:bg-action-hover border-2 border-white dark:border-page transition-colors ${FOCUS}`}
         >
           <UniversalAccessIcon className="w-8 h-8" />
           <span className="sr-only">Opciones de accesibilidad</span>

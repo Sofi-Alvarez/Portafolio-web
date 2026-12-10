@@ -66,7 +66,7 @@ export function About() {
           >
             <div className="relative aspect-square">
               <VeilsHalo />
-              <div className="absolute inset-[27%] rounded-control overflow-hidden border-4 border-white dark:border-[#101C1C] shadow-lg">
+              <div className="absolute inset-[27%] rounded-control overflow-hidden border-4 border-white dark:border-surface shadow-lg">
                 <img
                   loading="lazy"
                   decoding="async"

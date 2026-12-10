@@ -224,7 +224,7 @@ export function Navbar() {
                       aria-current={active ? "location" : undefined}
                       className={item.cta
                         ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-control transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
-                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-brand-teal/5 dark:bg-[#4ecfcf]/10" : "border-transparent text-ink-body"}`}
+                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-action/5 dark:bg-action/10" : "border-transparent text-ink-body"}`}
                     >
                       {item.label}
                     </motion.button>
