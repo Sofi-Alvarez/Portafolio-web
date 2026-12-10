@@ -28,7 +28,9 @@ Los tokens cambian solos con la clase `.dark` (variables CSS en `theme.css`). En
 | `text-on-action` | `#FFFFFF` | `#0A1313` | Texto sobre el botón primario |
 | `border-switch-off` / `bg-switch-off` | `#4D6060` | `#A9BDBD` | Interruptor apagado (borde y perilla) |
 
-Hero (degradé de fondo): `#F6F9F9 → #E8EFEF` en claro y `#020707 → #041010` en oscuro. Se mantiene en el componente.
+Hero (degradé de fondo): de `page-top` (`#F6F9F9` claro / `#020707` oscuro) a `page`. `page-top` también es la base de los botones translúcidos del hero (`bg-page-top/20`).
+
+Tokens de marca con un solo uso: `brand-orange-hover` (`#FF9A33`, hover del botón circular de "Ver caso"), `on-brand-hover` (`#F0F7F7`, hover del botón blanco de Useberry) y `capture` (`#F3F4F6`, fondo detrás de las capturas de proyecto).
 
 ## Marca (estáticos, no cambian con el tema)
 

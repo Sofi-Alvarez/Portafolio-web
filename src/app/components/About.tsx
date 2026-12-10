@@ -173,7 +173,7 @@ export function About() {
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-control px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-control px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-on-brand-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />

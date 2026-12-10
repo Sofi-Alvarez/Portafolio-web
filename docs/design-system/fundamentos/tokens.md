@@ -7,10 +7,10 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 | Familia | Tokens | Documento |
 |---|---|---|
 | Tinta | `ink`, `ink-body`, `ink-muted`, `link`, `accent-text`, `accent-lg` | [Color](color.md) |
-| Superficies y bordes | `page`, `surface`, `line`, `line-strong`, `divider`, `tint` (fondo de hover) | [Color](color.md) |
+| Superficies y bordes | `page`, `page-top`, `surface`, `line`, `line-strong`, `divider`, `tint` (fondo de hover) | [Color](color.md) |
 | Acción | `action`, `action-hover`, `on-action` | [Color](color.md) |
 | Interruptor | `switch-off` | [Color](color.md) |
-| Marca | `brand-teal`, `brand-teal-light`, `brand-orange` | [Color](color.md) |
+| Marca | `brand-teal`, `brand-teal-light`, `brand-orange`, `brand-orange-hover`, `on-brand-hover`, `capture` | [Color](color.md) |
 | Tipografía | `text-caption` … `text-display` (8) | [Tipografía](tipografia.md) |
 | Radios | `rounded-control`, `rounded-card`, `rounded-card-featured`, `rounded-inner` | [Forma](forma-sombra-movimiento.md) |
 | Texto sobre naranja | `text-on-orange` (`#1B0F00`) | [Color](color.md) |
@@ -20,9 +20,9 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 
 ## Qué todavía NO es token
 - **Duraciones** (200 / 300 / 400 ms): se usan las utilidades de Tailwind `duration-200/300` y `duration-[400ms]`.
-- **Paletas dentro de JavaScript:** `palette()` de Process (incluye el violeta de la IA), estrellas (`skyStars`) y degradés de Useberry y de la barra de proyectos. Reflejan los mismos valores pero están escritos en el código.
+- **Paletas dentro de JavaScript:** `palette()` de Process lee del tema tinta, texto, teal, naranja de texto y fondo; le quedan escritos a mano el violeta de la IA, los haces y los planetas. También siguen escritos en el código las estrellas (`skyStars`) y los degradés de Useberry y de la barra de proyectos.
 - **Escala de espaciado:** se usan las utilidades de Tailwind; no hay tokens propios.
-- **Colores con opacidad** (`/10`, `/20`) y algunos hex puntuales (`#F0F7F7`, `#F6F9F9`, `#F3F4F6`, `#020707`, `#FF9A33`) en componentes.
+- **Colores con opacidad** (`/10`, `/20`) y unos pocos hex puntuales dentro de degradés y de la paleta de Proceso.
 
 ## Alias
 `link` es un alias de `action` (mismo valor en claro y oscuro): cambiar uno cambia el otro.

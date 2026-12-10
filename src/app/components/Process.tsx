@@ -189,15 +189,18 @@ function geometry(W: number): Geo {
 /* ══════════════════════════════════════════════════════════
    PALETA (sale de la identidad: teal, naranja y el violeta de la IA)
 ══════════════════════════════════════════════════════════ */
+/* Los colores que ya son tokens se leen del tema (cambian solos con .dark) */
+const INK = "var(--ink)", INK_BODY = "var(--ink-body)", TEAL = "var(--link)", ORANGE_INK = "var(--accent-text)", PAGE = "var(--page)";
+
 function palette(isDark: boolean) {
   return isDark
     ? {
-        ink: "#FFFFFF", ink2: "#DCE6E6", teal: "#4ECFCF", orangeInk: "#FF8300", solid: "#041010", sectionBg: "#041010",
+        ink: INK, ink2: INK_BODY, teal: TEAL, orangeInk: ORANGE_INK, solid: PAGE, sectionBg: PAGE,
         line: "rgba(78,207,207,0.5)", cardLine: "rgba(78,207,207,0.30)", beam: "#FF8300", loopBeam: "#4ECFCF",
         ai: "#b8a5ff", aiSoft: "rgba(184,165,255,0.18)", planetRgb: "78,207,207", planetA0: 0.05, planetA1: 0.24, starRgb: "255, 255, 255",
       }
     : {
-        ink: "#0A1313", ink2: "#364646", teal: "#025959", orangeInk: "#AD4E00", solid: "#F6F9F9", sectionBg: "#E8EFEF",
+        ink: INK, ink2: INK_BODY, teal: TEAL, orangeInk: ORANGE_INK, solid: "var(--page-top)", sectionBg: PAGE,
         line: "rgba(2,89,89,0.40)", cardLine: "rgba(2,89,89,0.24)", beam: "#E67100", loopBeam: "#025959",
         ai: "#6d4fc2", aiSoft: "rgba(109,79,194,0.14)", planetRgb: "2,89,89", planetA0: 0.07, planetA1: 0.34, starRgb: "2, 89, 89",
       };
@@ -308,8 +311,8 @@ function MobileStages({ pal }: { pal: Pal }) {
               aria-hidden="true"
               className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-control border-[1.5px] grid place-items-center text-caption font-semibold tabular-nums"
               style={{
-                borderColor: on ? "#FF8300" : pal.teal,
-                background: on ? "#FF8300" : pal.sectionBg,
+                borderColor: on ? "var(--color-brand-orange)" : pal.teal,
+                background: on ? "var(--color-brand-orange)" : pal.sectionBg,
                 color: on ? "var(--color-on-orange)" : pal.teal,
                 transition: reduced ? "none" : "background-color .25s, color .25s, border-color .25s",
               }}
@@ -319,7 +322,7 @@ function MobileStages({ pal }: { pal: Pal }) {
             <div
               className="overflow-hidden rounded-card border bg-surface"
               style={{
-                borderColor: on ? "#FF8300" : pal.cardLine,
+                borderColor: on ? "var(--color-brand-orange)" : pal.cardLine,
                 color: pal.ink,
                 transition: reduced ? "none" : "border-color .25s",
               }}
@@ -641,8 +644,8 @@ export function Process() {
                             style={{
                               width: nd.r * 2 + 8,
                               height: nd.r * 2 + 8,
-                              borderColor: on ? "#FF8300" : pal.teal,
-                              background: on ? "#FF8300" : pal.solid,
+                              borderColor: on ? "var(--color-brand-orange)" : pal.teal,
+                              background: on ? "var(--color-brand-orange)" : pal.solid,
                               color: on ? "var(--color-on-orange)" : pal.teal,
                               ["--hv-bg" as string]: pal.teal,
                               ["--hv-fg" as string]: pal.solid,

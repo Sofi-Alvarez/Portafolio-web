@@ -9,13 +9,13 @@
 | Hover | `#014040` | `#7FDDDD` |
 
 Hero (pill): `inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold whitespace-nowrap transition-colors`
-Foco: `focus:ring-2 ring-brand-orange ring-offset-2`.
+El hero usa el **mismo primario** que el resto (`bg-action text-on-action hover:bg-action-hover`), más `shadow-glow` y `hover:shadow-glow-hover`. Foco: `focus:ring-2 ring-brand-orange ring-offset-2`.
 
 ## Secundario (contorno)
-`rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold text-link`, borde `brand-teal` / `brand-teal-light`, hover `bg-brand-teal/10` (oscuro `brand-teal-light/10`). En el hero lleva velo `bg-[#F6F9F9]/20` para sostener contraste sobre las estrellas.
+`rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold text-link`, borde `border-action`, hover `hover:bg-action/10`. En el hero lleva velo `bg-page-top/20` para sostener contraste sobre las estrellas.
 
 ## Sobre fondo de marca (Useberry)
-Botón blanco: `bg-white text-brand-teal hover:bg-[#F0F7F7] rounded-control px-5 py-3 font-semibold`, foco blanco. Es el único caso de texto `#025959` sobre superficie clara estática.
+Botón blanco: `bg-white text-brand-teal hover:bg-on-brand-hover rounded-control px-5 py-3 font-semibold`, foco blanco. Es el único caso de texto `#025959` sobre superficie clara estática.
 
 ## Botón de ícono
 `w-11 h-11 rounded-control grid place-items-center` con `bg-brand-teal/10 hover:bg-brand-teal/20` (oscuro `bg-white/12 hover:bg-white/22`). Siempre con `aria-label`.

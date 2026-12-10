@@ -22,9 +22,7 @@ export function Hero() {
 
   /* Fondo: papel gris frío en claro, casi negro en oscuro (la sección de proyectos usa el color del final) */
   const bgStyle: React.CSSProperties = {
-    background: isDark
-      ? "linear-gradient(180deg, #020707, #041010)"
-      : "linear-gradient(180deg, #F6F9F9, #E8EFEF)",
+    background: "linear-gradient(180deg, var(--page-top), var(--page))",
   };
   /* Sombra suave detrás del texto para sostener el contraste sobre estrellas y velos */
   const shadeRgb = isDark ? "2,7,7" : "246,249,249";
@@ -108,7 +106,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-action text-on-action shadow-glow hover:bg-[#037070] hover:shadow-glow-hover dark:hover:bg-[#7ae0e0] "
+            className="inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-action text-on-action shadow-glow hover:bg-action-hover hover:shadow-glow-hover "
             onClick={() => goTo("contact")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
@@ -119,7 +117,7 @@ export function Hero() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-[#F6F9F9]/20 dark:bg-[#020707]/20 text-link border-action hover:bg-action/10 dark:hover:bg-action/10"
+            className="inline-flex items-center justify-center rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-page-top/20 text-link border-action hover:bg-action/10 dark:hover:bg-action/10"
             onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
