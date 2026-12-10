@@ -3,6 +3,7 @@ import { useA11y } from "../contexts/AccessibilityContext";
 import { Linkedin } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
+import { Button } from "./ds/Button";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
@@ -48,19 +49,20 @@ export function Contact() {
         </p>
 
         <div className="w-full flex justify-center">
-          <a
+          <Button
             href={LINKEDIN}
             target="_blank"
             rel="noopener noreferrer"
             data-ga-action="linkedin_click"
             data-ga-category="CTA"
             data-ga-label="LinkedIn Contacto"
-            className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-control px-7 py-4 text-body-lg font-semibold bg-action text-on-action hover:bg-action-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+            className="max-w-md"
+            fullWidth
           >
             <Linkedin className="w-5 h-5" aria-hidden="true" />
             <span>Conectar en LinkedIn</span>
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
+          </Button>
         </div>
 
         <p className="text-body text-ink-body flex flex-col items-center sm:block">

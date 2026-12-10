@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SiGithub, SiVercel } from "react-icons/si";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 import { ToolGlyph } from "./ui/ToolGlyph";
+import { Button } from "./ds/Button";
 
 const USEBERRY_AUTHOR = "https://www.useberry.com/blog/author/sof%C3%ADa-%C3%A1lvarez/";
 const USEBERRY_TITLE = "Cómo usé Useberry e IA para construir una app de finanzas";
@@ -166,19 +167,20 @@ export function About() {
             </span>
             <span className="text-caption text-white">10 min de lectura</span>
           </p>
-          <a
+          <Button
             href={USEBERRY_AUTHOR}
             target="_blank"
             rel="noopener noreferrer"
             data-ga-action="useberry_article_click"
             data-ga-category="CTA"
             data-ga-label="Useberry Sobre mí"
-            className="inline-flex items-center gap-2 rounded-control px-5 py-3 font-semibold bg-white text-brand-teal hover:bg-on-brand-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            variant="on-brand"
+            size="md"
           >
             Leer el artículo
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
             <span className="sr-only">: {USEBERRY_TITLE} (se abre en una pestaña nueva)</span>
-          </a>
+          </Button>
         </motion.div>
       </div>
     </section>

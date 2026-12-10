@@ -2,9 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { Button } from "./ds/Button";
 import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
+
+const MotionButton = motion.create(Button);
 
 const menuItems: { label: string; href: string; cta?: boolean }[] = [
   { label: "Inicio",          href: "#home"            },
@@ -113,14 +116,15 @@ export function Navbar() {
                 const active = activeHref === item.href;
                 if (item.cta) {
                   return (
-                    <button
+                    <Button
                       key={item.label}
+                      size="md"
                       onClick={() => scrollToSection(item.href)}
                       aria-current={active ? "location" : undefined}
-                      className={`min-h-11 px-5 rounded-control font-semibold transition-colors bg-action text-on-action hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
+                      className={active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}
                     >
                       {item.label}
-                    </button>
+                    </Button>
                   );
                 }
                 return (
@@ -215,19 +219,32 @@ export function Navbar() {
                 {menuItems.map((item, index) => {
                   const active = activeHref === item.href;
                   return (
-                    <motion.button
-                      key={item.label}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      onClick={() => scrollToSection(item.href)}
-                      aria-current={active ? "location" : undefined}
-                      className={item.cta
-                        ? `mt-4 min-h-12 text-center py-3 text-body-lg font-semibold rounded-control transition-colors bg-action text-on-action hover:bg-action-hover ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`
-                        : `text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-action/5 dark:bg-action/10" : "border-transparent text-ink-body"}`}
-                    >
-                      {item.label}
-                    </motion.button>
+                    item.cta ? (
+                      <MotionButton
+                        key={item.label}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        fullWidth
+                        onClick={() => scrollToSection(item.href)}
+                        aria-current={active ? "location" : undefined}
+                        className={`mt-4 ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
+                      >
+                        {item.label}
+                      </MotionButton>
+                    ) : (
+                      <motion.button
+                        key={item.label}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        onClick={() => scrollToSection(item.href)}
+                        aria-current={active ? "location" : undefined}
+                        className={`text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-action/5 dark:bg-action/10" : "border-transparent text-ink-body"}`}
+                      >
+                        {item.label}
+                      </motion.button>
+                    )
                   );
                 })}
               </div>

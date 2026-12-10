@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
+import { Button } from "./ds/Button";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -300,16 +301,17 @@ export function Recommendations() {
         </ul>
 
         <div className="mt-10 flex justify-center">
-          <a
+          <Button
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold text-link border-action hover:bg-action/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange group"
+            variant="secondary"
+            className="group"
           >
             Ver recomendaciones en LinkedIn
             <ArrowUpRight className="w-4 h-4 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
+          </Button>
         </div>
       </div>
     </section>

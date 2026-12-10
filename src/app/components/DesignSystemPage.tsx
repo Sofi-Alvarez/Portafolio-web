@@ -1,3 +1,4 @@
+import { Button } from "./ds/Button";
 import { useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -290,9 +291,6 @@ function ShapeSection() {
 }
 
 /* ── Botones y chips ───────────────────────────────────── */
-const BTN = "inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold whitespace-nowrap transition-colors";
-const PRIMARY = `${BTN} bg-action text-on-action hover:bg-action-hover ${FOCUS}`;
-const SECONDARY = `${BTN} border-2 text-link border-action hover:bg-action/10 ${FOCUS}`;
 
 function ButtonsSection() {
   return (
@@ -301,16 +299,21 @@ function ButtonsSection() {
         <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Primario y secundario</p>
           <div className="flex flex-wrap gap-3">
-            <button type="button" className={PRIMARY}>Ver proyectos</button>
-            <button type="button" className={SECONDARY}>Contacto</button>
+            <Button>Ver proyectos</Button>
+            <Button variant="secondary">Contacto</Button>
           </div>
-          <p className="text-caption text-ink-muted">Teal en claro, cian en oscuro. Foco: anillo naranja de 2 px.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="md">Tamaño md</Button>
+            <Button size="md" variant="secondary">Tamaño md</Button>
+            <Button size="md" disabled>Deshabilitado</Button>
+          </div>
+          <p className="text-caption text-ink-muted">Componente real: <code>ds/Button</code>. lg para CTA de sección, md para barra y banners. Foco: contorno naranja de 2 px.</p>
         </div>
         <div className="rounded-card p-6 flex flex-col gap-5 text-white border border-white/20 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
           <p className="text-body font-semibold">Sobre fondo de marca</p>
-          <button type="button" className={`self-start inline-flex items-center gap-2 rounded-control px-5 py-3 min-h-11 font-semibold bg-white text-brand-teal hover:bg-[#F0F7F7] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}>
+          <Button variant="on-brand" size="md" className="self-start">
             Leer el artículo <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
         <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Botón de ícono</p>

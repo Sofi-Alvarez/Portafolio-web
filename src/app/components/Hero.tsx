@@ -1,10 +1,13 @@
 import { useRef } from "react";
 import { motion } from "motion/react";
+import { Button } from "./ds/Button";
 import { ChevronDown } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { scrollBehavior } from "../utils/motion";
 import { StarTrekBackground } from "./ui/StarTrekBackground";
+
+const MotionButton = motion.create(Button);
 
 export function Hero() {
   const { isDark } = useTheme();
@@ -103,28 +106,29 @@ export function Hero() {
           transition={{ delay: 0.36, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Colores solo con clases (light/dark/hover): motion cachea los valores animados y se quedaba con los del tema anterior */}
-          <motion.button
+          <MotionButton
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-[background-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-action text-on-action shadow-glow hover:bg-action-hover hover:shadow-glow-hover "
+            glow
             onClick={() => goTo("contact")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
             data-ga-label="Hablemos Hero"
           >
             Hablemos
-          </motion.button>
-          <motion.button
+          </MotionButton>
+          <MotionButton
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg whitespace-nowrap font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-transparent bg-page-top/20 text-link border-action hover:bg-action/10 dark:hover:bg-action/10"
+            variant="secondary"
+            className="bg-page-top/20"
             onClick={() => goTo("projects")}
             data-ga-action="cta_click"
             data-ga-category="CTA"
             data-ga-label="Ver Proyectos Hero"
           >
             Ver proyectos
-          </motion.button>
+          </MotionButton>
         </motion.div>
       </div>
 

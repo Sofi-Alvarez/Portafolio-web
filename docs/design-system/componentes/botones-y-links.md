@@ -1,28 +1,42 @@
 # Botones y links
 
-## Primario (relleno)
+## Componente `Button` (`src/app/components/ds/Button.tsx`)
+Es la única fuente de los botones de texto. Se usa en la landing y en `/design-system`; no se copian clases.
+
+| Prop | Valores | Uso |
+|---|---|---|
+| `variant` | `primary` (default), `secondary`, `on-brand` | acción principal, contorno, blanco sobre marca |
+| `size` | `lg` (default), `md` | `lg` CTA de sección; `md` barra y banners |
+| `fullWidth` | boolean | ocupa el ancho del contenedor (Contacto, menú mobile) |
+| `glow` | boolean | halo de marca, solo CTA del hero |
+| `href` | string | se renderiza como `<a>`; sin `href`, `<button type="button">` |
+| `className` | string | solo para contexto (ancho máximo, margen, velo del hero); no para estilos de botón |
+
+Para animar con Motion: `motion.create(Button)` (hero y menú mobile).
+
+**Tamaños** (los dos miden al menos 44 px de alto):
+- `lg`: `px-5 py-3.5 text-body`, desde `sm`: `px-8 py-4 text-body-lg`.
+- `md`: `px-5 py-2.5 text-body`.
+
+**Variantes**
 | | Claro | Oscuro |
 |---|---|---|
-| Clases | `bg-action text-on-action hover:bg-action-hover` | (mismas; el token cambia con el tema) |
-| Fondo | `#025959` | `#4ECFCF` |
-| Texto | `#FFFFFF` | `#0A1313` |
-| Hover | `#014040` | `#7FDDDD` |
+| `primary` | fondo `#025959`, texto `#FFFFFF`, hover `#014040` | fondo `#4ECFCF`, texto `#0A1313`, hover `#7FDDDD` |
+| `secondary` | borde `action`, texto `link`, hover `bg-action/10` | (mismas; el token cambia con el tema) |
+| `on-brand` | `bg-white text-brand-teal`, hover `on-brand-hover`, foco blanco | igual |
 
-Hero (pill): `inline-flex items-center justify-center rounded-control px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold whitespace-nowrap transition-colors`
-El hero usa el **mismo primario** que el resto (`bg-action text-on-action hover:bg-action-hover`), más `shadow-glow` y `hover:shadow-glow-hover`. Foco: `focus:ring-2 ring-brand-orange ring-offset-2`.
-
-## Secundario (contorno)
-`rounded-control border-2 px-5 py-3.5 text-body sm:px-8 sm:py-4 sm:text-body-lg font-semibold text-link`, borde `border-action`, hover `hover:bg-action/10`. En el hero lleva velo `bg-page-top/20` para sostener contraste sobre las estrellas.
-
-## Sobre fondo de marca (Useberry)
-Botón blanco: `bg-white text-brand-teal hover:bg-on-brand-hover rounded-control px-5 py-3 font-semibold`, foco blanco. Es el único caso de texto `#025959` sobre superficie clara estática.
+- En el hero, el secundario lleva velo `bg-page-top/20` (vía `className`) para sostener contraste sobre las estrellas.
+- `on-brand` es solo para superficies de marca (banner de Useberry). Es la única variante con foco blanco.
+- **Movimiento:** solo los dos botones del hero se elevan 2 px al hover y se encogen 3 % al presionar (`whileHover`/`whileTap` de Motion). El resto solo cambia de color.
+- **Deshabilitado:** `opacity-(--opacity-disabled)` y `pointer-events-none`. No se usa hoy en la landing.
+- **Estado activo de navegación:** el CTA de la navbar suma `ring-2 ring-brand-orange ring-offset-2` por `className`.
 
 ## Botón de ícono
 `w-11 h-11 rounded-control grid place-items-center` con `bg-brand-teal/10 hover:bg-brand-teal/20` (oscuro `bg-white/12 hover:bg-white/22`). Siempre con `aria-label`.
 
 ## Navegación
 - Ítem de navbar: `min-h-11 min-w-11 px-2 rounded-inner font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
-- CTA de navbar: primario pill `min-h-11 px-5`.
+- CTA de navbar: `<Button size="md">`.
 
 ## Link de texto
 `font-semibold text-link hover:underline underline-offset-4 min-h-11 inline-flex items-center gap-1.5` (ej. enlace del footer).
@@ -31,7 +45,7 @@ Botón blanco: `bg-white text-brand-teal hover:bg-on-brand-hover rounded-control
 | Estado | Tratamiento |
 |---|---|
 | Hover | Cambio de color (no de tamaño; el único scale es el ítem de navbar, solo con `motion-safe`) |
-| Foco | Anillo/outline naranja de 2 px con offset 2 |
+| Foco | Contorno naranja de 2 px con offset 2 (`focus-visible`). Excepción: `on-brand`, en blanco |
 | Activo (pressed) | Mantiene el hover |
 | Deshabilitado | No se usa en la landing; si aparece: `opacity-50`, `cursor-not-allowed`, sin hover |
 
