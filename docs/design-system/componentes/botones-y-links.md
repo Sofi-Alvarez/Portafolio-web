@@ -57,7 +57,7 @@ Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body fon
 ## Navegación
 - `NavItem` (`ds/NavItem.tsx`): ítem de la barra en desktop. `min-h-11 min-w-11 px-2 rounded-inner font-semibold`, hover `text-brand-teal` (oscuro `brand-orange`) con escala de 110 % si el movimiento está permitido; activo (`aria-current="location"`) en `text-link` con una línea naranja de 2 px debajo.
 - `DrawerItem` (`ds/DrawerItem.tsx`): ítem del menú mobile. Fila `text-body-lg font-semibold`, `py-4 px-4 rounded-inner`, borde izquierdo de 4 px; activo con borde naranja, `text-link` y fondo `action/5` (oscuro `action/10`).
-- Hover de navegación en oscuro: la barra y el cajón van a naranja; `TextLink neutral` (footer) va a cian. Decisión abierta: ver "Pendientes" en `docs/design-system/README.md`.
+- Hover de navegación en oscuro: la barra y el cajón van a naranja (`brand-orange`), el acento de "dónde estás / a dónde vas", que también marca el ítem activo. Es una decisión tomada: `TextLink neutral` (listas de enlaces, footer) va a cian (`link`). No se unifican.
 - CTA de navbar: `<Button size="md">`.
 
 ## Componente `TextLink` (`src/app/components/ds/TextLink.tsx`)

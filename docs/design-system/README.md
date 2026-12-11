@@ -32,10 +32,6 @@ La versión visual con componentes reales vive en la ruta `/design-system` (no i
 | Estado de accesibilidad (`useA11y`) | `src/app/components/AccessibilityToolbar.tsx` |
 | Secciones de la landing | `src/app/components/{Hero,About,Projects,Process,Recommendations,Contact,Footer,Navbar}.tsx` |
 
-## Pendientes de decisión
-
-- **Hover de navegación en oscuro:** `NavItem` y `DrawerItem` pasan a naranja; `TextLink neutral` (footer) pasa a cian. Hay que decidir si se unifica.
-
 ## Cómo mantenerlo
 
 - **Alcance:** el design system se define solo con lo que existe en la landing. Nada que solo use un caso de estudio entra al sistema.
