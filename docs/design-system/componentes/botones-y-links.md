@@ -39,7 +39,6 @@ Botón de solo ícono. `label` es obligatorio y se convierte en `aria-label`.
 |---|---|---|
 | `variant` | `tint`, `outline`, `ghost` (default), `solid` | flechas del carrusel · pasos de tamaño de texto y flechas de Proceso · cerrar, tema y menú · botón flotante de accesibilidad |
 | `size` | `md` (44 px, default), `sm`, `lg` (56 px) | `sm` mide 40 px a la vista y tiene un área de toque de 44 px (`hit-44`) |
-| `shape` | `pill` (default), `soft` (12 px) | `soft` solo en los botones de la barra de navegación; pendiente de unificar con pill |
 
 - `tint`: `bg-brand-teal/10` (oscuro `bg-white/12`), hover un paso más fuerte.
 - `outline`: borde `action` de 2 px (1,5 px en `sm`), hover relleno con `action` y texto `on-action`.
@@ -67,4 +66,6 @@ Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body fon
 | Deshabilitado | No se usa en la landing; si aparece: `opacity-50`, `cursor-not-allowed`, sin hover |
 
 ## Forma
-Todos los botones son `rounded-control` (pill), con una excepción pendiente: el tema, el menú y el cerrar de la barra de navegación usan `rounded-inner` (12 px, `shape="soft"`). Incluye el CTA de Contacto, el botón blanco de Useberry y las acciones del panel de accesibilidad. Los ítems de navbar son texto con área de 44 px (`rounded-lg` solo en su foco).
+Todos los botones, de texto y de ícono, son `rounded-control` (pill): el CTA de Contacto, el botón blanco de Useberry, las acciones del panel de accesibilidad y los botones de la barra (tema, menú y cerrar). No hay variante de botón con otra forma.
+
+No son botones y llevan su propia forma: los ítems de navegación de la barra (`rounded-inner` en su área de foco), las filas del panel de accesibilidad (`rounded-inner`) y las cabeceras de tarjeta de proyecto (`rounded-card`). Los enlaces de texto usan un radio chico solo para el foco.

@@ -149,7 +149,6 @@ export function Navbar() {
             {/* Dark/Light Toggle & Mobile Menu */}
             <div className="flex items-center space-x-4">
               <IconButton
-                shape="soft"
                 onClick={toggleTheme}
                 label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
@@ -163,7 +162,6 @@ export function Navbar() {
               {/* Mobile Menu Button */}
               <IconButton
                 ref={menuButtonRef}
-                shape="soft"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="md:hidden"
                 label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -210,7 +208,6 @@ export function Navbar() {
             >
               {/* El panel tapa el botón de la barra: este cierra el menú desde la misma posición */}
               <IconButton
-                shape="soft"
                 onClick={() => { setIsMenuOpen(false); menuButtonRef.current?.focus(); }}
                 label="Cerrar menú"
                 className="absolute top-2.5 right-6"

@@ -8,8 +8,6 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
  * - variant: tint (flechas del carrusel), outline (pasos, flechas de Proceso), ghost (cerrar, tema, menú),
  *   solid (botón flotante de accesibilidad).
  * - size: md (44 px), sm (40 px visibles con área de toque de 44 px) y lg (56 px).
- * - shape: pill (default) o soft (12 px). `soft` solo lo usan los botones de la barra; está pendiente de
- *   unificar con pill.
  */
 export type IconButtonVariant = "tint" | "outline" | "ghost" | "solid";
 export type IconButtonSize = "sm" | "md" | "lg";
@@ -39,16 +37,15 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "ari
   label: string;
   variant?: IconButtonVariant;
   size?: IconButtonSize;
-  shape?: "pill" | "soft";
   children: ReactNode;
 };
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { label, variant = "ghost", size = "md", shape = "pill", className = "", children, ...rest },
+  { label, variant = "ghost", size = "md", className = "", children, ...rest },
   ref,
 ) {
   const border = variant === "outline" ? (size === "sm" ? "border-[1.5px]" : "border-2") : "";
-  const classes = [BASE, VARIANT[variant], SIZE[size], border, shape === "pill" ? "rounded-control" : "rounded-inner", className]
+  const classes = [BASE, VARIANT[variant], SIZE[size], border, "rounded-control", className]
     .filter(Boolean)
     .join(" ");
   return (
