@@ -41,10 +41,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               onMouseLeave={() => arm(t.id)}
               className={`pointer-events-auto flex w-full items-center gap-3 rounded-card border border-line-strong border-l-4 bg-surface py-2 pl-4 pr-2 shadow-raise animate-(--animate-rise) motion-reduce:animate-none ${TONE[t.tone].strip}`}
             >
-              <ToneIcon tone={t.tone} className={`w-5 h-5 shrink-0 ${TONE[t.tone].text}`} />
+              <ToneIcon tone={t.tone} className={`size-(--size-icon) shrink-0 ${TONE[t.tone].text}`} />
               <span className="min-w-0 flex-1 font-semibold text-ink">{t.message}</span>
               <IconButton label="Cerrar aviso" size="sm" onClick={() => remove(t.id)}>
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="size-(--size-icon-sm)" aria-hidden="true" />
               </IconButton>
             </div>
           ))}

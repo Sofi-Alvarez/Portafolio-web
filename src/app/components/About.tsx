@@ -136,11 +136,11 @@ export function About() {
               {STACK.map((t) => (
                 <Chip as="li" variant="tool" key={t.name}>
                   {t.icon ? (
-                    <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />
+                    <t.icon aria-hidden="true" focusable="false" className="size-(--size-icon)" />
                   ) : (
                     <ToolGlyph
                       name={t.name}
-                      className="w-5 h-5"
+                      className="size-(--size-icon)"
                       color={t.mono ? "currentColor" : undefined}
                     />
                   )}

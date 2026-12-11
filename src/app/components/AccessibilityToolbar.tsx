@@ -169,7 +169,7 @@ export function AccessibilityToolbar() {
                 Accesibilidad
               </h2>
               <IconButton onClick={() => close()} label="Cerrar opciones de accesibilidad">
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="size-(--size-icon)" aria-hidden="true" />
               </IconButton>
             </div>
 
@@ -191,10 +191,10 @@ export function AccessibilityToolbar() {
               </span>
               <span role="group" aria-labelledby={`${panelId}-size`} className="flex items-center gap-2">
                 <IconButton variant="outline" disabled={prefs.textStep === 0} onClick={() => setPref("textStep", prefs.textStep - 1)} label="Reducir texto">
-                  <Minus className="w-5 h-5" aria-hidden="true" />
+                  <Minus className="size-(--size-icon)" aria-hidden="true" />
                 </IconButton>
                 <IconButton variant="outline" disabled={prefs.textStep === TEXT_STEPS.length - 1} onClick={() => setPref("textStep", prefs.textStep + 1)} label="Aumentar texto">
-                  <Plus className="w-5 h-5" aria-hidden="true" />
+                  <Plus className="size-(--size-icon)" aria-hidden="true" />
                 </IconButton>
               </span>
             </div>
@@ -212,7 +212,7 @@ export function AccessibilityToolbar() {
               onClick={read.toggle}
               className="mt-2 !px-3.5 py-2"
             >
-              {read.reading ? <VolumeX className="w-5 h-5" aria-hidden="true" /> : <Volume2 className="w-5 h-5" aria-hidden="true" />}
+              {read.reading ? <VolumeX className="size-(--size-icon)" aria-hidden="true" /> : <Volume2 className="size-(--size-icon)" aria-hidden="true" />}
               {read.reading ? "Detener lectura" : "Leer la página en voz alta"}
             </Button>
             <p role="status" className="text-caption font-normal text-ink-body empty:hidden mt-1">{read.msg}</p>
@@ -226,7 +226,7 @@ export function AccessibilityToolbar() {
               disabled={isDefault}
               className="mt-2 !px-3.5 py-2"
             >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <RotateCcw className="size-(--size-icon-sm)" aria-hidden="true" />
               Restablecer
             </Button>
           </Card>

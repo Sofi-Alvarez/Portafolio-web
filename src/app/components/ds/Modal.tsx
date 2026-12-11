@@ -45,7 +45,7 @@ export function Modal({
         className="relative grid w-full max-w-104 gap-4 rounded-card-featured border border-line-strong bg-surface p-6 shadow-float animate-(--animate-rise) motion-reduce:animate-none"
       >
         <IconButton label="Cerrar" onClick={onClose} className="absolute top-3 right-3">
-          <X className="w-5 h-5" aria-hidden="true" />
+          <X className="size-(--size-icon)" aria-hidden="true" />
         </IconButton>
         <h2 id={titleId} className="m-0 pr-10 text-title-sm font-extrabold leading-tight text-ink">{title}</h2>
         {children && <div className="text-body text-ink-body">{children}</div>}

@@ -110,10 +110,10 @@ export function Footer() {
         {/* Barra inferior */}
         <div className="border-t border-brand-teal/25 dark:border-white/20 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:pr-16 text-caption">
           <p className="flex flex-wrap items-center gap-x-2">
-            © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
+            © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="size-(--size-icon-sm) fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
           </p>
           <TextLink className="inline-flex items-center gap-1.5 min-h-11" onClick={() => scrollTo("home")}>
-            Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
+            Volver arriba <ArrowUp className="size-(--size-icon-sm)" aria-hidden="true" />
           </TextLink>
         </div>
       </Container>

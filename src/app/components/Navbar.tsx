@@ -132,9 +132,9 @@ export function Navbar() {
                 label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
                 {isDark ? (
-                  <Sun className="w-5 h-5 text-ink-body" />
+                  <Sun className="size-(--size-icon) text-ink-body" />
                 ) : (
-                  <Moon className="w-5 h-5 text-ink-body" />
+                  <Moon className="size-(--size-icon) text-ink-body" />
                 )}
               </IconButton>
 
@@ -148,9 +148,9 @@ export function Navbar() {
                 aria-controls="mobile-menu"
               >
                 {isMenuOpen ? (
-                  <X className="w-6 h-6 text-ink-body" />
+                  <X className="size-(--size-icon-lg) text-ink-body" />
                 ) : (
-                  <Menu className="w-6 h-6 text-ink-body" />
+                  <Menu className="size-(--size-icon-lg) text-ink-body" />
                 )}
               </IconButton>
             </div>
@@ -191,7 +191,7 @@ export function Navbar() {
                 label="Cerrar menú"
                 className="absolute top-2.5 right-6"
               >
-                <X className="w-6 h-6 text-ink-body" aria-hidden="true" />
+                <X className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
               </IconButton>
               <div className="flex flex-col p-6 pt-20">
                 {menuItems.map((item, index) => {

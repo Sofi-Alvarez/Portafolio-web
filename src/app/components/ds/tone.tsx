@@ -9,7 +9,7 @@ export const TONE: Record<Tone, { text: string; tint: string; border: string; st
 };
 
 /** Ícono del estado (24 × 24, trazo): el estado nunca se dice solo con color. */
-export function ToneIcon({ tone, className = "w-5 h-5 shrink-0" }: { tone: Tone; className?: string }) {
+export function ToneIcon({ tone, className = "size-(--size-icon) shrink-0" }: { tone: Tone; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
       {tone === "success" && (<><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></>)}

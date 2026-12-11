@@ -296,7 +296,7 @@ export function Recommendations() {
             className="group"
           >
             Ver recomendaciones en LinkedIn
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            <ArrowUpRight className="size-(--size-icon-sm) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </Button>
         </div>

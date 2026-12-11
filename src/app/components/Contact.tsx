@@ -60,7 +60,7 @@ export function Contact() {
             className="max-w-md py-4"
             fullWidth
           >
-            <Linkedin className="w-5 h-5" aria-hidden="true" />
+            <Linkedin className="size-(--size-icon)" aria-hidden="true" />
             <span>Conectar en LinkedIn</span>
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </Button>

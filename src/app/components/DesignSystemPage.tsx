@@ -342,18 +342,18 @@ function ButtonsSection() {
         <div className="rounded-card p-6 flex flex-col gap-5 text-white border border-white/20 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
           <p className="text-body font-semibold">Sobre fondo de marca</p>
           <Button variant="on-brand" size="md" className="self-start py-3">
-            Leer el artículo <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            Leer el artículo <ArrowUpRight className="size-(--size-icon-sm)" aria-hidden="true" />
           </Button>
         </div>
         <Card className="p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Botón de ícono</p>
           <div className="flex flex-wrap items-center gap-3">
-            <IconButton variant="tint" label="Ejemplo tint"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
-            <IconButton variant="outline" label="Ejemplo outline"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="tint" label="Ejemplo tint"><ArrowUpRight className="size-(--size-icon)" aria-hidden="true" /></IconButton>
+            <IconButton variant="outline" label="Ejemplo outline"><ArrowUpRight className="size-(--size-icon)" aria-hidden="true" /></IconButton>
             <IconButton variant="outline" size="sm" label="Ejemplo outline chico"><ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" /></IconButton>
-            <IconButton variant="ghost" label="Ejemplo ghost"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="ghost" label="Ejemplo ghost"><ArrowUpRight className="size-(--size-icon)" aria-hidden="true" /></IconButton>
             <IconButton variant="solid" size="lg" label="Ejemplo sólido"><ArrowUpRight className="w-8 h-8" aria-hidden="true" /></IconButton>
-            <IconButton variant="outline" disabled label="Ejemplo deshabilitado"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="outline" disabled label="Ejemplo deshabilitado"><ArrowUpRight className="size-(--size-icon)" aria-hidden="true" /></IconButton>
           </div>
           <p className="text-caption text-ink-muted">Componente real: <code>ds/IconButton</code>. Siempre con <code>label</code> (aria-label). tint, outline, ghost y solid; md 44 px, sm 40 px con área de 44 y lg 56 px.</p>
         </Card>
@@ -368,7 +368,7 @@ function ButtonsSection() {
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <TextLink href="#botones">Enlace en una frase</TextLink>
-            <TextLink href="#botones" className="inline-flex items-center gap-1.5 min-h-11">Acción con ícono <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></TextLink>
+            <TextLink href="#botones" className="inline-flex items-center gap-1.5 min-h-11">Acción con ícono <ArrowUpRight className="size-(--size-icon-sm)" aria-hidden="true" /></TextLink>
             <TextLink variant="neutral" href="#botones" className="inline-flex items-center gap-2.5 min-h-11 font-normal">Ítem de lista</TextLink>
             <TextLink variant="neutral" href="#botones" className="relative hit-44 text-body-lg font-semibold">Nombre</TextLink>
           </div>
@@ -470,7 +470,7 @@ function OverlaysSection() {
           <p className={`${EYEBROW} text-link`}>Tooltip</p>
           <div className="pt-8">
             <Tooltip label="Descargar el PDF">
-              <IconButton label="Descargar" variant="outline"><Download className="w-5 h-5" aria-hidden="true" /></IconButton>
+              <IconButton label="Descargar" variant="outline"><Download className="size-(--size-icon)" aria-hidden="true" /></IconButton>
             </Tooltip>
           </div>
         </Card>
@@ -705,7 +705,7 @@ export function DesignSystemPage() {
             ))}
           </nav>
           <button type="button" onClick={toggleTheme} aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"} className={`min-w-11 h-11 grid place-items-center rounded-control text-ink-body hover:bg-brand-teal/10 dark:hover:bg-white/10 ${FOCUS}`}>
-            {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+            {isDark ? <Sun className="size-(--size-icon)" aria-hidden="true" /> : <Moon className="size-(--size-icon)" aria-hidden="true" />}
           </button>
         </div>
       </header>

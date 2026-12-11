@@ -18,7 +18,7 @@ export function ChoiceCard({
       }`}
     >
       <span className="grid place-items-center w-9 h-9 rounded-inner mb-0.5 bg-tint text-link">
-        <Icon className="w-5 h-5" aria-hidden="true" />
+        <Icon className="size-(--size-icon)" aria-hidden="true" />
       </span>
       <span className="font-semibold text-ink">{label}</span>
       <span className="text-caption font-normal leading-snug text-ink-body">{desc}</span>

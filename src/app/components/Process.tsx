@@ -351,7 +351,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                   </span>
                   <ChevronDown
                     aria-hidden="true"
-                    className="w-5 h-5 shrink-0"
+                    className="size-(--size-icon) shrink-0"
                     style={{ color: pal.teal, transform: on ? "rotate(180deg)" : "none", transition: reduced ? "none" : "transform .35s cubic-bezier(.22,1,.36,1)" }}
                   />
                 </button>

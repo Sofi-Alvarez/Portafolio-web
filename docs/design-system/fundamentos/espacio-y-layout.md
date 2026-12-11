@@ -46,8 +46,8 @@ En una clase: `z-(--z-nav)`. Los `z-[1]` y `z-[2]` de Proceso y Recomendaciones 
 | Token | Valor | Para qué |
 |---|---|---|
 | `--size-target` | 44 px | Área táctil mínima (la usa `hit-44`) |
-| `--size-target-lg` | 48 px | Recomendado en mobile para acciones principales |
-| `--size-icon-sm` / `--size-icon` / `--size-icon-lg` | 16 / 20 / 24 px | Íconos de lucide (`w-4`, `w-5`, `w-6`); 20 px es el estándar de botón |
+| `--size-target-lg` | 48 px | Recomendado en mobile para acciones principales. Todavía ningún elemento de la landing mide 48 px: se usa en componentes nuevos que lo necesiten, no se cambia ningún botón existente |
+| `--size-icon-sm` / `--size-icon` / `--size-icon-lg` | 16 / 20 / 24 px | Íconos de lucide con `size-(--size-icon-sm)`, `size-(--size-icon)` o `size-(--size-icon-lg)`; 20 px es el estándar de botón. No se usan `w-4`/`w-5`/`w-6` para íconos |
 
 ## Breakpoints (Tailwind v4 por defecto)
 
