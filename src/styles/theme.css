@@ -27,6 +27,10 @@
   --warning: var(--accent-text); /* estado: advertencia = naranja de texto de marca */
   --info: var(--link);       /* estado: información = teal de marca */
   --field-border: #6A8484;   /* contorno de campos de formulario (3,4:1 sobre el fondo, WCAG 1.4.11) */
+  --success-tint: color-mix(in srgb, var(--success) 12%, var(--surface));   /* fondo de mensajes, badges y avisos de estado */
+  --error-tint: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --warning-tint: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  --info-tint: color-mix(in srgb, var(--info) 12%, var(--surface));
   --glow: 0 10px 28px rgba(2,89,89,.30);        /* brillo de los botones del hero */
   --glow-hover: 0 14px 32px rgba(2,89,89,.40);
 }
@@ -70,6 +74,9 @@
   --z-guide: 30;             /* regla de lectura */
   --z-overlay: 40;           /* velo del menú y panel de accesibilidad */
   --z-nav: 50;               /* barra de navegación y menú desplegable */
+  --z-modal: 60;             /* diálogo y su velo: por encima de la barra */
+  --z-popover: 65;           /* menú desplegable y tooltip: pueden abrirse dentro de un diálogo */
+  --z-toast: 70;             /* avisos temporales: siempre arriba de todo */
   /* Estados */
   --opacity-disabled: 0.4;
   /* Tamaños */
@@ -119,7 +126,12 @@
   --container-content: 80rem; /* ancho máximo del contenido (navbar, secciones, footer) */
   --container-narrow: 72rem;  /* secciones más angostas */
   --container-measure: 62ch;  /* ancho de lectura de un párrafo (max-w-measure) */
-  --color-scrim: rgba(0, 0, 0, 0.5); /* velo detrás del menú móvil */
+  --color-scrim: rgba(0, 0, 0, 0.5); /* velo detrás del menú móvil y de los diálogos */
+  /* Entradas y carga. Con movimiento reducido (sistema o panel de accesibilidad) quedan sin animar */
+  --animate-rise: rise var(--duration-base) var(--ease-standard) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
 }
 
 /* Tipografía de marca: Inter (cargada en index.html). Sin esto, cada dispositivo usa su fuente del sistema (Roboto en Android) */
@@ -147,6 +159,10 @@
   --color-on-action: var(--on-action);
   --color-switch-off: var(--switch-off);
   --color-tint: var(--tint);
+  --color-success-tint: var(--success-tint);
+  --color-error-tint: var(--error-tint);
+  --color-warning-tint: var(--warning-tint);
+  --color-info-tint: var(--info-tint);
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);

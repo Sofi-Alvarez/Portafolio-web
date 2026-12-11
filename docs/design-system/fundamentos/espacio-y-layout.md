@@ -35,6 +35,9 @@ Base de 4 px (`--spacing` de Tailwind). **Pasos permitidos:** 0,5 · 1 · 1,5 ·
 | `--z-guide` | 30 | Regla de lectura |
 | `--z-overlay` | 40 | Velo del menú móvil y panel de accesibilidad |
 | `--z-nav` | 50 | Barra de navegación y menú desplegable |
+| `--z-modal` | 60 | Diálogo y su velo (`bg-scrim`): por encima de la barra |
+| `--z-popover` | 65 | Menú desplegable y tooltip: pueden abrirse dentro de un diálogo |
+| `--z-toast` | 70 | Avisos temporales: siempre arriba de todo |
 
 En una clase: `z-(--z-nav)`. Los `z-[1]` y `z-[2]` de Proceso y Recomendaciones son apilamiento local dentro de la sección.
 

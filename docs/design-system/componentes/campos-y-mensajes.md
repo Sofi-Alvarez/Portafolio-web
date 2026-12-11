@@ -31,6 +31,8 @@ Los cuatro pasan 4,5:1 como texto sobre el fondo y sobre una tarjeta. **Un estad
 
 ## Mensaje de estado
 
+Componente `Alert` (`ds/Alert.tsx`): `<Alert tone="success|error|warning|info">`. Comparte `tone.tsx` (clases e íconos por estado) con `Badge` y `Toast`.
+
 `rounded-inner border px-3 py-2.5 text-caption text-ink`, con ícono de 20 px (`w-5 h-5`) y una palabra inicial en negrita del color del estado.
 
 - **Borde:** el color del estado al 55 %.

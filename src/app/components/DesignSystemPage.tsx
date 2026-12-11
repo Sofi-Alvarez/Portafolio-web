@@ -10,8 +10,21 @@ import { DrawerItem } from "./ds/DrawerItem";
 import { PagerDot } from "./ds/PagerDot";
 import { IconButton } from "./ds/IconButton";
 import { CircleLink } from "./ds/CircleLink";
+import { Alert } from "./ds/Alert";
+import { Badge } from "./ds/Badge";
+import { Avatar, AvatarGroup } from "./ds/Avatar";
+import { Skeleton } from "./ds/Skeleton";
+import { ProgressBar } from "./ds/ProgressBar";
+import { EmptyState } from "./ds/EmptyState";
+import { Breadcrumb } from "./ds/Breadcrumb";
+import { Table, Th, Td, Tr } from "./ds/Table";
+import { Tabs } from "./ds/Tabs";
+import { Tooltip } from "./ds/Tooltip";
+import { Menu } from "./ds/Menu";
+import { Modal } from "./ds/Modal";
+import { ToastProvider, useToast } from "./ds/Toast";
 import { useEffect, useState, type ReactNode } from "react";
-import { Moon, Sun, ArrowUpRight, Waves, Type, Eye } from "lucide-react";
+import { Moon, Sun, ArrowUpRight, Waves, Type, Eye, Boxes, Download } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
 
@@ -26,6 +39,9 @@ const SECTIONS = [
   ["botones", "Botones y chips"],
   ["formularios", "Campos y mensajes"],
   ["controles", "Controles"],
+  ["superposiciones", "Superposiciones"],
+  ["datos", "Datos y navegación"],
+  ["carga", "Carga y vacío"],
   ["tarjetas", "Tarjetas"],
   ["fondos", "Fondos"],
   ["accesibilidad", "Accesibilidad"],
@@ -367,28 +383,6 @@ function ButtonsSection() {
 /* ── Campos y mensajes ─────────────────────────────────── */
 const FIELD_LABEL = "text-caption font-semibold text-ink";
 const FIELD_INPUT = "min-h-11 w-full rounded-inner border border-field-border bg-surface px-3.5 text-body text-ink placeholder:text-ink-muted aria-invalid:border-2 aria-invalid:border-error focus-visible:border-action disabled:opacity-(--opacity-disabled) disabled:pointer-events-none";
-const ALERT = "flex gap-2.5 items-start rounded-inner border px-3 py-2.5 text-caption text-ink";
-
-function Alert({ tone, children }: { tone: "success" | "error" | "warning" | "info"; children: ReactNode }) {
-  const t = {
-    success: "border-success/55 bg-[color-mix(in_srgb,var(--success)_12%,var(--surface))] [--tone:var(--success)]",
-    error: "border-error/55 bg-[color-mix(in_srgb,var(--error)_12%,var(--surface))] [--tone:var(--error)]",
-    warning: "border-warning/55 bg-[color-mix(in_srgb,var(--warning)_12%,var(--surface))] [--tone:var(--warning)]",
-    info: "border-info/55 bg-[color-mix(in_srgb,var(--info)_12%,var(--surface))] [--tone:var(--info)]",
-  }[tone];
-  return (
-    <div className={`${ALERT} ${t}`} role={tone === "error" ? "alert" : "status"}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-5 h-5 shrink-0 mt-px" style={{ color: "var(--tone)" }}>
-        {tone === "success" && (<><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></>)}
-        {tone === "error" && (<><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.3v.2" /></>)}
-        {tone === "warning" && (<><path d="M12 4 3.5 19h17L12 4Z" /><path d="M12 10v4M12 16.8v.2" /></>)}
-        {tone === "info" && (<><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.8v.2" /></>)}
-      </svg>
-      <span className="min-w-0">{children}</span>
-    </div>
-  );
-}
-
 function FormsSection() {
   return (
     <Block id="formularios" eyebrow="Componentes" title="Campos y mensajes" lead="Campos de 44 px de alto con esquinas de 12 px (rounded-inner). El contorno cumple 3:1 contra el fondo. Los estados se comunican con ícono y texto, no solo con color.">
@@ -459,6 +453,129 @@ function ControlsSection() {
               <PagerDot key={n} label={n} active={dot === i} onClick={() => setDot(i)} />
             ))}
           </div>
+        </Card>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Superposiciones ─────────────────────────────────────── */
+function OverlaysSection() {
+  const [modal, setModal] = useState(false);
+  const toast = useToast();
+  return (
+    <Block id="superposiciones" eyebrow="Componentes" title="Superposiciones" lead="Tooltip, menú, diálogo y aviso temporal. Todos se cierran con Esc, devuelven el foco a quien los abrió y respetan el movimiento reducido. Capas: modal 60, popover 65, toast 70.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Tooltip</p>
+          <div className="pt-8">
+            <Tooltip label="Descargar el PDF">
+              <IconButton label="Descargar" variant="outline"><Download className="w-5 h-5" aria-hidden="true" /></IconButton>
+            </Tooltip>
+          </div>
+        </Card>
+        <Card className="p-6 flex flex-col gap-4 min-h-56">
+          <p className={`${EYEBROW} text-link`}>Menú desplegable</p>
+          <Menu label="Acciones" items={[
+            { label: "Duplicar", onSelect: () => toast("Duplicado") },
+            { label: "Mover", onSelect: () => toast("Movido") },
+            { separator: true },
+            { label: "Eliminar", danger: true, onSelect: () => toast("No se pudo eliminar", "error") },
+          ]} />
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Modal</p>
+          <div><Button size="md" onClick={() => setModal(true)}>Abrir modal</Button></div>
+          <Modal
+            open={modal}
+            onClose={() => setModal(false)}
+            title="¿Salir sin guardar?"
+            footer={<><Button size="md" variant="secondary" onClick={() => setModal(false)}>Seguir editando</Button><Button size="md" onClick={() => setModal(false)}>Salir</Button></>}
+          >
+            Los cambios de esta etapa se pierden si salís ahora.
+          </Modal>
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Toast</p>
+          <div className="flex flex-wrap gap-3">
+            <Button size="md" variant="secondary" onClick={() => toast("Cambios guardados")}>Éxito</Button>
+            <Button size="md" variant="secondary" onClick={() => toast("No se pudo guardar. Probá de nuevo.", "error")}>Error</Button>
+          </div>
+        </Card>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Datos y navegación ──────────────────────────────────── */
+function DataSection() {
+  return (
+    <Block id="datos" eyebrow="Componentes" title="Datos y navegación" lead="Tabs y breadcrumb para moverse; tabla, badge y avatar para mostrar datos. La tabla se desplaza dentro de su propio contenedor en pantallas angostas.">
+      <div className="flex flex-col gap-8">
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Tabs</p>
+          <Tabs label="Vistas del caso" items={[
+            { id: "r", label: "Resumen", content: "Contexto, problema y alcance del proyecto." },
+            { id: "p", label: "Proceso", content: "Investigación, decisiones y validaciones." },
+            { id: "x", label: "Resultados", content: "Métricas antes y después, con su fuente." },
+          ]} />
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Breadcrumb</p>
+          <Breadcrumb items={[{ label: "Inicio", to: "/" }, { label: "Design system", to: "/design-system" }, { label: "Datos y navegación" }]} />
+        </Card>
+        <Table caption="Resultados por versión">
+          <thead><Tr><Th>Versión</Th><Th>Estado</Th><Th numeric>Tareas resueltas</Th><Th numeric>Tiempo</Th></Tr></thead>
+          <tbody>
+            <Tr><Td first>Prototipo A</Td><Td><Badge tone="success">Validado</Badge></Td><Td numeric>92 %</Td><Td numeric>1 min 40 s</Td></Tr>
+            <Tr><Td first>Prototipo B</Td><Td><Badge tone="warning">En revisión</Badge></Td><Td numeric>78 %</Td><Td numeric>2 min 15 s</Td></Tr>
+            <Tr><Td first>Prototipo C</Td><Td><Badge tone="error">Descartado</Badge></Td><Td numeric>51 %</Td><Td numeric>3 min 05 s</Td></Tr>
+          </tbody>
+        </Table>
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card className="p-6 flex flex-col gap-4">
+            <p className={`${EYEBROW} text-link`}>Badge</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge tone="success">Éxito</Badge><Badge tone="error">Error</Badge><Badge tone="warning">Advertencia</Badge><Badge tone="info">Info</Badge><Badge count>3</Badge>
+            </div>
+          </Card>
+          <Card className="p-6 flex flex-col gap-4">
+            <p className={`${EYEBROW} text-link`}>Avatar</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Avatar name="Ana Beltrán" size="sm" /><Avatar name="Carlos Díaz" /><Avatar name="Elena Fuentes" size="lg" />
+              <AvatarGroup people={[{ name: "Ana Beltrán" }, { name: "Carlos Díaz" }, { name: "Elena Fuentes" }, { name: "Gabriel Haro" }, { name: "Inés Juárez" }]} />
+            </div>
+          </Card>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+/* ── Carga y vacío ───────────────────────────────────────── */
+function LoadingSection() {
+  const [v, setV] = useState(60);
+  return (
+    <Block id="carga" eyebrow="Componentes" title="Carga y vacío" lead="Skeleton para reservar el lugar, barra de progreso con su número y estado vacío con una sola acción.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Skeleton</p>
+          <Skeleton className="h-5 w-3/5" /><Skeleton className="h-3.5" /><Skeleton className="h-3.5 w-4/5" /><Skeleton className="h-28 rounded-inner" />
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Barra de progreso</p>
+          <div className="flex items-baseline justify-between"><span className="font-semibold text-ink">Etapa {Math.round(v / 20)} de 5</span><span className="text-caption text-ink-muted tabular-nums">{v} %</span></div>
+          <ProgressBar value={v} label="Avance del proceso" />
+          <div className="flex gap-3">
+            <IconButton label="Menos" variant="outline" onClick={() => setV(Math.max(0, v - 20))}>−</IconButton>
+            <IconButton label="Más" variant="outline" onClick={() => setV(Math.min(100, v + 20))}>+</IconButton>
+          </div>
+        </Card>
+        <Card className="p-6 md:col-span-2">
+          <p className={`${EYEBROW} text-link mb-2`}>Estado vacío</p>
+          <EmptyState icon={<Boxes aria-hidden="true" />} title="Todavía no hay proyectos" description="Cuando agregues el primero, va a aparecer acá.">
+            <Button size="md">Agregar proyecto</Button>
+          </EmptyState>
         </Card>
       </div>
     </Block>
@@ -577,6 +694,7 @@ export function DesignSystemPage() {
   }, []);
 
   return (
+    <ToastProvider>
     <main id="main" tabIndex={-1} className="min-h-screen bg-page text-ink-body outline-none">
       <header className="sticky top-0 z-(--z-overlay) bg-page/95 backdrop-blur border-b border-action/20">
         <div className="max-w-content mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
@@ -605,9 +723,13 @@ export function DesignSystemPage() {
       <ButtonsSection />
       <FormsSection />
       <ControlsSection />
+      <OverlaysSection />
+      <DataSection />
+      <LoadingSection />
       <CardsSection />
       <BackgroundsSection isDark={isDark} />
       <A11ySection />
     </main>
+    </ToastProvider>
   );
 }

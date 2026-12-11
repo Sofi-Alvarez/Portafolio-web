@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Button } from "./ds/Button";
 import { NavItem } from "./ds/NavItem";
 import { DrawerItem } from "./ds/DrawerItem";
+import { useFocusTrap } from "./ds/useFocusTrap";
 import { IconButton } from "./ds/IconButton";
 import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
@@ -69,25 +70,10 @@ export function Navbar() {
   }, [pathname]);
 
   /* Drawer mobile: foco al primer ítem, Escape cierra, Tab queda dentro del menú */
-  useEffect(() => {
-    if (!isMenuOpen) return;
-    drawerRef.current?.querySelector<HTMLElement>("button")?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
-        return;
-      }
-      if (e.key !== "Tab" || !drawerRef.current) return;
-      const focusables = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("button"));
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isMenuOpen]);
+  useFocusTrap(drawerRef, isMenuOpen, () => {
+    setIsMenuOpen(false);
+    menuButtonRef.current?.focus();
+  });
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
