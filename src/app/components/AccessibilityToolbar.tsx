@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
+import { IconButton } from "./ds/IconButton";
 
 /* Símbolo universal de acceso: persona con los brazos abiertos dentro de un círculo */
 function UniversalAccessIcon({ className }: { className?: string }) {
@@ -180,8 +181,6 @@ export function AccessibilityToolbar() {
   }, [open]);
 
   const pct = TEXT_STEPS[prefs.textStep];
-  const stepBtn =
-    `w-11 h-11 grid place-items-center rounded-control border-2 border-action text-link hover:bg-action hover:text-on-action disabled:opacity-(--opacity-disabled) disabled:pointer-events-none transition-colors ${FOCUS}`;
   const wideBtn =
     `w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-control border-2 px-3.5 py-2 font-semibold transition-colors ${FOCUS}`;
 
@@ -204,9 +203,9 @@ export function AccessibilityToolbar() {
               <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-body-lg font-semibold text-ink outline-none">
                 Accesibilidad
               </h2>
-              <button type="button" onClick={() => close()} aria-label="Cerrar opciones de accesibilidad" className={`w-11 h-11 grid place-items-center rounded-control text-ink hover:bg-tint ${FOCUS}`}>
+              <IconButton onClick={() => close()} label="Cerrar opciones de accesibilidad">
                 <X className="w-5 h-5" aria-hidden="true" />
-              </button>
+              </IconButton>
             </div>
 
             <h3 className="mt-2 mb-2 text-caption font-semibold uppercase tracking-eyebrow text-ink-body">Elegí un perfil</h3>
@@ -242,12 +241,12 @@ export function AccessibilityToolbar() {
                 <span aria-live="polite" className="text-caption font-normal text-ink-body">{pct}%</span>
               </span>
               <span role="group" aria-labelledby={`${panelId}-size`} className="flex items-center gap-2">
-                <button type="button" className={stepBtn} disabled={prefs.textStep === 0} onClick={() => setPref("textStep", prefs.textStep - 1)} aria-label="Reducir texto">
+                <IconButton variant="outline" disabled={prefs.textStep === 0} onClick={() => setPref("textStep", prefs.textStep - 1)} label="Reducir texto">
                   <Minus className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button type="button" className={stepBtn} disabled={prefs.textStep === TEXT_STEPS.length - 1} onClick={() => setPref("textStep", prefs.textStep + 1)} aria-label="Aumentar texto">
+                </IconButton>
+                <IconButton variant="outline" disabled={prefs.textStep === TEXT_STEPS.length - 1} onClick={() => setPref("textStep", prefs.textStep + 1)} label="Aumentar texto">
                   <Plus className="w-5 h-5" aria-hidden="true" />
-                </button>
+                </IconButton>
               </span>
             </div>
 
@@ -282,17 +281,17 @@ export function AccessibilityToolbar() {
           </div>
         )}
 
-        <button
+        <IconButton
           ref={fabRef}
-          type="button"
+          variant="solid"
+          size="lg"
+          label="Opciones de accesibilidad"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           onClick={() => setOpen((o) => !o)}
-          className={`w-14 h-14 grid place-items-center rounded-control shadow-xl bg-action text-on-action hover:bg-action-hover border-2 border-white dark:border-page transition-colors ${FOCUS}`}
         >
           <UniversalAccessIcon className="w-8 h-8" />
-          <span className="sr-only">Opciones de accesibilidad</span>
-        </button>
+        </IconButton>
       </div>
     </>
   );

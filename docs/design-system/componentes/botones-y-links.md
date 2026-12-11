@@ -32,8 +32,24 @@ Para animar con Motion: `motion.create(Button)` (hero y menú mobile).
 - **Deshabilitado:** `opacity-(--opacity-disabled)` y `pointer-events-none`. No se usa hoy en la landing.
 - **Estado activo de navegación:** el CTA de la navbar suma `ring-2 ring-brand-orange ring-offset-2` por `className`.
 
-## Botón de ícono
-`w-11 h-11 rounded-control grid place-items-center` con `bg-brand-teal/10 hover:bg-brand-teal/20` (oscuro `bg-white/12 hover:bg-white/22`). Siempre con `aria-label`.
+## Componente `IconButton` (`src/app/components/ds/IconButton.tsx`)
+Botón de solo ícono. `label` es obligatorio y se convierte en `aria-label`.
+
+| Prop | Valores | Uso |
+|---|---|---|
+| `variant` | `tint`, `outline`, `ghost` (default), `solid` | flechas del carrusel · pasos de tamaño de texto y flechas de Proceso · cerrar, tema y menú · botón flotante de accesibilidad |
+| `size` | `md` (44 px, default), `sm`, `lg` (56 px) | `sm` mide 40 px a la vista y tiene un área de toque de 44 px (`hit-44`) |
+| `shape` | `pill` (default), `soft` (12 px) | `soft` solo en los botones de la barra de navegación; pendiente de unificar con pill |
+
+- `tint`: `bg-brand-teal/10` (oscuro `bg-white/12`), hover un paso más fuerte.
+- `outline`: borde `action` de 2 px (1,5 px en `sm`), hover relleno con `action` y texto `on-action`.
+- `ghost`: sin fondo, hover `bg-tint`. `solid`: relleno `action` con borde blanco (oscuro `page`) y `shadow-xl`.
+- Deshabilitado (atributo `disabled` o `aria-disabled`): `opacity-(--opacity-disabled)` (0,4), sin hover.
+- Foco: contorno naranja de 2 px con offset 2.
+- No incluye los puntos de paginación del carrusel ni los marcadores de etapa de Proceso: son controles propios.
+
+## Componente `CircleLink` (`src/app/components/ds/CircleLink.tsx`)
+Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body font-semibold text-ink` con un círculo naranja (`bg-brand-orange text-on-orange`, `2.4em`) y una flecha. Al hover el círculo crece 10 %, se eleva con `shadow-lift` y la flecha se desplaza 2 px; con movimiento reducido solo cambia el color. Área de toque de 44 px (`hit-44`). Usa el `Link` de React Router.
 
 ## Navegación
 - Ítem de navbar: `min-h-11 min-w-11 px-2 rounded-inner font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
@@ -51,4 +67,4 @@ Para animar con Motion: `motion.create(Button)` (hero y menú mobile).
 | Deshabilitado | No se usa en la landing; si aparece: `opacity-50`, `cursor-not-allowed`, sin hover |
 
 ## Forma
-Todos los botones son `rounded-control` (pill), incluido el CTA de Contacto, el botón blanco de Useberry y las acciones del panel de accesibilidad. Los ítems de navbar son texto con área de 44 px (`rounded-lg` solo en su foco).
+Todos los botones son `rounded-control` (pill), con una excepción pendiente: el tema, el menú y el cerrar de la barra de navegación usan `rounded-inner` (12 px, `shape="soft"`). Incluye el CTA de Contacto, el botón blanco de Useberry y las acciones del panel de accesibilidad. Los ítems de navbar son texto con área de 44 px (`rounded-lg` solo en su foco).

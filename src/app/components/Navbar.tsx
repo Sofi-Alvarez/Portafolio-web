@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "./ds/Button";
+import { IconButton } from "./ds/IconButton";
 import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
@@ -147,24 +148,25 @@ export function Navbar() {
 
             {/* Dark/Light Toggle & Mobile Menu */}
             <div className="flex items-center space-x-4">
-              <button
+              <IconButton
+                shape="soft"
                 onClick={toggleTheme}
-                className="w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
-                aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
+                label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
               >
                 {isDark ? (
                   <Sun className="w-5 h-5 text-ink-body" />
                 ) : (
                   <Moon className="w-5 h-5 text-ink-body" />
                 )}
-              </button>
+              </IconButton>
 
               {/* Mobile Menu Button */}
-              <button
+              <IconButton
                 ref={menuButtonRef}
+                shape="soft"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
-                aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                className="md:hidden"
+                label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
               >
@@ -173,7 +175,7 @@ export function Navbar() {
                 ) : (
                   <Menu className="w-6 h-6 text-ink-body" />
                 )}
-              </button>
+              </IconButton>
             </div>
           </div>
         </div>
@@ -207,14 +209,14 @@ export function Navbar() {
               className="fixed top-0 right-0 bottom-0 w-64 bg-page shadow-xl z-(--z-nav) md:hidden"
             >
               {/* El panel tapa el botón de la barra: este cierra el menú desde la misma posición */}
-              <button
-                type="button"
+              <IconButton
+                shape="soft"
                 onClick={() => { setIsMenuOpen(false); menuButtonRef.current?.focus(); }}
-                aria-label="Cerrar menú"
-                className="absolute top-2.5 right-6 w-11 h-11 flex items-center justify-center rounded-inner hover:bg-tint transition-colors"
+                label="Cerrar menú"
+                className="absolute top-2.5 right-6"
               >
                 <X className="w-6 h-6 text-ink-body" aria-hidden="true" />
-              </button>
+              </IconButton>
               <div className="flex flex-col p-6 pt-20">
                 {menuItems.map((item, index) => {
                   const active = activeHref === item.href;

@@ -1,4 +1,6 @@
 import { Button } from "./ds/Button";
+import { IconButton } from "./ds/IconButton";
+import { CircleLink } from "./ds/CircleLink";
 import { useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -318,10 +320,15 @@ function ButtonsSection() {
         </div>
         <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Botón de ícono</p>
-          <button type="button" aria-label="Ejemplo de botón de ícono" className={`w-11 h-11 rounded-control grid place-items-center text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors ${FOCUS}`}>
-            <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
-          </button>
-          <p className="text-caption text-ink-muted">Siempre con aria-label.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <IconButton variant="tint" label="Ejemplo tint"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="outline" label="Ejemplo outline"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="outline" size="sm" label="Ejemplo outline chico"><ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" /></IconButton>
+            <IconButton variant="ghost" label="Ejemplo ghost"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+            <IconButton variant="solid" size="lg" label="Ejemplo sólido"><ArrowUpRight className="w-8 h-8" aria-hidden="true" /></IconButton>
+            <IconButton variant="outline" disabled label="Ejemplo deshabilitado"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
+          </div>
+          <p className="text-caption text-ink-muted">Componente real: <code>ds/IconButton</code>. Siempre con <code>label</code> (aria-label). tint, outline, ghost y solid; md 44 px, sm 40 px con área de 44 y lg 56 px.</p>
         </div>
         <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Chips y link de texto</p>
@@ -331,7 +338,8 @@ function ButtonsSection() {
             ))}
           </div>
           <a href="#botones" className={`inline-flex items-center gap-1.5 min-h-11 self-start font-semibold text-link hover:underline underline-offset-4 rounded ${FOCUS}`}>Link de texto</a>
-          <p className="text-caption text-ink-muted">Los chips no son interactivos.</p>
+          <CircleLink to="/design-system">Ver caso</CircleLink>
+          <p className="text-caption text-ink-muted">Los chips no son interactivos. <code>ds/CircleLink</code> es el enlace de acción de las tarjetas de proyecto.</p>
         </div>
       </div>
     </Block>

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 import { Button } from "./ds/Button";
+import { IconButton } from "./ds/IconButton";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -130,9 +131,6 @@ const STACK: Record<number, { transform: string; filter: string; zIndex: number 
 };
 const STACK_HIDDEN = { transform: "rotate(0deg) scale(.86)", filter: "none", zIndex: 0 };
 
-const ARROW_BTN =
-  "w-11 h-11 rounded-control grid place-items-center p-0 text-ink bg-brand-teal/10 hover:bg-brand-teal/20 dark:bg-white/12 dark:hover:bg-white/22 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
-
 export function Recommendations() {
   const { isDark } = useTheme();
   const [active, setActive] = useState(0);
@@ -150,14 +148,14 @@ export function Recommendations() {
   const arrow = (dir: -1 | 1) => {
     const Icon = dir === -1 ? ArrowLeft : ArrowRight;
     return (
-      <button
-        type="button"
+      <IconButton
+        variant="tint"
         onClick={() => go(active + dir)}
-        aria-label={dir === -1 ? "Recomendación anterior" : "Recomendación siguiente"}
-        className={`${ARROW_BTN} pointer-events-auto`}
+        label={dir === -1 ? "Recomendación anterior" : "Recomendación siguiente"}
+        className="pointer-events-auto"
       >
         <Icon className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.2} />
-      </button>
+      </IconButton>
     );
   };
 

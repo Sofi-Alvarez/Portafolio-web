@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, RefreshCw, Sparkles, User } from "l
 import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { skyStars } from "./Projects";
+import { IconButton } from "./ds/IconButton";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -215,14 +216,6 @@ const easeInOutSine = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
 /* ══════════════════════════════════════════════════════════
    DETALLE DE LA ETAPA (panel opaco, "Yo y la IA en paralelo")
 ══════════════════════════════════════════════════════════ */
-const ARROW_BTN =
-  "relative hit-44 w-10 h-10 shrink-0 rounded-control border-[1.5px] grid place-items-center p-0 transition-colors duration-(--duration-fast) " +
-  "border-action text-link " +
-  "[&:not([aria-disabled=true])]:hover:bg-action [&:not([aria-disabled=true])]:hover:text-white " +
-  "dark:[&:not([aria-disabled=true])]:hover:text-page " +
-  "aria-disabled:opacity-35 aria-disabled:cursor-default " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
-
 function StageDetail({
   index, pal, onPrev, onNext, notchLeft,
 }: { index: number; pal: Pal; onPrev: () => void; onNext: () => void; notchLeft: string }) {
@@ -246,24 +239,24 @@ function StageDetail({
           <h3 className="text-title-sm font-semibold leading-tight m-0">{s.name}</h3>
         </div>
         <div className="flex gap-2 shrink-0" role="group" aria-label="Cambiar de etapa">
-          <button
-            type="button"
+          <IconButton
+            variant="outline"
+            size="sm"
             onClick={onPrev}
             aria-disabled={index === 0}
-            aria-label="Etapa anterior"
-            className={ARROW_BTN}
+            label="Etapa anterior"
           >
             <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.4} />
-          </button>
-          <button
-            type="button"
+          </IconButton>
+          <IconButton
+            variant="outline"
+            size="sm"
             onClick={onNext}
             aria-disabled={index === N - 1}
-            aria-label="Etapa siguiente"
-            className={ARROW_BTN}
+            label="Etapa siguiente"
           >
             <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" strokeWidth={2.4} />
-          </button>
+          </IconButton>
         </div>
       </div>
       <p className="m-0 max-w-measure" style={{ color: pal.ink2 }}>{s.lede}</p>

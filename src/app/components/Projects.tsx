@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
+import { CircleLink } from "./ds/CircleLink";
 import { ArrowUpRight, Star } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import iupiPort   from "../../imports/iupicont.webp";
@@ -320,20 +321,16 @@ function ProjectAccordion() {
 
               {/* Pie del panel: botón Ver caso */}
               <div className="flex items-center justify-start border-t border-divider px-[22px] pt-4 pb-6 md:px-0 md:pb-0">
-                <Link
+                <CircleLink
                   to={project.slug}
                   tabIndex={open ? 0 : -1}
                   aria-label={`Ver caso de estudio: ${project.title}`}
                   data-ga-action="project_click"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
-                  className="group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-(--duration-base) hover:-translate-y-0.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
                 >
                   Ver caso
-                  <span className="grid place-items-center w-[2.4em] h-[2.4em] rounded-control bg-brand-orange text-on-orange transition-[box-shadow,transform,background-color] duration-(--duration-base) group-hover:bg-brand-orange-hover group-hover:scale-110 group-hover:shadow-lift motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                    <ArrowUpRight className="w-[1em] h-[1em] transition-transform duration-(--duration-base) group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" strokeWidth={2.4} aria-hidden="true" />
-                  </span>
-                </Link>
+                </CircleLink>
               </div>
             </div>
           </article>
