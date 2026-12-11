@@ -3,12 +3,15 @@ import { useLocation } from "react-router";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "./ds/Button";
+import { NavItem } from "./ds/NavItem";
+import { DrawerItem } from "./ds/DrawerItem";
 import { IconButton } from "./ds/IconButton";
 import { useTheme } from "../contexts/ThemeContext";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 
 const MotionButton = motion.create(Button);
+const MotionDrawerItem = motion.create(DrawerItem);
 
 const menuItems: { label: string; href: string; cta?: boolean }[] = [
   { label: "Inicio",          href: "#home"            },
@@ -129,19 +132,9 @@ export function Navbar() {
                   );
                 }
                 return (
-                  <button
-                    key={item.label}
-                    onClick={() => scrollToSection(item.href)}
-                    aria-current={active ? "location" : undefined}
-                    className={`relative min-h-11 min-w-11 px-2 rounded-inner font-semibold transition-all motion-safe:hover:scale-110 duration-(--duration-fast) hover:text-brand-teal dark:hover:text-brand-orange ${active ? "text-link" : "text-ink-body"}`}
-                  >
+                  <NavItem key={item.label} active={active} onClick={() => scrollToSection(item.href)}>
                     {item.label}
-                    {/* Indicador de la sección actual */}
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute left-2 right-2 bottom-1.5 h-0.5 rounded-control bg-brand-orange origin-left transition-transform duration-(--duration-base) ${active ? "scale-x-100" : "scale-x-0"}`}
-                    />
-                  </button>
+                  </NavItem>
                 );
               })}
             </div>
@@ -233,17 +226,16 @@ export function Navbar() {
                         {item.label}
                       </MotionButton>
                     ) : (
-                      <motion.button
+                      <MotionDrawerItem
                         key={item.label}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
+                        active={active}
                         onClick={() => scrollToSection(item.href)}
-                        aria-current={active ? "location" : undefined}
-                        className={`text-left py-4 text-body-lg font-semibold border-l-4 hover:text-brand-teal dark:hover:text-brand-orange hover:bg-tint dark:hover:bg-tint px-4 rounded-inner transition-colors ${active ? "border-brand-orange text-link bg-action/5 dark:bg-action/10" : "border-transparent text-ink-body"}`}
                       >
                         {item.label}
-                      </motion.button>
+                      </MotionDrawerItem>
                     )
                   );
                 })}

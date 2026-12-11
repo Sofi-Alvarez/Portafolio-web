@@ -3,10 +3,15 @@ import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 import { TextLink } from "./ds/TextLink";
 import { SectionTitle, SectionLead } from "./ds/SectionHeading";
+import { Switch } from "./ds/Switch";
+import { ChoiceCard } from "./ds/ChoiceCard";
+import { NavItem } from "./ds/NavItem";
+import { DrawerItem } from "./ds/DrawerItem";
+import { PagerDot } from "./ds/PagerDot";
 import { IconButton } from "./ds/IconButton";
 import { CircleLink } from "./ds/CircleLink";
 import { useEffect, useState, type ReactNode } from "react";
-import { Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, ArrowUpRight, Waves, Type, Eye } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
 
@@ -20,6 +25,7 @@ const SECTIONS = [
   ["estructura", "Movimiento y capas"],
   ["botones", "Botones y chips"],
   ["formularios", "Campos y mensajes"],
+  ["controles", "Controles"],
   ["tarjetas", "Tarjetas"],
   ["fondos", "Fondos"],
   ["accesibilidad", "Accesibilidad"],
@@ -414,6 +420,51 @@ function FormsSection() {
   );
 }
 
+/* ── Controles ───────────────────────────────────────────── */
+function ControlsSection() {
+  const [sw, setSw] = useState([true, false]);
+  const [pick, setPick] = useState([true, false]);
+  const [dot, setDot] = useState(1);
+  return (
+    <Block id="controles" eyebrow="Componentes" title="Controles" lead="Interruptor, tarjeta de elección, ítems de navegación y puntos de paginación. Todos miden 44 px como mínimo y llevan el foco naranja de 2 px con offset 2.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>Switch · role="switch"</p>
+          <Switch label="Pausar animaciones" hint="Fondos y recorridos" Icon={Waves} checked={sw[0]} onChange={(v) => setSw([v, sw[1]])} />
+          <Switch label="Apagado" hint="Pista con borde switch-off" Icon={Waves} checked={sw[1]} onChange={(v) => setSw([sw[0], v])} />
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>ChoiceCard · aria-pressed</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <ChoiceCard label="Dislexia" desc="Fuente legible y más espacio." Icon={Type} selected={pick[0]} onClick={() => setPick([!pick[0], pick[1]])} />
+            <ChoiceCard label="Baja visión" desc="Texto más grande y contraste." Icon={Eye} selected={pick[1]} onClick={() => setPick([pick[0], !pick[1]])} />
+          </div>
+        </Card>
+        <Card className="p-6 flex flex-col gap-4">
+          <p className={`${EYEBROW} text-link`}>NavItem · barra en desktop</p>
+          <div className="flex flex-wrap gap-2">
+            <NavItem active>Proyectos</NavItem>
+            <NavItem>Sobre mí</NavItem>
+          </div>
+        </Card>
+        <Card className="p-6 flex flex-col gap-2">
+          <p className={`${EYEBROW} text-link`}>DrawerItem · menú mobile</p>
+          <DrawerItem active>Proyectos</DrawerItem>
+          <DrawerItem>Sobre mí</DrawerItem>
+        </Card>
+        <Card className="p-6 flex flex-col gap-4 md:col-span-2">
+          <p className={`${EYEBROW} text-link`}>PagerDot · carrusel</p>
+          <div className="flex gap-1">
+            {["Primera", "Segunda", "Tercera"].map((n, i) => (
+              <PagerDot key={n} label={n} active={dot === i} onClick={() => setDot(i)} />
+            ))}
+          </div>
+        </Card>
+      </div>
+    </Block>
+  );
+}
+
 /* ── Tarjetas ──────────────────────────────────────────── */
 function CardsSection() {
   return (
@@ -553,6 +604,7 @@ export function DesignSystemPage() {
       <StructureSection />
       <ButtonsSection />
       <FormsSection />
+      <ControlsSection />
       <CardsSection />
       <BackgroundsSection isDark={isDark} />
       <A11ySection />

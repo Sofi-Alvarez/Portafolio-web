@@ -304,7 +304,7 @@ function MobileStages({ pal }: { pal: Pal }) {
             )}
             <span
               aria-hidden="true"
-              className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-control border-[1.5px] grid place-items-center text-caption font-semibold tabular-nums"
+              className="absolute left-0 top-1.5 z-[1] w-[30px] h-[30px] rounded-control border-2 grid place-items-center text-caption font-semibold tabular-nums"
               style={{
                 borderColor: on ? "var(--color-brand-orange)" : pal.teal,
                 background: on ? "var(--color-brand-orange)" : pal.sectionBg,

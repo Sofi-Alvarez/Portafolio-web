@@ -8,6 +8,7 @@ import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 import { TextLink } from "./ds/TextLink";
 import { SectionTitle } from "./ds/SectionHeading";
+import { PagerDot } from "./ds/PagerDot";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -283,20 +284,7 @@ export function Recommendations() {
             const on = i === active;
             return (
               <li key={r.name}>
-                <button
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-current={on ? "true" : undefined}
-                  className="w-11 h-11 grid place-items-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-orange"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`block h-2.5 rounded-control transition-all duration-(--duration-base) motion-reduce:transition-none ${
-                      on ? "w-6 bg-brand-orange" : "w-2.5 bg-brand-teal/25 dark:bg-white/25"
-                    }`}
-                  />
-                  <span className="sr-only">{r.name}</span>
-                </button>
+                <PagerDot label={r.name} active={on} onClick={() => go(i)} />
               </li>
             );
           })}

@@ -48,13 +48,16 @@ Botón de solo ícono. `label` es obligatorio y se convierte en `aria-label`.
 - `ghost`: sin fondo, hover `bg-tint`. `solid`: relleno `action` con borde blanco (oscuro `page`) y `shadow-xl`.
 - Deshabilitado (atributo `disabled` o `aria-disabled`): `opacity-(--opacity-disabled)` (0,4), sin hover.
 - Foco: contorno naranja de 2 px con offset 2.
-- No incluye los puntos de paginación del carrusel ni los marcadores de etapa de Proceso: son controles propios.
+- `PagerDot` (`ds/PagerDot.tsx`): punto de paginación del carrusel. Área de 44 × 44 px con un indicador de 10 px; el activo se alarga a 24 px en naranja (`aria-current`). Foco con offset 2.
+- No incluye los marcadores ni las filas de etapa de Proceso: son controles del patrón del diagrama (ver `tarjetas.md`).
 
 ## Componente `CircleLink` (`src/app/components/ds/CircleLink.tsx`)
 Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body font-semibold text-ink` con un círculo naranja (`bg-brand-orange text-on-orange`, `2.4em`) y una flecha. Al hover el círculo crece 10 %, se eleva con `shadow-lift` y la flecha se desplaza 2 px; con movimiento reducido solo cambia el color. Área de toque de 44 px (`hit-44`). Usa el `Link` de React Router.
 
 ## Navegación
-- Ítem de navbar: `min-h-11 min-w-11 px-2 rounded-inner font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
+- `NavItem` (`ds/NavItem.tsx`): ítem de la barra en desktop. `min-h-11 min-w-11 px-2 rounded-inner font-semibold`, hover `text-brand-teal` (oscuro `brand-orange`) con escala de 110 % si el movimiento está permitido; activo (`aria-current="location"`) en `text-link` con una línea naranja de 2 px debajo.
+- `DrawerItem` (`ds/DrawerItem.tsx`): ítem del menú mobile. Fila `text-body-lg font-semibold`, `py-4 px-4 rounded-inner`, borde izquierdo de 4 px; activo con borde naranja, `text-link` y fondo `action/5` (oscuro `action/10`).
+- Hover de navegación en oscuro: la barra y el cajón van a naranja; `TextLink neutral` (footer) va a cian. Decisión abierta: ver "Pendientes" en `docs/design-system/README.md`.
 - CTA de navbar: `<Button size="md">`.
 
 ## Componente `TextLink` (`src/app/components/ds/TextLink.tsx`)

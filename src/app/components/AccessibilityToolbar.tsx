@@ -7,6 +7,8 @@ import {
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
 import { Button } from "./ds/Button";
+import { Switch } from "./ds/Switch";
+import { ChoiceCard } from "./ds/ChoiceCard";
 import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 
@@ -22,9 +24,6 @@ function UniversalAccessIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
-const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 const PROFILE_INFO: { id: ProfileId; label: string; desc: string; Icon: ElementType }[] = [
   { id: "dislexia",   label: "Dislexia",    desc: "Fuente legible y más espacio entre letras y líneas.", Icon: Type },
@@ -43,41 +42,6 @@ const SWITCHES: { key: Exclude<keyof Prefs, "textStep" | "desat">; label: string
   /* Control único de pausa del movimiento (WCAG 2.2.2) */
   { key: "motion",   label: "Pausar animaciones",  hint: "Fondos y recorridos",        Icon: Waves },
 ];
-
-/* Interruptor accesible: botón con role="switch" y estado visible (no solo color) */
-function Switch({
-  label, hint, Icon, checked, onChange,
-}: { label: string; hint: string; Icon: ElementType; checked: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-tint transition-colors ${FOCUS}`}
-    >
-      <span className="flex items-center gap-2.5">
-        <Icon className="w-5 h-5 shrink-0 text-link" aria-hidden="true" />
-        <span className="flex flex-col leading-snug">
-          <span className="font-semibold text-ink">{label}</span>
-          <span className="text-caption font-normal text-ink-body">{hint}</span>
-        </span>
-      </span>
-      <span
-        aria-hidden="true"
-        className={`relative shrink-0 w-12 h-7 rounded-control border-2 transition-colors ${
-          checked ? "bg-action border-action" : "bg-transparent border-switch-off"
-        }`}
-      >
-        <span
-          className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-control transition-transform ${
-            checked ? "translate-x-5 bg-on-action" : "bg-switch-off"
-          }`}
-        />
-      </span>
-    </button>
-  );
-}
 
 /* Regla de lectura: franja que sigue al puntero (o al foco del teclado) y oscurece el resto */
 function ReadingRuler() {
@@ -214,23 +178,7 @@ export function AccessibilityToolbar() {
               {PROFILE_INFO.map(({ id, label, desc, Icon }) => {
                 const on = isProfileOn(id);
                 return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggleProfile(id)}
-                    className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors ${FOCUS} ${
-                      on
-                        ? "border-brand-orange bg-brand-orange/10"
-                        : "border-line hover:border-action"
-                    }`}
-                  >
-                    <span className="grid place-items-center w-9 h-9 rounded-inner mb-0.5 bg-tint text-link">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-semibold text-ink">{label}</span>
-                    <span className="text-caption font-normal leading-snug text-ink-body">{desc}</span>
-                  </button>
+                  <ChoiceCard key={id} label={label} desc={desc} Icon={Icon} selected={on} onClick={() => toggleProfile(id)} />
                 );
               })}
             </div>

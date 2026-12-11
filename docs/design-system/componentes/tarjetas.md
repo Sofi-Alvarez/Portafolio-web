@@ -18,6 +18,9 @@ Se usa en Proyectos, Proceso, Sobre mí (Useberry), Recomendaciones, el panel de
 - A11y: `aria-expanded`, `aria-controls`, contenido cerrado `aria-hidden`; foco `ring-4 ring-brand-orange`.
 
 ## Tarjeta de etapa (Proceso) — `Process.tsx`
+
+Los controles de Proceso (nodos del diagrama, filas de etapa, línea de tiempo mobile) son propios del patrón del diagrama y no son componentes del sistema: dependen de la geometría del SVG. El marcador numérico lleva borde de 2 px en mobile y en desktop.
+
 `<Card>` (`border="line"`) con `p-5 sm:px-6`. El borde de la tarjeta y el de la punta usan el token `--line`. Subtítulo `font-normal`, énfasis en `<b className="font-semibold">`. Expande con `grid-template-rows .3s`.
 
 ## Tarjeta de artículo (Useberry) — `About.tsx`
@@ -26,7 +29,7 @@ Se usa en Proyectos, Proceso, Sobre mí (Useberry), Recomendaciones, el panel de
 - Jerarquía: eyebrow y meta (14 px, blanco) · título `text-lead md:text-title-sm` · botón blanco `text-brand-teal`.
 
 ## Tarjeta de recomendación — `Recommendations.tsx`
-Carrusel con puntos (botón de 44 px con el punto de `h-2.5` centrado; solo md+) y flechas de 44 px (botón de ícono). Cita en `text-lead`, autor en `font-semibold`, rol en `text-caption text-ink-muted`. Botón secundario "LinkedIn" centrado debajo.
+Carrusel con puntos (`PagerDot`; solo md+) y flechas de 44 px (botón de ícono). Cita en `text-lead`, autor en `font-semibold`, rol en `text-caption text-ink-muted`. Botón secundario "LinkedIn" centrado debajo.
 
 ## Reglas comunes
 - Una tarjeta = un único destino o acción principal.
