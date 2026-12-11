@@ -55,17 +55,12 @@ Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body fon
 - CTA de navbar: `<Button size="md">`.
 
 ## Componente `TextLink` (`src/app/components/ds/TextLink.tsx`)
-Enlace de texto: `<a>` con `href`, `<button>` sin él. Todos miden al menos 44 px de área de toque (`hit-44` o `min-h-11`) y llevan foco naranja de 2 px con offset 2 (con esquinas de 4 px).
+Enlace de texto: `<a>` con `href`, `<button>` sin él. Dos variantes; el tamaño de letra, el peso (en `neutral`) y el layout salen del contexto por `className`. Ambas tienen área de toque de 44 px y foco naranja de 2 px con offset 2 (esquinas de 4 px).
 
-| `variant` | Uso | Estilo |
+| `variant` | Estilo | Uso |
 |---|---|---|
-| `inline` | Enlace dentro de una frase (email y CV de Contacto) | `font-semibold text-link underline underline-offset-4`, hover `text-action-hover` |
-| `plain` | Ítem de lista con ícono (datos del footer) | `font-normal text-ink`, hover `text-link`, `gap-2.5` |
-| `action` | Acción de cierre con ícono ("Volver arriba") | `font-semibold text-link`, subrayado al hover, `gap-1.5` |
-| `name` | Nombre de una persona (autor de la recomendación) | `text-body-lg font-semibold text-ink`, subrayado al hover |
-| `toggle` | Alterna contenido ("Leer completo") | `text-caption font-semibold text-ink`, línea inferior `border-action`, hover `text-link` |
-
-Hay cinco variantes porque la landing usa cinco tratamientos distintos; están pendientes de consolidar.
+| `link` (default) | `font-semibold text-link underline underline-offset-4`, hover `text-action-hover`; incluye `hit-44` | Enlace dentro de una frase (email y CV de Contacto), acción de texto con ícono ("Volver arriba": `inline-flex gap-1.5 min-h-11`), alternar contenido ("Leer completo": `text-caption`) |
+| `neutral` | `text-ink`, hover `text-link`, sin subrayado | Ítem de lista con ícono (footer: `inline-flex gap-2.5 min-h-11 min-w-11 font-normal`) y nombre de una persona (autor de la recomendación: `relative hit-44 text-body-lg font-semibold`) |
 
 ## Estados
 | Estado | Tratamiento |

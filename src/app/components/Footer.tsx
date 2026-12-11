@@ -56,7 +56,7 @@ export function Footer() {
             <ul>
               {LINKS.map(({ label, id }) => (
                 <li key={id}>
-                  <TextLink variant="plain" className="text-left" onClick={() => scrollTo(id)}>
+                  <TextLink variant="neutral" className="inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal text-left" onClick={() => scrollTo(id)}>
                     {label}
                   </TextLink>
                 </li>
@@ -73,13 +73,13 @@ export function Footer() {
                 Buenos Aires, Argentina
               </li>
               <li>
-                <TextLink variant="plain" href={`mailto:${EMAIL}`}>
+                <TextLink variant="neutral" className="inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal" href={`mailto:${EMAIL}`}>
                   <Mail className={ICON} aria-hidden="true" />
                   {EMAIL}
                 </TextLink>
               </li>
               <li>
-                <TextLink variant="plain" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                <TextLink variant="neutral" className="inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                   <Linkedin className={ICON} aria-hidden="true" />
                   LinkedIn
                   <span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -87,7 +87,8 @@ export function Footer() {
               </li>
               <li>
                 <TextLink
-                  variant="plain"
+                  variant="neutral"
+                  className="inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal"
                   href={CV}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -110,7 +111,7 @@ export function Footer() {
           <p className="flex flex-wrap items-center gap-x-2">
             © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
           </p>
-          <TextLink variant="action" onClick={() => scrollTo("home")}>
+          <TextLink className="inline-flex items-center gap-1.5 min-h-11" onClick={() => scrollTo("home")}>
             Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </TextLink>
         </div>

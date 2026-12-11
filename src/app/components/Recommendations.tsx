@@ -233,7 +233,8 @@ export function Recommendations() {
                 >
                   <figcaption>
                     <TextLink
-                      variant="name"
+                      variant="neutral"
+                      className="relative hit-44 text-body-lg font-semibold leading-tight"
                       href={rec.profile}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -254,7 +255,7 @@ export function Recommendations() {
 
               {long && (
                 <TextLink
-                  variant="toggle"
+                  className="mt-3 text-caption"
                   onClick={() => setExpanded((e) => !e)}
                   aria-expanded={expanded}
                 >

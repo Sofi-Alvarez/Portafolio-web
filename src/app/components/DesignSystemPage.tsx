@@ -343,14 +343,13 @@ function ButtonsSection() {
             <Chip variant="float">Rótulo flotante</Chip>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            <TextLink variant="inline" href="#botones">Enlace en una frase</TextLink>
-            <TextLink variant="plain" href="#botones">Ítem de lista</TextLink>
-            <TextLink variant="action" href="#botones">Acción</TextLink>
-            <TextLink variant="name" href="#botones">Nombre</TextLink>
-            <TextLink variant="toggle">Alternar contenido</TextLink>
+            <TextLink href="#botones">Enlace en una frase</TextLink>
+            <TextLink href="#botones" className="inline-flex items-center gap-1.5 min-h-11">Acción con ícono <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></TextLink>
+            <TextLink variant="neutral" href="#botones" className="inline-flex items-center gap-2.5 min-h-11 font-normal">Ítem de lista</TextLink>
+            <TextLink variant="neutral" href="#botones" className="relative hit-44 text-body-lg font-semibold">Nombre</TextLink>
           </div>
           <CircleLink to="/design-system">Ver caso</CircleLink>
-          <p className="text-caption text-ink-muted">Los chips no son interactivos (<code>ds/Chip</code>: tag, tool y float). <code>ds/TextLink</code> tiene 5 variantes. <code>ds/CircleLink</code> es el enlace de acción de las tarjetas de proyecto.</p>
+          <p className="text-caption text-ink-muted">Los chips no son interactivos (<code>ds/Chip</code>: tag, tool y float). <code>ds/TextLink</code> tiene 2 variantes: link y neutral. <code>ds/CircleLink</code> es el enlace de acción de las tarjetas de proyecto.</p>
         </Card>
       </div>
     </Block>
