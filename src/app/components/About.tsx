@@ -8,6 +8,7 @@ import { SiGithub, SiVercel } from "react-icons/si";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 import { ToolGlyph } from "./ui/ToolGlyph";
 import { Button } from "./ds/Button";
+import { SectionTitle } from "./ds/SectionHeading";
 import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 
@@ -108,9 +109,9 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink mb-6">
+            <SectionTitle className="mb-6">
               Sobre mí
-            </h2>
+            </SectionTitle>
             <p className="text-body text-ink-body leading-relaxed mb-4">
               Diseño productos digitales end-to-end y los llevo a producción combinando
               spec-driven development, accesibilidad (WCAG) y research. Traduzco una visión de

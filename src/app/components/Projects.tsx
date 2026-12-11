@@ -11,6 +11,7 @@ import vibeDesign1 from "../../imports/Portfolio vibe-design1.webp";
 import milestonePort from "../../imports/portadam2.webp";
 import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
+import { SectionTitle } from "./ds/SectionHeading";
 
 /* ══════════════════════════════════════════════════════════
    PROJECT DATA
@@ -376,9 +377,9 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink">
+          <SectionTitle>
             Proyectos seleccionados
-          </h2>
+          </SectionTitle>
         </motion.div>
 
         <ProjectAccordion />

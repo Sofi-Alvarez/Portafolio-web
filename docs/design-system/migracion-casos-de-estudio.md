@@ -16,7 +16,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la i
 - [ ] Navbar/footer compartidos; título de página en `PAGE_TITLES`.
 
 ## 3. Patrones
-- [ ] Encabezado de sección: eyebrow → h2 → bajada.
+- [ ] Encabezado de sección con `SectionTitle` y, si hace falta, `SectionLead` (sin eyebrow: la landing no lo usa en encabezados).
 - [ ] Fondo decorativo (si lleva) con `skyStars` y `aria-hidden`.
 
 ## 4. Accesibilidad

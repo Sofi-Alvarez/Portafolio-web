@@ -2,6 +2,7 @@ import { Button } from "./ds/Button";
 import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 import { TextLink } from "./ds/TextLink";
+import { SectionTitle, SectionLead } from "./ds/SectionHeading";
 import { IconButton } from "./ds/IconButton";
 import { CircleLink } from "./ds/CircleLink";
 import { useEffect, useState, type ReactNode } from "react";
@@ -56,7 +57,6 @@ function useVar(name: string, isDark: boolean) {
   return v;
 }
 
-const H2 = "text-stat lg:text-title font-extrabold leading-tight text-ink";
 const EYEBROW = "text-caption font-semibold uppercase tracking-eyebrow";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
@@ -65,8 +65,8 @@ function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: st
     <section id={id} className="relative py-16 md:py-24 border-t border-action/20 scroll-mt-24">
       <div className="max-w-narrow mx-auto px-6 lg:px-12">
         <p className={`${EYEBROW} text-link`}>{eyebrow}</p>
-        <h2 className={`${H2} mt-3`}>{title}</h2>
-        <p className="text-body-lg text-ink-body mt-4 max-w-[40rem]">{lead}</p>
+        <SectionTitle className="mt-3">{title}</SectionTitle>
+        <SectionLead className="mt-4 max-w-[40rem]">{lead}</SectionLead>
         <div className="mt-12 flex flex-col gap-12">{children}</div>
       </div>
     </section>
@@ -218,8 +218,8 @@ function TypeSection() {
         <Sub>Roles</Sub>
         <Card className="p-6 md:p-10 flex flex-col gap-5">
           <p className={`${EYEBROW} text-link`}>Eyebrow · text-caption semibold, 0,1em</p>
-          <h2 className={H2}>Título de sección (h2)</h2>
-          <p className="text-body-lg text-ink-body max-w-[40rem]">Bajada: text-body-lg en tinta de cuerpo, con ancho máximo de 40 rem para que se lea cómodo.</p>
+          <SectionTitle>Título de sección (h2)</SectionTitle>
+          <SectionLead className="max-w-[40rem]">Bajada: text-body-lg en tinta de cuerpo, con ancho máximo de 40 rem para que se lea cómodo.</SectionLead>
           <p className="text-body text-ink-body max-w-[40rem]">Cuerpo: text-body. Un párrafo común, con <b className="font-semibold">énfasis en semibold</b> cuando haga falta.</p>
           <p className="text-caption text-ink-muted">Secundario: text-caption en tinta apagada.</p>
           <p className={`${EYEBROW} text-accent-text`}>Eyebrow naranja · text-accent-text</p>

@@ -5,6 +5,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
 import { Button } from "./ds/Button";
 import { TextLink } from "./ds/TextLink";
+import { SectionTitle, SectionLead } from "./ds/SectionHeading";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
@@ -40,12 +41,12 @@ export function Contact() {
         transition={{ duration: 0.5 }}
         className="relative z-(--z-content) max-w-content mx-auto px-6 lg:px-12 flex flex-col items-center text-center gap-6"
       >
-        <h2 className="text-stat lg:text-title font-extrabold leading-tight text-ink">
+        <SectionTitle>
           Trabajemos juntos
-        </h2>
-        <p className="text-body-lg text-ink-body max-w-xl">
+        </SectionTitle>
+        <SectionLead className="max-w-xl">
           ¿Tenés un proyecto o una búsqueda abierta? Me encantaría conocerla.
-        </p>
+        </SectionLead>
 
         <div className="w-full flex justify-center">
           <Button

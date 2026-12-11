@@ -7,6 +7,7 @@ import { Button } from "./ds/Button";
 import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 import { TextLink } from "./ds/TextLink";
+import { SectionTitle } from "./ds/SectionHeading";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -180,9 +181,9 @@ export function Recommendations() {
         }}
       />
       <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
-        <h2 id="recs-title" className="text-center text-stat lg:text-title font-extrabold leading-tight text-ink">
+        <SectionTitle id="recs-title" className="text-center">
           Cómo es trabajar conmigo
-        </h2>
+        </SectionTitle>
 
         {/* Flechas a los costados (en celular pasan debajo del texto) */}
         <div className="relative mt-12 md:px-[58px]">

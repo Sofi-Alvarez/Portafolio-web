@@ -30,9 +30,9 @@ No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se ca
 | Rol | Clases |
 |---|---|
 | h1 (hero) | `text-stat sm:text-title lg:text-display font-extrabold leading-[1.08] text-ink` |
-| h2 (sección) | `text-stat lg:text-title font-extrabold leading-tight text-ink` |
+| h2 (sección) | `SectionTitle`: `text-stat lg:text-title font-extrabold leading-tight text-ink` |
 | h3 (tarjeta) | `text-title-sm font-extrabold text-ink` |
-| Bajada (lead) | `text-body-lg text-ink-body` (hero y Proceso; ancho máx. `max-w-[40rem]` en Proceso) |
+| Bajada (lead) | `SectionLead`: `text-body-lg text-ink-body` (Proceso, con ancho máx. `max-w-[40rem]`, y Contacto, con `max-w-xl`) |
 | Cuerpo | `text-body text-ink-body` |
 | Eyebrow / etiqueta | `text-caption font-semibold uppercase tracking-eyebrow` + `text-link` o `text-accent-text` |
 | Secundario | `text-caption text-ink-muted` |

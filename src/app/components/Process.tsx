@@ -6,6 +6,7 @@ import { useA11y } from "../contexts/AccessibilityContext";
 import { skyStars } from "./Projects";
 import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
+import { SectionTitle, SectionLead } from "./ds/SectionHeading";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -590,12 +591,12 @@ export function Process() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 id="process-title" className="text-stat lg:text-title font-extrabold leading-tight text-ink">
+          <SectionTitle id="process-title">
             Cómo encaro un proyecto
-          </h2>
-          <p className="mt-3 mx-auto max-w-[40rem] text-body-lg" style={{ color: pal.ink2 }}>
+          </SectionTitle>
+          <SectionLead className="mt-3 mx-auto max-w-[40rem]">
             Negocio, producto e IA: dónde decido yo y dónde acelera la IA.
-          </p>
+          </SectionLead>
         </motion.div>
 
         <div className="mt-10 flex flex-col gap-6">
