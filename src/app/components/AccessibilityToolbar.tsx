@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
+import { Button } from "./ds/Button";
 import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 
@@ -182,8 +183,6 @@ export function AccessibilityToolbar() {
   }, [open]);
 
   const pct = TEXT_STEPS[prefs.textStep];
-  const wideBtn =
-    `w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-control border-2 px-3.5 py-2 font-semibold transition-colors ${FOCUS}`;
 
   return (
     <>
@@ -256,30 +255,32 @@ export function AccessibilityToolbar() {
               <Switch key={key} label={label} hint={hint} Icon={Icon} checked={prefs[key]} onChange={(v) => setPref(key, v)} />
             ))}
 
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="md"
+              fullWidth
+              wrap
               aria-pressed={read.reading}
               onClick={read.toggle}
-              className={`${wideBtn} mt-2 ${
-                read.reading
-                  ? "bg-brand-orange border-brand-orange text-on-orange"
-                  : "border-action text-link hover:bg-tint"
-              }`}
+              className="mt-2 !px-3.5 py-2"
             >
               {read.reading ? <VolumeX className="w-5 h-5" aria-hidden="true" /> : <Volume2 className="w-5 h-5" aria-hidden="true" />}
               {read.reading ? "Detener lectura" : "Leer la página en voz alta"}
-            </button>
+            </Button>
             <p role="status" className="text-caption font-normal text-ink-body empty:hidden mt-1">{read.msg}</p>
 
-            <button
-              type="button"
+            <Button
+              variant="neutral"
+              size="md"
+              fullWidth
+              wrap
               onClick={() => { read.stop(); reset(); }}
               disabled={isDefault}
-              className={`${wideBtn} mt-2 border-line-strong text-ink-body hover:bg-tint disabled:opacity-(--opacity-disabled) disabled:pointer-events-none`}
+              className="mt-2 !px-3.5 py-2"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Restablecer
-            </button>
+            </Button>
           </Card>
         )}
 

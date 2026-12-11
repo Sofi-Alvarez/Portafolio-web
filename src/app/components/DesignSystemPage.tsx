@@ -306,6 +306,8 @@ function ButtonsSection() {
           <div className="flex flex-wrap gap-3">
             <Button>Ver proyectos</Button>
             <Button variant="secondary">Contacto</Button>
+            <Button variant="neutral">Restablecer</Button>
+            <Button variant="secondary" aria-pressed="true">Detener lectura</Button>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button size="xl">Tamaño xl</Button>

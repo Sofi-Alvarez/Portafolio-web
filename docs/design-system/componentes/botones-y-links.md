@@ -5,7 +5,7 @@ Es la única fuente de los botones de texto. Se usa en la landing y en `/design-
 
 | Prop | Valores | Uso |
 |---|---|---|
-| `variant` | `primary` (default), `secondary`, `on-brand` | acción principal, contorno, blanco sobre marca |
+| `variant` | `primary` (default), `secondary`, `neutral`, `on-brand` | acción principal, contorno de acción, contorno neutro, blanco sobre marca |
 | `size` | `lg` (default), `xl`, `md` | `lg` CTA de sección; `xl` botón grande (Contacto, menú mobile); `md` barra y banners |
 | `fullWidth` | boolean | ocupa el ancho del contenedor (Contacto, menú mobile) |
 | `glow` | boolean | halo de marca, solo CTA del hero |
@@ -23,10 +23,13 @@ Para animar con Motion: `motion.create(Button)` (hero y menú mobile).
 | | Claro | Oscuro |
 |---|---|---|
 | `primary` | fondo `#025959`, texto `#FFFFFF`, hover `#014040` | fondo `#4ECFCF`, texto `#0A1313`, hover `#7FDDDD` |
-| `secondary` | borde `action`, texto `link`, hover `bg-action/10` | (mismas; el token cambia con el tema) |
+| `secondary` | borde `action`, texto `link`, hover `bg-action/10`. Con `aria-pressed="true"` se rellena de naranja (`brand-orange`, texto `on-orange`) | (mismas; el token cambia con el tema) |
+| `neutral` | borde `line-strong`, texto `ink-body`, hover `bg-action/10`. Para acciones secundarias dentro de un panel (ej. "Restablecer") | (mismas; el token cambia con el tema) |
 | `on-brand` | `bg-white text-brand-teal`, hover `on-brand-hover`, foco blanco | igual |
 
 - En el hero, el secundario lleva velo `bg-page-top/20` (vía `className`) para sostener contraste sobre las estrellas.
+- Todos los botones con contorno (`secondary` y `neutral`) comparten el mismo hover: `bg-action/10` en claro y oscuro. `tint` queda para filas, botones ghost y fondos sin relleno.
+- `wrap` permite que la etiqueta pase a otra línea; por defecto el texto del botón no se parte (útil en el panel de accesibilidad con texto grande).
 - `on-brand` es solo para superficies de marca (banner de Useberry). Es la única variante con foco blanco.
 - **Movimiento:** solo los dos botones del hero se elevan 2 px al hover y se encogen 3 % al presionar (`whileHover`/`whileTap` de Motion). El resto solo cambia de color.
 - **Deshabilitado:** `opacity-(--opacity-disabled)` y `pointer-events-none`. No se usa hoy en la landing.
