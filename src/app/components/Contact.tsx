@@ -4,13 +4,12 @@ import { Linkedin } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
 import { Button } from "./ds/Button";
+import { TextLink } from "./ds/TextLink";
 
 const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
-const LINK =
-  "relative hit-44 font-semibold text-link underline underline-offset-4 hover:text-action-hover transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 /* Contacto: un solo llamado a la acción (LinkedIn) y, con menos peso, mail y currículum */
 export function Contact() {
@@ -68,28 +67,28 @@ export function Contact() {
 
         <p className="text-body text-ink-body flex flex-col items-center sm:block">
           <span>o escribime a{" "}</span>
-          <a
+          <TextLink
             href={`mailto:${EMAIL}`}
             data-ga-action="email_click"
             data-ga-category="CTA"
             data-ga-label="Email Contacto"
-            className={`${LINK} max-sm:inline-flex max-sm:min-h-11 max-sm:items-center`}
+            className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           >
             {EMAIL}
-          </a>
+          </TextLink>
           <span aria-hidden="true" className="hidden sm:inline">{" · "}</span>
-          <a
+          <TextLink
             href={CV}
             target="_blank"
             rel="noopener noreferrer"
             data-ga-action="download_cv"
             data-ga-category="CTA"
             data-ga-label="Obtener currículum"
-            className={`${LINK} max-sm:inline-flex max-sm:min-h-11 max-sm:items-center`}
+            className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           >
             Obtener currículum
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
+          </TextLink>
         </p>
       </motion.div>
     </section>

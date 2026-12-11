@@ -1,6 +1,7 @@
 import { ArrowUp, Download, Heart, Linkedin, Mail, MapPin } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
+import { TextLink } from "./ds/TextLink";
 
 const LINKS = [
   { label: "Inicio",    id: "home"     },
@@ -25,8 +26,6 @@ const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
 const TITLE = "mb-3 text-caption font-semibold uppercase tracking-eyebrow text-ink-muted";
-const ITEM =
-  "inline-flex items-center gap-2.5 min-h-11 min-w-11 font-normal text-ink hover:text-link transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 const ICON = "w-[18px] h-[18px] shrink-0 text-link";
 
 export function Footer() {
@@ -57,9 +56,9 @@ export function Footer() {
             <ul>
               {LINKS.map(({ label, id }) => (
                 <li key={id}>
-                  <button onClick={() => scrollTo(id)} className={`${ITEM} text-left`}>
+                  <TextLink variant="plain" className="text-left" onClick={() => scrollTo(id)}>
                     {label}
-                  </button>
+                  </TextLink>
                 </li>
               ))}
             </ul>
@@ -74,32 +73,32 @@ export function Footer() {
                 Buenos Aires, Argentina
               </li>
               <li>
-                <a href={`mailto:${EMAIL}`} className={ITEM}>
+                <TextLink variant="plain" href={`mailto:${EMAIL}`}>
                   <Mail className={ICON} aria-hidden="true" />
                   {EMAIL}
-                </a>
+                </TextLink>
               </li>
               <li>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={ITEM}>
+                <TextLink variant="plain" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                   <Linkedin className={ICON} aria-hidden="true" />
                   LinkedIn
                   <span className="sr-only"> (se abre en una pestaña nueva)</span>
-                </a>
+                </TextLink>
               </li>
               <li>
-                <a
+                <TextLink
+                  variant="plain"
                   href={CV}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-ga-action="download_cv"
                   data-ga-category="CTA"
                   data-ga-label="Obtener currículum (footer)"
-                  className={ITEM}
                 >
                   <Download className={ICON} aria-hidden="true" />
                   Currículum (PDF)
                   <span className="sr-only"> (se abre en una pestaña nueva)</span>
-                </a>
+                </TextLink>
               </li>
             </ul>
           </div>
@@ -111,12 +110,9 @@ export function Footer() {
           <p className="flex flex-wrap items-center gap-x-2">
             © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="w-4 h-4 fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
           </p>
-          <button
-            onClick={() => scrollTo("home")}
-            className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-link hover:underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
-          >
+          <TextLink variant="action" onClick={() => scrollTo("home")}>
             Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </TextLink>
         </div>
       </div>
     </footer>

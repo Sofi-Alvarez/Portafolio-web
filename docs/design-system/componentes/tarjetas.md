@@ -1,7 +1,16 @@
 # Tarjetas
 
+## Componente `Card` (`src/app/components/ds/Card.tsx`)
+| Prop | Valores | Uso |
+|---|---|---|
+| `variant` | `standard` (default), `featured` | `standard`: 16 px (`rounded-card`), `border` y `bg-surface`; lo que se repite en una lista. `featured`: 24 px (`rounded-card-featured`); solo aporta el radio, porque su fondo (degradé de Useberry, colores de las recomendaciones) depende de la pieza |
+| `border` (solo `standard`) | `line` (default), `divider`, `strong` | `line`: borde de tarjeta (etapa de Proceso). `divider`: tiras que se agrupan (acordeón de proyectos). `strong`: elementos flotantes (panel de accesibilidad) |
+| `as` | etiqueta HTML | `div` por defecto; `article`, `li` según el caso |
+
+Se usa en Proyectos, Proceso, Sobre mí (Useberry), Recomendaciones, el panel de accesibilidad y `/design-system`. Para animar: `motion.create(Card)`.
+
 ## Tarjeta de proyecto (acordeón) — `Projects.tsx`
-- Contenedor `rounded-card` (estándar: se repite); en desktop las tarjetas se expanden en horizontal, en mobile en vertical.
+- `<Card border="divider">` (estándar: se repite); en desktop las tarjetas se expanden en horizontal, en mobile en vertical.
 - **Barra** de 12 px con `BAR_GRADIENT` (`#014040 → #3D8F86 → #FF8300`): lateral izquierda; arriba en mobile al abrir.
 - **Cerrada**: tira (84 px de alto en mobile) con número `text-title-sm font-extrabold` y título vertical `text-body-lg font-semibold`.
 - **Abierta**: contenido `md:py-9 md:pl-11 md:pr-9`, dos columnas (texto / captura 4:3 `md:rounded-inner` con `shadow-capture`).
@@ -9,10 +18,10 @@
 - A11y: `aria-expanded`, `aria-controls`, contenido cerrado `aria-hidden`; foco `ring-4 ring-brand-orange`.
 
 ## Tarjeta de etapa (Proceso) — `Process.tsx`
-`rounded-card border border-line bg-surface p-5 sm:px-6`. Subtítulo `font-normal`, énfasis en `<b className="font-semibold">`. Expande con `grid-template-rows .3s`.
+`<Card>` (`border="line"`) con `p-5 sm:px-6`. El borde de la tarjeta y el de la punta usan el token `--line`. Subtítulo `font-normal`, énfasis en `<b className="font-semibold">`. Expande con `grid-template-rows .3s`.
 
 ## Tarjeta de artículo (Useberry) — `About.tsx`
-- `rounded-card-featured p-5 md:px-7 md:py-6` (protagonista: pieza única), texto blanco.
+- `<Card variant="featured">` con `p-5 md:px-7 md:py-6` (protagonista: pieza única), texto blanco.
 - Fondo: degradé radial teal `#0E8484 → #0A7A7A → #025959`; en oscuro naranja `#B05400 → #A34900 → #7A3500` (oscurecido para sostener texto blanco).
 - Jerarquía: eyebrow y meta (14 px, blanco) · título `text-lead md:text-title-sm` · botón blanco `text-brand-teal`.
 

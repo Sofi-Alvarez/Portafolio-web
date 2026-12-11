@@ -9,6 +9,8 @@ import bookiePort  from "../../imports/Bookiecont.webp";
 import bankPort    from "../../imports/Masbankcont.webp";
 import vibeDesign1 from "../../imports/Portfolio vibe-design1.webp";
 import milestonePort from "../../imports/portadam2.webp";
+import { Card } from "./ds/Card";
+import { Chip } from "./ds/Chip";
 
 /* ══════════════════════════════════════════════════════════
    PROJECT DATA
@@ -121,9 +123,9 @@ const HOVER_DELAY_MS = 150;
 ══════════════════════════════════════════════════════════ */
 function TagChip({ label }: { label: string }) {
   return (
-    <li className="inline-flex items-center h-[26px] px-2.5 rounded-control border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700/85 text-caption font-normal text-ink-muted whitespace-nowrap">
+    <Chip as="li" variant="tag">
       {label}
-    </li>
+    </Chip>
   );
 }
 
@@ -209,7 +211,7 @@ function ProjectAccordion() {
         const open = i === active;
         const contentId = `proyecto-${i}`;
         return (
-          <article
+<Card as="article" border="divider"
             key={project.slug}
             onPointerEnter={() => {
               clearHover();
@@ -217,9 +219,8 @@ function ProjectAccordion() {
             }}
             onPointerLeave={clearHover}
             className={[
-              "relative overflow-hidden rounded-card border md:min-w-0",
+              "relative overflow-hidden md:min-w-0",
               `transition-[flex,height,background-color,border-color] duration-[800ms] ${EASE}`,
-              "bg-surface border-divider",
               open ? "md:flex-[8_1_0%]" : "md:flex-[1_1_0%]",
             ].join(" ")}
             style={{
@@ -333,7 +334,7 @@ function ProjectAccordion() {
                 </CircleLink>
               </div>
             </div>
-          </article>
+          </Card>
         );
       })}
     </div>

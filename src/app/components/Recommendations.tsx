@@ -5,6 +5,8 @@ import { useTheme } from "../contexts/ThemeContext";
 import { starField } from "./Projects";
 import { Button } from "./ds/Button";
 import { IconButton } from "./ds/IconButton";
+import { Card } from "./ds/Card";
+import { TextLink } from "./ds/TextLink";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -196,9 +198,10 @@ export function Recommendations() {
               const d = (i - active + N) % N;
               const pos = d < 3 ? STACK[d] : STACK_HIDDEN;
               return (
-                <div
+                <Card
+                  variant="featured"
                   key={r.name}
-                  className="absolute inset-[6%] rounded-card-featured grid place-items-center overflow-hidden text-white shadow-float transition-[transform,opacity,filter] duration-(--duration-slower) ease-standard motion-reduce:transition-none"
+                  className="absolute inset-[6%] grid place-items-center overflow-hidden text-white shadow-float transition-[transform,opacity,filter] duration-(--duration-slower) ease-standard motion-reduce:transition-none"
                   style={{ ...pos, opacity: d < 3 ? 1 : 0, background: CARD_GRADIENTS[i % CARD_GRADIENTS.length] }}
                 >
                   <span className="text-[clamp(48px,7vw,72px)] font-extrabold tracking-tight opacity-90">{initials(r.name)}</span>
@@ -206,7 +209,7 @@ export function Recommendations() {
                     className="pointer-events-none absolute inset-0"
                     style={{ background: "radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.22), transparent 55%)" }}
                   />
-                </div>
+                </Card>
               );
             })}
           </div>
@@ -229,14 +232,14 @@ export function Recommendations() {
                   className="m-0"
                 >
                   <figcaption>
-                    <a
+                    <TextLink
+                      variant="name"
                       href={rec.profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative hit-44 text-body-lg font-semibold leading-tight text-ink underline-offset-4 hover:underline"
                     >
                       {rec.name}<span className="sr-only"> (abre su perfil de LinkedIn en una pestaña nueva)</span>
-                    </a>
+                    </TextLink>
                     <p className="m-0 mt-1 text-caption font-normal text-ink-muted">{rec.role}</p>
                   </figcaption>
                   <blockquote className={`m-0 mt-5 flex flex-col gap-3 font-normal leading-relaxed text-ink-body text-pretty ${showFull ? "text-body-lg md:text-lead" : "text-lead md:text-title-sm"}`}>
@@ -250,14 +253,13 @@ export function Recommendations() {
               </AnimatePresence>
 
               {long && (
-                <button
-                  type="button"
+                <TextLink
+                  variant="toggle"
                   onClick={() => setExpanded((e) => !e)}
                   aria-expanded={expanded}
-                  className="relative hit-44 mt-3 text-caption font-semibold text-ink border-b border-action pb-0.5 hover:text-link transition-colors"
                 >
                   {expanded ? "Ver solo el fragmento" : "Leer completo"}
-                </button>
+                </TextLink>
               )}
             </div>
 

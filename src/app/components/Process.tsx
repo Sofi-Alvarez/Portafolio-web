@@ -5,6 +5,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import { useA11y } from "../contexts/AccessibilityContext";
 import { skyStars } from "./Projects";
 import { IconButton } from "./ds/IconButton";
+import { Card } from "./ds/Card";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -197,12 +198,12 @@ function palette(isDark: boolean) {
   return isDark
     ? {
         ink: INK, ink2: INK_BODY, teal: TEAL, orangeInk: ORANGE_INK, solid: PAGE, sectionBg: PAGE,
-        line: "rgba(78,207,207,0.5)", cardLine: "rgba(78,207,207,0.30)", beam: "#FF8300", loopBeam: "#4ECFCF",
+        line: "rgba(78,207,207,0.5)", beam: "#FF8300", loopBeam: "#4ECFCF",
         ai: "#b8a5ff", aiSoft: "rgba(184,165,255,0.18)", planetRgb: "78,207,207", planetA0: 0.05, planetA1: 0.24, starRgb: "255, 255, 255",
       }
     : {
         ink: INK, ink2: INK_BODY, teal: TEAL, orangeInk: ORANGE_INK, solid: "var(--page-top)", sectionBg: PAGE,
-        line: "rgba(2,89,89,0.40)", cardLine: "rgba(2,89,89,0.24)", beam: "#E67100", loopBeam: "#025959",
+        line: "rgba(2,89,89,0.40)", beam: "#E67100", loopBeam: "#025959",
         ai: "#6d4fc2", aiSoft: "rgba(109,79,194,0.14)", planetRgb: "2,89,89", planetA0: 0.07, planetA1: 0.34, starRgb: "2, 89, 89",
       };
 }
@@ -221,15 +222,15 @@ function StageDetail({
 }: { index: number; pal: Pal; onPrev: () => void; onNext: () => void; notchLeft: string }) {
   const s = STAGES[index];
   return (
-    <div
-      className="relative rounded-card border p-5 sm:px-6 flex flex-col gap-3.5 bg-surface"
-      style={{ color: pal.ink, borderColor: pal.cardLine }}
+    <Card
+      className="relative p-5 sm:px-6 flex flex-col gap-3.5"
+      style={{ color: pal.ink }}
     >
       {/* Punta que apunta a la etapa activa (decorativa) */}
       <span
         aria-hidden="true"
         className="absolute -top-2 w-3.5 h-3.5 -ml-[7px] rotate-45 border-l border-t bg-surface transition-[left] duration-500 ease-out motion-reduce:transition-none"
-        style={{ left: notchLeft, borderColor: pal.cardLine }}
+        style={{ left: notchLeft, borderColor: "var(--line)" }}
       />
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -266,7 +267,7 @@ function StageDetail({
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-inner border px-3 py-2.5 text-body" style={{ borderColor: pal.cardLine }}>
+        <div className="rounded-inner border px-3 py-2.5 text-body" style={{ borderColor: "var(--line)" }}>
           <small className="block text-caption tracking-eyebrow uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
           <span>{s.decido}</span>
         </div>
@@ -280,7 +281,7 @@ function StageDetail({
           <span>{s.ia}</span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -312,10 +313,10 @@ function MobileStages({ pal }: { pal: Pal }) {
             >
               {i + 1}
             </span>
-            <div
-              className="overflow-hidden rounded-card border bg-surface"
+            <Card
+              className="overflow-hidden"
               style={{
-                borderColor: on ? "var(--color-brand-orange)" : pal.cardLine,
+                borderColor: on ? "var(--color-brand-orange)" : "var(--line)",
                 color: pal.ink,
                 transition: reduced ? "none" : "border-color .25s",
               }}
@@ -402,7 +403,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           </li>
         );
       })}

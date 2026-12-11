@@ -7,6 +7,7 @@ import {
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
 import { IconButton } from "./ds/IconButton";
+import { Card } from "./ds/Card";
 
 /* Símbolo universal de acceso: persona con los brazos abiertos dentro de un círculo */
 function UniversalAccessIcon({ className }: { className?: string }) {
@@ -193,11 +194,12 @@ export function AccessibilityToolbar() {
         style={{ paddingBottom: "env(safe-area-inset-bottom)", paddingRight: "env(safe-area-inset-right)" }}
       >
         {open && (
-          <div
+          <Card
+            border="strong"
             id={panelId}
             role="group"
             aria-labelledby={titleId}
-            className="w-[min(92vw,23.5rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-card border border-line-strong bg-surface shadow-2xl p-4"
+            className="w-[min(92vw,23.5rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto shadow-2xl p-4"
           >
             <div className="flex items-center justify-between gap-2 mb-2">
               <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-body-lg font-semibold text-ink outline-none">
@@ -278,7 +280,7 @@ export function AccessibilityToolbar() {
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               Restablecer
             </button>
-          </div>
+          </Card>
         )}
 
         <IconButton

@@ -54,8 +54,18 @@ Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body fon
 - Ítem de navbar: `min-h-11 min-w-11 px-2 rounded-inner font-semibold`; hover `text-brand-teal` (oscuro `brand-orange`); activo `text-link`.
 - CTA de navbar: `<Button size="md">`.
 
-## Link de texto
-`font-semibold text-link hover:underline underline-offset-4 min-h-11 inline-flex items-center gap-1.5` (ej. enlace del footer).
+## Componente `TextLink` (`src/app/components/ds/TextLink.tsx`)
+Enlace de texto: `<a>` con `href`, `<button>` sin él. Todos miden al menos 44 px de área de toque (`hit-44` o `min-h-11`) y llevan foco naranja de 2 px con offset 2 (con esquinas de 4 px).
+
+| `variant` | Uso | Estilo |
+|---|---|---|
+| `inline` | Enlace dentro de una frase (email y CV de Contacto) | `font-semibold text-link underline underline-offset-4`, hover `text-action-hover` |
+| `plain` | Ítem de lista con ícono (datos del footer) | `font-normal text-ink`, hover `text-link`, `gap-2.5` |
+| `action` | Acción de cierre con ícono ("Volver arriba") | `font-semibold text-link`, subrayado al hover, `gap-1.5` |
+| `name` | Nombre de una persona (autor de la recomendación) | `text-body-lg font-semibold text-ink`, subrayado al hover |
+| `toggle` | Alterna contenido ("Leer completo") | `text-caption font-semibold text-ink`, línea inferior `border-action`, hover `text-link` |
+
+Hay cinco variantes porque la landing usa cinco tratamientos distintos; están pendientes de consolidar.
 
 ## Estados
 | Estado | Tratamiento |
@@ -68,4 +78,4 @@ Enlace de acción de las tarjetas de proyecto ("Ver caso"): texto `text-body fon
 ## Forma
 Todos los botones, de texto y de ícono, son `rounded-control` (pill): el CTA de Contacto, el botón blanco de Useberry, las acciones del panel de accesibilidad y los botones de la barra (tema, menú y cerrar). No hay variante de botón con otra forma.
 
-No son botones y llevan su propia forma: los ítems de navegación de la barra (`rounded-inner` en su área de foco), las filas del panel de accesibilidad (`rounded-inner`) y las cabeceras de tarjeta de proyecto (`rounded-card`). Los enlaces de texto usan un radio chico solo para el foco.
+No son botones y llevan su propia forma: los ítems de navegación de la barra (`rounded-inner` en su área de foco), las filas del panel de accesibilidad (`rounded-inner`) y las cabeceras de tarjeta de proyecto (`rounded-card`). Los enlaces de texto (`TextLink`) usan un radio chico solo para el foco.

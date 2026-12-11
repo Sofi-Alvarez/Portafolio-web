@@ -8,6 +8,11 @@ import { SiGithub, SiVercel } from "react-icons/si";
 import sofiaPhoto from "../../imports/foto_sofia.webp";
 import { ToolGlyph } from "./ui/ToolGlyph";
 import { Button } from "./ds/Button";
+import { Card } from "./ds/Card";
+import { Chip } from "./ds/Chip";
+
+const MotionCard = motion.create(Card);
+const MotionChip = motion.create(Chip);
 
 const USEBERRY_AUTHOR = "https://www.useberry.com/blog/author/sof%C3%ADa-%C3%A1lvarez/";
 const USEBERRY_TITLE = "Cómo usé Useberry e IA para construir una app de finanzas";
@@ -83,13 +88,13 @@ export function About() {
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${p.x}%`, top: `${p.y}%` }}
                   >
-                    <motion.span
+                    <MotionChip
+                      variant="float"
                       animate={reduce ? undefined : { y: [0, -9, 0, 9, 0] }}
                       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
-                      className="block whitespace-nowrap px-3 py-1.5 rounded-control text-caption font-semibold text-ink bg-surface border border-line-strong shadow-md"
                     >
                       {p.label}
-                    </motion.span>
+                    </MotionChip>
                   </li>
                 ))}
               </ul>
@@ -127,10 +132,7 @@ export function About() {
             </h3>
             <ul className="flex flex-wrap gap-2.5">
               {STACK.map((t) => (
-                <li
-                  key={t.name}
-                  className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-2 rounded-control bg-surface border border-line text-caption text-ink font-semibold"
-                >
+                <Chip as="li" variant="tool" key={t.name}>
                   {t.icon ? (
                     <t.icon aria-hidden="true" focusable="false" className="w-5 h-5" />
                   ) : (
@@ -141,19 +143,19 @@ export function About() {
                     />
                   )}
                   {t.name}
-                </li>
+                </Chip>
               ))}
             </ul>
           </motion.div>
         </div>
 
         {/* Publicación en Useberry */}
-        <motion.div
+        <MotionCard variant="featured"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-card-featured p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#0E8484_0%,#0E8484_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#B05400_0%,#B05400_25%,#A34900_58%,#7A3500_100%)]"
+          className="relative overflow-hidden mt-14 md:mt-16 flex flex-wrap items-center gap-x-5 gap-y-4 p-5 md:px-7 md:py-6 text-white border border-white/20 bg-[radial-gradient(75%_230%_at_100%_0%,#0E8484_0%,#0E8484_25%,#0A7A7A_58%,#025959_100%)] dark:bg-[radial-gradient(75%_230%_at_100%_0%,#B05400_0%,#B05400_25%,#A34900_58%,#7A3500_100%)]"
         >
           <span className="shrink-0 rounded-inner bg-white p-[3px]">
             <ToolGlyph name="Useberry" className="w-9 h-9 block" />
@@ -182,7 +184,7 @@ export function About() {
             <ArrowUpRight aria-hidden="true" className="w-[18px] h-[18px]" />
             <span className="sr-only">: {USEBERRY_TITLE} (se abre en una pestaña nueva)</span>
           </Button>
-        </motion.div>
+        </MotionCard>
       </div>
     </section>
   );

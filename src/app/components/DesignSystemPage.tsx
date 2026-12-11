@@ -1,4 +1,7 @@
 import { Button } from "./ds/Button";
+import { Card } from "./ds/Card";
+import { Chip } from "./ds/Chip";
+import { TextLink } from "./ds/TextLink";
 import { IconButton } from "./ds/IconButton";
 import { CircleLink } from "./ds/CircleLink";
 import { useEffect, useState, type ReactNode } from "react";
@@ -80,7 +83,7 @@ function Token({ name, util, cls, cssVar, isDark, note }: { name: string; util: 
   const page = useVar("--page", isDark);
   const r = hex && page ? ratio(hex, page) : null;
   return (
-    <li className="rounded-card border border-line bg-surface p-5 flex flex-col gap-3">
+    <Card as="li" className="p-5 flex flex-col gap-3">
       <span className={`text-title-sm font-extrabold ${cls}`}>Aa</span>
       <div>
         <p className="text-body font-semibold text-ink">{name}</p>
@@ -90,7 +93,7 @@ function Token({ name, util, cls, cssVar, isDark, note }: { name: string; util: 
         {hex || "…"}{r ? ` · ${r.toFixed(2)}:1 sobre el fondo` : ""}
       </p>
       <p className="text-caption text-ink-body">{note}</p>
-    </li>
+    </Card>
   );
 }
 
@@ -204,16 +207,16 @@ function TypeSection() {
         <Sub>Pesos</Sub>
         <div className="grid gap-4 sm:grid-cols-3">
           {[["font-normal", "400", "Cuerpo"], ["font-semibold", "600", "Etiquetas, botones, énfasis"], ["font-extrabold", "800", "Títulos y números"]].map(([c, w, u]) => (
-            <div key={c} className="rounded-card border border-line bg-surface p-5">
+            <Card key={c} className="p-5">
               <p className={`text-title-sm ${c} text-ink`}>Diseño con criterio</p>
               <p className="text-caption text-ink-muted mt-2"><Code>{c}</Code> · {w} · {u}</p>
-            </div>
+            </Card>
           ))}
         </div>
       </div>
       <div>
         <Sub>Roles</Sub>
-        <div className="rounded-card border border-line bg-surface p-6 md:p-10 flex flex-col gap-5">
+        <Card className="p-6 md:p-10 flex flex-col gap-5">
           <p className={`${EYEBROW} text-link`}>Eyebrow · text-caption semibold, 0,1em</p>
           <h2 className={H2}>Título de sección (h2)</h2>
           <p className="text-body-lg text-ink-body max-w-[40rem]">Bajada: text-body-lg en tinta de cuerpo, con ancho máximo de 40 rem para que se lea cómodo.</p>
@@ -221,7 +224,7 @@ function TypeSection() {
           <p className="text-caption text-ink-muted">Secundario: text-caption en tinta apagada.</p>
           <p className={`${EYEBROW} text-accent-text`}>Eyebrow naranja · text-accent-text</p>
           <p className="text-title-sm font-extrabold text-accent-lg">Naranja grande: solo desde 24 px</p>
-        </div>
+        </Card>
       </div>
     </Block>
   );
@@ -298,7 +301,7 @@ function ButtonsSection() {
   return (
     <Block id="botones" eyebrow="Componentes" title="Botones y chips" lead="Todos son pill, de 44 px de alto como mínimo. Pasá el mouse o usá el teclado para ver hover y foco reales.">
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
+        <Card className="p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Primario y secundario</p>
           <div className="flex flex-wrap gap-3">
             <Button>Ver proyectos</Button>
@@ -311,14 +314,14 @@ function ButtonsSection() {
             <Button size="md" disabled>Deshabilitado</Button>
           </div>
           <p className="text-caption text-ink-muted">Componente real: <code>ds/Button</code>. lg para CTA de sección, xl para botón grande, md para barra y banners. Foco: contorno naranja de 2 px.</p>
-        </div>
+        </Card>
         <div className="rounded-card p-6 flex flex-col gap-5 text-white border border-white/20 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
           <p className="text-body font-semibold">Sobre fondo de marca</p>
           <Button variant="on-brand" size="md" className="self-start py-3">
             Leer el artículo <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
-        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
+        <Card className="p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Botón de ícono</p>
           <div className="flex flex-wrap items-center gap-3">
             <IconButton variant="tint" label="Ejemplo tint"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
@@ -329,18 +332,26 @@ function ButtonsSection() {
             <IconButton variant="outline" disabled label="Ejemplo deshabilitado"><ArrowUpRight className="w-5 h-5" aria-hidden="true" /></IconButton>
           </div>
           <p className="text-caption text-ink-muted">Componente real: <code>ds/IconButton</code>. Siempre con <code>label</code> (aria-label). tint, outline, ghost y solid; md 44 px, sm 40 px con área de 44 y lg 56 px.</p>
-        </div>
-        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
+        </Card>
+        <Card className="p-6 flex flex-col gap-5">
           <p className="text-body font-semibold text-ink">Chips y link de texto</p>
           <div className="flex flex-wrap gap-2">
             {["Research", "Testing", "Spec-driven"].map((t) => (
-              <span key={t} className="inline-flex items-center rounded-control px-3 py-1.5 text-caption font-semibold text-ink bg-surface border border-line">{t}</span>
+              <Chip key={t} variant="tool">{t}</Chip>
             ))}
+            <Chip variant="tag">Etiqueta de método</Chip>
+            <Chip variant="float">Rótulo flotante</Chip>
           </div>
-          <a href="#botones" className={`inline-flex items-center gap-1.5 min-h-11 self-start font-semibold text-link hover:underline underline-offset-4 rounded ${FOCUS}`}>Link de texto</a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <TextLink variant="inline" href="#botones">Enlace en una frase</TextLink>
+            <TextLink variant="plain" href="#botones">Ítem de lista</TextLink>
+            <TextLink variant="action" href="#botones">Acción</TextLink>
+            <TextLink variant="name" href="#botones">Nombre</TextLink>
+            <TextLink variant="toggle">Alternar contenido</TextLink>
+          </div>
           <CircleLink to="/design-system">Ver caso</CircleLink>
-          <p className="text-caption text-ink-muted">Los chips no son interactivos. <code>ds/CircleLink</code> es el enlace de acción de las tarjetas de proyecto.</p>
-        </div>
+          <p className="text-caption text-ink-muted">Los chips no son interactivos (<code>ds/Chip</code>: tag, tool y float). <code>ds/TextLink</code> tiene 5 variantes. <code>ds/CircleLink</code> es el enlace de acción de las tarjetas de proyecto.</p>
+        </Card>
       </div>
     </Block>
   );
@@ -375,7 +386,7 @@ function FormsSection() {
   return (
     <Block id="formularios" eyebrow="Componentes" title="Campos y mensajes" lead="Campos de 44 px de alto con esquinas de 12 px (rounded-inner). El contorno cumple 3:1 contra el fondo. Los estados se comunican con ícono y texto, no solo con color.">
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
+        <Card className="p-6 flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="ds-f1" className={FIELD_LABEL}>Correo</label>
             <input id="ds-f1" type="email" placeholder="nombre@correo.com" className={FIELD_INPUT} />
@@ -390,7 +401,7 @@ function FormsSection() {
             <label htmlFor="ds-f3" className={FIELD_LABEL}>Deshabilitado</label>
             <input id="ds-f3" type="text" placeholder="No disponible" disabled className={FIELD_INPUT} />
           </div>
-        </div>
+        </Card>
         <div className="flex flex-col gap-3">
           <Alert tone="success"><b className="font-extrabold text-success">Enviado.</b> Te respondo en un par de días.</Alert>
           <Alert tone="error"><b className="font-extrabold text-error">No se pudo enviar.</b> Revisá el correo e intentá de nuevo.</Alert>
@@ -407,17 +418,17 @@ function CardsSection() {
   return (
     <Block id="tarjetas" eyebrow="Componentes" title="Tarjetas" lead="Estándar de 16 px para lo que se repite en una lista. Protagonista de 24 px para una pieza única que se destaca. Lo de adentro baja a 12 px.">
       <div className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-card border border-line bg-surface p-5 sm:px-6 flex flex-col gap-3.5">
+        <Card as="article" className="p-5 sm:px-6 flex flex-col gap-3.5">
           <p className={`${EYEBROW} text-link`}>Estándar · 16 px</p>
           <h3 className="text-title-sm font-extrabold text-ink">Etapa de Proceso</h3>
           <p className="text-body text-ink-body">Tarjeta de contenido que se repite. Fondo blanco en claro y <Code>#101C1C</Code> en oscuro, borde teal translúcido.</p>
           <div className="rounded-inner border border-line px-3 py-2.5 text-body text-ink-body">Caja interna · 12 px</div>
-        </article>
-        <article className="rounded-card-featured p-5 md:px-7 md:py-6 text-white border border-white/20 flex flex-col gap-3 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
+        </Card>
+        <Card as="article" variant="featured" className="p-5 md:px-7 md:py-6 text-white border border-white/20 flex flex-col gap-3 bg-[radial-gradient(75%_200%_at_20%_0%,#0E8484,#0A7A7A_45%,#025959)] dark:bg-[radial-gradient(75%_200%_at_20%_0%,#B05400,#A34900_45%,#7A3500)]">
           <p className={`${EYEBROW} text-white`}>Protagonista · 24 px</p>
           <h3 className="text-lead md:text-title-sm font-extrabold">Tarjeta Useberry</h3>
           <p className="text-body">Pieza única con degradé de marca. El degradé se oscurece lo justo para sostener texto blanco.</p>
-        </article>
+        </Card>
       </div>
       <p className="text-body text-ink-body max-w-[40rem]">Las tarjetas de proyecto (acordeón con barra de degradé de 12 px) y la de recomendación están documentadas en <Code>docs/design-system/componentes/tarjetas.md</Code>; se ven en la landing.</p>
     </Block>
@@ -492,10 +503,10 @@ function A11ySection() {
     <Block id="accesibilidad" eyebrow="Fundamentos" title="Accesibilidad" lead="Objetivo WCAG 2.2 AA. Es requisito para los casos de estudio. El detalle y la lista de migración están en docs/design-system.">
       <dl className="grid gap-4 md:grid-cols-2">
         {items.map(([t, d]) => (
-          <div key={t} className="rounded-card border border-line bg-surface p-5">
+          <Card key={t} className="p-5">
             <dt className="text-body font-semibold text-ink">{t}</dt>
             <dd className="text-body text-ink-body mt-1">{d}</dd>
-          </div>
+          </Card>
         ))}
       </dl>
     </Block>
