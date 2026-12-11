@@ -9,7 +9,7 @@
 
 ## `Table`, `Th`, `Td`, `Tr` (`ds/Table.tsx`)
 - Contenedor tarjeta de 16 px con scroll propio en horizontal: en pantallas angostas la tabla se desplaza sin ensanchar la página. `caption` obligatorio.
-- Encabezado en mayúsculas (`text-caption`, `tracking-eyebrow`, `ink-muted`) con línea inferior de 2 px `divider`. Filas separadas por `divider` de 1 px; la última no lleva línea.
+- Encabezado en mayúsculas (utilidad `eyebrow`, `ink-muted`) con línea inferior de 2 px `divider`. Filas separadas por `divider` de 1 px; la última no lleva línea.
 - La primera celda de la fila es el rótulo (`Td first`: semibold, `ink`). Los números van con `numeric` (derecha y cifras tabulares).
 
 ## `Badge` (`ds/Badge.tsx`)

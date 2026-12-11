@@ -9,7 +9,7 @@ export function Skeleton({ className = "", ...rest }: HTMLAttributes<HTMLDivElem
   return (
     <div
       aria-hidden="true"
-      className={`rounded-lg bg-[linear-gradient(90deg,var(--divider)_0,color-mix(in_srgb,var(--divider)_55%,var(--surface))_50%,var(--divider)_100%)] bg-[length:200%_100%] animate-(--animate-shimmer) motion-reduce:animate-none ${className}`.trim()}
+      className={`rounded-inner bg-[linear-gradient(90deg,var(--divider)_0,color-mix(in_srgb,var(--divider)_55%,var(--surface))_50%,var(--divider)_100%)] bg-[length:200%_100%] animate-(--animate-shimmer) motion-reduce:animate-none ${className}`.trim()}
       {...rest}
     />
   );

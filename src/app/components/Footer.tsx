@@ -2,6 +2,7 @@ import { ArrowUp, Download, Heart, Linkedin, Mail, MapPin } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 import { TextLink } from "./ds/TextLink";
+import { Container } from "./ds/Container";
 
 const LINKS = [
   { label: "Inicio",    id: "home"     },
@@ -25,7 +26,7 @@ const LINKEDIN = "https://www.linkedin.com/in/sof%C3%ADa-%C3%A1lvarez-20/";
 const EMAIL = "alvarez.sofib@gmail.com";
 const CV = "/CV_Sofia_Alvarez_UX_UI.pdf#view=FitV";
 
-const TITLE = "mb-3 text-caption font-semibold uppercase tracking-eyebrow text-ink-muted";
+const TITLE = "mb-3 eyebrow text-ink-muted";
 const ICON = "w-[18px] h-[18px] shrink-0 text-link";
 
 export function Footer() {
@@ -39,7 +40,7 @@ export function Footer() {
           clipPath: "polygon(0 50%, 10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%)",
         }}
       />
-      <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Container>
         <div className="grid md:grid-cols-[1.4fr_1fr_1.2fr] gap-10 mb-10">
 
           {/* Marca */}
@@ -115,7 +116,7 @@ export function Footer() {
             Volver arriba <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </TextLink>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

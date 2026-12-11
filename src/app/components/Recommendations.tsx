@@ -9,6 +9,8 @@ import { Card } from "./ds/Card";
 import { TextLink } from "./ds/TextLink";
 import { SectionTitle } from "./ds/SectionHeading";
 import { PagerDot } from "./ds/PagerDot";
+import { initials } from "./ds/Avatar";
+import { Container } from "./ds/Container";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -107,11 +109,6 @@ const RECOMMENDATIONS: Recommendation[] = [
   },
 ];
 
-const initials = (name: string) => {
-  const parts = name.split(" ");
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-};
-
 /* Hasta esta cantidad de caracteres el texto completo se muestra entero, sin botón "Leer completo" */
 const SHORT_FULL_TEXT = 300;
 const isLong = (r: Recommendation) => r.full.join(" ").length > SHORT_FULL_TEXT;
@@ -181,7 +178,7 @@ export function Recommendations() {
           ].join(","),
         }}
       />
-      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
+      <Container size="narrow" layered>
         <SectionTitle id="recs-title" className="text-center">
           Cómo es trabajar conmigo
         </SectionTitle>
@@ -303,7 +300,7 @@ export function Recommendations() {
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </Button>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

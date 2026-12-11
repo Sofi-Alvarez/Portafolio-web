@@ -12,6 +12,7 @@ import milestonePort from "../../imports/portadam2.webp";
 import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 import { SectionTitle } from "./ds/SectionHeading";
+import { Container } from "./ds/Container";
 
 /* ══════════════════════════════════════════════════════════
    PROJECT DATA
@@ -367,7 +368,7 @@ export function Projects() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[130px]"
         style={{ background: "linear-gradient(to bottom, var(--page), transparent)" }}
       />
-      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
+      <Container size="narrow" layered>
 
         {/* Section header */}
         <motion.div
@@ -383,7 +384,7 @@ export function Projects() {
         </motion.div>
 
         <ProjectAccordion />
-      </div>
+      </Container>
     </section>
   );
 }

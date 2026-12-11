@@ -15,7 +15,7 @@ export const CircleLink = forwardRef<HTMLAnchorElement, ComponentProps<typeof Li
   return (
     <Link
       ref={ref}
-      className={`group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-(--duration-base) hover:-translate-y-0.5 rounded-control focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange ${className}`}
+      className={`group relative hit-44 inline-flex items-center gap-2 text-body font-semibold text-ink transition-[transform,box-shadow] duration-(--duration-base) hover:-translate-y-0.5 rounded-control focus-ring ${className}`}
       {...rest}
     >
       {children}

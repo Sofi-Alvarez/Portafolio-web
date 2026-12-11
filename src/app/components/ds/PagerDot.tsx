@@ -12,7 +12,7 @@ export function PagerDot({
     <button
       type="button"
       aria-current={active ? "true" : undefined}
-      className="w-11 h-11 grid place-items-center rounded-control focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange"
+      className="w-11 h-11 grid place-items-center rounded-control focus-ring"
       {...rest}
     >
       <span

@@ -202,6 +202,23 @@
 }
 
 /* Línea de marca: teal → cian → naranja (separador del footer) */
+/* Foco estándar: contorno naranja de 2 px con offset 2 (tokens --focus-width y --focus-offset).
+   El botón sobre fondo de marca usa uno blanco, definido en su propia variante. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--color-brand-orange);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+/* Rol tipográfico "eyebrow": etiqueta corta en mayúsculas (caption, semibold, tracking 0,1 em). El color lo pone el contexto. */
+@utility eyebrow {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+}
+
 @utility bg-brand-line {
   background: linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300);
 }

@@ -19,7 +19,7 @@ Todos viven en `src/styles/theme.css`. Los de color cambian solos con `.dark`; e
 | Radios | `rounded-control`, `rounded-card`, `rounded-card-featured`, `rounded-inner` | [Forma](forma-sombra-movimiento.md) |
 | Texto sobre naranja | `text-on-orange` (`#1B0F00`) | [Color](color.md) |
 | Sombra | `shadow-raise`, `shadow-lift`, `shadow-float`, `shadow-capture`, `shadow-glow`, `shadow-glow-hover` (+ `md`–`2xl` de Tailwind) | [Forma](forma-sombra-movimiento.md) |
-| Utilidades | `hit-44` (área táctil de 44 px), `bg-brand-line` (línea de marca teal → cian → naranja) | [Espacio](espacio-y-layout.md) |
+| Utilidades | `hit-44` (área táctil de 44 px), `focus-ring` (foco naranja de 2 px con offset 2), `eyebrow` (etiqueta en mayúsculas), `bg-brand-line` (línea de marca teal → cian → naranja) | [Espacio](espacio-y-layout.md) |
 | Movimiento | `ease-standard`, `--duration-fast` / `base` / `slow` / `slower` | [Forma](forma-sombra-movimiento.md) |
 | Capas | `--z-content`, `--z-raised`, `--z-guide`, `--z-overlay`, `--z-nav`, `--z-modal`, `--z-popover`, `--z-toast` | [Espacio](espacio-y-layout.md) |
 | Tamaños | `--size-target`, `--size-target-lg`, `--size-icon-sm` / `icon` / `icon-lg` | [Espacio](espacio-y-layout.md) |

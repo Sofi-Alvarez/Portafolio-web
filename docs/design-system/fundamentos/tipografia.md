@@ -34,7 +34,7 @@ No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se ca
 | h3 (tarjeta) | `text-title-sm font-extrabold text-ink` |
 | Bajada (lead) | `SectionLead`: `text-body-lg text-ink-body` (Proceso, con ancho máx. `max-w-[40rem]`, y Contacto, con `max-w-xl`) |
 | Cuerpo | `text-body text-ink-body` |
-| Eyebrow / etiqueta | `text-caption font-semibold uppercase tracking-eyebrow` + `text-link` o `text-accent-text` |
+| Eyebrow / etiqueta | utilidad `eyebrow` (`text-caption`, semibold, mayúsculas, `tracking-eyebrow`) + `text-link` o `text-accent-text` |
 | Secundario | `text-caption text-ink-muted` |
 | Botón grande | `text-body-lg font-semibold` |
 | Botón estándar | `text-body font-semibold` |
@@ -43,6 +43,6 @@ No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se ca
 
 - Interlineado: títulos `leading-tight` (h1 `1.08`); cuerpo el del navegador por defecto.
 - Familias: `font-sans` (Inter) para todo; `font-legible` (Atkinson Hyperlegible) solo la activa el panel de accesibilidad con "Fuente legible".
-- Mayúsculas solo en etiquetas, siempre con `tracking-eyebrow` (0,1 em) y `font-semibold`.
+- Mayúsculas solo en etiquetas, siempre con la utilidad `eyebrow` (caption, semibold, tracking 0,1 em). El color lo pone el contexto.
 - Largo de línea cómodo: bloques de lectura no pasan de ~`40rem`.
 - Un solo `h1` por página; los `h2` son las secciones; no se saltan niveles.

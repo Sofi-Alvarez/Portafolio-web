@@ -20,7 +20,7 @@ export function Th({ numeric, className = "", ...rest }: { numeric?: boolean } &
   return (
     <th
       scope="col"
-      className={`px-4 py-3 text-caption font-semibold uppercase tracking-eyebrow text-ink-muted border-b-2 border-divider ${numeric ? "text-right" : "text-left"} ${className}`.trim()}
+      className={`px-4 py-3 eyebrow text-ink-muted border-b-2 border-divider ${numeric ? "text-right" : "text-left"} ${className}`.trim()}
       {...rest}
     />
   );

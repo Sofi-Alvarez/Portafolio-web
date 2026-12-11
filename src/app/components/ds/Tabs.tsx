@@ -39,7 +39,7 @@ export function Tabs({ label, items, defaultId }: { label: string; items: { id: 
                 else return;
                 e.preventDefault();
               }}
-              className={`min-h-11 px-5 rounded-control border-2 font-semibold transition-[color,background-color,border-color] duration-(--duration-fast) focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange ${
+              className={`min-h-11 px-5 rounded-control border-2 font-semibold transition-[color,background-color,border-color] duration-(--duration-fast) focus-ring ${
                 on ? "bg-brand-orange border-brand-orange text-on-orange" : "border-line-strong text-ink-body hover:bg-tint"
               }`}
             >

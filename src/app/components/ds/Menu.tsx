@@ -71,7 +71,7 @@ export function Menu({ label, items }: { label: string; items: MenuItem[] }) {
                 role="menuitem"
                 tabIndex={-1}
                 onClick={() => { close(); it.onSelect(); }}
-                className={`flex w-full min-h-11 items-center rounded-inner px-3 text-left font-semibold transition-colors duration-(--duration-fast) hover:bg-tint focus-visible:bg-tint focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange ${it.danger ? "text-error" : "text-ink-body hover:text-ink"}`}
+                className={`flex w-full min-h-11 items-center rounded-inner px-3 text-left font-semibold transition-colors duration-(--duration-fast) hover:bg-tint focus-visible:bg-tint focus-ring ${it.danger ? "text-error" : "text-ink-body hover:text-ink"}`}
               >
                 {it.label}
               </button>

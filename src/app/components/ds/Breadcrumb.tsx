@@ -17,7 +17,7 @@ export function Breadcrumb({ items }: { items: { label: string; to?: string }[] 
               ) : (
                 <Link
                   to={it.to}
-                  className="inline-flex items-center min-h-11 px-2 rounded-inner font-semibold text-ink-body no-underline hover:text-link hover:bg-tint transition-colors focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange"
+                  className="inline-flex items-center min-h-11 px-2 rounded-inner font-semibold text-ink-body no-underline hover:text-link hover:bg-tint transition-colors focus-ring"
                 >
                   {it.label}
                 </Link>

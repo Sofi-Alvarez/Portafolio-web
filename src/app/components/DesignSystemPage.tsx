@@ -79,8 +79,8 @@ function useVar(name: string, isDark: boolean) {
   return v;
 }
 
-const EYEBROW = "text-caption font-semibold uppercase tracking-eyebrow";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+const EYEBROW = "eyebrow";
+const FOCUS = "focus-ring";
 
 function Block({ id, eyebrow, title, lead, children }: { id: string; eyebrow: string; title: string; lead: string; children: ReactNode }) {
   return (

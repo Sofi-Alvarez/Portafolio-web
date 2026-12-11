@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const SIZES = { sm: "w-8 h-8 text-caption", md: "w-11 h-11 text-body", lg: "w-16 h-16 text-lead" } as const;
 
-function initials(name: string) {
+export function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }

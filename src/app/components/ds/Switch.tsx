@@ -15,7 +15,7 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-tint transition-colors focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange"
+      className="w-full min-h-11 flex items-center justify-between gap-3 rounded-inner px-2 py-2 text-left hover:bg-tint transition-colors focus-ring"
     >
       <span className="flex items-center gap-2.5">
         <Icon className="w-5 h-5 shrink-0 text-link" aria-hidden="true" />

@@ -14,7 +14,7 @@ export type IconButtonSize = "sm" | "md" | "lg";
 
 const BASE =
   "grid place-items-center p-0 transition-colors duration-(--duration-fast) " +
-  "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange " +
+  "focus-ring " +
   "disabled:opacity-(--opacity-disabled) disabled:pointer-events-none " +
   "aria-disabled:opacity-(--opacity-disabled) aria-disabled:cursor-default";
 

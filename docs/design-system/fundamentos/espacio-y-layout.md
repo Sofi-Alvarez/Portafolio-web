@@ -4,8 +4,8 @@
 
 | Contenedor | Clases | Dónde |
 |---|---|---|
-| Estándar | `max-w-narrow mx-auto px-6 lg:px-12` (`--container-narrow`, 72 rem) | Proyectos, Proceso, Recomendaciones |
-| Ancho | `max-w-content mx-auto px-6 lg:px-12` (`--container-content`, 80 rem) | Navbar, Sobre mí, Contacto, Footer |
+| Estándar | `<Container size="narrow">` (`max-w-narrow mx-auto px-6 lg:px-12`; `layered` lo apila sobre los fondos) (`--container-narrow`, 72 rem) | Proyectos, Proceso, Recomendaciones |
+| Ancho | `<Container>` / `max-w-content mx-auto px-6 lg:px-12` (`--container-content`, 80 rem) | Navbar, Sobre mí, Contacto, Footer |
 | Lectura | `max-w-measure` (`--container-measure`, 62 caracteres) | Párrafos largos |
 
 Gutter: **24 px** en mobile, **48 px** desde `lg`.

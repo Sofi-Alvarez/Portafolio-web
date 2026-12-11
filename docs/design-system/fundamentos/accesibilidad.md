@@ -11,7 +11,7 @@ Ver [color](color.md). Texto 4,5:1 · texto grande y componentes de interfaz 3:1
 
 ## Foco
 - Global: `:focus-visible` con `--focus-width` (2 px) y `--focus-offset` (2 px), color `--action` (teal en claro, cian en oscuro).
-- Componentes con fondo propio (tarjetas, botones sobre degradé): anillo naranja `focus-visible:outline-brand-orange` / `ring-4 ring-brand-orange`.
+- Componentes con fondo propio (tarjetas, botones sobre degradé): contorno naranja con la utilidad `focus-ring` (`focus-visible:outline-brand-orange` en los botones por variante) / `ring-4 ring-brand-orange`.
 - Nunca `outline: none` sin reemplazo.
 - Al navegar a una sección con el menú, el foco se mueve a la sección (`tabindex=-1` + `focus({preventScroll:true})`).
 

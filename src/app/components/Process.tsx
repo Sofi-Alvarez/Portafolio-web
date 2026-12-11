@@ -7,6 +7,7 @@ import { skyStars } from "./Projects";
 import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 import { SectionTitle, SectionLead } from "./ds/SectionHeading";
+import { Container } from "./ds/Container";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -235,7 +236,7 @@ function StageDetail({
       />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="block text-caption font-semibold tracking-eyebrow mb-0.5" style={{ color: pal.orangeInk }}>
+          <span className="block eyebrow mb-0.5" style={{ color: pal.orangeInk }}>
             ETAPA {index + 1} DE {N}
           </span>
           <h3 className="text-title-sm font-semibold leading-tight m-0">{s.name}</h3>
@@ -269,14 +270,14 @@ function StageDetail({
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-inner border px-3 py-2.5 text-body" style={{ borderColor: "var(--line)" }}>
-          <small className="block text-caption tracking-eyebrow uppercase font-semibold mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
+          <small className="block eyebrow mb-0.5" style={{ color: pal.teal }}>Lo decido yo</small>
           <span>{s.decido}</span>
         </div>
         <div
           className="rounded-inner border px-3 py-2.5 text-body"
           style={{ borderColor: `color-mix(in srgb, ${pal.ai} 45%, transparent)`, background: pal.aiSoft }}
         >
-          <small className="flex items-center gap-1 text-caption tracking-eyebrow uppercase font-semibold mb-0.5" style={{ color: pal.ai }}>
+          <small className="flex items-center gap-1 eyebrow mb-0.5" style={{ color: pal.ai }}>
             <Sparkles className="w-[11px] h-[11px]" aria-hidden="true" fill="currentColor" /> La IA
           </small>
           <span>{s.ia}</span>
@@ -376,7 +377,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                           <User className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                         </span>
                         <div>
-                          <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
+                          <span className="block eyebrow mb-px" style={{ color: pal.teal }}>Lo decido yo</span>
                           <p className="m-0 text-body" style={{ color: pal.ink }}>{s.decido}</p>
                         </div>
                       </div>
@@ -385,7 +386,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" fill="currentColor" strokeWidth={0} />
                         </span>
                         <div>
-                          <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.ai }}>La IA</span>
+                          <span className="block eyebrow mb-px" style={{ color: pal.ai }}>La IA</span>
                           <p className="m-0 text-body" style={{ color: pal.ink }}>{s.ia}</p>
                         </div>
                       </div>
@@ -395,7 +396,7 @@ function MobileStages({ pal }: { pal: Pal }) {
                             <RefreshCw className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                           </span>
                           <div>
-                            <span className="block text-caption tracking-eyebrow uppercase font-semibold mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
+                            <span className="block eyebrow mb-px" style={{ color: pal.orangeInk }}>{s.backLabel ?? "Itero cuando"}</span>
                             <p className="m-0 text-body" style={{ color: pal.ink }}>{s.back}</p>
                           </div>
                         </div>
@@ -583,7 +584,7 @@ export function Process() {
         style={{ backgroundImage: skyStars(isDark, 4) }}
       />
 
-      <div className="relative z-(--z-content) max-w-narrow mx-auto px-6 lg:px-12">
+      <Container size="narrow" layered>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -683,7 +684,7 @@ export function Process() {
             </>
           )}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -13,7 +13,7 @@ export function ChoiceCard({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange ${
+      className={`flex flex-col items-start gap-1 rounded-inner border-2 p-3 text-left transition-colors focus-ring ${
         selected ? "border-brand-orange bg-brand-orange/10" : "border-line hover:border-action"
       }`}
     >

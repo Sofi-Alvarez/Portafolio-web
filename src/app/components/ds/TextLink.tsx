@@ -13,7 +13,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 export type TextLinkVariant = "link" | "neutral";
 
 const FOCUS =
-  "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange";
+  "focus-ring";
 
 const VARIANT: Record<TextLinkVariant, string> = {
   link: `relative hit-44 font-semibold text-link underline underline-offset-4 hover:text-action-hover transition-colors rounded ${FOCUS}`,

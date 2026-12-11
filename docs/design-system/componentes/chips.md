@@ -12,7 +12,7 @@ Chip pill (`rounded-control`) no interactivo. `as` cambia la etiqueta (`span` po
 Los tres usan solo tokens: en oscuro cambian con el tema (`#101C1C` de fondo; borde `divider` `#1E3434` en `tag`).
 
 ## Eyebrow
-Texto, no chip: `text-caption font-semibold uppercase tracking-eyebrow` en `text-link` o `text-accent-text`.
+Texto, no chip: utilidad `eyebrow` en `text-link` o `text-accent-text`.
 
 ## Reglas
 - Mínimo 14 px.
