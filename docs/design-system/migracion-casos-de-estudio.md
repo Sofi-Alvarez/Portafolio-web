@@ -1,17 +1,21 @@
 # Checklist de migración — casos de estudio
 
-Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la interfaz anterior y se rehacen **con el sistema de la landing**. Su estilo heredado está aislado en `src/styles/legacy-casos.css` y `ui/LegacyToolBadge.tsx`. Cuando el último caso esté migrado, borrar esos dos archivos y la línea `@import './legacy-casos.css'` de `index.css`. Para cada caso:
+Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron **con el sistema de la landing**. El estilo heredado (`legacy-casos.css`, `LegacyToolBadge`) ya se borró. Este checklist sirve para cualquier caso nuevo. Para cada caso:
 
 ## Estado
 - [x] **Piezas compartidas**: `CaseStudyMenuNav` (barra, progreso y menú lateral) y `CaseStudyHero` usan solo tokens y componentes del sistema (`IconButton`, `DrawerItem`, `Chip`, `Container`, `skyStars`). Sus props de color de marca (`primaryColor`, `brandColor`…) están `@deprecated` y se ignoran: borrarlas de las llamadas al migrar cada caso.
 - [x] **Milestone** (`MilestoneCaseStudy` y sus 5 Explorers).
-- [ ] Portfolio · [ ] +Bank · [ ] IUPI · [ ] Bookie
+- [x] Portfolio · [x] +Bank · [x] IUPI · [x] Bookie
 
 ### Criterios que se fijaron con Milestone
 - El color propio de cada producto **no** se aplica a la interfaz del caso (botones, pestañas, progreso, estados): sale del sistema. Sí se conserva como **contenido** cuando es lo que se muestra: paleta y pantallas del producto, tags de entrevistas, íconos de herramientas.
 - Etiquetas de sección: se quitan. Solo queda el marcador de etapa (`01 · Discover`) como `eyebrow text-accent-text`.
 - Callouts oscuros y degradés de color de producto → `Card` / `Alert` (error, warning, success) con tokens de estado.
 - Chips de herramientas: `Chip variant="tool"` + `ToolGlyph` (ya no `LegacyToolBadge`). Maze lleva `color="currentColor"` para verse en oscuro.
+- Piezas repetidas en los casos viven en `ui/CaseStudyParts.tsx`: `FadeSection`, `StageLabel`, `ProcessStepper`, `ToolChips` y `accentOf(hex)` (traduce el hex de marca de una pieza —teal, naranja, error, neutro— a clases de tokens). No copiarlas en cada caso.
+- Diagramas SVG: colores con `var(--token)` (`--surface`, `--ink`, `--ink-muted`, `--line-strong`, `--tint`, `--link`, `--accent-text`), nunca `isDark ? "#…" : "#…"`.
+- Bloques de marca con texto blanco: `bg-brand-teal` (fijo en claro y oscuro; blanco sobre `#025959` da 9:1). Nunca `bg-action` con texto blanco: en oscuro `action` es celeste claro.
+- Sobre fondos de color fijo, el texto usa `text-on-orange`, `text-on-action` o `text-black`/`text-white` según el relleno; `text-ink` se invierte en oscuro y falla sobre un relleno claro.
 - Tipografía serif (`Instrument Serif`) fuera: las citas usan Inter en cursiva.
 
 ## 1. Fundamentos
@@ -41,7 +45,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) conservan la i
 - [ ] Auditoría con Playwright (colores/tamaños/pesos computados) sin desvíos.
 - [ ] `npm run build` sin errores.
 
-## Limpieza al terminar
-- Quitar el peso 500 de la capa base en `theme.css` (`h1–h4`, `label`, `button`).
-- `PortfolioCaseStudy`: el mapa del sitio todavía lista "Skills" y "Contacto"; actualizarlo.
-- Re-medir la carga inicial (ver `CLAUDE.md`).
+## Limpieza al terminar (hecha)
+- [x] Borrados `legacy-casos.css` y `LegacyToolBadge.tsx`; `.scrollbar-hide` pasó a `index.css`. Comparación píxel a píxel de la landing y los 5 casos, antes y después: sin diferencias estructurales.
+- [x] `PortfolioCaseStudy`: el mapa del sitio ya no lista "Skills" (ahora "Recomend."). Revisar el resto del mapa contra la navbar actual.
+- [ ] Re-medir la carga inicial (ver `CLAUDE.md`): sigue pendiente.

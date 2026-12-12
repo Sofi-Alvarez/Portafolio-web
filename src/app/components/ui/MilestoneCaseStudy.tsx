@@ -27,7 +27,7 @@ import { Card } from "../ds/Card";
 import { Alert } from "../ds/Alert";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { skyStars } from "../Projects";
-import { ToolGlyph } from "./ToolGlyph";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
@@ -63,58 +63,6 @@ const TOOLS = ["Figma", "Flutter", "Firebase", "Claude Code", "Stitch", "Figma M
 /* ─── Helpers compartidos ── */
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-}
-
-function FadeSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }} transition={{ duration: .65, delay, ease: [.22, 1, .36, 1] }}
-      className={className}>{children}</motion.div>
-  );
-}
-
-function StepNode({ step, index }: { step: Step; index: number }) {
-  return (
-    <motion.button type="button" onClick={() => scrollTo(step.id)}
-      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="focus-ring group flex flex-col items-center gap-3 flex-shrink-0 w-[72px] sm:w-24 rounded-inner">
-      <span className="w-14 h-14 rounded-full border-2 border-line-strong bg-surface flex items-center justify-center transition-colors duration-(--duration-fast) group-hover:bg-action group-hover:border-action">
-        <step.Icon aria-hidden="true" className="size-(--size-icon-lg) text-link transition-colors duration-(--duration-fast) group-hover:text-on-action" />
-      </span>
-      <span className="text-caption font-semibold text-center leading-tight text-ink">{step.label}</span>
-    </motion.button>
-  );
-}
-
-function StepConnector({ index }: { index: number }) {
-  return (
-    <div aria-hidden="true" className="flex-1 flex items-start pt-7 min-w-[24px]">
-      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 + 0.15, ease: "easeOut" }}
-        className="w-full origin-left h-0.5 rounded-control bg-line-strong" />
-    </div>
-  );
-}
-
-function ProcessStepper() {
-  return (
-    <div className="w-full overflow-x-auto scrollbar-hide py-6">
-      <div className="flex items-start justify-between min-w-[480px] sm:min-w-0 px-2 sm:px-8 lg:px-16">
-        {STEPS.map((s, i) => (
-          <div key={s.id} className="contents">
-            <StepNode step={s} index={i} />
-            {i < STEPS.length - 1 && <StepConnector index={i} />}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* Marcador de etapa (01 · Discover…): etiqueta interna del recorrido, no encabezado de sección */
-function StageLabel({ text }: { text: string }) {
-  return <p className="eyebrow text-accent-text mb-3">{text}</p>;
 }
 
 /* ─── Hero ── */
@@ -201,11 +149,7 @@ export function MilestoneCaseStudy() {
                 </p>
                 <div className="pt-2">
                   <p className="text-caption eyebrow text-ink-muted mb-4">Herramientas utilizadas</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {TOOLS.map((t) => (
-                      <Chip as="li" key={t} variant="tool"><ToolGlyph name={t} className="size-(--size-icon)" color={t === "Maze" ? "currentColor" : undefined} />{t}</Chip>
-                    ))}
-                  </ul>
+                  <ToolChips names={TOOLS} />
                 </div>
               </div>
               <div className="space-y-4">
@@ -317,7 +261,7 @@ export function MilestoneCaseStudy() {
               Más que una checklist de entregables: el research corrigiendo a la arquitectura, la arquitectura corrigiendo al wireframe, el testing corrigiendo al prototipo.
             </SectionLead>
           </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper /></FadeSection>
+          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
         </div>
       </section>
 
