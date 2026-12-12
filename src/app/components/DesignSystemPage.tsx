@@ -27,6 +27,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun, ArrowUpRight, Waves, Type, Eye, Boxes, Download } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { skyStars } from "./Projects";
+import sofiaPhoto from "../../imports/foto_sofia.webp";
 
 /* Página viva del design system. Usa los mismos tokens y clases que la landing.
    La documentación escrita está en docs/design-system/ (fuente de verdad). */
@@ -542,7 +543,7 @@ function DataSection() {
           <Card className="p-6 flex flex-col gap-4">
             <p className={`${EYEBROW} text-link`}>Avatar</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Avatar name="Ana Beltrán" size="sm" /><Avatar name="Carlos Díaz" /><Avatar name="Elena Fuentes" size="lg" />
+              <Avatar name="Ana Beltrán" size="sm" /><Avatar name="Carlos Díaz" /><Avatar name="Elena Fuentes" size="lg" /><Avatar name="Sofía Álvarez" src={sofiaPhoto} size="lg" />
               <AvatarGroup people={[{ name: "Ana Beltrán" }, { name: "Carlos Díaz" }, { name: "Elena Fuentes" }, { name: "Gabriel Haro" }, { name: "Inés Juárez" }]} />
             </div>
           </Card>
