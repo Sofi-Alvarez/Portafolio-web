@@ -14,9 +14,6 @@ import { ChevronDown } from "lucide-react";
 /* Texto de los chips: variante oscura del color de la tarjeta para llegar a 4.5:1 sobre el fondo claro del chip */
 const TAG_TEXT: Record<string, string> = { "#4F6BF6": "#3448C5", "#22B8A0": "#137366", "#B08B5A": "#7A5E36", "#E8833A": "#9A4A0F" };
 
-const BRAND = {
-  primary: "#4A4E78", secondary: "#B08B5A", tertiary: "#7C9885",
-};
 
 /* ══════════════════════════════════════════════════════════════════════
    HOW MIGHT WE
@@ -34,21 +31,21 @@ const HMWS: HMWItem[] = [
 function HMWPanel() {
   return (
     <div>
-      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-1">Las dos preguntas que guían el MVP</h3>
-      <p className="text-gray-500 dark:text-gray-400 text-sm mb-5 max-w-2xl">
+      <h3 className="text-body-lg font-semibold text-ink-body mb-1">Las dos preguntas que guían el MVP</h3>
+      <p className="text-ink-muted text-caption mb-5 max-w-2xl">
         Traducimos los dolores más críticos del research en preguntas de diseño accionables.
       </p>
       <div className="space-y-4">
         {HMWS.map((h) => (
-          <div key={h.tag} className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-6"
+          <div key={h.tag} className="rounded-card bg-surface border border-divider shadow-sm p-6"
             style={{ borderLeft: `4px solid ${h.color}` }}>
-            <span className="text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full" style={{ background: h.tagBg, color: TAG_TEXT[h.color] ?? h.color }}>
+            <span className="text-caption font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full" style={{ background: h.tagBg, color: TAG_TEXT[h.color] ?? h.color }}>
               {h.tag}
             </span>
-            <p className="text-lg italic text-gray-800 dark:text-gray-100 mt-3 mb-2" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            <p className="text-body-lg italic text-ink mt-3 mb-2">
               {h.question}
             </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{h.rationale}</p>
+            <p className="text-caption text-ink-muted">{h.rationale}</p>
           </div>
         ))}
       </div>
@@ -90,42 +87,42 @@ const PHASES: Phase[] = [
 function JourneyPanel() {
   return (
     <div>
-      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-1">El recorrido ideal de Sol</h3>
-      <p className="text-gray-500 dark:text-gray-400 text-sm mb-5 max-w-2xl">
+      <h3 className="text-body-lg font-semibold text-ink-body mb-1">El recorrido ideal de Sol</h3>
+      <p className="text-ink-muted text-caption mb-5 max-w-2xl">
         Cómo el MVP resuelve cada pain point, de la frustración inicial al hábito sostenido.
       </p>
 
-      <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-5 flex flex-wrap items-center gap-5 mb-6">
+      <div className="rounded-card bg-surface border border-divider shadow-sm p-5 flex flex-wrap items-center gap-5 mb-6">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full flex-shrink-0" style={{ background: "linear-gradient(135deg,#4F6BF6,#22B8A0)" }} />
           <div>
-            <p className="text-sm font-bold text-gray-800 dark:text-gray-100">Sol Vargas</p>
-            <p className="text-xs text-gray-500 dark:text-gray-300">Finanzas personales · CABA, ARG</p>
+            <p className="text-caption font-semibold text-ink">Sol Vargas</p>
+            <p className="text-caption text-ink-muted">Finanzas personales · CABA, ARG</p>
           </div>
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400 max-w-md">
+        <p className="text-caption text-ink-muted max-w-md">
           Frustrada con apps complejas, una persona de confianza le recomienda el MVP. Objetivo: controlar gastos con mínimo esfuerzo y entender en qué se le va la plata.
         </p>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
         {PHASES.map((p) => (
-          <div key={p.n} className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-4"
+          <div key={p.n} className="rounded-card bg-surface border border-divider shadow-sm p-4"
             style={{ borderTop: `3px solid ${p.color}` }}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-300">Fase {p.n}</p>
-            <p className="text-sm font-bold text-gray-800 dark:text-gray-100 mt-0.5">{p.name}</p>
+            <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">Fase {p.n}</p>
+            <p className="text-caption font-semibold text-ink mt-0.5">{p.name}</p>
             <div className="flex items-center gap-1.5 mt-2">
-              <span className="text-sm">{p.emoji}</span>
-              <span className="text-[10.5px] font-bold" style={{ color: p.color }}>{p.emotion}</span>
+              <span className="text-caption">{p.emoji}</span>
+              <span className="text-[10.5px] font-semibold" style={{ color: p.color }}>{p.emotion}</span>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">{p.action}</p>
-            <p className="text-xs italic text-gray-700 dark:text-gray-300 mt-2 pl-2"
-              style={{ borderLeft: `2px solid ${p.color}`, fontFamily: "'Instrument Serif', serif" }}>
+            <p className="text-caption text-ink-muted mt-2">{p.action}</p>
+            <p className="text-caption italic text-ink-body mt-2 pl-2"
+              style={{ borderLeft: `2px solid ${p.color}` }}>
               "{p.quote}"
             </p>
-            <div className="mt-3 pt-2 border-t border-dashed border-gray-100 dark:border-gray-700">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-300 mb-0.5">Oportunidad MVP</p>
-              <p className="text-xs font-medium text-gray-800 dark:text-gray-100">{p.opportunity}</p>
+            <div className="mt-3 pt-2 border-t border-dashed border-divider">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted mb-0.5">Oportunidad MVP</p>
+              <p className="text-caption font-semibold text-ink">{p.opportunity}</p>
             </div>
           </div>
         ))}
@@ -179,20 +176,20 @@ const BLOCKS: Block[] = [
 function MVPPanel() {
   return (
     <div>
-      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-1">Una app de registro, no una billetera</h3>
-      <p className="text-gray-500 dark:text-gray-400 text-sm mb-5 max-w-2xl">
+      <h3 className="text-body-lg font-semibold text-ink-body mb-1">Una app de registro, no una billetera</h3>
+      <p className="text-ink-muted text-caption mb-5 max-w-2xl">
         No maneja dinero real ni accede a cuentas bancarias. Todo dato lo ingresa el usuario — la app lo ayuda a registrar, entender y sostener el hábito.
       </p>
 
-      <div className="rounded-2xl bg-gray-900 dark:bg-black/40 px-6 py-6 mb-6">
-        <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#8fa0ff" }}>
+      <div className="rounded-card bg-surface border border-line px-6 py-6 mb-6">
+        <p className="eyebrow mb-3 text-accent-text">
           El diferencial frente a Wallet y Spendee
         </p>
         <div className="flex flex-wrap gap-5">
           {DIFFERENTIATORS.map((d) => (
             <div key={d.title} className="flex-1 min-w-[180px]">
-              <p className="text-sm font-bold text-white mb-1">{d.title}</p>
-              <p className="text-xs text-gray-300">{d.desc}</p>
+              <p className="text-caption font-semibold text-white mb-1">{d.title}</p>
+              <p className="text-caption text-ink-muted">{d.desc}</p>
             </div>
           ))}
         </div>
@@ -225,28 +222,28 @@ const STATUS_GROUPS: StatusGroup[] = STATUS_DEFS.map((s) => {
 function MVPStatusAccordion({ group, defaultOpen }: { group: StatusGroup; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+    <div className="rounded-card bg-surface border border-divider shadow-sm overflow-hidden">
       <button onClick={() => setOpen((v) => !v)} className="w-full flex items-center gap-3 px-5 py-4 text-left">
         <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: group.color }} />
         <div className="flex-1">
-          <p className="text-sm font-bold text-gray-800 dark:text-gray-100">{group.label}</p>
-          <p className="text-xs text-gray-500 dark:text-gray-300 mt-0.5">{group.hint}</p>
+          <p className="text-caption font-semibold text-ink">{group.label}</p>
+          <p className="text-caption text-ink-muted mt-0.5">{group.hint}</p>
         </div>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex-shrink-0">
-          <ChevronDown className="w-4 h-4 text-gray-500 dark:text-gray-300" />
+          <ChevronDown className="w-4 h-4 text-ink-muted" />
         </motion.span>
       </button>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }} className="overflow-hidden">
-            <div className="px-5 pb-5 pt-4 border-t border-gray-100 dark:border-gray-700 space-y-4">
+            <div className="px-5 pb-5 pt-4 border-t border-divider space-y-4">
               {group.blocks.map((b) => (
                 <div key={b.blockName}>
-                  <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">{b.blockName}</p>
+                  <p className="text-caption font-semibold text-ink-muted mb-2">{b.blockName}</p>
                   <div className="flex flex-wrap gap-2">
                     {b.features.map((f) => (
-                      <span key={f.name} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium bg-gray-50 dark:bg-gray-900/40 text-gray-700 dark:text-gray-300">
+                      <span key={f.name} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-caption font-semibold bg-tint text-ink-body">
                         <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: f.color }} />
                         {f.name}
                       </span>
@@ -272,8 +269,8 @@ const DEFINE_FILTERS: { key: DefineFilterKey; label: string; hint: string }[] = 
 
 function DefineFilterStepper({ active, onChange }: { active: DefineFilterKey; onChange: (k: DefineFilterKey) => void }) {
   return (
-    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-4 sm:px-6 lg:px-12 py-3 border-b border-gray-100 dark:border-gray-800">
-      <div className="flex flex-wrap items-center gap-2 max-w-7xl mx-auto">
+    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-6 lg:px-12 py-3 border-b border-divider">
+      <div className="flex flex-wrap items-center gap-2 max-w-content mx-auto">
         {DEFINE_FILTERS.map((f) => {
           const isActive = active === f.key;
           return (
@@ -283,12 +280,11 @@ function DefineFilterStepper({ active, onChange }: { active: DefineFilterKey; on
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               aria-pressed={isActive}
               aria-label={`${f.label} — ${f.hint}`}
-              className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold border transition-colors duration-200 ${
+              className={`min-h-11 px-4 py-2 rounded-full text-caption font-semibold border transition-colors duration-200 ${
                 isActive
-                  ? "border-transparent text-white"
-                  : "border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-[#4A4E78]/40 hover:text-[#4A4E78] dark:hover:text-[#C3C4E8]"
+                  ? "border-action bg-action text-on-action"
+                  : "border-divider text-ink-muted hover:border-line-strong hover:text-link"
               }`}
-              style={{ background: isActive ? BRAND.primary : "transparent" }}
             >
               {f.label}
             </motion.button>

@@ -8,18 +8,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ShieldAlert } from "lucide-react";
 
-const BRAND = {
-  primary: "#4A4E78", secondary: "#B08B5A", tertiary: "#7C9885",
-  error: "#B3261E", warning: "#9A6B00",
-};
 
 function StatBadge({ val, label, sub }: { val: string; label: string; sub: string }) {
   return (
     <motion.div whileHover={{ scale: 1.04 }}
-      className="rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-5 shadow-sm">
-      <p className="text-3xl font-black mb-1 text-[#4A4E78] dark:text-[#C3C4E8]">{val}</p>
-      <p className="text-gray-800 dark:text-gray-100 font-semibold text-xs">{label}</p>
-      <p className="text-gray-500 dark:text-gray-300 text-xs mt-0.5">{sub}</p>
+      className="rounded-card bg-tint border border-divider p-5 shadow-sm">
+      <p className="text-stat font-extrabold mb-1 text-link">{val}</p>
+      <p className="text-ink font-semibold text-caption">{label}</p>
+      <p className="text-ink-muted text-caption mt-0.5">{sub}</p>
     </motion.div>
   );
 }
@@ -35,31 +31,31 @@ function SesionesPanel() {
         <StatBadge val="6.55/7" label="facilidad SEQ"  sub="promedio en las 5 sesiones moderadas" />
       </div>
 
-      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Sesiones moderadas — Agustina, Carina, Imanol, Hernán y Rodolfo</h3>
+      <h3 className="text-body-lg font-semibold text-ink-body mb-4">Sesiones moderadas — Agustina, Carina, Imanol, Hernán y Rodolfo</h3>
       <div className="grid md:grid-cols-3 gap-5">
-        <div className="rounded-2xl border-2 p-5" style={{ borderColor: `${BRAND.error}40`, background: `${BRAND.error}08` }}>
+        <div className="rounded-card border-2 border-error/55 bg-error-tint p-5">
           <div className="flex items-center gap-2 mb-2">
-            <ShieldAlert className="w-5 h-5 text-[#B3261E] dark:text-[#F28B82]" />
-            <p className="text-xs font-bold uppercase tracking-widest text-[#B3261E] dark:text-[#F28B82]">Hallazgo crítico</p>
+            <ShieldAlert className="w-5 h-5 text-error" />
+            <p className="text-caption font-semibold eyebrow text-error">Hallazgo crítico</p>
           </div>
-          <p className="text-gray-700 dark:text-gray-200 text-sm italic mb-2">
+          <p className="text-ink-body text-caption italic mb-2">
             "En realidad la meta la toma como que eran 20, cuando yo le puse 20.000. Y ahora al agregar 5.000 la toma como lograda la meta." — Hernán
           </p>
-          <p className="text-gray-500 dark:text-gray-400 text-xs">Una meta de $20.000 se marcó como "lograda" tras un aporte de solo $5.000 — el bug de mayor prioridad de todo el proyecto.</p>
+          <p className="text-ink-body text-caption">Una meta de $20.000 se marcó como "lograda" tras un aporte de solo $5.000 — el bug de mayor prioridad de todo el proyecto.</p>
         </div>
-        <div className="rounded-2xl border p-5" style={{ borderColor: `${BRAND.warning}40`, background: `${BRAND.warning}0d` }}>
-          <p className="text-xs font-bold uppercase tracking-widest mb-2 text-[#855C00] dark:text-[#E0B04A]">Confusión de arquitectura</p>
-          <p className="text-gray-700 dark:text-gray-200 text-sm italic mb-2">
+        <div className="rounded-card border border-warning/55 bg-warning-tint p-5">
+          <p className="text-caption font-semibold eyebrow mb-2 text-accent-text">Confusión de arquitectura</p>
+          <p className="text-ink-body text-caption italic mb-2">
             "Meta es llegar a los 20.000 y presupuesto lo que puedo gastar por mes." — Carina
           </p>
-          <p className="text-gray-500 dark:text-gray-400 text-xs">Carina, sin experiencia previa armando una meta de ahorro, entró por "Presupuesto" en lugar de "Metas".</p>
+          <p className="text-ink-muted text-caption">Carina, sin experiencia previa armando una meta de ahorro, entró por "Presupuesto" en lugar de "Metas".</p>
         </div>
-        <div className="rounded-2xl border p-5" style={{ borderColor: `${BRAND.tertiary}40`, background: `${BRAND.tertiary}0d` }}>
-          <p className="text-xs font-bold uppercase tracking-widest mb-2 text-[#4F6B58] dark:text-[#A9C4B1]">Momento genuino</p>
-          <p className="text-gray-700 dark:text-gray-200 text-sm italic mb-2">
+        <div className="rounded-card border border-success/55 bg-success-tint p-5">
+          <p className="text-caption font-semibold eyebrow mb-2 text-success">Momento genuino</p>
+          <p className="text-ink-body text-caption italic mb-2">
             "Es un poco como esa sensación cuando es tu cumpleaños... es como ese festejo por algo propio." — Agustina
           </p>
-          <p className="text-gray-500 dark:text-gray-400 text-xs">Al llegar al 100% de su meta y ver la animación de logro, la reacción fue espontánea — justo el cierre emocional que el research había identificado como ausente.</p>
+          <p className="text-ink-muted text-caption">Al llegar al 100% de su meta y ver la animación de logro, la reacción fue espontánea — justo el cierre emocional que el research había identificado como ausente.</p>
         </div>
       </div>
     </div>
@@ -76,14 +72,14 @@ function MazePanel() {
         <StatBadge val="88.9%" label="éxito en Maze" sub="registro diario, sin ayuda de nadie" />
       </div>
 
-      <div className="rounded-2xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-6">
-        <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-3">Test no moderado — Maze, flujo de registro diario</h3>
-        <div className="grid sm:grid-cols-3 gap-4 text-sm">
-          <p className="text-gray-600 dark:text-gray-300"><strong className="text-gray-800 dark:text-gray-100">88.9%</strong> de éxito · <strong className="text-gray-800 dark:text-gray-100">11.1%</strong> de abandono</p>
-          <p className="text-gray-600 dark:text-gray-300">Duración promedio: <strong className="text-gray-800 dark:text-gray-100">89.6s</strong> (dentro del rango esperado)</p>
-          <p className="text-gray-600 dark:text-gray-300">Facilidad percibida: <strong className="text-gray-800 dark:text-gray-100">2.0/7</strong> (1 = muy fácil) · nadie la calificó como difícil</p>
+      <div className="rounded-card border border-divider bg-tint p-6">
+        <h3 className="text-body-lg font-semibold text-ink-body mb-3">Test no moderado — Maze, flujo de registro diario</h3>
+        <div className="grid sm:grid-cols-3 gap-4 text-caption">
+          <p className="text-ink-body"><strong className="text-ink">88.9%</strong> de éxito · <strong className="text-ink">11.1%</strong> de abandono</p>
+          <p className="text-ink-body">Duración promedio: <strong className="text-ink">89.6s</strong> (dentro del rango esperado)</p>
+          <p className="text-ink-body">Facilidad percibida: <strong className="text-ink">2.0/7</strong> (1 = muy fácil) · nadie la calificó como difícil</p>
         </div>
-        <p className="text-gray-500 dark:text-gray-400 text-xs mt-3">El toggle Ingreso/Gasto se validó como claro; la fricción real se concentró en dos problemas técnicos del prototipo, resueltos en caliente durante la propia recolección.</p>
+        <p className="text-ink-muted text-caption mt-3">El toggle Ingreso/Gasto se validó como claro; la fricción real se concentró en dos problemas técnicos del prototipo, resueltos en caliente durante la propia recolección.</p>
       </div>
     </div>
   );
@@ -103,7 +99,12 @@ const FINDINGS: Array<{ sev: "Crítico" | "Alto" | "Medio" | "Bajo"; issue: stri
   { sev: "Medio",   issue: "Animación de logro no aparecía en una de las sesiones", fix: "Bug confirmado y corregido" },
   { sev: "Bajo",    issue: "Varios ajustes de consistencia visual entre pantallas", fix: "Alineación de espaciados y radios al UI Kit documentado" },
 ];
-const SEV_COLOR: Record<string, string> = { "Crítico": BRAND.error, "Alto": BRAND.warning, "Medio": BRAND.secondary, "Bajo": "#9CA3AF" };
+const SEV_STYLE: Record<string, string> = {
+  "Crítico": "bg-error-tint text-error border-error/55",
+  "Alto":    "bg-warning-tint text-warning border-warning/55",
+  "Medio":   "bg-info-tint text-info border-info/55",
+  "Bajo":    "bg-tint text-ink-body border-line-strong",
+};
 
 function HallazgosPanel() {
   return (
@@ -112,30 +113,30 @@ function HallazgosPanel() {
         <StatBadge val="9" label="fixes a producción" sub="verificados con flutter analyze/build" />
       </div>
 
-      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Hallazgo → severidad → fix → deploy</h3>
-      <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
-        <table className="w-full text-sm">
+      <h3 className="text-body-lg font-semibold text-ink-body mb-4">Hallazgo → severidad → fix → deploy</h3>
+      <div className="rounded-card overflow-hidden border border-divider shadow-sm">
+        <table className="w-full text-caption">
           <thead>
-            <tr className="text-left bg-gray-50 dark:bg-gray-800">
-              <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Severidad</th>
-              <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Hallazgo</th>
-              <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Fix desplegado</th>
+            <tr className="text-left bg-tint">
+              <th className="px-4 py-3 eyebrow text-ink-muted">Severidad</th>
+              <th className="px-4 py-3 eyebrow text-ink-muted">Hallazgo</th>
+              <th className="px-4 py-3 eyebrow text-ink-muted">Fix desplegado</th>
             </tr>
           </thead>
           <tbody>
             {FINDINGS.map(({ sev, issue, fix }, i) => (
-              <tr key={issue} className={i % 2 === 0 ? "bg-white dark:bg-gray-900" : "bg-gray-50 dark:bg-gray-800/60"}>
+              <tr key={issue} className={i % 2 === 0 ? "bg-surface" : "bg-tint"}>
                 <td className="px-4 py-3">
-                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold text-white" style={{ background: SEV_COLOR[sev] }}>{sev}</span>
+                  <span className={`px-2.5 py-0.5 rounded-full border text-caption font-semibold ${SEV_STYLE[sev]}`}>{sev}</span>
                 </td>
-                <td className="px-4 py-3 text-gray-700 dark:text-gray-200 text-xs">{issue}</td>
-                <td className="px-4 py-3 text-gray-500 dark:text-gray-400 text-xs">{fix}</td>
+                <td className="px-4 py-3 text-ink-body text-caption">{issue}</td>
+                <td className="px-4 py-3 text-ink-muted text-caption">{fix}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+      <p className="text-caption text-ink-muted mt-2">
         9 pantallas/componentes iterados con justificación, cada uno verificado con <code className="font-mono">flutter analyze</code> y <code className="font-mono">flutter build web</code> antes de publicarse.
       </p>
     </div>
@@ -152,8 +153,8 @@ const TESTING_FILTERS: { key: TestingFilterKey; label: string; hint: string }[] 
 
 function TestingFilterStepper({ active, onChange }: { active: TestingFilterKey; onChange: (k: TestingFilterKey) => void }) {
   return (
-    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-4 sm:px-6 lg:px-12 py-3 border-b border-gray-100 dark:border-gray-800">
-      <div className="flex flex-wrap items-center gap-2 max-w-7xl mx-auto">
+    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-6 lg:px-12 py-3 border-b border-divider">
+      <div className="flex flex-wrap items-center gap-2 max-w-content mx-auto">
         {TESTING_FILTERS.map((f) => {
           const isActive = active === f.key;
           return (
@@ -163,12 +164,11 @@ function TestingFilterStepper({ active, onChange }: { active: TestingFilterKey; 
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               aria-pressed={isActive}
               aria-label={`${f.label} — ${f.hint}`}
-              className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold border transition-colors duration-200 ${
+              className={`min-h-11 px-4 py-2 rounded-full text-caption font-semibold border transition-colors duration-200 ${
                 isActive
-                  ? "border-transparent text-white"
-                  : "border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-[#4A4E78]/40 hover:text-[#4A4E78] dark:hover:text-[#C3C4E8]"
+                  ? "border-action bg-action text-on-action"
+                  : "border-divider text-ink-muted hover:border-line-strong hover:text-link"
               }`}
-              style={{ background: isActive ? BRAND.primary : "transparent" }}
             >
               {f.label}
             </motion.button>
