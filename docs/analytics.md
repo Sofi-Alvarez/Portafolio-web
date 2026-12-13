@@ -66,7 +66,7 @@ En los casos de estudio se usan los ids de cada sección (`resumen`, `metodologi
 |---|---|---|
 | `project_open` | Se abre un panel de la lista de proyectos (clic, foco o pasar el mouse). | `project_title` |
 | `case_open` | Clic en "Ver caso" de un proyecto. | `link_label` (título del proyecto), `link_url` |
-| `process_stage_view` | Se elige una etapa en Proceso. | `stage` (1 a 6), `stage_name`, `view` (`desktop`, `mobile`) |
+| `process_stage_view` | Se elige una etapa en Proceso. | `stage` (1 a 7), `stage_name`, `view` (`desktop`, `mobile`) |
 | `recommendation_view` | Se cambia de recomendación en el carrusel. | `slide_index`, `slide_count` |
 | `nav_click` | Clic en un ítem de la barra o del menú mobile. | `link_label`, `menu` (`desktop`, `mobile`) |
 | `cta_click` | Clic en los botones del hero ("Hablemos", "Ver proyectos"). | `link_label`, `page_section` |

@@ -45,7 +45,7 @@ export function ConsentBanner() {
   return (
     <section
       aria-labelledby="consent-title"
-      className="fixed z-(--z-nav) inset-x-4 bottom-4 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[26rem]"
+      className="fixed z-(--z-nav) left-4 right-20 bottom-4 sm:right-auto sm:left-6 sm:bottom-6 sm:w-[26rem]"
     >
       <Card border="strong" className="p-5 shadow-(--shadow-float)">
         <h2 id="consent-title" className="m-0 text-body-lg font-semibold text-ink">
