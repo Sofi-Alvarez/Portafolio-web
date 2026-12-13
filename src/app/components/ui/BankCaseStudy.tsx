@@ -551,13 +551,25 @@ export function BankCaseStudy() {
             </div>
           </FadeSection>
 
-          {/* Design decision callout */}
+          {/* Decisión descartada */}
           <FadeSection delay={.08}>
-            <div className="border-l-4 border-brand-orange rounded-r-xl p-5 bg-brand-orange/5">
-              <p className="eyebrow text-link mb-1">Decisión de diseño</p>
-              <p className="text-ink-body font-semibold">
-                Usar violeta como color primario —en lugar del azul bancario convencional— diferencia la marca y conecta con un perfil de usuario más joven y digital, sin perder credibilidad ni seriedad.
-              </p>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Descartado de entrada</p>
+                <p className="text-lead font-semibold text-ink mb-2">El azul bancario convencional</p>
+                <p className="text-ink-body text-body leading-normal">
+                  No lo probé: fue una decisión de criterio, no el resultado de una prueba. El azul es lo que se espera de un banco,
+                  y con un proyecto sin cliente ni referencias, repetirlo era no tomar ninguna decisión de marca.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido</p>
+                <p className="text-lead font-semibold text-ink mb-2">Violeta como color primario</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Diferencia la marca y conecta con un perfil de usuario más joven y digital, sin perder credibilidad ni seriedad.
+                </p>
+              </Card>
             </div>
           </FadeSection>
         </div>
