@@ -271,7 +271,7 @@ export function PortfolioCaseStudy() {
           <FadeSection>
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
               <div className="space-y-6">
-                <SectionTitle>El proyecto</SectionTitle>
+                <SectionTitle>Un portfolio que muestra el proceso, no solo el resultado</SectionTitle>
                 {/* Éxito logrado — primer párrafo */}
                 <p className="text-body-lg text-ink-body leading-normal">
                   Este portfolio existe porque el trabajo de una diseñadora no puede vivir en carpetas locales. El resultado, el propio sitio que estás viendo, es también el punto de partida de la historia:{" "}
@@ -306,7 +306,7 @@ export function PortfolioCaseStudy() {
                     { label: "Duración",     value: "2 semanas" },
                     { label: "Herramientas", value: "Figma Make · Claude Code · Lovable" },
                     { label: "Stack",        value: "React · TypeScript · Tailwind · Vercel" },
-                    { label: "Resultado",    value: "5 casos de estudio · Responsive · Modo oscuro" },
+                    { label: "Resultado",    value: "De un HTML único de 33 MB a un sitio modular con 5 casos de estudio" },
                   ].map(({ label, value }, idx) => (
                     <motion.div key={label} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: .55, delay: idx * .08 }}
@@ -353,7 +353,7 @@ export function PortfolioCaseStudy() {
             {/* STAR diagram */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Sin portfolio online que mostrara proceso y criterio de diseño" },
+                { label: "Situación", desc: "Un HTML único de 33 MB, pesado de abrir y de mantener, que no mostraba proceso ni criterio de diseño" },
                 { label: "Tarea",     desc: "Rediseñar y desarrollar el portfolio completo desde cero" },
                 { label: "Acción",    desc: "Desarrollo asistido por IA con Claude Code + iteraciones heurísticas continuas" },
                 { label: "Resultado", desc: "5 casos de estudio · Modo oscuro · Responsive · 2 semanas" },
@@ -386,7 +386,7 @@ export function PortfolioCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-3">Conocer al usuario</SectionTitle>
+            <SectionTitle className="mb-3">Quien revisa un portfolio decide en segundos</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El usuario más importante de este portfolio era yo misma, pero representando a todos los que llegarían después. Sin entrevistas formales ni encuestas, la investigación fue analítica: ¿qué necesita ver un reclutador de UX/UI en menos de 30 segundos? ¿Qué comunica un portfolio antes de que se lea una sola línea?
             </p>
@@ -463,7 +463,7 @@ export function PortfolioCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-3">Arquitectura y estructura</SectionTitle>
+            <SectionTitle className="mb-3">Un caso por proyecto, con el proceso a la vista</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Con el hallazgo central claro, se definió la estructura del portfolio en base a una premisa: cada proyecto debe contar una historia, no solo mostrar pantallas. La arquitectura de información responde a tres preguntas que se hace cualquier visitante al llegar.
             </p>
@@ -523,7 +523,7 @@ export function PortfolioCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="03 · Idear" />
-            <SectionTitle className="mb-3">Design system y método</SectionTitle>
+            <SectionTitle className="mb-3">Un solo sistema para el home y los cinco casos</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Antes de escribir una línea de código, se definieron los fundamentos visuales: un sistema de color basado en dos colores primarios complementarios, una tipografía única con alta legibilidad y un conjunto de microinteracciones coherentes. El resultado es el mismo Design System que aplico a mis proyectos de clientes.
             </p>
@@ -704,7 +704,7 @@ export function PortfolioCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-3">Validación sin usuarios</SectionTitle>
+            <SectionTitle className="mb-3">Sin usuarios, validado con heurísticas y feedback de diseñadores</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               <strong className="font-semibold text-ink">No hay datos de testeo con usuarios reales.</strong> Este es un producto nuevo y aún no se realizaron pruebas formales con personas externas. La transparencia en este punto es una decisión de diseño: no inventar métricas que no existen.
             </p>
