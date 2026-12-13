@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { CircleLink } from "./ds/CircleLink";
@@ -188,11 +188,19 @@ function ProjectAccordion() {
   }, []);
   const openWidth = (8 * (rowW - 48)) / 12;
 
-  /* Mobile: altura del panel abierto = altura de su contenido (para poder animarla) */
-  useLayoutEffect(() => {
+  /* Mobile: altura del panel abierto = altura de su contenido (para poder animarla).
+     Se mide con un ResizeObserver: la lectura llega con el layout ya hecho, sin forzar un recálculo
+     síncrono de los cinco paneles al montar, y además sigue los cambios de ancho y de contenido. */
+  useEffect(() => {
     if (isDesktop) return;
-    setHeights(contentRefs.current.map((el) => (el ? el.offsetHeight : 0)));
-  }, [isDesktop, rowW]);
+    const els = contentRefs.current.filter((el): el is HTMLDivElement => !!el);
+    const ro = new ResizeObserver(() => {
+      const next = contentRefs.current.map((el) => (el ? el.offsetHeight : 0));
+      setHeights((prev) => (prev.length === next.length && prev.every((h, i) => h === next[i]) ? prev : next));
+    });
+    els.forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [isDesktop]);
 
   /* Al abrir con clic, toque o teclado, el foco pasa al título del panel (el botón de la tira desaparece) */
   useEffect(() => {
