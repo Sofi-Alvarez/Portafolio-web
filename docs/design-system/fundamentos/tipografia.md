@@ -50,5 +50,5 @@ No hay tamaños intermedios. Si una pieza "no entra", se acorta el texto o se ca
 ## Carga de tipografías
 - **Home:** Inter variable (todos los pesos en un archivo, ~48 KB el subconjunto latino) y Manrope 800, que solo dibuja el texto de los glifos de herramientas de Sobre mí (`ToolGlyph`, ~14 KB). Los dos salen de `src/styles/fonts.css`.
 - **Atkinson Hyperlegible:** se descarga solo cuando se activa "Fuente legible" en el panel de accesibilidad.
-- **Casos de estudio:** Manrope 400–700 e Instrument Serif cursiva solo los usa el caso de Milestone, y se cargan en su chunk (`ui/milestoneFonts.ts`). No viajan en la home.
+- **Casos de estudio:** Manrope 400–700 solo la usa la muestra de tipografía del caso de Milestone, y se carga en su chunk (`ui/milestoneFonts.ts`). No viaja en la home.
 - No se vuelve a pedir ninguna tipografía a un servidor de terceros. Una familia nueva se aloja igual (`@fontsource/*`) y se importa solo donde se usa.

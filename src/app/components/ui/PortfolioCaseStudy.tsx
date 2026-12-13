@@ -13,14 +13,14 @@ import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav
 import { portfolioPort } from "../../../imports/portfolioPortImage";
 import vibeDesign1 from "../../../imports/Portfolio vibe-design1.webp";
 import vibeDesign2 from "../../../imports/Portfolio vibe-design2.webp";
-import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
+import { Button } from "../ds/Button";
+import { Container } from "../ds/Container";
+import { SectionTitle, SectionLead } from "../ds/SectionHeading";
+import { Card } from "../ds/Card";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
-type LocalTool =
-  | { type: "icon";  Icon: ElementType; label: string; color: string }
-  | { type: "text";  abbr: string;      label: string; bg: string };
-
 /* ─── Steps ──────────────────────────────────────────────────────────────── */
 interface Step { id: string; num: string; label: string; Icon: ElementType; }
 const STEPS: Step[] = [
@@ -31,33 +31,14 @@ const STEPS: Step[] = [
   { id: "prueba",     num: "05", label: "Prueba",     Icon: CheckCircle },
 ];
 
-const LOCAL_TOOLS: LocalTool[] = [
-  { type: "text", abbr: "FM",  label: "Figma Make",    bg: "#F24E1E" },
-  { type: "icon", Icon: PenLine, label: "Lápiz y Papel", color: "#B45309" },
-  { type: "text", abbr: "CC",  label: "Claude Code",   bg: "#CC785C" },
-  { type: "text", abbr: "Lv",  label: "Lovable",       bg: "#A855F7" },
-  { type: "text", abbr: "GPT", label: "ChatGPT",       bg: "#10A37F" },
-];
+const TOOL_NAMES = ["Figma Make", "Lápiz y Papel", "Claude Code", "Lovable", "ChatGPT"];
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
-function FadeSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }} transition={{ duration: .65, delay, ease: [.22, 1, .36, 1] }}
-      className={className}>{children}</motion.div>
-  );
-}
-
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
-
-/* ─── LocalToolBadge — estático, sin hover ──────────────────────────────── */
-function LocalToolBadge({ tool }: { tool: LocalTool }) {
-  return <SharedToolBadge label={tool.label} />;
-}
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
@@ -67,77 +48,22 @@ const INDEX_SECTIONS: CaseStudyIndexSection[] = [
   ...STEPS.map((s) => ({ id: s.id, label: s.label, Icon: s.Icon })),
 ];
 
-function StepNode({ step, index }: { step: Step; index: number }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <motion.button onClick={() => scrollTo(step.id)} onHoverStart={() => setHov(true)} onHoverEnd={() => setHov(false)}
-      whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.94 }}
-      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="flex flex-col items-center gap-3 flex-shrink-0 w-[72px] sm:w-24 group">
-      <motion.div animate={{ background: hov ? "rgba(255,131,0,0.14)" : "rgba(2,89,89,0.08)", borderColor: hov ? "#FF8300" : "rgba(2,89,89,0.18)" }}
-        transition={{ duration: 0.22 }} className="w-14 h-14 rounded-full border-2 flex items-center justify-center shadow-sm">
-        <step.Icon className="w-6 h-6 transition-colors duration-200" style={{ color: hov ? "#FF8300" : "#025959" }} />
-      </motion.div>
-      <span className="text-xs sm:text-sm font-medium text-center leading-tight text-[#025959] dark:text-[#4ecfcf]">
-        {step.label}
-      </span>
-    </motion.button>
-  );
-}
-
-function StepConnector({ index }: { index: number }) {
-  const isOrange = index % 2 === 0;
-  return (
-    <div className="flex-1 flex items-start pt-7 min-w-[24px]">
-      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 + 0.15, ease: "easeOut" }}
-        className="w-full origin-left"
-        style={{ height: 2, borderRadius: 1, background: isOrange ? "linear-gradient(90deg,rgba(255,131,0,.55),rgba(255,131,0,.25))" : "rgba(209,213,219,0.9)" }} />
-    </div>
-  );
-}
-
-function ProcessStepper() {
-  return (
-    <div className="w-full overflow-x-auto scrollbar-hide py-6">
-      <div className="flex items-start justify-between min-w-[480px] sm:min-w-0 px-2 sm:px-8 lg:px-16">
-        {STEPS.map((s, i) => (
-          <div key={s.id} className="contents">
-            <StepNode step={s} index={i} />
-            {i < STEPS.length - 1 && <StepConnector index={i} />}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SectionLabel({ text, accent = false }: { text: string; accent?: boolean }) {
-  return (
-    <span className={`inline-block mb-3 px-3 py-1 rounded-full text-sm ${
-      accent ? "bg-[#FF8300]/10 text-gray-900 dark:text-[#FF8300]" : "bg-[#025959]/10 dark:bg-[#025959]/25 text-[#025959] dark:text-[#4ecfcf]"
-    }`}>{text}</span>
-  );
-}
-
 /* ─── Portfolio IA Diagram ───────────────────────────────────────────────── */
 function PortfolioIADiagram() {
-  const { isDark } = useTheme();
-  const bg       = isDark ? "#1f2937" : "#f9fafb";
-  const lineClr  = isDark ? "rgba(78,207,207,0.25)" : "rgba(2,89,89,0.18)";
-  const l2Bg     = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)";
-  const l2Border = isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)";
-  const txtL2    = isDark ? "#d1d5db" : "#374151";
+  const bg       = "var(--surface)";
+  const lineClr  = "var(--line-strong)";
+  const l2Bg     = "var(--tint)";
+  const l2Border = "var(--tint)";
+  const txtL2    = "var(--ink-body)";
   const rootCX   = 280;
   const l1Y = 62, l1W = 90, l1H = 26;
   const l2Y0 = 108, l2W = 82, l2H = 22, l2Gap = 28;
 
   const cols: Array<{ cx: number; label: string; color: string; items: Array<{ t: string; hl?: boolean }> }> = [
-    { cx:  70, label: "Principal",  color: "#025959", items: [{ t: "Inicio" }, { t: "Sobre mi" }, { t: "Skills" }, { t: "Contacto" }] },
-    { cx: 210, label: "Proyectos",  color: "#025959", items: [{ t: "IUPI" }, { t: "Bookie" }, { t: "Mas+Bank" }, { t: "Portfolio", hl: true }] },
-    { cx: 350, label: "Proceso",    color: "#025959", items: [{ t: "Empatizar" }, { t: "Definir" }, { t: "Idear" }, { t: "Prototipo" }, { t: "Prueba" }] },
-    { cx: 490, label: "Diseno",     color: "#4B5563", items: [{ t: "Colores" }, { t: "Tipografia" }, { t: "Motion" }, { t: "Dark Mode" }] },
+    { cx:  70, label: "Principal",  color: "var(--link)", items: [{ t: "Inicio" }, { t: "Sobre mi" }, { t: "Recomend." }, { t: "Contacto" }] },
+    { cx: 210, label: "Proyectos",  color: "var(--link)", items: [{ t: "IUPI" }, { t: "Bookie" }, { t: "Mas+Bank" }, { t: "Portfolio", hl: true }] },
+    { cx: 350, label: "Proceso",    color: "var(--link)", items: [{ t: "Empatizar" }, { t: "Definir" }, { t: "Idear" }, { t: "Prototipo" }, { t: "Prueba" }] },
+    { cx: 490, label: "Diseno",     color: "var(--ink-muted)", items: [{ t: "Colores" }, { t: "Tipografia" }, { t: "Motion" }, { t: "Dark Mode" }] },
   ];
 
   return (
@@ -171,7 +97,7 @@ function PortfolioIADiagram() {
           })}
         </g>
       ))}
-      <text x="280" y="256" textAnchor="middle" fontSize="7" fill={isDark ? "#4b5563" : "#9ca3af"} letterSpacing="1.5">
+      <text x="280" y="256" textAnchor="middle" fontSize="7" fill={"var(--ink-muted)"} letterSpacing="1.5">
         ARQUITECTURA DE INFORMACION · 4 AREAS · 17 PANTALLAS
       </text>
     </svg>
@@ -180,21 +106,20 @@ function PortfolioIADiagram() {
 
 /* ─── Portfolio Flow Diagram ─────────────────────────────────────────────── */
 function PortfolioFlowDiagram() {
-  const { isDark } = useTheme();
-  const bg      = isDark ? "#1f2937" : "#f9fafb";
-  const nodeBg  = isDark ? "rgba(2,89,89,0.14)" : "rgba(2,89,89,0.07)";
-  const border  = isDark ? "rgba(78,207,207,0.35)" : "rgba(2,89,89,0.25)";
-  const txt     = isDark ? "#e5e7eb" : "#1f2937";
-  const muted   = isDark ? "#6b7280" : "#9ca3af";
-  const lineClr = isDark ? "rgba(78,207,207,0.35)" : "rgba(2,89,89,0.22)";
-  const teal    = "#025959";
-  const orange  = "#FF8300";
+  const bg      = "var(--surface)";
+  const nodeBg  = "var(--tint)";
+  const border  = "var(--line-strong)";
+  const txt     = "var(--ink)";
+  const muted   = "var(--ink-muted)";
+  const lineClr = "var(--line-strong)";
+  const teal    = "var(--action)";
+  const orange  = "var(--color-brand-orange)";
 
   const N = (x: number, y: number, w: number, h: number, label: string, sub: string, hi?: "teal" | "orange" | "gray") => {
-    const fill   = hi === "teal" ? teal : hi === "orange" ? orange : hi === "gray" ? (isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)") : nodeBg;
+    const fill   = hi === "teal" ? teal : hi === "orange" ? orange : hi === "gray" ? ("var(--tint)") : nodeBg;
     const stroke = hi ? "none" : border;
-    const tFill  = hi === "teal" || hi === "orange" ? "white" : txt;
-    const sFill  = hi === "teal" || hi === "orange" ? "rgba(255,255,255,0.75)" : muted;
+    const tFill  = hi === "teal" ? "var(--on-action)" : hi === "orange" ? "var(--color-on-orange)" : txt;
+    const sFill  = hi === "teal" ? "var(--on-action)" : hi === "orange" ? "var(--color-on-orange)" : muted;
     return (
       <g key={label}>
         <rect x={x - w / 2} y={y} width={w} height={h} rx={8} fill={fill} stroke={stroke} strokeWidth="1" />
@@ -241,7 +166,7 @@ function PortfolioFlowDiagram() {
 
       {/* Legend */}
       <rect x="10" y="258" width="240" height="150" rx="8"
-        fill={isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)"}
+        fill={"var(--tint)"}
         stroke={border} strokeWidth="1" />
       <text x="20" y="274" fontSize="6.5" fontWeight="700" fill={muted} letterSpacing="1.2">FLUJOS DE USUARIO</text>
       {[
@@ -256,7 +181,7 @@ function PortfolioFlowDiagram() {
           <text x="24" y={289 + i * 28} textAnchor="middle" fontSize="5.5" fontWeight="700" fill="white">{num}</text>
           <text x="38" y={289 + i * 28} fontSize="7" fill={txt}>{label}</text>
           <rect x="38" y={294 + i * 28} width={Number(label.length) * 3.5} height={4} rx="2"
-            fill={isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"} />
+            fill={"var(--tint)"} />
         </g>
       ))}
     </svg>
@@ -265,18 +190,17 @@ function PortfolioFlowDiagram() {
 
 /* ─── Diagrama de desarrollo asistido por IA ────────────────────────────────────────────────── */
 function AIBuildDiagram() {
-  const { isDark } = useTheme();
-  const bg     = isDark ? "#1f2937" : "#f9fafb";
-  const txt    = isDark ? "#e5e7eb" : "#1f2937";
-  const muted  = isDark ? "#6b7280" : "#9ca3af";
-  const lineClr = isDark ? "rgba(78,207,207,0.3)" : "rgba(2,89,89,0.2)";
+  const bg     = "var(--surface)";
+  const txt    = "var(--ink)";
+  const muted  = "var(--ink-muted)";
+  const lineClr = "var(--line-strong)";
 
   const steps = [
-    { x:  54, label: "Concepto",  sub: "Sketch\nmanual",      color: "#B45309" },
-    { x: 162, label: "Spec",      sub: "Especificacion\n+ prompt", color: "#CC785C" },
-    { x: 270, label: "Claude Code", sub: "React + TS\nimplementado", color: "#025959" },
-    { x: 378, label: "Review",    sub: "Revision de\ndiseno",  color: "#025959" },
-    { x: 486, label: "Iteracion", sub: "Rama +\npull request", color: "#FF8300" },
+    { x:  54, label: "Concepto",  sub: "Sketch\nmanual",      color: "var(--accent-text)" },
+    { x: 162, label: "Spec",      sub: "Especificacion\n+ prompt", color: "var(--accent-text)" },
+    { x: 270, label: "Claude Code", sub: "React + TS\nimplementado", color: "var(--link)" },
+    { x: 378, label: "Review",    sub: "Revision de\ndiseno",  color: "var(--link)" },
+    { x: 486, label: "Iteracion", sub: "Rama +\npull request", color: "var(--accent-text)" },
   ];
 
   return (
@@ -292,7 +216,7 @@ function AIBuildDiagram() {
       {/* Step nodes */}
       {steps.map((s) => (
         <g key={s.label}>
-          <circle cx={s.x} cy={46} r={26} fill={`${s.color}22`} stroke={s.color} strokeWidth="1.5" />
+          <circle cx={s.x} cy={46} r={26} fill="var(--tint)" stroke={s.color} strokeWidth="1.5" />
           <text x={s.x} y={42} textAnchor="middle" fontSize="7.5" fontWeight="700" fill={s.color}>{s.label}</text>
           {s.sub.split("\n").map((line, i) => (
             <text key={i} x={s.x} y={53 + i * 9} textAnchor="middle" fontSize="6" fill={muted}>{line}</text>
@@ -305,7 +229,7 @@ function AIBuildDiagram() {
       <text x="270" y="120" textAnchor="middle" fontSize="6.5" fill={muted}>iteracion continua</text>
 
       {/* Label */}
-      <text x="270" y="134" textAnchor="middle" fontSize="6.5" fill={isDark ? "#374151" : "#d1d5db"} letterSpacing="1.2">
+      <text x="270" y="134" textAnchor="middle" fontSize="6.5" fill={"var(--ink-muted)"} letterSpacing="1.2">
         DISEÑO POR MÍ, IMPLEMENTACIÓN CON CLAUDE CODE
       </text>
     </svg>
@@ -316,14 +240,13 @@ function AIBuildDiagram() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function PortfolioCaseStudy() {
-  const { isDark } = useTheme();
   const navigate = useNavigate();
 
   /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <CaseStudyMenuNav title="Portfolio Web" sections={INDEX_SECTIONS} primaryColor="#025959" secondaryColor="#FF8300" />
+    <div className="min-h-screen bg-surface transition-colors duration-300">
+      <CaseStudyMenuNav title="Portfolio Web" sections={INDEX_SECTIONS} />
       <main id="main" tabIndex={-1} className="outline-none">
 
       {/* ── HERO ────────────────────────────────────────────────── */}
@@ -338,48 +261,44 @@ export function PortfolioCaseStudy() {
           imageAlt="Portfolio Web: vista general"
           imageDesktop={vibeDesign1}
           imageMobileSmall={vibeDesign2}
-          brandColor="#025959"
-          brandColorDark="#4ecfcf"
           variant="desktop-phone"
         />
       </div>
 
       {/* ── DESCRIPCIÓN + FICHA ─────────────────────────────────── */}
-      <section id="resumen" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection>
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
               <div className="space-y-6">
-                <SectionLabel text="Descripción general" />
-                <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">El proyecto</h2>
+                <SectionTitle>Un portfolio que muestra el proceso, no solo el resultado</SectionTitle>
                 {/* Éxito logrado — primer párrafo */}
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   Este portfolio existe porque el trabajo de una diseñadora no puede vivir en carpetas locales. El resultado, el propio sitio que estás viendo, es también el punto de partida de la historia:{" "}
-                  <strong className="text-[#025959] dark:text-[#4ecfcf]">design system propio, cinco casos de estudio completos, modo claro y oscuro, diseño responsive y transiciones de página</strong>, hecho en 2 semanas.
+                  <strong className="font-semibold text-link">design system propio, cinco casos de estudio completos, modo claro y oscuro, diseño responsive y transiciones de página</strong>, hecho en 2 semanas.
                 </p>
                 {/* Método — segundo párrafo */}
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   La metodología fue tan importante como el resultado:{" "}
-                  <strong className="text-gray-800 dark:text-gray-100">desarrollo asistido por IA con Claude Code</strong>. El sitio arrancó como un export de Figma Make y evolucionó en código, con diseño y desarrollo en paralelo y cada cambio por ramas y pull requests. Las decisiones de diseño son mías; la IA implementa. Cada decisión visual se validó con heurísticas, feedback de otros diseñadores y principios de referentes del diseño.
+                  <strong className="font-semibold text-ink">desarrollo asistido por IA con Claude Code</strong>. El sitio arrancó como un export de Figma Make y evolucionó en código, con diseño y desarrollo en paralelo y cada cambio por ramas y pull requests. Las decisiones de diseño son mías; la IA implementa. Cada decisión visual se validó con heurísticas, feedback de otros diseñadores y principios de referentes del diseño.
                 </p>
                 <p>
                   <a href="https://github.com/Sofi-Alvarez/Portafolio-web" target="_blank" rel="noopener noreferrer"
                     data-ga-action="github_click" data-ga-category="CTA" data-ga-label="Código Portfolio"
-                    className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-[#025959] dark:text-[#4ecfcf] hover:underline">
+                    className="inline-flex items-center gap-2 min-h-11 text-caption font-semibold text-link hover:underline">
                     <Github className="w-4 h-4" />
                     Ver el código en GitHub
                     <ExternalLink className="w-3.5 h-3.5" />
                   <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
                 </p>
                 <div className="pt-2">
-                  <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">Herramientas utilizadas</p>
+                  <p className="text-caption eyebrow text-ink-muted mb-4">Herramientas utilizadas</p>
                   <div className="flex flex-wrap gap-3">
-                    {LOCAL_TOOLS.map((t) => <LocalToolBadge key={t.label} tool={t} />)}
+                    <ToolChips names={TOOL_NAMES} />
                   </div>
                 </div>
               </div>
               <div className="space-y-4">
-                <SectionLabel text="Ficha del proyecto" accent />
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {[
                     { label: "Rol",          value: "Product Designer & Design Engineer" },
@@ -387,29 +306,29 @@ export function PortfolioCaseStudy() {
                     { label: "Duración",     value: "2 semanas" },
                     { label: "Herramientas", value: "Figma Make · Claude Code · Lovable" },
                     { label: "Stack",        value: "React · TypeScript · Tailwind · Vercel" },
-                    { label: "Resultado",    value: "5 casos de estudio · Responsive · Modo oscuro" },
+                    { label: "Resultado",    value: "De un HTML único de 33 MB a un sitio modular con 5 casos de estudio" },
                   ].map(({ label, value }, idx) => (
                     <motion.div key={label} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: .55, delay: idx * .08 }}
                       whileHover={{ y: -3, boxShadow: "0 8px 24px rgba(2,89,89,.12)" }}
-                      className="bg-white dark:bg-gray-700 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-600 transition-shadow">
-                      <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1.5">{label}</p>
-                      <p className="text-[#025959] dark:text-[#4ecfcf] text-sm font-semibold">{value}</p>
+                      className="bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow">
+                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
+                      <p className="text-link text-caption font-semibold">{value}</p>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Validation note */}
-                <div className="rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 mt-2">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-2">Método de validación</p>
+                <div className="rounded-inner border border-divider bg-surface p-4 mt-2">
+                  <p className="eyebrow text-ink-muted mb-2">Método de validación</p>
                   <div className="space-y-1.5">
                     {[
                       "Heurísticas de Nielsen (10 principios)",
                       "Feedback de otros diseñadores",
                       "Principios de referentes del diseño (Norman, Rams)",
                     ].map((v) => (
-                      <p key={v} className="text-sm text-gray-600 dark:text-gray-300 flex items-start gap-2">
-                        <span className="text-[#025959] dark:text-[#4ecfcf] mt-0.5 flex-shrink-0">✓</span>{v}
+                      <p key={v} className="text-caption text-ink-body flex items-start gap-2">
+                        <span className="text-link mt-0.5 flex-shrink-0">✓</span>{v}
                       </p>
                     ))}
                   </div>
@@ -421,27 +340,27 @@ export function PortfolioCaseStudy() {
       </section>
 
       {/* ── STAR / LOGRO ────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+      <section className="py-16 md:py-24 bg-page">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <FadeSection>
-            <span className="inline-block mb-6 px-3 py-1 rounded-full bg-white/10 text-white/90 text-sm">
+            <p className="eyebrow text-accent-text mb-6">
               ★ Logro del proyecto
-            </span>
-            <blockquote className="text-2xl sm:text-3xl font-bold text-white leading-snug mb-8">
-              "Diseñé un portfolio profesional completo y dirigí su implementación con Claude Code en{" "}
-              <span className="text-[#FF8300]">2 semanas</span>, validando cada decisión con heurísticas y feedback de diseñadores."
+            </p>
+            <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
+              "Un HTML de 33 MB no podía mostrar criterio de diseño. Lo rehice como un sitio modular, con{" "}
+              <span className="text-link">un solo sistema</span> para el home y los cinco casos, en 2 semanas."
             </blockquote>
             {/* STAR diagram */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Sin portfolio online que mostrara proceso y criterio de diseño" },
+                { label: "Situación", desc: "Un HTML único de 33 MB, pesado de abrir y de mantener, que no mostraba proceso ni criterio de diseño" },
                 { label: "Tarea",     desc: "Rediseñar y desarrollar el portfolio completo desde cero" },
                 { label: "Acción",    desc: "Desarrollo asistido por IA con Claude Code + iteraciones heurísticas continuas" },
                 { label: "Resultado", desc: "5 casos de estudio · Modo oscuro · Responsive · 2 semanas" },
               ].map(({ label, desc }) => (
-                <div key={label} className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 text-left">
-                  <span className="text-white text-xs font-bold uppercase tracking-widest"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-[#FF8300] mr-1.5 align-middle" />{label}</span>
-                  <p className="text-white/85 text-sm mt-1 leading-snug">{desc}</p>
+                <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
+                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
+                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
                 </div>
               ))}
             </div>
@@ -450,36 +369,35 @@ export function PortfolioCaseStudy() {
       </section>
 
       {/* ── PROCESO ─────────────────────────────────────────────── */}
-      <section id="metodologia" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection className="text-center mb-12">
-            <SectionLabel text="Metodología" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">Mi proceso de diseño</h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
+            <SectionTitle>Mi proceso de diseño</SectionTitle>
+            <p className="text-ink-muted mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
           </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper /></FadeSection>
+          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
           01 · EMPATIZAR
       ══════════════════════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-20 scroll-mt-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+      <section id="empatizar" className="py-16 md:py-20 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <SectionLabel text="01 · Empatizar" />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Conocer al usuario</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+            <StageLabel text="01 · Empatizar" />
+            <SectionTitle className="mb-3">Quien revisa un portfolio decide en segundos</SectionTitle>
+            <p className="text-ink-body max-w-2xl leading-normal">
               El usuario más importante de este portfolio era yo misma, pero representando a todos los que llegarían después. Sin entrevistas formales ni encuestas, la investigación fue analítica: ¿qué necesita ver un reclutador de UX/UI en menos de 30 segundos? ¿Qué comunica un portfolio antes de que se lea una sola línea?
             </p>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed mt-3">
+            <p className="text-ink-body max-w-2xl leading-normal mt-3">
               Se analizaron portfolios de referencia del sector para identificar patrones, errores comunes y oportunidades de diferenciación, sin copiar ni inventar datos.
             </p>
           </FadeSection>
 
           {/* User types */}
           <FadeSection delay={.05}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">¿Para quién se diseña?</h3>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">¿Para quién se diseña?</h3>
             <div className="grid md:grid-cols-3 gap-5">
               {[
                 { Icon: Briefcase,      label: "Reclutadores",       color: "#025959", desc: "Evalúan en segundos si el candidato demuestra proceso y criterio. Necesitan claridad y jerarquía visual." },
@@ -488,13 +406,13 @@ export function PortfolioCaseStudy() {
               ].map(({ Icon, label, color, desc }, idx) => (
                 <motion.div key={label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: .5, delay: idx * .08 }}
-                  whileHover={{ y: -4, boxShadow: `0 12px 32px ${color}20` }}
-                  className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-6 shadow-sm">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ background: `${color}18` }}>
-                    <Icon className="w-6 h-6" style={{ color }} />
+                  whileHover={{ y: -4 }}
+                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
+                  <div className={`w-12 h-12 rounded-inner flex items-center justify-center mb-4 ${accentOf(color).tint}`}>
+                    <Icon aria-hidden="true" className={`w-6 h-6 ${accentOf(color).icon}`} />
                   </div>
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">{label}</h4>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{desc}</p>
+                  <h4 className="font-semibold text-ink mb-2">{label}</h4>
+                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -502,10 +420,10 @@ export function PortfolioCaseStudy() {
 
           {/* Benchmark note */}
           <FadeSection delay={.08}>
-            <div className="rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-3">Benchmark de referencia</h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
-                Se analizaron portfolios de UX/UI designers del sector para identificar patrones de éxito y errores frecuentes. <strong className="text-gray-800 dark:text-gray-100">No se inventó información:</strong> el análisis se basó en observación directa de portfolios disponibles públicamente al momento del diseño.
+            <div className="rounded-card bg-tint border border-divider p-6">
+              <h3 className="text-body-lg font-semibold text-ink-body mb-3">Benchmark de referencia</h3>
+              <p className="text-ink-body text-caption leading-normal mb-4">
+                Se analizaron portfolios de UX/UI designers del sector para identificar patrones de éxito y errores frecuentes. <strong className="font-semibold text-ink">No se inventó información:</strong> el análisis se basó en observación directa de portfolios disponibles públicamente al momento del diseño.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -515,10 +433,10 @@ export function PortfolioCaseStudy() {
                   { title: "Diferenciador clave", desc: "Integrar narrativa STAR + diagramas + decisiones explícitas en cada proyecto." },
                 ].map(({ title, desc }) => (
                   <div key={title} className="flex gap-3">
-                    <span className="w-1.5 h-full min-h-[40px] rounded-full flex-shrink-0 bg-[#025959]/20 dark:bg-[#4ecfcf]/20" />
+                    <span className="w-1.5 h-full min-h-[40px] rounded-full flex-shrink-0 bg-action/20" />
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#025959] dark:text-[#4ecfcf] mb-0.5">{title}</p>
-                      <p className="text-gray-500 dark:text-gray-400 text-sm">{desc}</p>
+                      <p className="eyebrowr text-link mb-0.5">{title}</p>
+                      <p className="text-ink-muted text-caption">{desc}</p>
                     </div>
                   </div>
                 ))}
@@ -528,9 +446,9 @@ export function PortfolioCaseStudy() {
 
           {/* Hallazgo */}
           <FadeSection delay={.1}>
-            <div className="rounded-2xl p-6 text-center bg-[#025959]/5 dark:bg-[#025959]/10 border border-[#025959]/15">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-2">Hallazgo central</p>
-              <p className="text-gray-700 dark:text-gray-200 text-lg font-semibold leading-relaxed max-w-2xl mx-auto">
+            <div className="rounded-card p-6 text-center bg-action/5 border border-line">
+              <p className="eyebrow text-link mb-2">Hallazgo central</p>
+              <p className="text-ink-body text-body-lg font-semibold leading-normal max-w-2xl mx-auto">
                 "Un portfolio que solo muestra resultados finales no demuestra criterio. Quienes evalúan talento necesitan ver proceso, decisiones y cómo se maneja la incertidumbre."
               </p>
             </div>
@@ -541,22 +459,22 @@ export function PortfolioCaseStudy() {
       {/* ══════════════════════════════════════════════════════════
           02 · DEFINIR
       ══════════════════════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+      <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <SectionLabel text="02 · Definir" accent />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Arquitectura y estructura</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+            <StageLabel text="02 · Definir" />
+            <SectionTitle className="mb-3">Un caso por proyecto, con el proceso a la vista</SectionTitle>
+            <p className="text-ink-body max-w-2xl leading-normal">
               Con el hallazgo central claro, se definió la estructura del portfolio en base a una premisa: cada proyecto debe contar una historia, no solo mostrar pantallas. La arquitectura de información responde a tres preguntas que se hace cualquier visitante al llegar.
             </p>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed mt-3">
+            <p className="text-ink-body max-w-2xl leading-normal mt-3">
               ¿Quién sos? → Sección de presentación. ¿Qué hacés? → Proyectos con contexto. ¿Cómo pensás? → Case studies con proceso completo.
             </p>
           </FadeSection>
 
           {/* 3 key areas */}
           <FadeSection delay={.05}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">3 áreas de enfoque</h3>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">3 áreas de enfoque</h3>
             <div className="grid md:grid-cols-3 gap-5">
               {[
                 { num: "01", title: "Identidad y presentación",         desc: "Quién soy, qué busco y por qué me dedico al diseño. Primera impresión en menos de 5 segundos." },
@@ -566,10 +484,10 @@ export function PortfolioCaseStudy() {
                 <motion.div key={num} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: .5, delay: idx * .08 }}
                   whileHover={{ y: -4 }}
-                  className="rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 p-6 shadow-sm">
-                  <span aria-hidden="true" className="text-3xl font-black mb-3 block text-[#025959]/65 dark:text-[#4ecfcf]/60">{num}</span>
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2 text-sm">{title}</h4>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{desc}</p>
+                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
+                  <span aria-hidden="true" className="text-stat font-extrabold mb-3 block text-ink-muted">{num}</span>
+                  <h4 className="font-semibold text-ink mb-2 text-caption">{title}</h4>
+                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -577,21 +495,44 @@ export function PortfolioCaseStudy() {
 
           {/* Callout */}
           <FadeSection delay={.07}>
-            <div className="border-l-4 border-[#025959] rounded-r-xl p-5 bg-[#025959]/5 dark:bg-[#025959]/8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-1">Por qué esto importa</p>
-              <p className="text-gray-700 dark:text-gray-200 font-medium">
+            <div className="border-l-4 border-action rounded-r-xl p-5 bg-action/5">
+              <p className="eyebrow text-link mb-1">Por qué esto importa</p>
+              <p className="text-ink-body font-semibold">
                 El portfolio no es una galería: es un argumento. Cada sección responde a una objeción no expresada del evaluador.
               </p>
             </div>
           </FadeSection>
 
+          {/* Decisión descartada */}
+          <FadeSection delay={.08}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Descartado · versión inicial</p>
+                <p className="text-lead font-semibold text-ink mb-2">Un solo HTML de 33 MB</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Todo en un archivo, con cada imagen incrustada. Era simple de publicar, pero pesaba demasiado para abrirse
+                  rápido y cada cambio obligaba a volver a bajar todo. Un portfolio que tarda en abrir ya empezó mal el argumento.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido · versión actual</p>
+                <p className="text-lead font-semibold text-ink mb-2">Un sitio modular</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Archivos separados y cacheables, cada caso de estudio se carga solo al entrar y las imágenes llegan al hacer scroll.
+                  Las capturas pesadas de Figma se recodificaron a WebP, sin pérdida visible de calidad.
+                </p>
+              </Card>
+            </div>
+          </FadeSection>
+
           {/* IA Diagram */}
           <FadeSection delay={.1}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Arquitectura de información</h3>
-            <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Arquitectura de información</h3>
+            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
               <PortfolioIADiagram />
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+            <p className="text-caption text-ink-muted mt-2 text-center">
               La sección "Portfolio" dentro de Proyectos (destacada en naranja) es el meta-proyecto que estás viendo ahora.
             </p>
           </FadeSection>
@@ -601,16 +542,16 @@ export function PortfolioCaseStudy() {
       {/* ══════════════════════════════════════════════════════════
           03 · IDEAR
       ══════════════════════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <SectionLabel text="03 · Idear" />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Design system y método</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+            <StageLabel text="03 · Idear" />
+            <SectionTitle className="mb-3">Un solo sistema para el home y los cinco casos</SectionTitle>
+            <p className="text-ink-body max-w-2xl leading-normal">
               Antes de escribir una línea de código, se definieron los fundamentos visuales: un sistema de color basado en dos colores primarios complementarios, una tipografía única con alta legibilidad y un conjunto de microinteracciones coherentes. El resultado es el mismo Design System que aplico a mis proyectos de clientes.
             </p>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed mt-3">
-              La decisión más importante de esta etapa fue el método: <strong className="text-gray-800 dark:text-gray-100">desarrollo asistido por IA</strong>. El diseño y el desarrollo se hicieron en paralelo, con Claude Code como herramienta de implementación y el criterio de diseño de mi lado. Esto comprimió el ciclo de días a horas.
+            <p className="text-ink-body max-w-2xl leading-normal mt-3">
+              La decisión más importante de esta etapa fue el método: <strong className="font-semibold text-ink">desarrollo asistido por IA</strong>. El diseño y el desarrollo se hicieron en paralelo, con Claude Code como herramienta de implementación y el criterio de diseño de mi lado. Esto comprimió el ciclo de días a horas.
             </p>
           </FadeSection>
 
@@ -618,8 +559,8 @@ export function PortfolioCaseStudy() {
           <FadeSection delay={.06}>
             <div className="grid md:grid-cols-2 gap-8">
               {/* Colors + Typography */}
-              <div className="rounded-2xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-5">Paleta y tipografía</p>
+              <div className="rounded-card border border-divider bg-tint p-8">
+                <p className="eyebrow text-ink-muted mb-5">Paleta y tipografía</p>
                 <div className="space-y-3 mb-6">
                   {[
                     { color: "#025959", name: "Teal principal",  hex: "#025959", use: "Accents, labels, CTAs" },
@@ -628,24 +569,24 @@ export function PortfolioCaseStudy() {
                     { color: "#1f2937", name: "Gray oscuro",     hex: "#1f2937", use: "Texto principal dark" },
                   ].map(({ color, name, hex, use }) => (
                     <div key={hex} className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl flex-shrink-0 shadow-sm" style={{ background: color }} />
+                      <div className="w-10 h-10 rounded-inner flex-shrink-0 shadow-sm" style={{ background: color }} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{name}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-300 font-mono">{hex} | {use}</p>
+                        <p className="text-caption font-semibold text-ink-body">{name}</p>
+                        <p className="text-caption text-ink-muted font-mono">{hex} | {use}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-3">Tipografía</p>
-                  <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">Inter</p>
-                  <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-300 mt-0.5">Single family · Variable weight · Google Fonts</p>
+                <div className="border-t border-divider pt-4">
+                  <p className="eyebrow text-ink-muted mb-3">Tipografía</p>
+                  <p className="text-stat font-semibold text-ink">Inter</p>
+                  <p className="text-caption eyebrow text-ink-muted mt-0.5">Single family · Variable weight · Google Fonts</p>
                 </div>
               </div>
 
               {/* Principles */}
-              <div className="rounded-2xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-5">Principios aplicados</p>
+              <div className="rounded-card border border-divider bg-tint p-8">
+                <p className="eyebrow text-ink-muted mb-5">Principios aplicados</p>
                 <div className="space-y-4">
                   {[
                     { Icon: Palette,         title: "Consistencia visual",     desc: "Mismo design system en los 5 casos de estudio y el home." },
@@ -654,12 +595,12 @@ export function PortfolioCaseStudy() {
                     { Icon: Code2,           title: "Microinteracciones",      desc: "Framer Motion para entradas, hovers y transiciones de página." },
                   ].map(({ Icon, title, desc }) => (
                     <div key={title} className="flex gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-[#025959]/10 dark:bg-[#025959]/20 flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-4 h-4 text-[#025959] dark:text-[#4ecfcf]" />
+                      <div className="w-9 h-9 rounded-inner bg-action/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-4 h-4 text-link" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{title}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{desc}</p>
+                        <p className="text-caption font-semibold text-ink">{title}</p>
+                        <p className="text-caption text-ink-muted leading-normal">{desc}</p>
                       </div>
                     </div>
                   ))}
@@ -670,9 +611,9 @@ export function PortfolioCaseStudy() {
 
           {/* Callout: desarrollo asistido por IA */}
           <FadeSection delay={.08}>
-            <div className="border-l-4 border-[#FF8300] rounded-r-xl p-5 bg-[#FF8300]/5 dark:bg-[#FF8300]/8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#FF8300] mb-1">Decisión de diseño clave</p>
-              <p className="text-gray-700 dark:text-gray-200 font-medium">
+            <div className="border-l-4 border-brand-orange rounded-r-xl p-5 bg-brand-orange/5">
+              <p className="eyebrow text-link mb-1">Decisión de diseño clave</p>
+              <p className="text-ink-body font-semibold">
                 Desarrollo asistido por IA no es "que la IA diseñe por mí": es usar IA como herramienta de implementación mientras el criterio, la arquitectura y las decisiones de diseño son mías. El resultado es el mismo; el ciclo es mucho más corto.
               </p>
             </div>
@@ -683,30 +624,30 @@ export function PortfolioCaseStudy() {
       {/* ══════════════════════════════════════════════════════════
           04 · PROTOTIPAR
       ══════════════════════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+      <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <SectionLabel text="04 · Prototipar" accent />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Construcción directa en código</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+            <StageLabel text="04 · Prototipar" />
+            <SectionTitle className="mb-3">Construcción directa en código</SectionTitle>
+            <p className="text-ink-body max-w-2xl leading-normal">
               El portfolio arrancó como un export de Figma Make y evolucionó directamente en React + TypeScript, sin un prototipo de alta fidelidad aparte. Diseño y desarrollo avanzaron en paralelo: boceto, especificación y prompt, Claude Code, resultado en el navegador, revisión de diseño y siguiente iteración, cada cambio en su rama y su pull request.
             </p>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed mt-3">
-              <strong className="text-gray-800 dark:text-gray-100">El prototipo ES el producto final.</strong> No hay un Figma embed en esta sección porque el portfolio que estás navegando ahora mismo es el entregable.
+            <p className="text-ink-body max-w-2xl leading-normal mt-3">
+              <strong className="font-semibold text-ink">El prototipo ES el producto final.</strong> No hay un Figma embed en esta sección porque el portfolio que estás navegando ahora mismo es el entregable.
             </p>
           </FadeSection>
 
           {/* Diagrama del proceso */}
           <FadeSection delay={.05}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Proceso de desarrollo asistido por IA</h3>
-            <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Proceso de desarrollo asistido por IA</h3>
+            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
               <AIBuildDiagram />
             </div>
           </FadeSection>
 
           {/* Stack técnico */}
           <FadeSection delay={.07}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Stack técnico</h3>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Stack técnico</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
                 { cat: "Framework",   items: ["React 18", "TypeScript", "Vite 6"] },
@@ -717,10 +658,10 @@ export function PortfolioCaseStudy() {
                 { cat: "AI Tools",    items: ["Claude Code", "Figma Make", "Lovable", "ChatGPT"] },
               ].map(({ cat, items }) => (
                 <motion.div key={cat} whileHover={{ y: -3 }}
-                  className="rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 p-4 shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-2">{cat}</p>
+                  className="rounded-inner bg-surface border border-divider p-4 shadow-sm">
+                  <p className="eyebrow text-link mb-2">{cat}</p>
                   {items.map((item) => (
-                    <p key={item} className="text-sm text-gray-600 dark:text-gray-300">{item}</p>
+                    <p key={item} className="text-caption text-ink-body">{item}</p>
                   ))}
                 </motion.div>
               ))}
@@ -737,10 +678,10 @@ export function PortfolioCaseStudy() {
                 { val: "225 KB", unit: "carga inicial",    sub: "antes era un HTML único de 33 MB" },
               ].map(({ val, unit, sub }) => (
                 <motion.div key={unit} whileHover={{ scale: 1.04 }}
-                  className="rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 p-6 shadow-sm">
-                  <p className="text-4xl font-black text-[#025959] dark:text-[#4ecfcf] mb-1">{val}</p>
-                  <p className="text-gray-800 dark:text-gray-100 font-semibold text-sm">{unit}</p>
-                  <p className="text-gray-500 dark:text-gray-300 text-xs mt-0.5">{sub}</p>
+                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
+                  <p className="text-stat font-extrabold text-link mb-1">{val}</p>
+                  <p className="text-ink font-semibold text-caption">{unit}</p>
+                  <p className="text-ink-muted text-caption mt-0.5">{sub}</p>
                 </motion.div>
               ))}
             </div>
@@ -749,8 +690,8 @@ export function PortfolioCaseStudy() {
           {/* Flow diagram */}
           <FadeSection delay={.1}>
             <div className="grid md:grid-cols-2 gap-8 items-start">
-              <div className="rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 p-6 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-4">5 componentes arquitectónicos</p>
+              <div className="rounded-card bg-surface border border-divider p-6 shadow-sm">
+                <p className="eyebrow text-link mb-4">5 componentes arquitectónicos</p>
                 <ol className="space-y-3">
                   {[
                     { name: "Hero animado con Canvas",          desc: "Ondas generativas con requestAnimationFrame" },
@@ -760,18 +701,18 @@ export function PortfolioCaseStudy() {
                     { name: "Inline SVG con useTheme()",         desc: "Diagramas adaptativos al modo oscuro" },
                   ].map(({ name, desc }, i) => (
                     <li key={name} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5 bg-[#025959]">
+                      <span className="w-6 h-6 rounded-full flex items-center justify-center text-caption font-semibold text-on-action flex-shrink-0 mt-0.5 bg-action">
                         {i + 1}
                       </span>
                       <div>
-                        <p className="text-gray-700 dark:text-gray-200 text-sm font-medium">{name}</p>
-                        <p className="text-gray-500 dark:text-gray-400 text-xs">{desc}</p>
+                        <p className="text-ink-body text-caption font-semibold">{name}</p>
+                        <p className="text-ink-muted text-caption">{desc}</p>
                       </div>
                     </li>
                   ))}
                 </ol>
               </div>
-              <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
+              <div className="rounded-card overflow-hidden border border-divider shadow-sm">
                 <PortfolioFlowDiagram />
               </div>
             </div>
@@ -782,25 +723,25 @@ export function PortfolioCaseStudy() {
       {/* ══════════════════════════════════════════════════════════
           05 · PRUEBA
       ══════════════════════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
+      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <SectionLabel text="05 · Prueba" />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Validación sin usuarios</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
-              <strong className="text-gray-800 dark:text-gray-100">No hay datos de testeo con usuarios reales.</strong> Este es un producto nuevo y aún no se realizaron pruebas formales con personas externas. La transparencia en este punto es una decisión de diseño: no inventar métricas que no existen.
+            <StageLabel text="05 · Prueba" />
+            <SectionTitle className="mb-3">Sin usuarios, validado con heurísticas y feedback de diseñadores</SectionTitle>
+            <p className="text-ink-body max-w-2xl leading-normal">
+              <strong className="font-semibold text-ink">No hay datos de testeo con usuarios reales.</strong> Este es un producto nuevo y aún no se realizaron pruebas formales con personas externas. La transparencia en este punto es una decisión de diseño: no inventar métricas que no existen.
             </p>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed mt-3">
+            <p className="text-ink-body max-w-2xl leading-normal mt-3">
               La validación se realizó a través de tres métodos alternativos que no requieren usuarios, pero sí criterio y referentes confiables.
             </p>
           </FadeSection>
 
           {/* Sin datos callout */}
           <FadeSection delay={.04}>
-            <div className="rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700 p-6 bg-gray-50 dark:bg-gray-800 text-center">
-              <p className="text-3xl mb-3">🔬</p>
-              <p className="font-semibold text-gray-700 dark:text-gray-200 mb-1">Testeo con usuarios: no disponible</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm max-w-lg mx-auto">
+            <div className="rounded-card border-2 border-dashed border-divider p-6 bg-tint text-center">
+              <p className="text-stat mb-3">🔬</p>
+              <p className="font-semibold text-ink-body mb-1">Testeo con usuarios: no disponible</p>
+              <p className="text-ink-muted text-caption max-w-lg mx-auto">
                 Al momento de documentar este case study, no se dispone de datos de testeo formal con usuarios reales. Las iteraciones se realizaron con los tres métodos detallados a continuación.
               </p>
             </div>
@@ -808,7 +749,7 @@ export function PortfolioCaseStudy() {
 
           {/* 3 Validation methods */}
           <FadeSection delay={.06}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Métodos de validación utilizados</h3>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Métodos de validación utilizados</h3>
             <div className="grid md:grid-cols-3 gap-5">
               {[
                 {
@@ -830,11 +771,10 @@ export function PortfolioCaseStudy() {
                 <motion.div key={num} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: .5, delay: idx * .07 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border p-5 bg-white dark:bg-gray-800"
-                  style={{ borderColor: `${color}25` }}>
-                  <span className="text-xs font-bold uppercase tracking-widest mb-2 block text-[var(--c)] dark:text-[var(--cd)]" style={{ "--c": color === "#FF8300" ? "#025959" : color, "--cd": color === "#025959" ? "#4ecfcf" : color === "#4B5563" ? "#9CA3AF" : color } as React.CSSProperties}>{num}</span>
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2 text-sm">{title}</h4>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{desc}</p>
+                  className="rounded-card border border-line p-5 bg-surface">
+                  <span className={`eyebrow mb-2 block ${accentOf(color).text}`}>{num}</span>
+                  <h4 className="font-semibold text-ink mb-2 text-caption">{title}</h4>
+                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -842,15 +782,15 @@ export function PortfolioCaseStudy() {
 
           {/* Heurísticas table */}
           <FadeSection delay={.08}>
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Tabla de validación heurística</h3>
-            <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
-              <table className="w-full text-sm">
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Tabla de validación heurística</h3>
+            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
+              <table className="w-full text-caption">
                 <thead>
-                  <tr className="text-left bg-gray-50 dark:bg-gray-800">
-                    <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">#</th>
-                    <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Heurística</th>
-                    <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Implementación</th>
-                    <th className="px-4 py-3 text-gray-500 dark:text-gray-400 font-semibold text-xs uppercase tracking-wider">Estado</th>
+                  <tr className="text-left bg-tint">
+                    <th className="px-4 py-3 text-ink-muted eyebrow">#</th>
+                    <th className="px-4 py-3 text-ink-muted eyebrow">Heurística</th>
+                    <th className="px-4 py-3 text-ink-muted eyebrow">Implementación</th>
+                    <th className="px-4 py-3 text-ink-muted eyebrow">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -860,12 +800,12 @@ export function PortfolioCaseStudy() {
                     { n: "H03", h: "Prevención de errores",               impl: "Rutas claras, sin callejones sin salida; botón de retorno siempre visible", s: "Cumple" },
                     { n: "H04", h: "Reconocimiento antes que recuerdo",   impl: "Labels visibles, navegación accesible en todo momento", s: "Cumple" },
                   ].map(({ n, h, impl, s }, i) => (
-                    <tr key={n} className={i % 2 === 0 ? "bg-white dark:bg-gray-900" : "bg-gray-50 dark:bg-gray-800/60"}>
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#025959] dark:text-[#4ecfcf]">{n}</td>
-                      <td className="px-4 py-3 font-medium text-gray-800 dark:text-gray-100">{h}</td>
-                      <td className="px-4 py-3 text-gray-600 dark:text-gray-300 text-xs">{impl}</td>
+                    <tr key={n} className={i % 2 === 0 ? "bg-surface" : "bg-tint"}>
+                      <td className="px-4 py-3 font-mono text-caption font-semibold text-link">{n}</td>
+                      <td className="px-4 py-3 font-semibold text-ink">{h}</td>
+                      <td className="px-4 py-3 text-ink-body text-caption">{impl}</td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400">✓ {s}</span>
+                        <span className="px-2 py-0.5 rounded-full text-caption font-semibold bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400">✓ {s}</span>
                       </td>
                     </tr>
                   ))}
@@ -876,20 +816,20 @@ export function PortfolioCaseStudy() {
 
           {/* Aprendizaje callout */}
           <FadeSection delay={.09}>
-            <div className="border-l-4 border-[#025959] rounded-r-xl p-5 bg-[#025959]/5 dark:bg-[#025959]/8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-1">Aprendizaje</p>
-              <p className="text-gray-700 dark:text-gray-200">
+            <div className="border-l-4 border-action rounded-r-xl p-5 bg-action/5">
+              <p className="eyebrow text-link mb-1">Aprendizaje</p>
+              <p className="text-ink-body">
                 Diseñar con desarrollo asistido por IA no elimina la necesidad de criterio: lo amplifica. Cada iteración que Claude Code genera necesita de quien sabe por qué una cosa funciona y otra no.
-                <strong> La IA implementa. El diseñador decide.</strong>
+                <strong className="font-semibold"> La IA implementa. El diseñador decide.</strong>
               </p>
             </div>
           </FadeSection>
 
           {/* Próximos pasos */}
           <FadeSection delay={.09}>
-            <div className="border-l-4 border-[#FF8300] rounded-r-xl p-5 bg-[#FF8300]/5 dark:bg-[#FF8300]/8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#FF8300] mb-1">Próximos pasos</p>
-              <p className="text-gray-700 dark:text-gray-200">
+            <div className="border-l-4 border-brand-orange rounded-r-xl p-5 bg-brand-orange/5">
+              <p className="eyebrow text-link mb-1">Próximos pasos</p>
+              <p className="text-ink-body">
                 Testeo con usuarios reales · Métricas de engagement con Vercel Web Analytics · Pasar los colores de marca a tokens en theme.css · Sección de blog o reflexiones de diseño
               </p>
             </div>
@@ -897,20 +837,20 @@ export function PortfolioCaseStudy() {
 
           {/* Impact banner */}
           <FadeSection delay={.12}>
-            <div className="rounded-2xl p-8 text-center text-white bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a]">
-              <p className="text-xl sm:text-2xl font-bold leading-relaxed">
+            <Card className="p-8 text-center">
+              <p className="text-lead sm:text-title-sm font-extrabold leading-normal text-ink">
                 5 casos de estudio · Modo oscuro · Responsive · 2 semanas · Diseñado por mí, implementado con Claude Code
               </p>
-              <p className="text-white/90 mt-3 max-w-xl mx-auto">
+              <p className="text-ink-body mt-3 max-w-xl mx-auto">
                 Un portfolio vivo, hecho con las mismas herramientas que diseño para otros.
               </p>
-            </div>
+            </Card>
           </FadeSection>
 
           {/* Quote */}
           <FadeSection delay={.13}>
-            <blockquote className="border-l-4 border-[#FF8300] pl-6 py-2">
-              <p className="text-lg italic text-gray-700 dark:text-gray-200 leading-relaxed">
+            <blockquote className="border-l-4 border-brand-orange pl-6 py-2">
+              <p className="text-body-lg italic text-ink-body leading-normal">
                 "El mejor portfolio no es el más bonito: es el que demuestra cómo pensás cuando diseñás."
               </p>
             </blockquote>
@@ -918,75 +858,63 @@ export function PortfolioCaseStudy() {
         </div>
       </section>
 
+            <ContributionSection items={[
+        { term: "Research", desc: "Análisis de cómo otros portfolios muestran (o no) su proceso, y de quién los revisa." },
+        { term: "Arquitectura", desc: "Estructura del sitio: identidad, showcase de proyectos y casos de estudio con proceso real." },
+        { term: "Design system", desc: "Tokens, componentes y reglas compartidos por el home y los cinco casos, con modo claro y oscuro." },
+        { term: "Construcción", desc: "Desarrollo asistido por IA con Claude Code sobre React, TypeScript y Tailwind, publicado en Vercel." },
+        { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
+      ]} />
+
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-[#012e2e] to-[#025959]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <section className="relative overflow-hidden bg-page py-16 md:py-24">
+        <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">
-              <div className="flex justify-center">
-                <div className="h-1 w-12 rounded-full bg-[#FF8300]" />
-              </div>
-              <p className="text-white/90 text-xs font-semibold uppercase tracking-widest">¿Siguiente paso?</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-snug">
-                ¿Querés trabajar conmigo?{" "}
-                <span className="text-[#FF8300]">Escribime.</span>
-              </h2>
+              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
+              <SectionTitle>
+                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
+              </SectionTitle>
             </div>
-            <motion.button
-              whileHover={{ backgroundColor: "#e87500", boxShadow: "0 16px 50px rgba(255,131,0,.55)", y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.18 }}
+            <Button size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
               data-ga-action="cta_click"
               data-ga-category="CTA"
-              data-ga-label="Contactar - Portfolio"
-              className="inline-flex items-center px-10 py-4 rounded-2xl bg-[#FF8300] text-gray-900 font-semibold text-lg shadow-2xl transition-all"
-            >
+              data-ga-label="Contactar - Portfolio">
               Ir a contacto
-            </motion.button>
+            </Button>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           NAVEGACIÓN
       ══════════════════════════════════════════ */}
-      <section className="py-10 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-700">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="py-10 bg-page border-t border-divider">
+        <Container>
           <FadeSection>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              {/* Hipervínculo — sin fondo ni borde */}
-              <button
-                onClick={() => navigate("/")}
-                className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#FF8300] dark:hover:text-[#FF8300] transition-colors group"
-              >
-                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
+                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
                 Volver al portfolio
-              </button>
-              {/* Botón secundario — outlined, hover ámbar */}
-              <motion.button
-                whileHover={{ backgroundColor: "#FF8300", borderColor: "#FF8300", color: "#ffffff", boxShadow: "0 8px 24px rgba(255,131,0,.30)" }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.18 }}
-                onClick={() => navigate("/case-study/+bank")}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border-2 border-[#025959] text-[#025959] dark:border-[#4ecfcf] dark:text-[#4ecfcf] font-medium text-sm transition-colors"
-              >
+              </Button>
+              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/+bank")}>
                 Ver Mas+ Bank
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
+              </Button>
             </div>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
       </main>
-      <footer className="py-6 bg-gray-900 dark:bg-gray-950 text-center">
-        <p className="text-gray-400 text-sm">
+      <footer className="py-6 bg-page border-t border-divider text-center">
+        <p className="text-ink-body text-caption">
           © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
         </p>
       </footer>

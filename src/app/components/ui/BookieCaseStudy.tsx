@@ -5,9 +5,9 @@ import {
   ArrowLeft, ArrowRight,
   Users, Search, Lightbulb, Layers, CheckCircle,
   PenLine, MapPin, BookOpen, Smartphone, Info, Route, Github,
+  Map, LockOpen, Trophy, User,
 } from "lucide-react";
 import { SiFigma, SiNotion, SiJira } from "react-icons/si";
-import { useTheme } from "../../contexts/ThemeContext";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
 import bookiePort from "../../../imports/bookie port.jpg";
@@ -16,9 +16,12 @@ import bookieLocalizacion from "../../../imports/bookie-localizacion.svg";
 import bookie1 from "../../../imports/Bookie1.svg";
 import bookie2 from "../../../imports/Bookie2.svg";
 import bookieCertificado  from "../../../imports/bookie-certificado.png";
-import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
+import { Button } from "../ds/Button";
+import { Container } from "../ds/Container";
+import { Card } from "../ds/Card";
+import { SectionTitle, SectionLead } from "../ds/SectionHeading";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
-import { readableTextOn } from "../../utils/color";
 
 /* ─── Constantes ─────────────────────────────────────────────────────────── */
 
@@ -34,47 +37,14 @@ const STEPS: Step[] = [
   { id: "prueba",     num: "05", label: "Prueba",     Icon: CheckCircle, color: "#FF8300" },
 ];
 
-type ToolItem =
-  | { type: "icon";  Icon: React.ElementType; label: string; brandColor: string }
-  | { type: "adobe"; abbr: string;             label: string; brandColor: string };
-
-const TOOLS: ToolItem[] = [
-  { type: "icon",  Icon: SiFigma,  label: "Figma",         brandColor: "#F24E1E" },
-  { type: "adobe", abbr: "Ai",     label: "Illustrator",   brandColor: "#FF9A00" },
-  { type: "adobe", abbr: "Ps",     label: "Photoshop",     brandColor: "#31A8FF" },
-  { type: "icon",  Icon: PenLine,  label: "Lápiz y Papel", brandColor: "#B45309" },
-  { type: "icon",  Icon: SiNotion, label: "Notion",        brandColor: "#000000" },
-  { type: "icon",  Icon: SiJira,   label: "Jira",          brandColor: "#0052CC" },
-  { type: "adobe", abbr: "DE",     label: "DALL·E",        brandColor: "#10A37F" },
-  { type: "adobe", abbr: "MJ",     label: "Midjourney",    brandColor: "#000000" },
-];
+const TOOL_NAMES = ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel", "Notion", "Jira", "DALL·E", "Midjourney"];
 
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
-function FadeSection({ children, className = "", delay = 0 }: {
-  children: React.ReactNode; className?: string; delay?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
-
-/* ─── Tool badge — estático, sin hover ─────────────────────────────────── */
-function ToolBadge(tool: ToolItem) {
-  return <SharedToolBadge label={tool.label} />;
-}
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
@@ -84,101 +54,39 @@ const INDEX_SECTIONS: CaseStudyIndexSection[] = [
   ...STEPS.map((s) => ({ id: s.id, label: s.label, Icon: s.Icon })),
 ];
 
-/* ─── Diagrama horizontal (stepper) ─────────────────────────────────────── */
-function StepNode({ step, index }: { step: Step; index: number }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <motion.button
-      onClick={() => scrollTo(step.id)}
-      onHoverStart={() => setHov(true)} onHoverEnd={() => setHov(false)}
-      whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.94 }}
-      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="flex flex-col items-center gap-3 flex-shrink-0 w-[72px] sm:w-24 group"
-    >
-      <motion.div
-        animate={{ background: hov ? "rgba(255,131,0,0.14)" : "rgba(2,89,89,0.08)", borderColor: hov ? "#FF8300" : "rgba(2,89,89,0.18)" }}
-        transition={{ duration: 0.22 }}
-        className="w-14 h-14 rounded-full border-2 flex items-center justify-center shadow-sm"
-      >
-        <step.Icon className="w-6 h-6 transition-colors duration-200" style={{ color: hov ? "#FF8300" : "#025959" }} />
-      </motion.div>
-      <span className="text-xs sm:text-sm font-medium text-center leading-tight text-[#025959] dark:text-[#4ecfcf]">
-        {step.label}
-      </span>
-    </motion.button>
-  );
-}
-function StepConnector({ index }: { index: number }) {
-  const isOrange = index % 2 === 0;
-  return (
-    <div className="flex-1 flex items-start pt-7 min-w-[24px]">
-      <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 + 0.15, ease: "easeOut" }}
-        className="w-full origin-left"
-        style={{ height: 2, borderRadius: 1, background: isOrange ? "linear-gradient(90deg,rgba(255,131,0,.55),rgba(255,131,0,.25))" : "rgba(209,213,219,0.9)" }} />
-    </div>
-  );
-}
-function ProcessStepper() {
-  return (
-    <div className="w-full overflow-x-auto scrollbar-hide py-6">
-      <div className="flex items-start justify-between min-w-[480px] sm:min-w-0 px-2 sm:px-8 lg:px-16">
-        {STEPS.map((s, i) => (
-          <div key={s.id} className="contents">
-            <StepNode step={s} index={i} />
-            {i < STEPS.length - 1 && <StepConnector index={i} />}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SectionLabel({ text, accent = false }: { text: string; accent?: boolean }) {
-  return (
-    <span className={`inline-block mb-3 px-3 py-1 rounded-full text-sm font-medium ${
-      accent
-        ? "bg-[#FF8300]/12 dark:bg-[#FF8300]/10 text-gray-900 dark:text-[#FF8300]"
-        : "bg-[#025959]/10 dark:bg-[#4ecfcf]/15 text-[#025959] dark:text-[#4ecfcf]"
-    }`}>{text}</span>
-  );
-}
-
 function ComingSoon({ icon, label }: { icon: string; label: string }) {
   return (
     <motion.div
       initial={{ opacity:0, scale:.95 }} whileInView={{ opacity:1, scale:1 }}
       viewport={{ once:true }} transition={{ duration:.5 }}
-      className="rounded-2xl border-2 border-dashed border-[#025959]/25 dark:border-[#025959]/40 bg-[#025959]/04 dark:bg-[#025959]/08 p-12 text-center"
+      className="rounded-card border-2 border-dashed border-line-strong bg-action/20 p-12 text-center"
     >
-      <div className="text-4xl mb-4">{icon}</div>
-      <p className="text-[#025959] dark:text-[#4ecfcf] font-semibold mb-1">Caso de estudio en construcción</p>
-      <p className="text-gray-500 dark:text-gray-400 text-sm">{label}</p>
+      <div className="text-stat mb-4">{icon}</div>
+      <p className="text-link font-semibold mb-1">Caso de estudio en construcción</p>
+      <p className="text-ink-muted text-caption">{label}</p>
     </motion.div>
   );
 }
 
 /* ─── Diagrama de Arquitectura de Información ───────────── */
 function IADiagram() {
-  const { isDark } = useTheme();
-  const bg       = isDark ? "#1f2937"                : "#f9fafb";
-  const lineClr  = isDark ? "rgba(78,207,207,0.25)"  : "rgba(2,89,89,0.18)";
-  const l2Bg     = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)";
-  const l2Border = isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)";
-  const txtL2    = isDark ? "#d1d5db" : "#374151";
-  const txtMute  = isDark ? "#6b7280" : "#9ca3af";
+  const bg       = "var(--surface)";
+  const lineClr  = "var(--line-strong)";
+  const l2Bg     = "var(--tint)";
+  const l2Border = "var(--tint)";
+  const txtL2    = "var(--ink-body)";
+  const txtMute  = "var(--ink-muted)";
 
   const rootCX = 270;
   const l1Y = 62, l1W = 90, l1H = 26;
   const l2Y0 = 108, l2W = 82, l2H = 22, l2Gap = 30;
 
   const cols: Array<{ cx: number; label: string; color: string; items: Array<{ t: string; hl?: boolean }> }> = [
-    { cx:  54, label: "Onboarding",  color: "#025959", items: [{ t: "Registro" }, { t: "Perfil usuario" }, { t: "Tour inicial" }] },
-    { cx: 162, label: "Exploración", color: "#025959", items: [{ t: "Feed" }, { t: "Mapa GPS" }, { t: "Filtros" }] },
-    { cx: 270, label: "Lectura",     color: "#025959", items: [{ t: "Capítulo" }, { t: "Desbloqueo GPS" }, { t: "Transición", hl: true }] },
-    { cx: 378, label: "Creación",    color: "#FF8300", items: [{ t: "Nueva hist." }, { t: "Anclar lugar" }, { t: "Publicar" }] },
-    { cx: 486, label: "Perfil",      color: "#4B5563", items: [{ t: "Historial" }, { t: "Logros" }, { t: "Config." }] },
+    { cx:  54, label: "Onboarding",  color: "var(--link)", items: [{ t: "Registro" }, { t: "Perfil usuario" }, { t: "Tour inicial" }] },
+    { cx: 162, label: "Exploración", color: "var(--link)", items: [{ t: "Feed" }, { t: "Mapa GPS" }, { t: "Filtros" }] },
+    { cx: 270, label: "Lectura",     color: "var(--link)", items: [{ t: "Capítulo" }, { t: "Desbloqueo GPS" }, { t: "Transición", hl: true }] },
+    { cx: 378, label: "Creación",    color: "var(--accent-text)", items: [{ t: "Nueva hist." }, { t: "Anclar lugar" }, { t: "Publicar" }] },
+    { cx: 486, label: "Perfil",      color: "var(--ink-muted)", items: [{ t: "Historial" }, { t: "Logros" }, { t: "Config." }] },
   ];
 
   return (
@@ -223,14 +131,13 @@ function IADiagram() {
 
 /* ─── Diagrama de Flujo del Prototipo ───────────────────── */
 function FlowDiagram() {
-  const { isDark } = useTheme();
-  const bg       = isDark ? "#1f2937"                : "#f9fafb";
-  const lineClr  = isDark ? "rgba(78,207,207,0.30)"  : "rgba(2,89,89,0.22)";
-  const l2Bg     = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)";
-  const l2Border = isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)";
-  const txtL2    = isDark ? "#d1d5db" : "#374151";
-  const txtMute  = isDark ? "#6b7280" : "#9ca3af";
-  const teal     = isDark ? "#4ecfcf" : "#025959";
+  const bg       = "var(--surface)";
+  const lineClr  = "var(--line-strong)";
+  const l2Bg     = "var(--tint)";
+  const l2Border = "var(--tint)";
+  const txtL2    = "var(--ink-body)";
+  const txtMute  = "var(--ink-muted)";
+  const teal     = "var(--action)";
 
   return (
     <svg viewBox="0 0 280 430" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -296,7 +203,7 @@ function FlowDiagram() {
       <path d="M 232 337 Q 262 337 262 222 Q 262 114 232 120" stroke="#FF8300" strokeWidth="1.5" fill="none" strokeDasharray="4 3" opacity="0.4" />
       <polygon points="229,117 233,123 237,117" fill="#FF8300" opacity="0.4" />
       {/* Legend */}
-      <rect x="8" y="374" width="264" height="48" rx="8" fill={isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)"} />
+      <rect x="8" y="374" width="264" height="48" rx="8" fill={"var(--tint)"} />
       <text x="140" y="389" textAnchor="middle" fill={txtMute} fontSize="6.5" fontWeight="700" letterSpacing="1">LEYENDA</text>
       <rect x="16" y="396" width="9" height="9" rx="2" fill="#025959" />
       <text x="30" y="405" fill={txtMute} fontSize="7">Flujos 1 · 2 · 3</text>
@@ -314,14 +221,13 @@ function FlowDiagram() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function BookieCaseStudy() {
-  const { isDark } = useTheme();
   const navigate = useNavigate();
 
   /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <CaseStudyMenuNav title="Bookie" sections={INDEX_SECTIONS} primaryColor="#025959" secondaryColor="#FF8300" />
+    <div className="min-h-screen bg-surface transition-colors duration-300">
+      <CaseStudyMenuNav title="Bookie" sections={INDEX_SECTIONS} />
       <main id="main" tabIndex={-1} className="outline-none">
 
       {/* HERO */}
@@ -336,67 +242,63 @@ export function BookieCaseStudy() {
           imageAlt="Pantalla de la app Bookie"
           imageMobile1={bookie1}
           imageMobile2={bookie2}
-          brandColor="#7A5C22"
-          brandColorDark="#d4a85a"
           variant="phones"
         />
       </div>
 
       {/* DESCRIPCIÓN + FICHA */}
-      <section id="resumen" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection>
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
 
               {/* Narrativa + herramientas */}
               <div className="space-y-6">
-                <SectionLabel text="Descripción del proyecto" />
-                <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">El proyecto</h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  <strong className="text-[#025959] dark:text-[#4ecfcf]">No Country</strong> es un programa de simulación
+                <SectionTitle>Una app de lectura que se desbloquea caminando</SectionTitle>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  <strong className="font-semibold text-link">No Country</strong> es un programa de simulación
                   laboral que forma equipos multidisciplinarios con metodología Agile/Scrum para trabajar proyectos de
                   producto digital con clientes reales. El hackathon Bookie fue una competencia entre equipos.
                 </p>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   El cliente de Bookie tenía clara la historia de usuario que quería contar —una app que desbloquea
                   capítulos al llegar físicamente a ubicaciones específicas— pero no cómo debía suceder dentro de la app.
                   Mi trabajo como UX/UI fue traducir esa visión en un flujo concreto, una marca y un prototipo navegable.
                 </p>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   Nuestro equipo llegó a la instancia de{" "}
-                  <strong className="text-[#025959] dark:text-[#FF8300]">finalistas</strong>. El prototipo fue construido completamente en
+                  <strong className="font-semibold text-link">finalistas</strong>. El prototipo fue construido completamente en
                   Figma y a falta de usuarios reales, las iteraciones se basaron en heurísticas de Nielsen y referentes
                   validados del diseño.
                 </p>
                 <div className="pt-2">
-                  <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
+                  <p className="text-caption eyebrow text-ink-muted mb-4">
                     Herramientas utilizadas
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    {TOOLS.map((t) => <ToolBadge key={t.label} {...t} />)}
+                    <ToolChips names={TOOL_NAMES} />
                   </div>
                 </div>
               </div>
 
               {/* Ficha del proyecto */}
               <div className="space-y-4">
-                <SectionLabel text="Ficha del proyecto" accent />
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     { label: "Rol",       value: "UX/UI Designer" },
                     { label: "Sector",    value: "Entretenimiento digital · Geolocalización · Mobile App" },
                     { label: "Duración",  value: "5 semanas" },
                     { label: "Equipo",    value: "Multidisciplinario — Design · Dev · QA · PM" },
-                    { label: "Resultado", value: "Equipo Finalista · Certificado No Country", full: true },
+                    { label: "Resultado", value: "Top 2 equipos finalistas · Certificado No Country", full: true },
                   ].map(({ label, value, full }, idx) => (
                     <motion.div key={label}
                       initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
                       viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
                       whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
-                      className={`bg-white dark:bg-gray-700 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-600 transition-shadow ${full ? "col-span-2" : ""}`}
+                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${full ? "col-span-2" : ""}`}
                     >
-                      <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1.5">{label}</p>
-                      <p className="text-[#025959] dark:text-[#4ecfcf] text-sm font-semibold leading-snug">{value}</p>
+                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
+                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -408,26 +310,26 @@ export function BookieCaseStudy() {
       </section>
 
       {/* STAR */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+      <section className="py-16 md:py-24 bg-page">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <FadeSection>
-            <span className="inline-block mb-6 px-3 py-1 rounded-full bg-white/10 text-white/90 text-sm">
+            <p className="eyebrow text-accent-text mb-6">
               ★ Logro del proyecto
-            </span>
-            <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug mb-8">
-              "Diseñamos los flujos de una mecánica de juego completamente nueva, convirtiendo una idea abstracta en una{" "}
-              <span className="text-[#FF8300]">experiencia intuitiva</span> que el cliente entendió de inmediato y que se validó con heurísticas de Nielsen."
+            </p>
+            <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
+              "El cliente tenía clara la historia, capítulos que se abren al llegar a un lugar, pero no cómo debía suceder en la app. Diseñamos ese{" "}
+              <span className="text-link">flujo</span> y llegamos a finalistas."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Hackathon No Country" },
-                { label: "Tarea",     desc: "App de lectura con mecánica geolocalizada" },
-                { label: "Acción",    desc: "4+ flujos principales diseñados" },
+                { label: "Situación", desc: "Hackathon No Country: el cliente sabía la historia que quería contar, pero no cómo debía suceder dentro de la app" },
+                { label: "Tarea",     desc: "Traducir esa visión en un flujo concreto, una marca y un prototipo navegable" },
+                { label: "Acción",    desc: "4 flujos principales en Figma, validados con heurísticas de Nielsen" },
                 { label: "Resultado", desc: "Top 2 Finalistas" },
               ].map(({ label, desc }) => (
-                <div key={label} className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 text-left">
-                  <span className="text-white text-xs font-bold uppercase tracking-widest"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-[#FF8300] mr-1.5 align-middle" />{label}</span>
-                  <p className="text-white/85 text-sm mt-1 leading-snug font-semibold">{desc}</p>
+                <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
+                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
+                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
                 </div>
               ))}
             </div>
@@ -436,41 +338,40 @@ export function BookieCaseStudy() {
       </section>
 
       {/* PROCESO */}
-      <section id="metodologia" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection className="text-center mb-12">
-            <SectionLabel text="Metodología" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">Mi proceso de diseño</h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
+            <SectionTitle>Mi proceso de diseño</SectionTitle>
+            <p className="text-ink-muted mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
           </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper /></FadeSection>
+          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════
           01. EMPATIZAR
       ══════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="empatizar" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header */}
           <FadeSection className="mb-12">
-            <SectionLabel text="01 · Empatizar" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-              Benchmark, público objetivo y user persona
-            </h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 italic mb-8">
+            <StageLabel text="01 · Empatizar" />
+            <SectionTitle className="mb-2">
+              Wattpad tiene 97 M de usuarios, pero ninguna app de lectura te pide salir a caminar
+            </SectionTitle>
+            <p className="text-caption text-ink-muted italic mb-8">
               Análisis competitivo · Definición del usuario objetivo · User persona
             </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-4xl">
-              La lectura digital enfrenta tres desafíos concretos: <strong className="text-gray-800 dark:text-gray-100">desconexión entre la literatura y el entorno físico</strong>, monotonía en las plataformas actuales que no logran motivar a los usuarios, y limitada interacción entre autores y lectores para crear experiencias inmersivas. Estas barreras convierten la lectura en una actividad pasiva y descontextualizada.
+            <p className="text-body-lg text-ink-body leading-normal max-w-4xl">
+              La lectura digital enfrenta tres desafíos concretos: <strong className="font-semibold text-ink">desconexión entre la literatura y el entorno físico</strong>, monotonía en las plataformas actuales que no logran motivar a los usuarios, y limitada interacción entre autores y lectores para crear experiencias inmersivas. Estas barreras convierten la lectura en una actividad pasiva y descontextualizada.
             </p>
           </FadeSection>
 
           {/* Público objetivo */}
           <FadeSection className="mb-14" delay={0.1}>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Público objetivo</h3>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+            <h3 className="text-lead font-semibold text-ink mb-2">Público objetivo</h3>
+            <p className="text-ink-body leading-normal mb-6">
               Las personas que más leen en la era digital son jóvenes de 16 a 34 años, en plataformas como Wattpad o Kindle. Prefieren formatos accesibles —ebooks y audiolibros— y están motivados por educación, desarrollo profesional y conexión digital constante.
             </p>
             <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -498,18 +399,18 @@ export function BookieCaseStudy() {
                   key={range}
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.1 }}
-                  className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-sm"
+                  className="rounded-card-featured border border-divider bg-tint overflow-hidden shadow-sm"
                 >
-                  <div className="px-6 py-4 flex items-center gap-3" style={{ backgroundColor: color, color: readableTextOn(color) }}>
+                  <div className={`px-6 py-4 flex items-center gap-3 ${accentOf(color).solid}`}>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest">{label}</p>
-                      <p className="text-2xl font-black">{range}</p>
+                      <p className="eyebrow">{label}</p>
+                      <p className="text-title-sm font-extrabold">{range}</p>
                     </div>
                   </div>
                   <ul className="px-6 py-4 space-y-2.5">
                     {items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                      <li key={item} className="flex items-start gap-2.5 text-caption text-ink-body">
+                        <span aria-hidden="true" className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${accentOf(color).dot}`} />
                         {item}
                       </li>
                     ))}
@@ -519,8 +420,8 @@ export function BookieCaseStudy() {
             </div>
 
             {/* Factores */}
-            <div className="rounded-2xl bg-[#025959]/5 dark:bg-[#4ecfcf]/8 border border-[#025959]/10 dark:border-[#4ecfcf]/15 px-6 py-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-3">
+            <div className="rounded-card bg-action/5 border border-line px-6 py-4">
+              <p className="eyebrow text-link mb-3">
                 Factores que influyen en la lectura digital
               </p>
               <div className="grid sm:grid-cols-3 gap-3">
@@ -529,8 +430,8 @@ export function BookieCaseStudy() {
                   "Relación con educación y desarrollo personal",
                   "Preferencia por formatos cómodos y accesibles",
                 ].map((f, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-[#025959] dark:text-[#4ecfcf] flex-shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2 text-caption text-ink-body">
+                    <CheckCircle className="w-4 h-4 text-link flex-shrink-0 mt-0.5" />
                     {f}
                   </div>
                 ))}
@@ -540,11 +441,11 @@ export function BookieCaseStudy() {
 
           {/* User Persona: Alejandra */}
           <FadeSection className="mb-14" delay={0.15}>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-6">User Persona</h3>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-sm">
+            <h3 className="text-lead font-semibold text-ink mb-6">User Persona</h3>
+            <div className="rounded-card-featured border border-divider bg-tint overflow-hidden shadow-sm">
 
               {/* Header persona */}
-              <div className="bg-gradient-to-r from-[#025959] to-[#037070] px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="bg-brand-teal px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=200&q=80"
                   alt="Alejandra — User Persona"
@@ -556,10 +457,10 @@ export function BookieCaseStudy() {
                   className="w-20 h-20 rounded-full object-cover border-3 border-white/30 shadow-lg flex-shrink-0"
                 />
                 <div className="flex-1">
-                  <p className="text-white/90 text-xs font-semibold uppercase tracking-widest mb-0.5">User Persona</p>
-                  <h4 className="text-2xl font-black text-white">Alejandra</h4>
-                  <p className="text-white/90 text-sm">Lectora y escritora</p>
-                  <p className="text-white text-sm font-medium italic mt-1">"Quiero leer y escribir historias"</p>
+                  <p className="text-white/90 eyebrow mb-0.5">User Persona</p>
+                  <h4 className="text-title-sm font-extrabold text-white">Alejandra</h4>
+                  <p className="text-white/90 text-caption">Lectora y escritora</p>
+                  <p className="text-white text-caption font-semibold italic mt-1">"Quiero leer y escribir historias"</p>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                   {[
@@ -569,28 +470,28 @@ export function BookieCaseStudy() {
                     { label: "Ciudad",      value: "Bogotá"   },
                   ].map(({ label, value }) => (
                     <div key={label} className="text-center">
-                      <p className="text-white/90 text-xs uppercase tracking-widest">{label}</p>
-                      <p className="text-white text-sm font-semibold">{value}</p>
+                      <p className="text-white/90 text-caption eyebrow">{label}</p>
+                      <p className="text-white text-caption font-semibold">{value}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Quote + Bio */}
-              <div className="px-6 py-5 border-b border-gray-100 dark:border-gray-700">
-                <blockquote className="border-l-4 border-[#FF8300] pl-4 mb-4">
-                  <p className="text-gray-600 dark:text-gray-300 italic text-sm leading-relaxed">
+              <div className="px-6 py-5 border-b border-divider">
+                <blockquote className="border-l-4 border-brand-orange pl-4 mb-4">
+                  <p className="text-ink-body italic text-caption leading-normal">
                     "Me gusta la lectura y escribir pero siempre encuentro apps con la misma estrategia de lecturas y la misma dinámica. Me gustaría conectar con otras alternativas para poder disfrutar la lectura de otra manera."
                   </p>
-                  <footer className="mt-1 text-xs text-gray-500 dark:text-gray-300">— Alejandra</footer>
+                  <footer className="mt-1 text-caption text-ink-muted">— Alejandra</footer>
                 </blockquote>
-                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-caption text-ink-body leading-normal">
                   Alejandra es psicóloga, trabaja de manera remota y aprovecha sus tiempos libres para lectura y escritura —su hobby desde pequeña. Es una persona solitaria que busca apps que la saquen de su zona de confort y le permitan experimentar nuevas cosas relacionadas con sus hobbies favoritos.
                 </p>
               </div>
 
               {/* Goals / Frustrations / Motivations */}
-              <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100 dark:divide-gray-700">
+              <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100">
                 {[
                   {
                     title: "Objetivos y metas", color: "#025959", darkColor: "#4ecfcf",
@@ -618,14 +519,13 @@ export function BookieCaseStudy() {
                   },
                 ].map(({ title, color, darkColor, items }) => (
                   <div key={title} className="px-5 py-5">
-                    <p className="text-xs font-bold uppercase tracking-widest mb-3 text-[var(--c)] dark:text-[var(--cd)]"
-                      style={{ "--c": color === "#FF8300" ? "#025959" : color, "--cd": darkColor } as React.CSSProperties}>
+                    <p className={`eyebrow mb-3 ${accentOf(color).text}`}>
                       {title}
                     </p>
                     <ul className="space-y-2">
                       {items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300 leading-snug">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                        <li key={item} className="flex items-start gap-2 text-caption text-ink-body leading-snug">
+                          <span aria-hidden="true" className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${accentOf(color).dot}`} />
                           {item}
                         </li>
                       ))}
@@ -639,19 +539,19 @@ export function BookieCaseStudy() {
 
           {/* Benchmark */}
           <FadeSection className="mb-14" delay={0.2}>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+            <h3 className="text-lead font-semibold text-ink mb-2">
               Benchmark · Aplicaciones similares
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
-              Analicé las tres plataformas de lectura digital más usadas: <strong className="text-gray-800 dark:text-gray-100">Wattpad</strong> (97M usuarios), <strong className="text-gray-800 dark:text-gray-100">Galatea</strong> y <strong className="text-gray-800 dark:text-gray-100">Sueñavela</strong>. El análisis se estructuró en tres ejes: utilidad/onboarding, vocabulario/copy y diseño/ocupación del espacio.
+            <p className="text-ink-body leading-normal mb-6">
+              Analicé las tres plataformas de lectura digital más usadas: <strong className="font-semibold text-ink">Wattpad</strong> (97M usuarios), <strong className="font-semibold text-ink">Galatea</strong> y <strong className="font-semibold text-ink">Sueñavela</strong>. El análisis se estructuró en tres ejes: utilidad/onboarding, vocabulario/copy y diseño/ocupación del espacio.
             </p>
 
             {/* Tabla */}
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm mb-8">
+            <div className="rounded-card-featured border border-divider overflow-hidden shadow-sm mb-8">
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de benchmark (desplazable)">
-                <table className="w-full text-sm">
+                <table className="w-full text-caption">
                   <thead>
-                    <tr className="bg-[#025959] text-white">
+                    <tr className="bg-action text-on-action">
                       <th className="px-5 py-3.5 text-left font-semibold rounded-tl-3xl w-28">App</th>
                       <th className="px-5 py-3.5 text-left font-semibold">Utilidad / Onboarding</th>
                       <th className="px-5 py-3.5 text-left font-semibold">Vocabulario</th>
@@ -682,17 +582,17 @@ export function BookieCaseStudy() {
                       <motion.tr key={app}
                         initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.4 }}
-                        className={`border-t border-gray-100 dark:border-gray-700 ${
-                          i % 2 === 0 ? "bg-white dark:bg-gray-800" : "bg-gray-50/80 dark:bg-gray-700/40"
+                        className={`border-t border-divider ${
+                          i % 2 === 0 ? "bg-surface" : "bg-tint/80"
                         }`}
                       >
                         <td className="px-5 py-4">
-                          <p className="font-bold text-gray-800 dark:text-gray-100">{app}</p>
-                          {badge && <span className="text-xs font-semibold bg-[#025959]/10 dark:bg-[#4ecfcf]/15 text-[#025959] dark:text-[#4ecfcf] px-2 py-0.5 rounded-full">{badge}</span>}
+                          <p className="font-semibold text-ink">{app}</p>
+                          {badge && <span className="text-caption font-semibold bg-action/10 text-link px-2 py-0.5 rounded-full">{badge}</span>}
                         </td>
-                        <td className="px-5 py-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">{onboarding}</td>
-                        <td className="px-5 py-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">{vocab}</td>
-                        <td className="px-5 py-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">{design}</td>
+                        <td className="px-5 py-4 text-caption text-ink-body leading-normal">{onboarding}</td>
+                        <td className="px-5 py-4 text-caption text-ink-body leading-normal">{vocab}</td>
+                        <td className="px-5 py-4 text-caption text-ink-body leading-normal">{design}</td>
                       </motion.tr>
                     ))}
                   </tbody>
@@ -722,25 +622,25 @@ export function BookieCaseStudy() {
                 <motion.div key={app}
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden shadow-sm"
+                  className="rounded-card border border-divider bg-surface overflow-hidden shadow-sm"
                 >
-                  <div className="px-4 py-3 bg-[#025959]/8 dark:bg-[#4ecfcf]/8 border-b border-gray-100 dark:border-gray-700">
-                    <p className="font-bold text-gray-800 dark:text-gray-100">{app}</p>
+                  <div className="px-4 py-3 bg-action/20 border-b border-divider">
+                    <p className="font-semibold text-ink">{app}</p>
                   </div>
                   <div className="px-4 pt-3 pb-1">
-                    <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">Fortalezas</p>
+                    <p className="eyebrow text-emerald-700 dark:text-emerald-400 mb-2">Fortalezas</p>
                     <ul className="space-y-1.5 mb-3">
                       {fortalezas.map((f) => (
-                        <li key={f} className="flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-300">
+                        <li key={f} className="flex items-start gap-1.5 text-caption text-ink-body">
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
                           {f}
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs font-bold uppercase tracking-widest text-rose-700 dark:text-rose-400 mb-2">Debilidades</p>
+                    <p className="eyebrow text-rose-700 dark:text-rose-400 mb-2">Debilidades</p>
                     <ul className="space-y-1.5 pb-3">
                       {debilidades.map((d) => (
-                        <li key={d} className="flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-300">
+                        <li key={d} className="flex items-start gap-1.5 text-caption text-ink-body">
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-400 flex-shrink-0" />
                           {d}
                         </li>
@@ -754,11 +654,11 @@ export function BookieCaseStudy() {
 
           {/* Diferencial de Bookie */}
           <FadeSection delay={0.25}>
-            <div className="rounded-3xl bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a] p-8">
-              <p className="text-white/90 text-xs font-semibold uppercase tracking-widest mb-3">
+            <div className="rounded-card-featured bg-brand-teal p-8">
+              <p className="text-white/90 eyebrow mb-3">
                 Diferencial de Bookie — conclusión del benchmark
               </p>
-              <p className="text-white/90 leading-relaxed mb-8 max-w-3xl">
+              <p className="text-white/90 leading-normal mb-8 max-w-3xl">
                 El hallazgo central fue que las tres plataformas comparten la misma dinámica: la lectura como experiencia pasiva, desconectada del entorno físico. Ninguna conecta la narrativa con el espacio real. Bookie tenía un diferencial genuino — el desafío era comunicarlo desde el primer pantallazo sin necesidad de explicación.
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -771,13 +671,13 @@ export function BookieCaseStudy() {
                   <motion.div key={title}
                     initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }}
-                    className="rounded-2xl bg-white/10 border border-white/15 p-5"
+                    className="rounded-card bg-white/10 border border-white/15 p-5"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-[#FF8300]/20 flex items-center justify-center mb-3">
-                      <Icon className="w-5 h-5 text-[#FF8300]" />
+                    <div className="w-9 h-9 rounded-inner bg-brand-orange/20 flex items-center justify-center mb-3">
+                      <Icon className="w-5 h-5 text-accent-text" />
                     </div>
-                    <p className="text-white font-bold mb-1.5">{title}</p>
-                    <p className="text-white/90 text-xs leading-relaxed">{desc}</p>
+                    <p className="text-white font-semibold mb-1.5">{title}</p>
+                    <p className="text-white/90 text-caption leading-normal">{desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -790,24 +690,24 @@ export function BookieCaseStudy() {
       {/* ══════════════════════════════════════════
           02. DEFINIR
       ══════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="definir" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header */}
           <FadeSection className="mb-10">
-            <SectionLabel text="02 · Definir" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-              Arquitectura de información y flujos de usuario
-            </h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 italic mb-8">
+            <StageLabel text="02 · Definir" />
+            <SectionTitle className="mb-2">
+              Cuatro flujos, y uno es el desbloqueo por GPS
+            </SectionTitle>
+            <p className="text-caption text-ink-muted italic mb-8">
               Arquitectura de la información · Tipos de usuario · Flujos críticos del MVP
             </p>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 El principal desafío arquitectónico fue traducir la visión del cliente —que existía como historia de usuario, no como pantallas— en flujos concretos y navegables. Identifiqué tres tipos de usuario con lógicas distintas de uso: el{" "}
-                <strong className="text-gray-800 dark:text-gray-100">Lector</strong>, el{" "}
-                <strong className="text-gray-800 dark:text-gray-100">Escritor</strong> y el{" "}
-                <strong className="text-gray-800 dark:text-gray-100">Viajero</strong>.
+                <strong className="font-semibold text-ink">Lector</strong>, el{" "}
+                <strong className="font-semibold text-ink">Escritor</strong> y el{" "}
+                <strong className="font-semibold text-ink">Viajero</strong>.
               </p>
               <p>
                 Mapeé cuatro flujos críticos para el MVP: registro y onboarding, exploración de historias cercanas, lectura geolocalizada y creación/publicación de historias. Cada flujo responde a una necesidad distinta y no puede colapsar con otro sin generar confusión.
@@ -817,14 +717,14 @@ export function BookieCaseStudy() {
 
           {/* Architecture decision */}
           <FadeSection className="mb-10" delay={0.1}>
-            <div className="rounded-3xl border-l-4 border-[#025959] dark:border-[#4ecfcf] bg-[#025959]/5 dark:bg-[#4ecfcf]/8 p-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-3">
+            <div className="rounded-card-featured border-l-4 border-action bg-action/5 p-7">
+              <p className="eyebrow text-link mb-3">
                 Decisión de arquitectura
               </p>
-              <p className="text-gray-800 dark:text-gray-100 font-semibold leading-relaxed mb-2">
+              <p className="text-ink font-semibold leading-normal mb-2">
                 Separar el "modo lectura" del "modo exploración" en dos estados visuales claramente diferenciados dentro de la misma app.
               </p>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+              <p className="text-ink-body leading-normal text-caption">
                 Mezclarlos en una sola vista generaría fricción: el usuario que termina un capítulo necesita entender inmediatamente hacia dónde ir físicamente para continuar.
               </p>
             </div>
@@ -832,7 +732,7 @@ export function BookieCaseStudy() {
 
           {/* User types */}
           <FadeSection className="mb-12" delay={0.15}>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-6">Tipos de usuario</h3>
+            <h3 className="text-lead font-semibold text-ink mb-6">Tipos de usuario</h3>
             <div className="grid sm:grid-cols-3 gap-5">
               {[
                 {
@@ -858,18 +758,17 @@ export function BookieCaseStudy() {
                   key={title}
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.1 }}
-                  className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-sm"
+                  className="rounded-card-featured border border-divider bg-tint overflow-hidden shadow-sm"
                 >
                   <div className="p-6 flex flex-col">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
-                      style={{ backgroundColor: `${color}18` }}>
-                      <Icon className="w-5 h-5" style={{ color }} />
+                    <div className={`w-10 h-10 rounded-inner flex items-center justify-center mb-4 ${accentOf(color).tint}`}>
+                      <Icon aria-hidden="true" className={`w-5 h-5 ${accentOf(color).icon}`} />
                     </div>
-                    <p className="font-black text-lg text-gray-800 dark:text-gray-100 mb-1">{title}</p>
-                    <p className="text-sm italic text-gray-500 dark:text-gray-400 mb-3 leading-snug">"{quote}"</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{desc}</p>
+                    <p className="font-extrabold text-body-lg text-ink mb-1">{title}</p>
+                    <p className="text-caption italic text-ink-muted mb-3 leading-snug">"{quote}"</p>
+                    <p className="text-caption text-ink-body leading-normal">{desc}</p>
                   </div>
-                  <div className="h-1.5 w-full" style={{ backgroundColor: color }} />
+                  <div className={`h-1.5 w-full ${accentOf(color).dot}`} />
                 </motion.div>
               ))}
             </div>
@@ -877,11 +776,11 @@ export function BookieCaseStudy() {
 
           {/* IA Diagram */}
           <FadeSection delay={0.2}>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-6 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-1">
+            <div className="rounded-card-featured border border-divider bg-tint p-6 shadow-sm">
+              <p className="eyebrow text-link mb-1">
                 Arquitectura de información
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+              <p className="text-caption text-ink-muted mb-5">
                 5 áreas principales · 15 pantallas · Transición como nodo crítico
               </p>
               <IADiagram />
@@ -894,20 +793,20 @@ export function BookieCaseStudy() {
       {/* ══════════════════════════════════════════
           03. IDEAR
       ══════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="idear" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-12">
-            <SectionLabel text="03 · Idear — Identidad visual" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+            <StageLabel text="03 · Idear — Identidad visual" />
+            <SectionTitle className="mb-6">
               Identidad de marca: cuando el logo cuenta el producto
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            </SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Diseñé la identidad visual de Bookie desde cero, buscando que el logo comunicara el diferencial
                 del producto sin necesidad de texto explicativo. La síntesis visual debía ser inmediatamente
-                legible: <strong className="text-gray-800 dark:text-gray-100">una app de lectura que te lleva a lugares</strong>.
+                legible: <strong className="font-semibold text-ink">una app de lectura que te lleva a lugares</strong>.
               </p>
               <p>
                 El logo combina tres elementos con lógica semántica: un ícono de localización (el viaje físico),
@@ -922,8 +821,8 @@ export function BookieCaseStudy() {
 
             {/* Paleta de color */}
             <FadeSection delay={0.1}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-surface p-6 shadow-sm h-full">
+                <p className="eyebrow text-link mb-5">
                   Paleta de color
                 </p>
                 <div className="flex gap-3 mb-5">
@@ -936,11 +835,11 @@ export function BookieCaseStudy() {
                       viewport={{ once: true }} transition={{ duration: 0.4 }}
                       className="flex-1 flex flex-col gap-2"
                     >
-                      <div className="w-full h-20 rounded-2xl shadow-md" style={{ backgroundColor: hex }} />
-                      <p className="text-sm font-bold text-gray-800 dark:text-gray-100">{name}</p>
-                      <p className="text-xs font-mono text-gray-500 dark:text-gray-400">{hex}</p>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{role}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</p>
+                      <div className="w-full h-20 rounded-card shadow-md" style={{ backgroundColor: hex }} />
+                      <p className="text-caption font-semibold text-ink">{name}</p>
+                      <p className="text-caption font-mono text-ink-muted">{hex}</p>
+                      <p className="eyebrow text-ink-muted">{role}</p>
+                      <p className="text-caption text-ink-muted leading-snug">{desc}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -957,15 +856,15 @@ export function BookieCaseStudy() {
                       viewport={{ once: true }} transition={{ duration: 0.35 }}
                       className="flex-1 flex flex-col gap-1"
                     >
-                      <div className="w-full h-8 rounded-xl border border-gray-200 dark:border-gray-600"
+                      <div className="w-full h-8 rounded-inner border border-divider"
                         style={{ backgroundColor: hex }} />
-                      <p className="text-xs text-center text-gray-500 dark:text-gray-400">{name}</p>
+                      <p className="text-caption text-center text-ink-muted">{name}</p>
                     </motion.div>
                   ))}
                 </div>
-                <div className="mt-5 h-10 rounded-2xl shadow-inner"
+                <div className="mt-5 h-10 rounded-card shadow-inner"
                   style={{ background: "linear-gradient(135deg, #006078 0%, #906E2A 100%)" }} />
-                <p className="mt-2 text-xs text-center text-gray-500 dark:text-gray-400 italic">
+                <p className="mt-2 text-caption text-center text-ink-muted italic">
                   Gradiente de marca — Azul → Marrón dorado
                 </p>
               </div>
@@ -973,44 +872,44 @@ export function BookieCaseStudy() {
 
             {/* Tipografía */}
             <FadeSection delay={0.2}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-surface p-6 shadow-sm h-full">
+                <p className="eyebrow text-link mb-5">
                   Tipografía
                 </p>
                 <div className="space-y-5">
                   <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.45 }}
                     className="border-l-4 border-[#906E2A] pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Display — H1</p>
-                    <p className="text-4xl font-black tracking-tight text-gray-900 dark:text-gray-50 leading-none"
+                    <p className="eyebrow text-ink-muted mb-1">Display — H1</p>
+                    <p className="text-stat font-extrabold tracking-tight text-ink leading-none"
                       style={{ fontFamily: '"Roboto", sans-serif' }}>Bookie</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1.5">Roboto · 700 · 48px · −0.02em</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1.5">Roboto · 700 · 48px · −0.02em</p>
                   </motion.div>
                   <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.45, delay: 0.08 }}
                     className="border-l-4 border-[#006078] pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Heading — H2</p>
-                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100"
+                    <p className="eyebrow text-ink-muted mb-1">Heading — H2</p>
+                    <p className="text-title-sm font-semibold text-ink"
                       style={{ fontFamily: '"Roboto", sans-serif' }}>Tu historia te espera</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Roboto · 600 · 28px · −0.01em</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Roboto · 600 · 28px · −0.01em</p>
                   </motion.div>
                   <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.45, delay: 0.16 }}
-                    className="border-l-4 border-gray-200 dark:border-gray-600 pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Body — Cuerpo</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
+                    className="border-l-4 border-divider pl-4">
+                    <p className="eyebrow text-ink-muted mb-1">Body — Cuerpo</p>
+                    <p className="text-caption text-ink-body leading-normal"
                       style={{ fontFamily: '"Recursive", monospace' }}>
                       Descubre capítulos al llegar a nuevos lugares del mundo real.
                     </p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Recursive · 400 · 16px · 1.6 lh</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Recursive · 400 · 16px · 1.6 lh</p>
                   </motion.div>
                   <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.45, delay: 0.24 }}
-                    className="border-l-4 border-gray-100 dark:border-gray-700 pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Caption / Label</p>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300"
+                    className="border-l-4 border-divider pl-4">
+                    <p className="eyebrow text-ink-muted mb-1">Caption / Label</p>
+                    <p className="eyebrow text-ink-muted"
                       style={{ fontFamily: '"Roboto", sans-serif' }}>CAPÍTULO DESBLOQUEADO</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Roboto · 600 · 11px · 0.08em</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Roboto · 600 · 11px · 0.08em</p>
                   </motion.div>
                 </div>
               </div>
@@ -1019,11 +918,11 @@ export function BookieCaseStudy() {
 
           {/* Síntesis del logo */}
           <FadeSection delay={0.3}>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-1">
+            <div className="rounded-card-featured border border-divider bg-surface p-6 shadow-sm">
+              <p className="eyebrow text-link mb-1">
                 Síntesis del logo
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+              <p className="text-caption text-ink-muted mb-6">
                 Tres elementos semánticos unidos en un solo símbolo visual
               </p>
               <div className="grid sm:grid-cols-2 gap-6">
@@ -1044,32 +943,32 @@ export function BookieCaseStudy() {
                   <motion.div key={title}
                     initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.12 }}
-                    className="rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-5 flex flex-col items-center gap-4"
+                    className="rounded-card bg-tint border border-divider p-5 flex flex-col items-center gap-4"
                   >
-                    <div className="w-full flex items-center justify-center bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm min-h-[160px]">
+                    <div className="w-full flex items-center justify-center bg-surface rounded-inner p-6 shadow-sm min-h-[160px]">
                       <img loading="lazy" decoding="async" src={src} alt={alt} className="max-h-36 w-auto object-contain" />
                     </div>
                     <div className="text-center">
-                      <p className="font-semibold text-gray-800 dark:text-gray-100 mb-1">{title}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{desc}</p>
+                      <p className="font-semibold text-ink mb-1">{title}</p>
+                      <p className="text-caption text-ink-muted leading-normal">{desc}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       {colors.map(({ hex }) => (
                         <span key={hex} className="flex items-center gap-1.5">
-                          <span className="w-3 h-3 rounded-full border border-gray-200" style={{ backgroundColor: hex }} />
-                          <span className="text-xs font-mono text-gray-500 dark:text-gray-300">{hex}</span>
+                          <span className="w-3 h-3 rounded-full border border-divider" style={{ backgroundColor: hex }} />
+                          <span className="text-caption font-mono text-ink-muted">{hex}</span>
                         </span>
                       ))}
                     </div>
                   </motion.div>
                 ))}
               </div>
-              <div className="mt-6 rounded-2xl p-5"
+              <div className="mt-6 rounded-card p-5"
                 style={{ background: "linear-gradient(135deg, #006078 0%, #906E2A 100%)" }}>
-                <p className="text-center text-white font-bold text-lg tracking-wide">
+                <p className="text-center text-white font-semibold text-body-lg tracking-wide">
                   Localización · Guía · Narrativa
                 </p>
-                <p className="text-center text-white text-sm mt-1">
+                <p className="text-center text-white text-caption mt-1">
                   Los tres pilares del logo fusionados en el símbolo de Bookie
                 </p>
               </div>
@@ -1082,19 +981,19 @@ export function BookieCaseStudy() {
       {/* ══════════════════════════════════════════
           04. PROTOTIPAR
       ══════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="prototipar" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-10">
-            <SectionLabel text="04 · Prototipar" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
-              UI Kit completo y flujos de alta fidelidad
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <StageLabel text="04 · Prototipar" />
+            <SectionTitle className="mb-6">
+              Un capítulo que se abre al llegar al lugar
+            </SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Con la identidad y los flujos definidos, construí el{" "}
-                <strong className="text-gray-800 dark:text-gray-100">UI Kit completo en Figma</strong>: tipografías
+                <strong className="font-semibold text-ink">UI Kit completo en Figma</strong>: tipografías
                 sistematizadas (Roboto + Recursive), paleta tokenizada, iconografía propia e ilustraciones, y
                 componentes reutilizables para el equipo de desarrollo.
               </p>
@@ -1111,8 +1010,8 @@ export function BookieCaseStudy() {
             <div className="grid md:grid-cols-2 gap-8 items-stretch">
 
               {/* Left — lista de flujos */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#025959]/8 to-[#FF8300]/8 dark:from-[#025959]/15 dark:to-[#FF8300]/10 border border-[#025959]/15 dark:border-[#4ecfcf]/15 p-7 flex flex-col justify-between">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-6">
+              <div className="rounded-card-featured bg-brand-teal/8 to-[#FF8300]/8 dark:from-brand-teal/15/10 border border-line p-7 flex flex-col justify-between">
+                <p className="eyebrow text-link mb-6">
                   4 flujos críticos · Un MVP listo para Dev
                 </p>
                 <div className="space-y-5 flex-1">
@@ -1131,11 +1030,10 @@ export function BookieCaseStudy() {
                       viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}
                       className="flex items-start gap-3"
                     >
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-sm mt-0.5"
-                        style={{ backgroundColor: color, color: readableTextOn(color) }}>{num}</span>
+                      <span className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-caption font-semibold shadow-sm mt-0.5 ${accentOf(color).solid}`}>{num}</span>
                       <div>
-                        <p className="font-semibold text-sm text-gray-800 dark:text-gray-100">{label}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug mt-0.5">{desc}</p>
+                        <p className="font-semibold text-caption text-ink">{label}</p>
+                        <p className="text-caption text-ink-muted leading-snug mt-0.5">{desc}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -1143,8 +1041,8 @@ export function BookieCaseStudy() {
               </div>
 
               {/* Right — diagrama */}
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-5 shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-3 px-1">
+              <div className="rounded-card-featured border border-divider bg-tint p-5 shadow-sm">
+                <p className="eyebrow text-link mb-3 px-1">
                   Diagrama de flujo · MVP Bookie
                 </p>
                 <FlowDiagram />
@@ -1155,20 +1053,20 @@ export function BookieCaseStudy() {
 
           {/* Decisión de diseño clave */}
           <FadeSection className="mb-10" delay={0.15}>
-            <div className="rounded-3xl border-l-4 border-[#FF8300] bg-[#FF8300]/5 dark:bg-[#FF8300]/8 p-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#025959] dark:text-[#FF8300] mb-3">
+            <div className="rounded-card-featured border-l-4 border-brand-orange bg-brand-orange/5 p-7">
+              <p className="eyebrow text-link mb-3">
                 Decisión de diseño clave — La pantalla de transición
               </p>
-              <p className="text-gray-800 dark:text-gray-100 font-semibold leading-relaxed mb-3">
+              <p className="text-ink font-semibold leading-normal mb-3">
                 La pantalla de transición entre capítulos fue el punto más crítico del flujo: el usuario acaba de
                 leer, y necesita entender inmediatamente hacia dónde ir físicamente para continuar.
               </p>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+              <p className="text-ink-body leading-normal text-caption">
                 Decidí separar claramente el "modo lectura" del "modo exploración" con una pantalla de transición
                 dedicada que mostrara la próxima ubicación en el mapa, la distancia estimada y un adelanto del
                 próximo capítulo —sin mezclar ambas experiencias en una sola vista. Esta decisión responde a la
                 heurística de Nielsen de{" "}
-                <strong className="text-[#025959] dark:text-[#FF8300]">"visibilidad del estado del sistema"</strong>{" "}
+                <strong className="font-semibold text-link">"visibilidad del estado del sistema"</strong>{" "}
                 y al principio de reducción de carga cognitiva.
               </p>
             </div>
@@ -1176,11 +1074,11 @@ export function BookieCaseStudy() {
 
           {/* Figma embed — ancho completo */}
           <FadeSection delay={0.2}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-4">
+            <p className="eyebrow text-link mb-4">
               Prototipo interactivo · Figma
             </p>
             {/* Desktop: iframe centrado, ancho completo de la grid */}
-            <div className="hidden md:block w-full rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-lg mb-8"
+            <div className="hidden md:block w-full rounded-card overflow-hidden border border-divider shadow-lg mb-8"
               style={{ height: "620px" }}>
               <iframe loading="lazy"
                 src="https://embed.figma.com/proto/hps5pgUhOIUXp7aydqOWMq/Bookie?node-id=145-3121&p=f&viewport=434%2C39%2C0.03&scaling=scale-down&content-scaling=responsive&starting-point-node-id=145%3A3121&page-id=0%3A1&show-proto-sidebar=1&embed-host=share"
@@ -1189,21 +1087,16 @@ export function BookieCaseStudy() {
               />
             </div>
             {/* Mobile: botón CTA */}
-            <div className="md:hidden flex flex-col items-center justify-center gap-4 p-10 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 mb-8">
-              <motion.a
-                href="https://www.figma.com/proto/hps5pgUhOIUXp7aydqOWMq/Bookie?node-id=145-3121"
-                target="_blank" rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, boxShadow: "0 8px 30px rgba(2,89,89,.3)" }}
-                whileTap={{ scale: .97 }}
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#025959] text-white rounded-xl font-medium shadow-lg"
-              >
+            <div className="md:hidden flex flex-col items-center justify-center gap-4 p-10 rounded-card border border-divider bg-tint mb-8">
+              <Button href="https://www.figma.com/proto/hps5pgUhOIUXp7aydqOWMq/Bookie?node-id=145-3121" target="_blank" rel="noopener noreferrer">
                 Ver prototipo en Figma →
-              <span className="sr-only"> (se abre en una pestaña nueva)</span></motion.a>
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </Button>
             </div>
             <div className="flex justify-center mb-8">
               <a href="https://github.com/Sofi-Alvarez/Bookie" target="_blank" rel="noopener noreferrer"
                 data-ga-action="github_click" data-ga-category="CTA" data-ga-label="Repo Bookie"
-                className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-[#025959] dark:text-[#4ecfcf] hover:underline">
+                className="inline-flex items-center gap-2 min-h-11 text-caption font-semibold text-link hover:underline">
                 <Github className="w-4 h-4" />
                 Ver el repositorio en GitHub
               <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
@@ -1214,28 +1107,28 @@ export function BookieCaseStudy() {
 
               {/* Funcionalidades */}
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-4">
+                <p className="eyebrow text-link mb-4">
                   Funcionalidades finales
                 </p>
                 <div className="space-y-2.5">
                   {[
-                    { icon: "🗺️", label: "Mapa interactivo",       desc: "Visualización de historias geolocalizadas cercanas al usuario en tiempo real." },
-                    { icon: "🔓", label: "Desbloqueo por GPS",      desc: "Capítulos que se desbloquean automáticamente al llegar a la ubicación física." },
-                    { icon: "📱", label: "Pantalla de transición",  desc: "Separación entre modo lectura y modo exploración con mapa + distancia estimada." },
-                    { icon: "📖", label: "Lector inmersivo",        desc: "Interfaz de lectura limpia con tipografía ajustable y modo noche." },
-                    { icon: "✍️", label: "Creación de historias",  desc: "Herramienta para anclar narrativas a lugares físicos reales del mundo." },
-                    { icon: "🏆", label: "Sistema de logros",       desc: "Progreso del lector, capítulos desbloqueados y exploración acumulada." },
-                    { icon: "👤", label: "Perfil público",          desc: "Historial de historias leídas y publicadas con reputación de escritor." },
-                  ].map(({ icon, label, desc }, i) => (
+                    { Icon: Map, label: "Mapa interactivo",       desc: "Visualización de historias geolocalizadas cercanas al usuario en tiempo real." },
+                    { Icon: LockOpen, label: "Desbloqueo por GPS",      desc: "Capítulos que se desbloquean automáticamente al llegar a la ubicación física." },
+                    { Icon: Smartphone, label: "Pantalla de transición",  desc: "Separación entre modo lectura y modo exploración con mapa + distancia estimada." },
+                    { Icon: BookOpen, label: "Lector inmersivo",        desc: "Interfaz de lectura limpia con tipografía ajustable y modo noche." },
+                    { Icon: PenLine, label: "Creación de historias",  desc: "Herramienta para anclar narrativas a lugares físicos reales del mundo." },
+                    { Icon: Trophy, label: "Sistema de logros",       desc: "Progreso del lector, capítulos desbloqueados y exploración acumulada." },
+                    { Icon: User, label: "Perfil público",          desc: "Historial de historias leídas y publicadas con reputación de escritor." },
+                  ].map(({ Icon, label, desc }, i) => (
                     <motion.div key={label}
                       initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: 0.38, delay: i * 0.06 }}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm"
+                      className="flex items-start gap-3 p-3 rounded-inner bg-surface border border-divider shadow-sm"
                     >
-                      <span className="text-lg flex-shrink-0 mt-0.5">{icon}</span>
+                      <Icon aria-hidden="true" className="size-(--size-icon) text-link flex-shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-sm text-gray-800 dark:text-gray-100">{label}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug mt-0.5">{desc}</p>
+                        <p className="font-semibold text-caption text-ink">{label}</p>
+                        <p className="text-caption text-ink-muted leading-snug mt-0.5">{desc}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -1243,14 +1136,14 @@ export function BookieCaseStudy() {
               </div>
 
               {/* Demo Day */}
-              <div className="rounded-3xl p-6 text-center bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a]">
-                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-white/15 text-white/90 text-xs font-semibold uppercase tracking-widest">
+              <div className="rounded-card-featured p-6 text-center bg-brand-teal">
+                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-white/15 text-white/90 eyebrow">
                   Demo Day · No Country
                 </span>
-                <h3 className="text-xl font-bold text-white mb-2">Finalistas del hackathon</h3>
-                <p className="text-white/90 text-sm leading-relaxed">
+                <h3 className="text-lead font-semibold text-white mb-2">Finalistas del hackathon</h3>
+                <p className="text-white/90 text-caption leading-normal">
                   El prototipo fue presentado ante el cliente y el equipo de No Country. Nuestro equipo{" "}
-                  <strong className="text-white">H3-14</strong> llegó a instancia de finalistas, validando los flujos
+                  <strong className="font-semibold text-white">H3-14</strong> llegó a instancia de finalistas, validando los flujos
                   diseñados como una propuesta funcional y navegable.
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
@@ -1260,9 +1153,9 @@ export function BookieCaseStudy() {
                     { val: "5",   label: "semanas de sprint" },
                     { val: "4+",  label: "roles en el equipo" },
                   ].map(({ val, label }) => (
-                    <div key={label} className="rounded-2xl bg-white/10 border border-white/15 py-3 px-2">
-                      <p className="text-xl font-black text-white">{val}</p>
-                      <p className="text-white/90 text-xs mt-0.5">{label}</p>
+                    <div key={label} className="rounded-card bg-white/10 border border-white/15 py-3 px-2">
+                      <p className="text-lead font-extrabold text-white">{val}</p>
+                      <p className="text-white/90 text-caption mt-0.5">{label}</p>
                     </div>
                   ))}
                 </div>
@@ -1277,19 +1170,19 @@ export function BookieCaseStudy() {
       {/* ══════════════════════════════════════════
           05. PRUEBA
       ══════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="prueba" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header */}
           <FadeSection className="mb-10">
-            <SectionLabel text="05 · Prueba" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
-              Iteración basada en heurísticas y sprint reviews
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <StageLabel text="05 · Prueba" />
+            <SectionTitle className="mb-6">
+              Sin usuarios reales, iteramos con heurísticas de Nielsen y sprint reviews
+            </SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 El prototipo no fue testeado con usuarios reales —las iteraciones se basaron en las{" "}
-                <strong className="text-gray-800 dark:text-gray-100">10 heurísticas de usabilidad de Jakob Nielsen</strong>,
+                <strong className="font-semibold text-ink">10 heurísticas de usabilidad de Jakob Nielsen</strong>,
                 principios de carga cognitiva y feedback del Product Owner de No Country en las reviews semanales de sprint.
               </p>
               <p>
@@ -1300,12 +1193,35 @@ export function BookieCaseStudy() {
             </div>
           </FadeSection>
 
+          {/* Dónde más iteré (sin versión inicial documentada) */}
+          <FadeSection className="mb-10" delay={0.03}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Dónde más iteré</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Pantalla de transición</p>
+                <p className="text-lead font-semibold text-ink mb-2">Separar leer de explorar</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Es el punto donde la lógica de la app era más compleja para el usuario: pasar de leer un capítulo a ir hasta el
+                  siguiente lugar. La versión final muestra progreso, siguiente ubicación y distancia estimada.
+                </p>
+              </Card>
+              <Card className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Flujo de creación</p>
+                <p className="text-lead font-semibold text-ink mb-2">Anclar una historia a un lugar real</p>
+                <p className="text-ink-body text-body leading-normal">
+                  El otro punto donde la información tenía que estar más clara, porque quien escribe decide en qué lugar se
+                  desbloquea cada capítulo.
+                </p>
+              </Card>
+            </div>
+          </FadeSection>
+
           {/* Heurísticas + Criterios */}
           <div className="grid md:grid-cols-2 gap-8 mb-10">
 
             <FadeSection delay={0.05}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-surface p-6 h-full">
+                <p className="eyebrow text-link mb-5">
                   Heurísticas aplicadas
                 </p>
                 <div className="space-y-3">
@@ -1322,12 +1238,12 @@ export function BookieCaseStudy() {
                     <motion.div key={label}
                       initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-[#025959]/5 dark:bg-[#4ecfcf]/8 border border-[#025959]/8 dark:border-[#4ecfcf]/12"
+                      className="flex items-start gap-3 p-3 rounded-inner bg-action/5 border border-line-strong"
                     >
-                      <CheckCircle className="w-4 h-4 text-[#025959] dark:text-[#4ecfcf] flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-link flex-shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-sm text-gray-800 dark:text-gray-100 leading-snug">{label}</p>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-snug">{desc}</p>
+                        <p className="font-semibold text-caption text-ink leading-snug">{label}</p>
+                        <p className="text-caption text-ink-body mt-0.5 leading-snug">{desc}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -1336,8 +1252,8 @@ export function BookieCaseStudy() {
             </FadeSection>
 
             <FadeSection delay={0.1}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#FF8300] mb-5">
+              <div className="rounded-card-featured border border-divider bg-surface p-6 h-full">
+                <p className="eyebrow text-link mb-5">
                   Criterios del cliente
                 </p>
                 <div className="space-y-3">
@@ -1354,12 +1270,12 @@ export function BookieCaseStudy() {
                     <motion.div key={label}
                       initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-[#FF8300]/5 dark:bg-[#FF8300]/8 border border-[#FF8300]/10"
+                      className="flex items-start gap-3 p-3 rounded-inner bg-brand-orange/5 border border-brand-orange/40"
                     >
-                      <CheckCircle className="w-4 h-4 text-[#FF8300] flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="w-4 h-4 text-accent-text flex-shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-sm text-gray-800 dark:text-gray-100 leading-snug">{label}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">{desc}</p>
+                        <p className="font-semibold text-caption text-ink leading-snug">{label}</p>
+                        <p className="text-caption text-ink-muted mt-0.5 leading-snug">{desc}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -1371,12 +1287,12 @@ export function BookieCaseStudy() {
 
           {/* Sin testeo callout */}
           <FadeSection className="mb-10" delay={0.15}>
-            <div className="rounded-3xl border border-dashed border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-6">
+            <div className="rounded-card-featured border border-dashed border-line-strong bg-surface p-6">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0 text-lg">⚠️</div>
+                <div className="w-10 h-10 rounded-inner bg-tint flex items-center justify-center flex-shrink-0 text-body-lg">⚠️</div>
                 <div>
-                  <p className="font-bold text-gray-800 dark:text-gray-100 mb-2">Sin testeo con usuarios reales</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                  <p className="font-semibold text-ink mb-2">Sin testeo con usuarios reales</p>
+                  <p className="text-caption text-ink-body leading-normal">
                     Este proyecto fue construido íntegramente en prototipo sin acceso a usuarios reales para testear.
                     Las iteraciones se basaron en heurísticas de Nielsen y principios validados de diseño centrado en
                     el usuario. Una siguiente etapa natural del proyecto incluiría pruebas de usabilidad con lectores
@@ -1389,14 +1305,14 @@ export function BookieCaseStudy() {
 
           {/* Tabla heurística */}
           <FadeSection className="mb-10" delay={0.2}>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-5">
+            <h3 className="text-lead font-semibold text-ink mb-5">
               Cuadro de validación heurística
             </h3>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
+            <div className="rounded-card-featured border border-divider overflow-hidden shadow-sm">
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de evaluación heurística (desplazable)">
-                <table className="w-full text-sm">
+                <table className="w-full text-caption">
                   <thead>
-                    <tr className="bg-[#025959] text-white">
+                    <tr className="bg-action text-on-action">
                       <th className="px-5 py-3.5 text-left font-semibold rounded-tl-3xl w-44">Heurística · Criterio</th>
                       <th className="px-5 py-3.5 text-left font-semibold">Aplicación en Bookie</th>
                       <th className="px-5 py-3.5 text-left font-semibold rounded-tr-3xl w-28">Estado</th>
@@ -1432,16 +1348,16 @@ export function BookieCaseStudy() {
                       <motion.tr key={item}
                         initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.38 }}
-                        className={`border-t border-gray-100 dark:border-gray-700 ${
-                          alt ? "bg-gray-50/80 dark:bg-gray-700/40" : "bg-white dark:bg-gray-800"
+                        className={`border-t border-divider ${
+                          alt ? "bg-tint/80" : "bg-surface"
                         }`}
                       >
                         <td className="px-5 py-4">
-                          <p className="font-semibold text-xs text-gray-800 dark:text-gray-100 leading-snug">{item}</p>
+                          <p className="font-semibold text-caption text-ink leading-snug">{item}</p>
                         </td>
-                        <td className="px-5 py-4 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">{apply}</td>
+                        <td className="px-5 py-4 text-caption text-ink-body leading-normal">{apply}</td>
                         <td className="px-5 py-4">
-                          <span className={`text-xs font-bold ${status.includes("⭐") ? "text-[#025959] dark:text-[#FF8300]" : "text-emerald-700 dark:text-emerald-400"}`}>
+                          <span className={`text-caption font-semibold ${status.includes("⭐") ? "text-link" : "text-emerald-700 dark:text-emerald-400"}`}>
                             {status}
                           </span>
                         </td>
@@ -1455,27 +1371,27 @@ export function BookieCaseStudy() {
 
           {/* Impact banner */}
           <FadeSection delay={0.25}>
-            <div className="rounded-3xl bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a] p-8 text-center mb-8">
-              <p className="text-white/90 text-xs font-semibold uppercase tracking-widest mb-4">Resultado del proyecto</p>
-              <p className="text-2xl sm:text-3xl font-bold text-white leading-snug">
+            <div className="rounded-card-featured bg-brand-teal p-8 text-center mb-8">
+              <p className="text-white/90 eyebrow mb-4">Resultado del proyecto</p>
+              <p className="text-title-sm sm:text-stat font-semibold text-white leading-snug">
                 4 flujos diseñados · 5 semanas de sprint · 1 prototipo{" "}
-                <span className="text-[#FF8300]">finalista</span>{" "}
+                <span className="text-brand-orange">finalista</span>{" "}
                 entre todos los equipos del hackathon
               </p>
-              <p className="text-white/90 text-sm mt-3">Hackathon Bookie · No Country · Diciembre 2024</p>
+              <p className="text-white/90 text-caption mt-3">Hackathon Bookie · No Country · Diciembre 2024</p>
             </div>
 
             {/* Quote */}
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-900 p-7">
-              <blockquote className="border-l-4 border-[#FF8300] pl-5">
-                <p className="text-gray-600 dark:text-gray-300 italic leading-relaxed mb-4">
+            <div className="rounded-card-featured border border-divider bg-surface p-7">
+              <blockquote className="border-l-4 border-brand-orange pl-5">
+                <p className="text-ink-body italic leading-normal mb-4">
                   "Traducir la visión de un cliente en un flujo concreto es tanto trabajo de UX como de narrativa.
                   El usuario tiene que sentir que la historia lo lleva, no que la app lo interrumpe. Construir el
                   UI Kit desde ese flujo —y no al revés— hizo todo más coherente. Aprendimos que cuando un cliente
                   sabe qué quiere pero no cómo estructurarlo, el primer entregable de valor no es la pantalla: es
                   el flujo que la justifica."
                 </p>
-                <footer className="text-sm font-semibold text-[#025959] dark:text-[#4ecfcf]">
+                <footer className="text-caption font-semibold text-link">
                   — Reflexión del equipo de diseñadores Bookie
                 </footer>
               </blockquote>
@@ -1485,55 +1401,53 @@ export function BookieCaseStudy() {
         </div>
       </section>
 
+            <ContributionSection items={[
+        { term: "Research", desc: "Benchmark de plataformas de lectura digital, definición del público objetivo y user persona." },
+        { term: "Arquitectura y flujos", desc: "Mapa de información y 4 flujos, entre ellos la lectura con desbloqueo por GPS." },
+        { term: "Identidad de marca", desc: "Logo y sistema visual que cuentan el producto: lectura y ubicación." },
+        { term: "UI kit y alta fidelidad", desc: "Componentes y pantallas del prototipo navegable en Figma." },
+        { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
+      ]} />
+
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-[#012e2e] to-[#025959]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <section className="relative overflow-hidden bg-page py-16 md:py-24">
+        <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">
-              <div className="flex justify-center">
-                <div className="h-1 w-12 rounded-full bg-[#FF8300]" />
-              </div>
-              <p className="text-white/90 text-xs font-semibold uppercase tracking-widest">¿Siguiente paso?</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-snug">
-                ¿Querés trabajar conmigo?{" "}
-                <span className="text-[#FF8300]">Escribime.</span>
-              </h2>
+              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
+              <SectionTitle>
+                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
+              </SectionTitle>
             </div>
-            <motion.button
-              whileHover={{ backgroundColor: "#e87500", boxShadow: "0 16px 50px rgba(255,131,0,.55)", y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.18 }}
+            <Button size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
               data-ga-action="cta_click"
               data-ga-category="CTA"
-              data-ga-label="Contactar - Bookie"
-              className="inline-flex items-center px-10 py-4 rounded-2xl bg-[#FF8300] text-gray-900 font-semibold text-lg shadow-2xl transition-all"
-            >
+              data-ga-label="Contactar - Bookie">
               Ir a contacto
-            </motion.button>
+            </Button>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           RECONOCIMIENTO
       ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section className="py-16 md:py-20 bg-page">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <FadeSection className="text-center">
-            <SectionLabel text="Reconocimiento" />
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+            <SectionTitle className="mb-2">
               Certificado de equipo finalista
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">
+            </SectionTitle>
+            <p className="text-ink-muted text-caption mb-8">
               No Country · Hackathon Bookie · Diciembre 2024
             </p>
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.6 }}
-              className="rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-700"
+              className="rounded-card-featured overflow-hidden shadow-2xl border border-divider"
             >
               <img loading="lazy" decoding="async"
                 src={bookieCertificado}
@@ -1548,30 +1462,25 @@ export function BookieCaseStudy() {
       {/* ══════════════════════════════════════════
           NAVEGACIÓN
       ══════════════════════════════════════════ */}
-      <section className="py-10 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-700">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="py-10 bg-page border-t border-divider">
+        <Container>
           <FadeSection>
-            <div className="flex items-center justify-start">
-              {/* Hipervínculo — sin fondo ni borde */}
-              <button
-                onClick={() => navigate("/")}
-                className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#FF8300] dark:hover:text-[#FF8300] transition-colors group"
-              >
-                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
+                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
                 Volver al portfolio
-              </button>
-              {/* Bookie es el último — sin botón derecho */}
+              </Button>
             </div>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
       </main>
-      <footer className="py-6 bg-gray-900 dark:bg-gray-950 text-center">
-        <p className="text-gray-400 text-sm">
+      <footer className="py-6 bg-page border-t border-divider text-center">
+        <p className="text-ink-body text-caption">
           © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
         </p>
       </footer>

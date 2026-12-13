@@ -1,0 +1,121 @@
+/**
+ * Piezas compartidas de los casos de estudio (antes copiadas en cada caso):
+ *  - FadeSection: entrada al hacer scroll
+ *  - StageLabel: marcador de etapa del proceso (01 · Empatizar…)
+ *  - ProcessStepper: recorrido de etapas, con anclas
+ *  - ToolChips: herramientas como Chip del sistema + ToolGlyph
+ *  - ContributionSection: bloque «Mi aporte al proyecto» (qué hice yo), igual en todos los casos
+ * Solo usan tokens y componentes del sistema.
+ */
+import type { ElementType, ReactNode } from "react";
+import { motion } from "motion/react";
+import { Chip } from "../ds/Chip";
+import { Card } from "../ds/Card";
+import { SectionTitle } from "../ds/SectionHeading";
+import { ToolGlyph } from "./ToolGlyph";
+import { scrollBehavior } from "../../utils/motion";
+
+export function FadeSection({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}>{children}</motion.div>
+  );
+}
+
+/** Marcador de etapa (`01 · Empatizar`): etiqueta interna del recorrido, no encabezado de sección. */
+export function StageLabel({ text }: { text: string }) {
+  return <p className="eyebrow text-accent-text mb-3">{text}</p>;
+}
+
+export interface ProcessStep { id: string; label: string; Icon: ElementType }
+
+function scrollTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+}
+
+export function ProcessStepper({ steps }: { steps: ProcessStep[] }) {
+  return (
+    <div className="w-full overflow-x-auto scrollbar-hide py-6">
+      <div className="flex items-start justify-between min-w-[480px] sm:min-w-0 px-2 sm:px-8 lg:px-16">
+        {steps.map((step, i) => (
+          <div key={step.id} className="contents">
+            <motion.button type="button" onClick={() => scrollTo(step.id)}
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="focus-ring group flex flex-col items-center gap-3 flex-shrink-0 w-[72px] sm:w-24 rounded-inner">
+              <span className="w-14 h-14 rounded-full border-2 border-line-strong bg-surface flex items-center justify-center transition-colors duration-(--duration-fast) group-hover:bg-action group-hover:border-action">
+                <step.Icon aria-hidden="true" className="size-(--size-icon-lg) text-link transition-colors duration-(--duration-fast) group-hover:text-on-action" />
+              </span>
+              <span className="text-caption font-semibold text-center leading-tight text-ink">{step.label}</span>
+            </motion.button>
+            {i < steps.length - 1 && (
+              <div aria-hidden="true" className="flex-1 flex items-start pt-7 min-w-[24px]">
+                <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.1 + 0.15, ease: "easeOut" }}
+                  className="w-full origin-left h-0.5 rounded-control bg-line-strong" />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Herramientas utilizadas. El nombre debe existir en ToolGlyph. */
+export function ToolChips({ names }: { names: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {names.map((t) => (
+        <Chip as="li" key={t} variant="tool">
+          <ToolGlyph name={t} className="size-(--size-icon)" color={t === "Maze" ? "currentColor" : undefined} />
+          {t}
+        </Chip>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Acento de una pieza de contenido (tarjeta, ícono, punto). Los casos marcan cada pieza con el
+ * hex de marca ("#025959" teal, "#FF8300" naranja; cualquier otro, neutro); acá se traduce a tokens
+ * que cambian solos con el tema y mantienen el contraste (texto sobre relleno, texto de acento).
+ */
+export const ACCENT = {
+  teal:    { solid: "bg-action text-on-action",             tint: "bg-action/10",       icon: "text-link",        text: "text-link",        dot: "bg-action",       border: "border-action" },
+  orange:  { solid: "bg-brand-orange text-on-orange",       tint: "bg-brand-orange/10", icon: "text-accent-text", text: "text-ink",         dot: "bg-brand-orange", border: "border-brand-orange" },
+  error:   { solid: "bg-error text-page",                  tint: "bg-error-tint",      icon: "text-error",       text: "text-error",       dot: "bg-error",        border: "border-error" },
+  neutral: { solid: "bg-ink-body text-page",                tint: "bg-tint",            icon: "text-ink-body",    text: "text-ink-body",    dot: "bg-ink-muted",    border: "border-line-strong" },
+} as const;
+
+export function accentOf(hex: string) {
+  const h = hex.toLowerCase();
+  if (h === "#025959" || h === "#014040" || h === "#012e2e" || h === "#4ecfcf") return ACCENT.teal;
+  if (h === "#ff8300" || h === "#e87500") return ACCENT.orange;
+  if (h === "#dc2626") return ACCENT.error;
+  return ACCENT.neutral;
+}
+
+/** «Mi aporte al proyecto»: pares área / qué hice. Mismo formato en los cinco casos. */
+export function ContributionSection({ items }: { items: Array<{ term: string; desc: string }> }) {
+  return (
+    <section aria-labelledby="aporte-titulo" className="py-16 md:py-24 bg-page">
+      <div className="max-w-content mx-auto px-6 lg:px-12">
+        <FadeSection>
+          <SectionTitle id="aporte-titulo" className="mb-8">Mi aporte al proyecto</SectionTitle>
+          <Card className="p-6 sm:p-8">
+            <dl className="divide-y divide-divider">
+              {items.map(({ term, desc }) => (
+                <div key={term} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr] sm:gap-8">
+                  <dt className="text-body font-semibold text-ink">{term}</dt>
+                  <dd className="text-body text-ink-body leading-normal">{desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
+        </FadeSection>
+      </div>
+    </section>
+  );
+}

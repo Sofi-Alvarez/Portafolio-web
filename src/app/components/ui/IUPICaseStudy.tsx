@@ -7,7 +7,6 @@ import {
   TrendingUp, Award, PenLine, Info, Route,
 } from "lucide-react";
 import { SiFigma, SiNotion, SiJira } from "react-icons/si";
-import { useTheme } from "../../contexts/ThemeContext";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
 import iupiPort from "../../../imports/iupi port.jpg";
@@ -22,7 +21,11 @@ import iupiMercado from "../../../imports/iupi-mercado.webp";
 import iupiCripto from "../../../imports/iupi-cripto.webp";
 import iupiComunidad from "../../../imports/iupi-comunidad.webp";
 import iupiCertificado from "../../../imports/iupi-certificado.png";
-import { ToolBadge as SharedToolBadge } from "./LegacyToolBadge";
+import { Button } from "../ds/Button";
+import { Container } from "../ds/Container";
+import { SectionTitle, SectionLead } from "../ds/SectionHeading";
+import { Card } from "../ds/Card";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 import { readableTextOn } from "../../utils/color";
 
@@ -48,18 +51,7 @@ const FUNCS = [
   { Icon: Award,        text: "Sistema de metas y seguimiento de progreso" },
 ];
 
-type ToolItem =
-  | { type: "icon";  Icon: React.ElementType; label: string; brandColor: string }
-  | { type: "adobe"; abbr: string;             label: string; brandColor: string };
-
-const TOOLS: ToolItem[] = [
-  { type: "icon",  Icon: SiFigma,  label: "Figma",         brandColor: "#F24E1E" },
-  { type: "adobe", abbr: "Ai",     label: "Illustrator",   brandColor: "#FF9A00" },
-  { type: "adobe", abbr: "Ps",     label: "Photoshop",     brandColor: "#31A8FF" },
-  { type: "icon",  Icon: PenLine,  label: "Lápiz y Papel", brandColor: "#B45309" },
-  { type: "icon",  Icon: SiNotion, label: "Notion",        brandColor: "#000000" },
-  { type: "icon",  Icon: SiJira,   label: "Jira",          brandColor: "#0052CC" },
-];
+const TOOL_NAMES = ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel", "Notion", "Jira"];
 
 /* ════════════════════════════════════════════════════════════
    HELPERS
@@ -68,31 +60,7 @@ function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
-/* ─── Fade-up on scroll ─────────────────────────────────────────────────── */
-function FadeSection({
-  children, className = "", delay = 0,
-}: {
-  children: React.ReactNode; className?: string; delay?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
-
-/* ─── Tool badge — estático, sin hover ─────────────────────────────────── */
-function ToolBadge(tool: ToolItem) {
-  return <SharedToolBadge label={tool.label} />;
-}
 
 /* ════════════════════════════════════════════════════════════
    ÍNDICE — para el menú hamburguesa compartido (CaseStudyMenuNav)
@@ -108,102 +76,6 @@ const INDEX_SECTIONS: CaseStudyIndexSection[] = [
 /* ════════════════════════════════════════════════════════════
    DIAGRAMA HORIZONTAL (stepper)
 ════════════════════════════════════════════════════════════ */
-function StepNode({ step, index }: { step: Step; index: number }) {
-  const [hov, setHov] = useState(false);
-  const { isDark } = useTheme();
-  const bgRest   = isDark ? "rgba(78,207,207,0.10)" : "rgba(2,89,89,0.08)";
-  const bdRest   = isDark ? "rgba(78,207,207,0.30)" : "rgba(2,89,89,0.18)";
-  const icRest   = isDark ? "#4ecfcf"               : "#025959";
-  const txtRest  = isDark ? "#4ecfcf"               : "#025959";
-  return (
-    <motion.button
-      onClick={() => scrollTo(step.id)}
-      onHoverStart={() => setHov(true)}
-      onHoverEnd={() => setHov(false)}
-      whileHover={{ scale: 1.07 }}
-      whileTap={{ scale: 0.94 }}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="flex flex-col items-center gap-3 flex-shrink-0 w-[72px] sm:w-24 group"
-    >
-      <motion.div
-        animate={{
-          background:  hov ? "rgba(255,131,0,0.16)" : bgRest,
-          borderColor: hov ? "#FF8300"              : bdRest,
-        }}
-        transition={{ duration: 0.22 }}
-        className="w-14 h-14 rounded-full border-2 flex items-center justify-center shadow-sm"
-      >
-        <step.Icon
-          className="w-6 h-6 transition-colors duration-200"
-          style={{ color: hov ? "#FF8300" : icRest }}
-        />
-      </motion.div>
-      <span
-        className="text-xs sm:text-sm font-medium text-center leading-tight transition-colors duration-200"
-        style={{ color: hov ? "#FF8300" : txtRest }}
-      >
-        {step.label}
-      </span>
-    </motion.button>
-  );
-}
-
-/* Línea conectora entre pasos */
-function StepConnector({ index }: { index: number }) {
-  const isOrange = index % 2 === 0;
-  const { isDark } = useTheme();
-  const grayLine = isDark ? "rgba(75,85,99,0.8)" : "rgba(209,213,219,0.9)";
-  return (
-    <div className="flex-1 flex items-start pt-7 min-w-[24px]">
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 + 0.15, ease: "easeOut" }}
-        className="w-full origin-left"
-        style={{
-          height: 2,
-          borderRadius: 1,
-          background: isOrange
-            ? "linear-gradient(90deg,rgba(255,131,0,.65),rgba(255,131,0,.25))"
-            : grayLine,
-        }}
-      />
-    </div>
-  );
-}
-
-function ProcessStepper() {
-  return (
-    <div className="w-full overflow-x-auto scrollbar-hide py-6">
-      <div className="flex items-start justify-between min-w-[480px] sm:min-w-0 px-2 sm:px-8 lg:px-16">
-        {STEPS.map((s, i) => (
-          <div key={s.id} className="contents">
-            <StepNode step={s} index={i} />
-            {i < STEPS.length - 1 && <StepConnector index={i} />}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ─── Section label pill ────────────────────────────────────────────────── */
-function SectionLabel({ text, accent = false }: { text: string; accent?: boolean }) {
-  return (
-    <span className={`inline-block mb-3 px-3 py-1 rounded-full text-sm font-medium ${
-      accent
-        ? "bg-[#FF8300]/12 dark:bg-[#FF8300]/10 text-gray-900 dark:text-[#FF8300]"
-        : "bg-[#025959]/10 dark:bg-[#4ecfcf]/15 text-[#025959] dark:text-[#4ecfcf]"
-    }`}>
-      {text}
-    </span>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════════
    WIREFRAME CAROUSEL — todos los breakpoints
 ═══════════════════════════════════════════════════════════ */
@@ -212,7 +84,6 @@ interface WireframeItem { src: string; caption: string }
 function WireframeCarousel({ items }: { items: WireframeItem[] }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { isDark } = useTheme();
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -236,10 +107,8 @@ function WireframeCarousel({ items }: { items: WireframeItem[] }) {
   };
 
   const arrowBase =
-    "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#025959]";
-  const arrowEnabled = isDark
-    ? "bg-gray-700 hover:bg-gray-600 text-gray-200"
-    : "bg-white hover:bg-gray-50 text-gray-600";
+    "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-action";
+  const arrowEnabled = "border border-line-strong bg-surface hover:bg-tint text-ink-body";
   const arrowDisabled = "opacity-30 pointer-events-none";
 
   return (
@@ -283,12 +152,12 @@ function WireframeCarousel({ items }: { items: WireframeItem[] }) {
             role="group"
             aria-label={`Wireframe ${i + 1} de ${items.length}: ${caption}`}
           >
-            <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
-              <div className="w-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center p-6">
+            <div className="rounded-card overflow-hidden border border-divider bg-surface shadow-sm">
+              <div className="w-full bg-tint flex items-center justify-center p-6">
                 <img loading="lazy" decoding="async" src={src} alt={caption} className="w-full h-auto object-contain max-h-80 md:max-h-96" />
               </div>
-              <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-700">
-                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{caption}</p>
+              <div className="px-4 py-3 border-t border-divider">
+                <p className="text-caption font-semibold text-ink-muted">{caption}</p>
               </div>
             </div>
           </div>
@@ -310,14 +179,14 @@ function WireframeCarousel({ items }: { items: WireframeItem[] }) {
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   activeIdx === i
-                    ? "w-6 h-2 bg-[#025959] dark:bg-[#4ecfcf]"
-                    : "w-2 h-2 bg-gray-400 dark:bg-gray-500"
+                    ? "w-6 h-2 bg-action"
+                    : "w-2 h-2 bg-gray-400"
                 }`}
               />
             </button>
           ))}
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400" aria-live="polite">
+        <p className="text-caption text-ink-muted" aria-live="polite">
           {activeIdx + 1} / {items.length}
         </p>
       </div>
@@ -329,14 +198,13 @@ function WireframeCarousel({ items }: { items: WireframeItem[] }) {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function IUPICaseStudy() {
-  const { isDark } = useTheme();
   const navigate = useNavigate();
 
   /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <CaseStudyMenuNav title="IUPI" sections={INDEX_SECTIONS} primaryColor="#025959" secondaryColor="#FF8300" />
+    <div className="min-h-screen bg-surface transition-colors duration-300">
+      <CaseStudyMenuNav title="IUPI" sections={INDEX_SECTIONS} />
       <main id="main" tabIndex={-1} className="outline-none">
 
       {/* ══════════════════════════════════════════
@@ -353,8 +221,6 @@ export function IUPICaseStudy() {
           imageAlt="Pantalla de la app IUPI"
           imageMobile1={iupi1}
           imageMobile2={iupi2}
-          brandColor="#004AAC"
-          brandColorDark="#60a5fa"
           variant="phones"
         />
       </div>
@@ -362,45 +228,41 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           2. DESCRIPCIÓN GENERAL + FICHA
       ══════════════════════════════════════════ */}
-      <section id="resumen" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection>
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
               {/* Left: descripción + herramientas */}
               <div className="space-y-6">
-                <SectionLabel text="Descripción del proyecto" />
-                <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">El proyecto</h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  <strong className="text-[#025959] dark:text-[#4ecfcf]">No Country</strong> es un programa
+                <SectionTitle>Ahorrar e invertir desde la billetera de todos los días</SectionTitle>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  <strong className="font-semibold text-link">No Country</strong> es un programa
                   de simulación laboral que replica equipos de producto reales. En esta edición, el desafío
                   fue desarrollar un MVP completo para IUPI: una billetera digital para el mercado argentino
                   que permitiera a usuarios de distintos niveles de experiencia financiera ahorrar e invertir
                   en un entorno económico complejo.
                 </p>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   El equipo era multidisciplinario — front-end, back-end, QA, PM y diseño — trabajando con
-                  metodología <strong className="text-[#025959] dark:text-[#4ecfcf]">Agile/Scrum</strong>{" "}
+                  metodología <strong className="font-semibold text-link">Agile/Scrum</strong>{" "}
                   durante 5 semanas, con Demo Day final ante el cliente.
                 </p>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-body-lg text-ink-body leading-normal">
                   Mi rol cubrió desde la investigación de competencia hasta el handoff del prototipo
                   navegable en Figma: la capa completa de diseño UX/UI del producto.
                 </p>
                 <div className="pt-2">
-                  <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
+                  <p className="text-caption eyebrow text-ink-muted mb-4">
                     Herramientas utilizadas
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    {TOOLS.map((t) => (
-                      <ToolBadge key={t.label} {...t} />
-                    ))}
+                    <ToolChips names={TOOL_NAMES} />
                   </div>
                 </div>
               </div>
 
               {/* Right: ficha del proyecto */}
               <div className="space-y-4">
-                <SectionLabel text="Ficha del proyecto" accent />
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     { label: "Rol",         value: "UX/UI Designer" },
@@ -413,10 +275,10 @@ export function IUPICaseStudy() {
                       initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
                       viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
                       whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
-                      className={`bg-white dark:bg-gray-700 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-600 transition-shadow ${label === "Validación" ? "col-span-2" : ""}`}
+                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${label === "Validación" ? "col-span-2" : ""}`}
                     >
-                      <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1.5">{label}</p>
-                      <p className="text-[#025959] dark:text-[#4ecfcf] text-sm font-semibold leading-snug">{value}</p>
+                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
+                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -429,29 +291,28 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           3. LOGRO STAR
       ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-[#025959] to-[#014040] dark:from-[#012020] dark:to-[#010a0a]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+      <section className="py-16 md:py-24 bg-page">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <FadeSection>
-            <span className="inline-block mb-6 px-3 py-1 rounded-full bg-white/10 text-white/90 text-sm">
+            <p className="eyebrow text-accent-text mb-6">
               ★ Logro del proyecto
-            </span>
-            <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug mb-8">
-              "En solo 5 semanas transformamos una idea en un{" "}
-              <span className="text-[#FF8300]">MVP fintech completo</span>, para que quienes pagan y
-              ahorran con su billetera puedan invertir en mercado de capitales y cripto desde la misma app."
+            </p>
+            <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
+              "Las billeteras que la gente usa todos los días no ofrecían inversión. En 5 semanas diseñamos un{" "}
+              <span className="text-link">MVP</span> que integra ahorro, mercado de capitales y cripto en una sola app."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación",  desc: "Hackathon No Country" },
-                { label: "Tarea",      desc: "MVP fintech de cero"  },
-                { label: "Acción",     desc: "5 flujos críticos diseñados" },
-                { label: "Resultado",  desc: "2 ecosistemas integrados" },
+                { label: "Situación",  desc: "Hackathon No Country: un brief para incluir financieramente a la población argentina en un contexto económico complejo" },
+                { label: "Tarea",      desc: "Diseñar un MVP fintech de cero para ahorrar e invertir desde una sola plataforma" },
+                { label: "Acción",     desc: "5 flujos críticos diseñados y validados con heurísticas de Nielsen" },
+                { label: "Resultado",  desc: "Capital y cripto integrados en una sola app, presentada en el Demo Day" },
               ].map(({ label, desc }) => (
                 <div key={label}
-                  className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 text-left"
+                  className="rounded-card bg-surface border border-line p-4 text-left"
                 >
-                  <span className="text-white text-xs font-bold uppercase tracking-widest"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-[#FF8300] mr-1.5 align-middle" />{label}</span>
-                  <p className="text-white/85 text-sm mt-1 leading-snug font-semibold">{desc}</p>
+                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
+                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
                 </div>
               ))}
             </div>
@@ -462,59 +323,58 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           4. DIAGRAMA DE PROCESO
       ══════════════════════════════════════════ */}
-      <section id="metodologia" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection className="text-center mb-12">
-            <SectionLabel text="Metodología" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">Mi proceso de diseño</h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">
+            <SectionTitle>Mi proceso de diseño</SectionTitle>
+            <p className="text-ink-muted mt-3 max-w-lg mx-auto">
               5 etapas iterativas para construir una solución centrada en el usuario.
               Clic en cada nodo para ir a esa sección.
             </p>
           </FadeSection>
 
-          <FadeSection delay={.1}><ProcessStepper /></FadeSection>
+          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════
           5. EMPATIZAR
       ══════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="empatizar" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Narrativa */}
           <FadeSection className="mb-14">
-            <SectionLabel text="01 · Empatizar" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
-              Entendiendo el contexto y el usuario
-            </h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-8 italic">
+            <StageLabel text="01 · Empatizar" />
+            <SectionTitle className="mb-3">
+              Las billeteras de uso diario no ofrecían inversión
+            </SectionTitle>
+            <p className="text-caption text-ink-muted mb-8 italic">
               Análisis competitivo · Definición del usuario objetivo · Detección del diferencial
             </p>
             <div className="grid md:grid-cols-2 gap-8 lg:gap-14">
-              <div className="space-y-5 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <div className="space-y-5 text-body-lg text-ink-body leading-normal">
                 <p>
                   El brief del cliente era ambicioso: incluir financieramente a la población argentina en un
                   contexto económico complejo, permitiendo a personas con distintos niveles de experiencia
-                  <strong className="text-[#025959] dark:text-[#4ecfcf]"> ahorrar e invertir desde una sola plataforma</strong>.
+                  <strong className="font-semibold text-link"> ahorrar e invertir desde una sola plataforma</strong>.
                 </p>
                 <p>
                   Analicé la competencia directa —{" "}
-                  <strong className="text-[#025959] dark:text-[#FF8300]">IOL Invertir</strong> y{" "}
-                  <strong className="text-[#025959] dark:text-[#FF8300]">Cocos Capital</strong> — y la indirecta:{" "}
+                  <strong className="font-semibold text-link">IOL Invertir</strong> y{" "}
+                  <strong className="font-semibold text-link">Cocos Capital</strong> — y la indirecta:{" "}
                   Uala, Naranja X, Mercado Pago. El hallazgo fue que plataformas como Cocos ya combinaban
                   ambos mercados, pero con un enfoque orientado al mundo inversor.
                 </p>
                 <p>
                   Las billeteras virtuales de uso cotidiano — las que la gente usa para pagar, cobrar y
                   llevar registro — no ofrecían esa integración. El diferencial real de{" "}
-                  <strong className="text-[#025959] dark:text-[#4ecfcf]">IUPI</strong> era trasladar esa
+                  <strong className="font-semibold text-link">IUPI</strong> era trasladar esa
                   capacidad al perfil de usuario de billetera: alguien que no se define como inversor, pero
                   que podría serlo si la experiencia fuera accesible.
                 </p>
                 <p>
-                  El usuario objetivo tenía entre <strong>18 y 50 años</strong>, ingresos regulares, y
+                  El usuario objetivo tenía entre <strong className="font-semibold">18 y 50 años</strong>, ingresos regulares, y
                   quería superar las opciones tradicionales — plazo fijo, dólar — sin tener conocimiento
                   financiero avanzado.
                 </p>
@@ -522,13 +382,13 @@ export function IUPICaseStudy() {
 
               {/* Benchmark */}
               <FadeSection delay={0.15}>
-                <h3 className="text-base font-semibold text-gray-700 dark:text-gray-200 mb-4 uppercase tracking-widest text-xs">
+                <h3 className="text-body font-semibold text-ink-body mb-4 eyebrow text-caption">
                   Benchmark competitivo
                 </h3>
-                <div tabIndex={0} role="region" aria-label="Tabla de benchmark de plataformas (desplazable)" className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-                  <table className="w-full text-sm">
+                <div tabIndex={0} role="region" aria-label="Tabla de benchmark de plataformas (desplazable)" className="overflow-x-auto rounded-card border border-divider shadow-sm">
+                  <table className="w-full text-caption">
                     <thead>
-                      <tr className="bg-[#025959] text-white">
+                      <tr className="bg-action text-on-action">
                         <th className="px-4 py-3 text-left font-semibold rounded-tl-2xl">Plataforma</th>
                         <th className="px-4 py-3 text-center font-semibold">Tipo</th>
                         <th className="px-4 py-3 text-center font-semibold">Capitales</th>
@@ -549,44 +409,44 @@ export function IUPICaseStudy() {
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: i * 0.07, duration: 0.4 }}
-                          className={`border-t border-gray-100 dark:border-gray-700 ${
+                          className={`border-t border-divider ${
                             row.highlight
-                              ? "bg-[#FF8300]/10 dark:bg-[#FF8300]/15 font-semibold"
+                              ? "bg-brand-orange/10 font-semibold"
                               : i % 2 === 0
-                                ? "bg-white dark:bg-gray-800"
-                                : "bg-gray-50 dark:bg-gray-700/50"
+                                ? "bg-surface"
+                                : "bg-tint"
                           }`}
                         >
-                          <td className={`px-4 py-3 font-medium ${row.highlight ? "text-[#025959] dark:text-[#FF8300]" : "text-gray-700 dark:text-gray-100"}`}>
+                          <td className={`px-4 py-3 font-semibold ${row.highlight ? "text-link" : "text-ink-body"}`}>
                             {row.name}
                           </td>
                           <td className="px-4 py-3 text-center">
-                            <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                            <span className={`px-2 py-0.5 rounded-full text-caption font-semibold ${
                               row.tipo === "Directa"
-                                ? "bg-[#025959]/10 text-[#025959] dark:bg-[#4ecfcf]/15 dark:text-[#4ecfcf]"
+                                ? "bg-action/10 text-link"
                                 : row.tipo === "Propuesta"
-                                ? "bg-[#FF8300]/15 text-gray-900 dark:bg-[#FF8300]/10 dark:text-[#FF8300]"
-                                : "bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-200"
+                                ? "bg-brand-orange/15 text-ink"
+                                : "bg-tint text-ink-body"
                             }`}>
                               {row.tipo}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-center text-lg">
+                          <td className="px-4 py-3 text-center text-body-lg">
                             {row.cap
-                              ? <span className="text-[#025959] dark:text-[#4ecfcf] font-bold">✓</span>
-                              : <span className="text-gray-500 dark:text-gray-400">–</span>}
+                              ? <span className="text-link font-semibold">✓</span>
+                              : <span className="text-ink-muted">–</span>}
                           </td>
-                          <td className="px-4 py-3 text-center text-lg">
+                          <td className="px-4 py-3 text-center text-body-lg">
                             {row.cry
-                              ? <span className="text-[#025959] dark:text-[#4ecfcf] font-bold">✓</span>
-                              : <span className="text-gray-500 dark:text-gray-400">–</span>}
+                              ? <span className="text-link font-semibold">✓</span>
+                              : <span className="text-ink-muted">–</span>}
                           </td>
                         </motion.tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 italic">
+                <p className="mt-3 text-caption text-ink-muted italic">
                   Ninguna billetera de uso cotidiano integraba ambos ecosistemas — ese era el espacio de IUPI.
                 </p>
               </FadeSection>
@@ -598,24 +458,24 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           6. DEFINIR
       ══════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="definir" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Texto */}
           <FadeSection className="mb-14">
-            <SectionLabel text="02 · Definir" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
+            <StageLabel text="02 · Definir" />
+            <SectionTitle className="mb-3">
               Dos ecosistemas, una sola app — sin confundir al usuario
-            </h2>
+            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-8 lg:gap-14 mt-6">
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-body-lg text-ink-body leading-normal">
                 El principal desafío arquitectónico fue integrar dos mundos con lógicas radicalmente
                 distintas. El{" "}
-                <strong className="text-[#025959] dark:text-[#4ecfcf]">mercado de capitales</strong> y el{" "}
-                <strong className="text-[#025959] dark:text-[#FF8300]">mercado cripto</strong> tienen horarios de operación
+                <strong className="font-semibold text-link">mercado de capitales</strong> y el{" "}
+                <strong className="font-semibold text-link">mercado cripto</strong> tienen horarios de operación
                 diferentes, instrumentos distintos y perfiles de riesgo propios.
               </p>
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-body-lg text-ink-body leading-normal">
                 Mapeé los flujos críticos del MVP: registro, onboarding tipo wizard con perfil de riesgo,
                 dashboard personalizado con objetivos, gestión de inversiones y comunidad/noticias
                 financieras. Cada pantalla debía responder a cómo piensa y actúa un usuario sin
@@ -626,7 +486,7 @@ export function IUPICaseStudy() {
 
           {/* Diagrama IA */}
           <FadeSection delay={0.1}>
-            <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-8 text-center">
+            <p className="text-caption eyebrow text-ink-muted mb-8 text-center">
               Arquitectura de la información · MVP IUPI
             </p>
 
@@ -635,7 +495,7 @@ export function IUPICaseStudy() {
               <motion.div
                 initial={{ opacity: 0, y: -16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5 }}
-                className="bg-[#025959] text-white px-8 py-3 rounded-2xl shadow-lg font-bold text-lg tracking-wide"
+                className="bg-action text-on-action px-8 py-3 rounded-card shadow-lg font-semibold text-body-lg tracking-wide"
               >
                 App IUPI
               </motion.div>
@@ -643,12 +503,12 @@ export function IUPICaseStudy() {
 
             {/* Línea vertical desde raíz */}
             <div className="flex justify-center">
-              <div className="w-0.5 h-8 bg-[#025959]/40 dark:bg-[#4ecfcf]/30" />
+              <div className="w-0.5 h-8 bg-action/20" />
             </div>
 
             {/* Línea horizontal */}
             <div className="relative flex justify-center mb-0">
-              <div className="absolute top-0 left-[10%] right-[10%] h-0.5 bg-[#025959]/25 dark:bg-[#4ecfcf]/20" />
+              <div className="absolute top-0 left-[10%] right-[10%] h-0.5 bg-action/20" />
             </div>
 
             {/* Nodos principales */}
@@ -685,29 +545,29 @@ export function IUPICaseStudy() {
                 >
                   {/* Línea desde horizontal hacia nodo */}
                   <div className="flex justify-center mb-1">
-                    <div className="w-0.5 h-5 bg-[#025959]/30 dark:bg-[#4ecfcf]/20" />
+                    <div className="w-0.5 h-5 bg-action/20" />
                   </div>
 
                   {/* Cabecera del nodo */}
                   <div className={`rounded-t-2xl px-4 py-3 flex items-center gap-2 ${
                     accent
-                      ? "bg-[#FF8300] text-gray-900"
-                      : "bg-[#025959] text-white"
+                      ? "bg-brand-orange text-on-orange"
+                      : "bg-action text-on-action"
                   }`}>
                     <Icon className="w-4 h-4 flex-shrink-0" />
-                    <span className="font-semibold text-sm leading-tight">{label}</span>
+                    <span className="font-semibold text-caption leading-tight">{label}</span>
                   </div>
 
                   {/* Sub-ítems */}
-                  <div className="flex-1 bg-white dark:bg-gray-700 rounded-b-2xl border border-t-0 border-gray-100 dark:border-gray-600 shadow-sm overflow-hidden">
+                  <div className="flex-1 bg-surface rounded-b-2xl border border-t-0 border-divider shadow-sm overflow-hidden">
                     {children.map((child, ci) => (
                       <div key={child}
-                        className={`px-4 py-2.5 text-xs text-gray-600 dark:text-gray-300 leading-snug flex items-center gap-2 ${
-                          ci < children.length - 1 ? "border-b border-gray-100 dark:border-gray-600/50" : ""
+                        className={`px-4 py-2.5 text-caption text-ink-body leading-snug flex items-center gap-2 ${
+                          ci < children.length - 1 ? "border-b border-divider" : ""
                         }`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                          accent ? "bg-[#FF8300]/60" : "bg-[#025959]/40 dark:bg-[#4ecfcf]/40"
+                          accent ? "bg-brand-orange/60" : "bg-action/20"
                         }`} />
                         {child}
                       </div>
@@ -717,7 +577,7 @@ export function IUPICaseStudy() {
               ))}
             </div>
 
-            <p className="mt-6 text-xs text-gray-500 dark:text-gray-400 italic text-center">
+            <p className="mt-6 text-caption text-ink-muted italic text-center">
               El nodo Inversiones (naranja) concentra la propuesta diferencial: capitales + cripto en un solo lugar.
             </p>
           </FadeSection>
@@ -727,16 +587,16 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           7. IDEAR
       ══════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="idear" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header */}
           <FadeSection className="mb-12">
-            <SectionLabel text="03 · Idear — Ideación" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+            <StageLabel text="03 · Idear — Ideación" />
+            <SectionTitle className="mb-6">
               Identidad que transmite confianza sin frialdad bancaria
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            </SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Con la arquitectura definida, diseñé la identidad visual de IUPI desde cero — paleta,
                 tipografía, logo e íconos. El desafío era transmitir solidez y confianza sin caer en
@@ -745,8 +605,8 @@ export function IUPICaseStudy() {
               </p>
               <p>
                 El sistema de componentes en Figma se construyó con lógica atómica — componentes
-                reutilizables que funcionaran tanto para la sección <strong className="text-gray-800 dark:text-gray-100">Capital</strong> (tono más formal)
-                como para la sección <strong className="text-gray-800 dark:text-gray-100">Cripto</strong> (tono más dinámico), manteniendo coherencia
+                reutilizables que funcionaran tanto para la sección <strong className="font-semibold text-ink">Capital</strong> (tono más formal)
+                como para la sección <strong className="font-semibold text-ink">Cripto</strong> (tono más dinámico), manteniendo coherencia
                 de marca en ambos mundos.
               </p>
             </div>
@@ -757,8 +617,8 @@ export function IUPICaseStudy() {
 
             {/* ── Paleta de color ── */}
             <FadeSection delay={0.1}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-6 shadow-sm h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-tint p-6 shadow-sm h-full">
+                <p className="eyebrow text-link mb-5">
                   Paleta de color
                 </p>
 
@@ -778,12 +638,12 @@ export function IUPICaseStudy() {
                       className="flex-1 flex flex-col gap-2"
                     >
                       <div
-                        className="w-full h-16 rounded-2xl shadow-md"
+                        className="w-full h-16 rounded-card shadow-md"
                         style={{ backgroundColor: hex }}
                       />
-                      <p className="text-xs font-semibold text-gray-800 dark:text-gray-100">{name}</p>
-                      <p className="text-xs font-mono text-gray-500 dark:text-gray-400">{hex}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">{role}</p>
+                      <p className="text-caption font-semibold text-ink">{name}</p>
+                      <p className="text-caption font-mono text-ink-muted">{hex}</p>
+                      <p className="text-caption text-ink-muted">{role}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -805,20 +665,20 @@ export function IUPICaseStudy() {
                       className="flex-1 flex flex-col gap-1"
                     >
                       <div
-                        className="w-full h-8 rounded-xl border border-gray-200 dark:border-gray-600"
+                        className="w-full h-8 rounded-inner border border-divider"
                         style={{ backgroundColor: hex }}
                       />
-                      <p className="text-xs text-center text-gray-500 dark:text-gray-400">{name}</p>
+                      <p className="text-caption text-center text-ink-muted">{name}</p>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Gradient preview */}
                 <div
-                  className="mt-5 h-12 rounded-2xl shadow-inner"
+                  className="mt-5 h-12 rounded-card shadow-inner"
                   style={{ background: "linear-gradient(135deg, #0D1F3C 0%, #1A3560 55%, #F5A623 100%)" }}
                 />
-                <p className="mt-2 text-xs text-center text-gray-500 dark:text-gray-400 italic">
+                <p className="mt-2 text-caption text-center text-ink-muted italic">
                   Gradiente de marca — Navy → Ámbar
                 </p>
               </div>
@@ -826,8 +686,8 @@ export function IUPICaseStudy() {
 
             {/* ── Tipografía ── */}
             <FadeSection delay={0.2}>
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-6 shadow-sm h-full">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-tint p-6 shadow-sm h-full">
+                <p className="eyebrow text-link mb-5">
                   Tipografía
                 </p>
 
@@ -840,9 +700,9 @@ export function IUPICaseStudy() {
                     transition={{ duration: 0.45 }}
                     className="border-l-4 border-[#F5A623] pl-4"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Display — H1</p>
-                    <p className="text-4xl font-black tracking-tight text-gray-900 dark:text-gray-50 leading-none">IUPI</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Inter · 700 · 48px · −0.02em</p>
+                    <p className="eyebrow text-ink-muted mb-1">Display — H1</p>
+                    <p className="text-stat font-extrabold tracking-tight text-ink leading-none">IUPI</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Inter · 700 · 48px · −0.02em</p>
                   </motion.div>
 
                   {/* Heading */}
@@ -851,11 +711,11 @@ export function IUPICaseStudy() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: 0.08 }}
-                    className="border-l-4 border-[#0D1F3C] dark:border-[#4ecfcf]/60 pl-4"
+                    className="border-l-4 border-[#0D1F3C] pl-4"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Heading — H2</p>
-                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">Tu dinero, tu futuro</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Inter · 600 · 28px · −0.01em</p>
+                    <p className="eyebrow text-ink-muted mb-1">Heading — H2</p>
+                    <p className="text-title-sm font-semibold text-ink">Tu dinero, tu futuro</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Inter · 600 · 28px · −0.01em</p>
                   </motion.div>
 
                   {/* Body */}
@@ -864,13 +724,13 @@ export function IUPICaseStudy() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: 0.16 }}
-                    className="border-l-4 border-gray-200 dark:border-gray-600 pl-4"
+                    className="border-l-4 border-divider pl-4"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Body</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <p className="eyebrow text-ink-muted mb-1">Body</p>
+                    <p className="text-caption text-ink-body leading-normal">
                       Inversiones en pesos, dólares y cripto desde un solo lugar.
                     </p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Inter · 400 · 16px · 1.6 lh</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Inter · 400 · 16px · 1.6 lh</p>
                   </motion.div>
 
                   {/* Caption */}
@@ -879,11 +739,11 @@ export function IUPICaseStudy() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: 0.24 }}
-                    className="border-l-4 border-gray-100 dark:border-gray-700 pl-4"
+                    className="border-l-4 border-divider pl-4"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300 mb-1">Caption / Label</p>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-300">RENDIMIENTO ANUAL ESTIMADO</p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-300 mt-1">Inter · 600 · 11px · 0.08em</p>
+                    <p className="eyebrow text-ink-muted mb-1">Caption / Label</p>
+                    <p className="eyebrow text-ink-muted">RENDIMIENTO ANUAL ESTIMADO</p>
+                    <p className="text-caption font-mono text-ink-muted mt-1">Inter · 600 · 11px · 0.08em</p>
                   </motion.div>
                 </div>
               </div>
@@ -891,8 +751,8 @@ export function IUPICaseStudy() {
 
             {/* ── Atomic Design System card ── */}
             <FadeSection delay={0.3} className="md:col-span-2">
-              <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-6 shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+              <div className="rounded-card-featured border border-divider bg-tint p-6 shadow-sm">
+                <p className="eyebrow text-link mb-5">
                   Sistema de componentes · Figma Atomic Design
                 </p>
 
@@ -926,21 +786,21 @@ export function IUPICaseStudy() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: i * 0.1 }}
-                      className="rounded-2xl overflow-hidden shadow-sm"
+                      className="rounded-card overflow-hidden shadow-sm"
                     >
                       <div
                         className="px-4 py-3"
                         style={{ backgroundColor: color }}
                       >
-                        <p className={`text-xs font-bold uppercase tracking-wide ${textDark ? "text-gray-900" : "text-white"}`}>
+                        <p className={`eyebrow ${textDark ? "text-black" : "text-white"}`}>
                           {level}
                         </p>
                       </div>
-                      <div className="bg-white dark:bg-gray-700 px-4 py-3 space-y-1.5">
+                      <div className="bg-surface px-4 py-3 space-y-1.5">
                         {items.map((item) => (
                           <div key={item} className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-500 flex-shrink-0" />
-                            <p className="text-xs text-gray-600 dark:text-gray-300">{item}</p>
+                            <div className="w-1.5 h-1.5 rounded-full bg-divider flex-shrink-0" />
+                            <p className="text-caption text-ink-body">{item}</p>
                           </div>
                         ))}
                       </div>
@@ -948,7 +808,7 @@ export function IUPICaseStudy() {
                   ))}
                 </div>
 
-                <p className="mt-5 text-xs text-gray-500 dark:text-gray-400 italic text-center">
+                <p className="mt-5 text-caption text-ink-muted italic text-center">
                   Los componentes atómicos garantizan coherencia visual entre la sección Capital (azul marino) y Cripto (ámbar/dorado).
                 </p>
               </div>
@@ -959,13 +819,13 @@ export function IUPICaseStudy() {
           {/* ── Pantallas en baja ── */}
           <FadeSection className="mt-16">
             <div className="mb-10">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-3">
+              <p className="eyebrow text-link mb-3">
                 De la idea al producto — Pantallas en baja
               </p>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
+              <h3 className="text-title-sm font-semibold text-ink mb-4">
                 De la idea al producto
               </h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
+              <p className="text-ink-body leading-normal max-w-3xl">
                 Antes de pasar al alta fidelidad, las decisiones de flujo y arquitectura se pensaron
                 en papel y en wireframes en baja — sin color ni detalle visual, para enfocarse en
                 la estructura y la lógica de navegación.
@@ -996,8 +856,8 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           8. PROTOTIPAR
       ══════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="prototipar" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* ── Bloque principal: texto + diagrama de flujo ── */}
           <FadeSection className="mb-16">
@@ -1005,11 +865,11 @@ export function IUPICaseStudy() {
 
               {/* Texto */}
               <div>
-                <SectionLabel text="04 · Prototipar — Resultados" />
-                <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-5">
+                <StageLabel text="04 · Prototipar — Resultados" />
+                <SectionTitle className="mb-5">
                   5 flujos críticos. Un MVP listo para Dev.
-                </h2>
-                <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                </SectionTitle>
+                <div className="space-y-4 text-ink-body leading-normal">
                   <p>
                     Construí el prototipo navegable en Figma cubriendo los flujos críticos acordados
                     con el equipo de producto y el Product Owner de No Country: registro, onboarding,
@@ -1018,7 +878,7 @@ export function IUPICaseStudy() {
                   </p>
                   <p>
                     Todas las pantallas se entregaron con el tag{" "}
-                    <span className="font-semibold text-[#025959] dark:text-[#4ecfcf]">"Ready for dev"</span>{" "}
+                    <span className="font-semibold text-link">"Ready for dev"</span>{" "}
                     en Figma, junto a las especificaciones de handoff para el equipo de front-end.
                     El sistema de componentes atómicos facilitó la consistencia y redujo el tiempo
                     de implementación.
@@ -1032,20 +892,20 @@ export function IUPICaseStudy() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="rounded-3xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm"
+                className="rounded-card-featured border border-divider bg-surface p-6 shadow-sm"
               >
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf] mb-5">
+                <p className="eyebrow text-link mb-5">
                   Flujo del prototipo navegable
                 </p>
 
                 {/* Nodo raíz */}
                 <div className="flex justify-center mb-2">
-                  <div className="bg-[#0D1F3C] text-white text-xs font-bold px-5 py-2.5 rounded-2xl shadow-md tracking-wide">
+                  <div className="bg-[#0D1F3C] text-white text-caption font-semibold px-5 py-2.5 rounded-card shadow-md tracking-wide">
                     App IUPI
                   </div>
                 </div>
                 <div className="flex justify-center mb-0">
-                  <div className="w-0.5 h-5 bg-gray-300 dark:bg-gray-600" />
+                  <div className="w-0.5 h-5 bg-divider" />
                 </div>
 
                 {/* Flujos principales */}
@@ -1078,26 +938,26 @@ export function IUPICaseStudy() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: i * 0.1 }}
-                      className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700"
+                      className="rounded-card overflow-hidden shadow-sm border border-divider"
                     >
                       {/* Cabecera */}
                       <div className="px-3 py-2.5 flex items-center justify-between" style={{ backgroundColor: color, color: readableTextOn(color) }}>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-mono">{num}</span>
-                          <span className="text-xs font-bold">{label}</span>
+                          <span className="text-caption font-mono">{num}</span>
+                          <span className="text-caption font-semibold">{label}</span>
                         </div>
                         {tag && (
-                          <span className="text-xs font-bold bg-white/30 px-1.5 py-0.5 rounded-full">
+                          <span className="text-caption font-semibold bg-white/30 px-1.5 py-0.5 rounded-full">
                             {tag}
                           </span>
                         )}
                       </div>
                       {/* Pasos */}
-                      <div className="bg-white dark:bg-gray-800 divide-y divide-gray-100 dark:divide-gray-700">
+                      <div className="bg-surface divide-y divide-gray-100">
                         {steps.map((step) => (
                           <div key={step} className="flex items-center gap-2 px-3 py-2">
-                            <CheckCircle className="w-3 h-3 text-[#025959] dark:text-[#4ecfcf] flex-shrink-0" />
-                            <span className="text-xs text-gray-600 dark:text-gray-300">{step}</span>
+                            <CheckCircle className="w-3 h-3 text-link flex-shrink-0" />
+                            <span className="text-caption text-ink-body">{step}</span>
                           </div>
                         ))}
                       </div>
@@ -1107,9 +967,9 @@ export function IUPICaseStudy() {
 
                 {/* Tag Ready for dev */}
                 <div className="mt-4 flex items-center justify-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#025959]/10 dark:bg-[#4ecfcf]/10 border border-[#025959]/20 dark:border-[#4ecfcf]/20">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#025959] dark:text-[#4ecfcf]" />
-                    <span className="text-xs font-semibold text-[#025959] dark:text-[#4ecfcf]">Ready for dev · 5 flujos entregados</span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-action/10 border border-line">
+                    <CheckCircle className="w-3.5 h-3.5 text-link" />
+                    <span className="text-caption font-semibold text-link">Ready for dev · 5 flujos entregados</span>
                   </span>
                 </div>
               </motion.div>
@@ -1119,13 +979,13 @@ export function IUPICaseStudy() {
           {/* ── Prototipo embebido ── */}
           <FadeSection className="mb-16" delay={0.1}>
             {/* Desktop: iframe embed */}
-            <div className="hidden md:block rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-xl bg-white dark:bg-gray-900">
-              <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center gap-3">
+            <div className="hidden md:block rounded-card-featured overflow-hidden border border-divider shadow-xl bg-surface">
+              <div className="px-6 py-4 border-b border-divider flex items-center gap-3">
                 <SiFigma aria-hidden="true" className="w-4 h-4 text-[#F24E1E]" />
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                <p className="text-caption font-semibold text-ink-body">
                   Prototipo navegable — IUPI · H4-03 Fintech
                 </p>
-                <span className="ml-auto text-xs font-semibold bg-[#025959]/10 dark:bg-[#4ecfcf]/10 text-[#025959] dark:text-[#4ecfcf] px-2.5 py-1 rounded-full">
+                <span className="ml-auto text-caption font-semibold bg-action/10 text-link px-2.5 py-1 rounded-full">
                   Figma Embed
                 </span>
               </div>
@@ -1140,20 +1000,15 @@ export function IUPICaseStudy() {
               </div>
             </div>
             {/* Mobile: CTA button */}
-            <div className="md:hidden flex flex-col items-center justify-center gap-4 p-10 rounded-3xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+            <div className="md:hidden flex flex-col items-center justify-center gap-4 p-10 rounded-card-featured border border-divider bg-tint">
               <SiFigma aria-hidden="true" className="w-8 h-8 text-[#F24E1E]" />
-              <p className="text-sm font-semibold text-gray-700 dark:text-gray-200 text-center">
+              <p className="text-caption font-semibold text-ink-body text-center">
                 Prototipo navegable — IUPI · H4-03 Fintech
               </p>
-              <motion.a
-                href="https://www.figma.com/proto/l5F2V6tPaMkSCUYLInM8rQ/H4-03-Fintech?node-id=18-72"
-                target="_blank" rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, boxShadow: "0 8px 30px rgba(2,89,89,.3)" }}
-                whileTap={{ scale: .97 }}
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#025959] text-white rounded-xl font-medium shadow-lg"
-              >
+              <Button href="https://www.figma.com/proto/l5F2V6tPaMkSCUYLInM8rQ/H4-03-Fintech?node-id=18-72" target="_blank" rel="noopener noreferrer">
                 Ver prototipo en Figma →
-              <span className="sr-only"> (se abre en una pestaña nueva)</span></motion.a>
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </Button>
             </div>
           </FadeSection>
 
@@ -1163,7 +1018,7 @@ export function IUPICaseStudy() {
 
               {/* Funcionalidades finales */}
               <div>
-                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-5">
+                <h3 className="text-lead font-semibold text-ink mb-5">
                   Funcionalidades finales
                 </h3>
                 <ul className="space-y-3">
@@ -1174,10 +1029,10 @@ export function IUPICaseStudy() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.08, duration: 0.5 }}
-                      className="flex items-center gap-3 text-gray-600 dark:text-gray-300"
+                      className="flex items-center gap-3 text-ink-body"
                     >
-                      <div className="w-8 h-8 rounded-xl bg-[#FF8300]/10 dark:bg-[#FF8300]/15 flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-4 h-4 text-[#FF8300]" />
+                      <div className="w-8 h-8 rounded-inner bg-brand-orange/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-4 h-4 text-accent-text" />
                       </div>
                       {text}
                     </motion.li>
@@ -1191,15 +1046,15 @@ export function IUPICaseStudy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55 }}
-                className="p-6 rounded-3xl bg-gradient-to-br from-[#025959]/10 to-[#FF8300]/10 dark:from-[#025959]/20 dark:to-[#FF8300]/15 border border-[#025959]/15 dark:border-[#025959]/30"
+                className="p-6 rounded-card-featured bg-brand-teal/10 to-[#FF8300]/10 dark:from-brand-teal/20/15 border border-line"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FF8300]/15 flex items-center justify-center">
-                    <Award className="w-5 h-5 text-[#FF8300]" />
+                  <div className="w-9 h-9 rounded-inner bg-brand-orange/15 flex items-center justify-center">
+                    <Award className="w-5 h-5 text-accent-text" />
                   </div>
-                  <h4 className="font-bold text-gray-800 dark:text-gray-100 text-lg">Demo Day · No Country</h4>
+                  <h4 className="font-semibold text-ink text-body-lg">Demo Day · No Country</h4>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                <p className="text-ink-body text-caption leading-normal">
                   IUPI fue presentado exitosamente ante un panel de evaluadores de la industria fintech,
                   recibiendo feedback positivo por la claridad del flujo y la propuesta de valor.
                 </p>
@@ -1214,25 +1069,25 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           9. PRUEBA
       ══════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-24 bg-white dark:bg-gray-900 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section id="prueba" className="py-16 md:py-24 bg-page scroll-mt-20">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-12">
-            <SectionLabel text="05 · Prueba — Validación" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
-              Validación heurística y presentación al cliente
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <StageLabel text="05 · Prueba — Validación" />
+            <SectionTitle className="mb-6">
+              Sin usuarios reales, las heurísticas recortaron el onboarding
+            </SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Sin usuarios reales disponibles en el marco del hackathon, la validación se realizó
-                mediante las <strong className="text-gray-800 dark:text-gray-100">heurísticas de Nielsen</strong> — visibilidad del estado del sistema,
+                mediante las <strong className="font-semibold text-ink">heurísticas de Nielsen</strong> — visibilidad del estado del sistema,
                 control del usuario, consistencia, prevención de errores y diseño minimalista —
                 aplicadas sobre cada pantalla del prototipo.
               </p>
               <p>
                 El equipo realizó revisiones cruzadas de los flujos y se iteró sobre los puntos de
-                fricción detectados: principalmente en el <strong className="text-gray-800 dark:text-gray-100">onboarding</strong> (reducir la cantidad de
+                fricción detectados: principalmente en el <strong className="font-semibold text-ink">onboarding</strong> (reducir la cantidad de
                 pasos sin perder el perfil de riesgo) y en la transición entre la sección Capital
                 y la sección Cripto. El MVP fue presentado en el Demo Day ante el cliente.
               </p>
@@ -1241,22 +1096,22 @@ export function IUPICaseStudy() {
 
           {/* Tabla heurística */}
           <FadeSection className="mb-16" delay={0.1}>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center gap-3">
-                <CheckCircle className="w-4 h-4 text-[#025959] dark:text-[#4ecfcf]" />
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#025959] dark:text-[#4ecfcf]">
+            <div className="rounded-card-featured border border-divider bg-tint overflow-hidden shadow-sm">
+              <div className="px-6 py-4 border-b border-divider flex items-center gap-3">
+                <CheckCircle className="w-4 h-4 text-link" />
+                <p className="eyebrow text-link">
                   Cuadro de validación — 10 heurísticas de Nielsen aplicadas a IUPI
                 </p>
               </div>
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de evaluación heurística (desplazable)">
-                <table className="w-full text-sm">
+                <table className="w-full text-caption">
                   <thead>
-                    <tr className="border-b border-gray-100 dark:border-gray-700">
-                      <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide w-6">#</th>
-                      <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Heurística</th>
-                      <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Aplicación en IUPI</th>
-                      <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Hallazgo / Iteración</th>
-                      <th className="text-center px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Estado</th>
+                    <tr className="border-b border-divider">
+                      <th className="text-left px-6 py-3 eyebrow text-ink-muted w-6">#</th>
+                      <th className="text-left px-4 py-3 eyebrow text-ink-muted">Heurística</th>
+                      <th className="text-left px-4 py-3 eyebrow text-ink-muted">Aplicación en IUPI</th>
+                      <th className="text-left px-4 py-3 eyebrow text-ink-muted">Hallazgo / Iteración</th>
+                      <th className="text-center px-4 py-3 eyebrow text-ink-muted">Estado</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1338,25 +1193,25 @@ export function IUPICaseStudy() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.35, delay: i * 0.05 }}
-                        className={`border-b border-gray-100 dark:border-gray-700/50 last:border-0 ${
-                          i % 2 === 0 ? "bg-white dark:bg-gray-800/60" : "bg-gray-50/80 dark:bg-gray-700/40"
+                        className={`border-b border-divider last:border-0 ${
+                          i % 2 === 0 ? "bg-surface" : "bg-tint/80"
                         }`}
                       >
                         <td className="px-6 py-3.5">
-                          <span className="text-xs font-mono text-gray-500 dark:text-gray-400">{num}</span>
+                          <span className="text-caption font-mono text-ink-muted">{num}</span>
                         </td>
                         <td className="px-4 py-3.5">
-                          <span className="text-xs font-semibold text-gray-700 dark:text-gray-200">{h}</span>
+                          <span className="text-caption font-semibold text-ink-body">{h}</span>
                         </td>
-                        <td className="px-4 py-3.5 text-xs text-gray-500 dark:text-gray-400 max-w-xs">{app}</td>
-                        <td className="px-4 py-3.5 text-xs text-gray-500 dark:text-gray-400 max-w-xs">{find}</td>
+                        <td className="px-4 py-3.5 text-caption text-ink-muted max-w-xs">{app}</td>
+                        <td className="px-4 py-3.5 text-caption text-ink-muted max-w-xs">{find}</td>
                         <td className="px-4 py-3.5 text-center">
                           {ok ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-tint text-success text-caption font-semibold">
                               <CheckCircle className="w-3 h-3" /> Resuelto
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-tint text-warning text-caption font-semibold">
                               ⟳ V2
                             </span>
                           )}
@@ -1369,91 +1224,108 @@ export function IUPICaseStudy() {
             </div>
           </FadeSection>
 
+          {/* Decisión descartada */}
+          <FadeSection className="mt-12" delay={0.1}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Lo que dejamos para V2, y por qué</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Postergado · heurística 7</p>
+                <p className="text-lead font-semibold text-ink mb-2">Onboarding abreviable</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Un camino corto para quien ya tiene experiencia previa, en línea con “flexibilidad y eficiencia de uso”.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido · MVP del hackathon</p>
+                <p className="text-lead font-semibold text-ink mb-2">Perfil de riesgo completo para todos</p>
+                <p className="text-ink-body text-body leading-normal">
+                  El hackathon priorizó el perfil de riesgo completo, así que la versión abreviada quedó para V2.
+                </p>
+              </Card>
+            </div>
+          </FadeSection>
+
         </div>
       </section>
 
       {/* ══════════════════════════════════════════
           10. IMPACTO (card sobre fondo neutro)
       ══════════════════════════════════════════ */}
-      <section id="impacto" className="py-16 md:py-20 bg-gray-50 dark:bg-gray-800 scroll-mt-20">
+      <section id="impacto" className="py-16 md:py-20 bg-page scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <FadeSection>
-            <div className="rounded-3xl px-8 py-12 md:px-14 md:py-14 text-center bg-[#025959]">
-              <TrendingUp className="w-12 h-12 text-[#FF8300] mx-auto mb-6" />
-              <h2 className="text-3xl font-bold text-white mb-5">El impacto del proyecto</h2>
-              <p className="text-xl text-white/90 leading-relaxed mb-10 max-w-2xl mx-auto">
+            <Card className="px-8 py-12 md:px-14 md:py-14 text-center">
+              <TrendingUp aria-hidden="true" className="w-12 h-12 text-link mx-auto mb-6" />
+              <SectionTitle className="mb-5">El impacto del proyecto</SectionTitle>
+              <p className="text-lead text-ink-body leading-normal mb-10 max-w-2xl mx-auto">
                 IUPI demostró que es posible diseñar una experiencia financiera inclusiva sin sacrificar
                 potencia funcional. En 5 semanas logramos un MVP completo con flujos validados por heurísticas.
               </p>
-              <blockquote className="border-l-4 border-[#FF8300] pl-6 text-left max-w-xl mx-auto">
-                <p className="text-white/90 italic leading-relaxed text-lg">
+              <blockquote className="border-l-4 border-brand-orange pl-6 text-left max-w-xl mx-auto">
+                <p className="text-ink-body italic leading-normal text-body-lg">
                   "El diseño no solo hace las cosas bonitas — las hace accesibles para quienes antes no tenían acceso."
                 </p>
-                <footer className="mt-3 text-white/90 text-sm">— Reflexión del equipo IUPI</footer>
+                <footer className="mt-3 text-ink-muted text-caption">— Reflexión del equipo IUPI</footer>
               </blockquote>
-            </div>
+            </Card>
           </FadeSection>
         </div>
       </section>
 
+            <ContributionSection items={[
+        { term: "Research", desc: "Análisis de competencia directa (IOL Invertir, Cocos Capital) e indirecta (Ualá, Naranja X, Mercado Pago) y detección del diferencial." },
+        { term: "Arquitectura", desc: "Dos ecosistemas, Capital y Cripto, dentro de una sola app sin confundir al usuario." },
+        { term: "Identidad", desc: "Sistema visual que transmite confianza sin la frialdad de la banca tradicional." },
+        { term: "Flujos y prototipo", desc: "5 flujos críticos y un MVP listo para entregar a desarrollo." },
+        { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
+      ]} />
+
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-[#012e2e] to-[#025959]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <section className="relative overflow-hidden bg-page py-16 md:py-24">
+        <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">
-              {/* Línea separadora ámbar */}
-              <div className="flex justify-center">
-                <div className="h-1 w-12 rounded-full bg-[#FF8300]" />
-              </div>
-              <p className="text-white/90 text-xs font-semibold uppercase tracking-widest">¿Siguiente paso?</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-snug">
-                ¿Querés trabajar conmigo?{" "}
-                <span className="text-[#FF8300]">Escribime.</span>
-              </h2>
+              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
+              <SectionTitle>
+                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
+              </SectionTitle>
             </div>
-            {/* Botón primario — color-secondary #FF8300, hover ámbar oscuro */}
-            <motion.button
-              whileHover={{ backgroundColor: "#e87500", boxShadow: "0 16px 50px rgba(255,131,0,.55)", y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.18 }}
+            <Button size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
               data-ga-action="cta_click"
               data-ga-category="CTA"
-              data-ga-label="Contactar - IUPI"
-              className="inline-flex items-center px-10 py-4 rounded-2xl bg-[#FF8300] text-gray-900 font-semibold text-lg shadow-2xl transition-all"
-            >
+              data-ga-label="Contactar - IUPI">
               Ir a contacto
-            </motion.button>
+            </Button>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           11. CERTIFICADO
       ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-gray-50 dark:bg-gray-800">
+      <section className="py-16 md:py-24 bg-page">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <FadeSection className="mb-10">
-            <SectionLabel text="Reconocimiento" accent />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">Certificado de participación</h2>
+            <SectionTitle>Certificado de participación</SectionTitle>
           </FadeSection>
           <FadeSection delay={.15}>
             <motion.div
               whileHover={{ scale:1.03, boxShadow:"0 24px 60px rgba(2,89,89,.18)" }}
               transition={{ duration:.4, ease:[.22,1,.36,1] }}
-              className="rounded-3xl overflow-hidden shadow-2xl mb-8 cursor-zoom-in mx-auto max-w-xl"
+              className="rounded-card-featured overflow-hidden shadow-2xl mb-8 cursor-zoom-in mx-auto max-w-xl"
             >
               <img loading="lazy" decoding="async" src={iupiCertificado} alt="Certificado No Country — IUPI" className="w-full h-auto object-contain" />
             </motion.div>
             <div className="flex items-center justify-center gap-3 mb-3">
-              <Award className="w-5 h-5 text-[#FF8300]" />
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100">No Country · Hackathon 2025</h3>
+              <Award className="w-5 h-5 text-accent-text" />
+              <h3 className="font-semibold text-ink">No Country · Hackathon 2025</h3>
             </div>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg mx-auto">
+            <p className="text-ink-body leading-normal max-w-lg mx-auto">
               Reconocimiento por participación como{" "}
-              <strong className="text-[#025959] dark:text-[#4ecfcf]">UX/UI Designer</strong> en el proyecto
+              <strong className="font-semibold text-link">UX/UI Designer</strong> en el proyecto
               IUPI — ahorro e inversiones para el mercado argentino. Enero 2025.
             </p>
           </FadeSection>
@@ -1464,40 +1336,29 @@ export function IUPICaseStudy() {
       {/* ══════════════════════════════════════════
           NAVEGACIÓN
       ══════════════════════════════════════════ */}
-      <section className="py-10 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-700">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="py-10 bg-page border-t border-divider">
+        <Container>
           <FadeSection>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              {/* Hipervínculo — sin fondo ni borde */}
-              <button
-                onClick={() => navigate("/")}
-                className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#FF8300] dark:hover:text-[#FF8300] transition-colors group"
-              >
-                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
+                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
                 Volver al portfolio
-              </button>
-              {/* Botón secundario — outlined, hover ámbar */}
-              <motion.button
-                whileHover={{ backgroundColor: "#FF8300", borderColor: "#FF8300", color: "#ffffff", boxShadow: "0 8px 24px rgba(255,131,0,.30)" }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.18 }}
-                onClick={() => navigate("/case-study/portfolio")}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border-2 border-[#025959] text-[#025959] dark:border-[#4ecfcf] dark:text-[#4ecfcf] font-medium text-sm transition-colors"
-              >
+              </Button>
+              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/portfolio")}>
                 Ver Portfolio Web
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
+              </Button>
             </div>
           </FadeSection>
-        </div>
+        </Container>
       </section>
 
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
       </main>
-      <footer className="py-6 bg-gray-900 dark:bg-gray-950 text-center">
-        <p className="text-gray-400 text-sm">
+      <footer className="py-6 bg-page border-t border-divider text-center">
+        <p className="text-ink-body text-caption">
           © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
         </p>
       </footer>
