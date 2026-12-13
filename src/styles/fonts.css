@@ -1,0 +1,6 @@
+/* Tipografías de la landing, alojadas en el sitio (sin pedir nada a Google Fonts).
+   - Inter variable: todos los pesos en un solo archivo.
+   - Manrope 800: solo para el texto de los glifos de herramientas de Sobre mí (ToolGlyph).
+   Las de los casos de estudio (Manrope 400–700, Instrument Serif) se cargan en el caso de Milestone. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/manrope/800.css";

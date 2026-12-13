@@ -5,6 +5,7 @@
  * Ideate, Prototipar, Testing) usa un explorador con stepper horizontal
  * que filtra entre sus distintas vistas.
  */
+import "./milestoneFonts";
 import { ElementType, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router";
