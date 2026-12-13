@@ -163,6 +163,10 @@ function ProjectAccordion() {
   const [active, setActive] = useState(0);
   const [rowW, setRowW] = useState(1056);
   const [heights, setHeights] = useState<number[]>([]);
+  /* Portadas pedidas: solo la del panel abierto al cargar. Las demás se piden cuando hay intención de abrirlas
+     (cursor encima, foco o apertura), para no descargar en la carga inicial imágenes de paneles cerrados. */
+  const [wanted, setWanted] = useState<number[]>([0]);
+  const want = (i: number) => setWanted((w) => (w.includes(i) ? w : [...w, i]));
   const rowRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
@@ -212,6 +216,7 @@ function ProjectAccordion() {
   const openPanel = (i: number, moveFocus: boolean) => {
     if (i === active) return;
     if (moveFocus) focusAfter.current = i;
+    want(i);
     setActive(i);
   };
 
@@ -223,7 +228,9 @@ function ProjectAccordion() {
         return (
 <Card as="article" border="divider"
             key={project.slug}
+            onFocus={() => want(i)}
             onPointerEnter={() => {
+              want(i);
               clearHover();
               if (!open && isDesktop && canHover) hoverTimer.current = window.setTimeout(() => openPanel(i, false), HOVER_DELAY_MS);
             }}
@@ -293,7 +300,7 @@ function ProjectAccordion() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={project.image}
+                  src={wanted.includes(i) ? project.image : undefined}
                   alt=""
                   className={`w-full h-full ${project.fit === "contain" ? "object-contain p-[6%]" : "object-cover"}`}
                 />

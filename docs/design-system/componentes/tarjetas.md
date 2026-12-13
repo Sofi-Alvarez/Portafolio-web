@@ -35,3 +35,7 @@ Carrusel con puntos (`PagerDot`; solo md+) y flechas de 44 px (botón de ícono)
 - Una tarjeta = un único destino o acción principal.
 - Texto sobre degradé: medir contraste en el punto más claro.
 - Radios: dos niveles, ver [forma](../fundamentos/forma-sombra-movimiento.md). Estándar 16 px (lo que se repite), protagonista 24 px (pieza única: Useberry, recomendación).
+
+## Carga de las portadas de proyecto
+- Al cargar la home solo se pide la portada del panel abierto. Las de los paneles cerrados se piden cuando hay intención de abrirlos: cursor encima, foco por teclado o apertura (estado `wanted` en `Projects.tsx`). La caja de la imagen mantiene su proporción 4:3, así que no hay saltos de layout.
+- Las portadas ya están comprimidas (WebP, calidad ~82): recomprimirlas ahorra menos de 12 KB y con pérdida visible. Una portada nueva se exporta igual y se declara en `PROJECTS`.
