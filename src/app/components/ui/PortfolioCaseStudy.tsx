@@ -284,7 +284,7 @@ export function PortfolioCaseStudy() {
                 </p>
                 <p>
                   <a href="https://github.com/Sofi-Alvarez/Portafolio-web" target="_blank" rel="noopener noreferrer"
-                    data-ga-action="github_click" data-ga-category="CTA" data-ga-label="Código Portfolio"
+                    data-ga-action="code_click" data-ga-category="CTA" data-ga-label="Código Portfolio"
                     className="inline-flex items-center gap-2 min-h-11 text-caption font-semibold text-link hover:underline">
                     <Github className="w-4 h-4" />
                     Ver el código en GitHub
@@ -880,7 +880,8 @@ export function PortfolioCaseStudy() {
             </div>
             <Button size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="cta_click"
+              data-ga-action="contact_click"
+              data-ga-method="case_cta"
               data-ga-category="CTA"
               data-ga-label="Contactar - Portfolio">
               Ir a contacto

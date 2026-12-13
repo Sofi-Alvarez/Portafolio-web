@@ -3,6 +3,7 @@ import { Logo } from "./ui/Logo";
 import { scrollBehavior } from "../utils/motion";
 import { TextLink } from "./ds/TextLink";
 import { Container } from "./ds/Container";
+import { openConsentPreferences } from "../../utils/analytics";
 
 const LINKS = [
   { label: "Inicio",    id: "home"     },
@@ -93,7 +94,7 @@ export function Footer() {
                   href={CV}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-ga-action="download_cv"
+                  data-ga-action="cv_download"
                   data-ga-category="CTA"
                   data-ga-label="Obtener currículum (footer)"
                 >
@@ -112,9 +113,14 @@ export function Footer() {
           <p className="flex flex-wrap items-center gap-x-2">
             © 2026 Sofía Álvarez. Diseñado por mí con <Heart className="size-(--size-icon-sm) fill-brand-orange text-brand-orange" aria-label="amor" /> e implementado con Claude Code
           </p>
-          <TextLink className="inline-flex items-center gap-1.5 min-h-11" onClick={() => scrollTo("home")}>
-            Volver arriba <ArrowUp className="size-(--size-icon-sm)" aria-hidden="true" />
-          </TextLink>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <TextLink variant="neutral" className="inline-flex items-center min-h-11 font-normal" onClick={openConsentPreferences}>
+              Preferencias de cookies
+            </TextLink>
+            <TextLink className="inline-flex items-center gap-1.5 min-h-11" onClick={() => scrollTo("home")}>
+              Volver arriba <ArrowUp className="size-(--size-icon-sm)" aria-hidden="true" />
+            </TextLink>
+          </div>
         </div>
       </Container>
     </footer>

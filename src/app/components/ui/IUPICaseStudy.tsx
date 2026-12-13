@@ -1294,7 +1294,8 @@ export function IUPICaseStudy() {
             </div>
             <Button size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="cta_click"
+              data-ga-action="contact_click"
+              data-ga-method="case_cta"
               data-ga-category="CTA"
               data-ga-label="Contactar - IUPI">
               Ir a contacto

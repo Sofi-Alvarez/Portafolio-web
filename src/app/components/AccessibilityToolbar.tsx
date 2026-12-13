@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import type { ElementType } from "react";
 import { PROFILES, TEXT_STEPS, useA11y, type Prefs, type ProfileId } from "../contexts/AccessibilityContext";
+import { trackEvent } from "../../utils/analytics";
+import { useTrackChange } from "../../hooks/useTrackChange";
 import { Button } from "./ds/Button";
 import { Switch } from "./ds/Switch";
 import { ChoiceCard } from "./ds/ChoiceCard";
@@ -123,6 +125,9 @@ export function AccessibilityToolbar() {
   const titleId = useId();
   const read = useReadAloud();
   const { pathname } = useLocation();
+
+  useTrackChange(open, (isOpen) => { if (isOpen) trackEvent("a11y_panel_open"); });
+  useTrackChange(read.reading, (on) => { if (on) trackEvent("a11y_read_aloud"); });
 
   useEffect(() => { read.stop(); }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 

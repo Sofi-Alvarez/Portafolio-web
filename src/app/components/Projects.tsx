@@ -13,6 +13,8 @@ import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 import { SectionTitle } from "./ds/SectionHeading";
 import { Container } from "./ds/Container";
+import { trackEvent } from "../../utils/analytics";
+import { useTrackChange } from "../../hooks/useTrackChange";
 
 /* ══════════════════════════════════════════════════════════
    PROJECT DATA
@@ -213,6 +215,8 @@ function ProjectAccordion() {
     focusAfter.current = null;
   }, [active]);
 
+  useTrackChange(active, (i) => trackEvent("project_open", { project_title: PROJECTS[i].title }));
+
   const openPanel = (i: number, moveFocus: boolean) => {
     if (i === active) return;
     if (moveFocus) focusAfter.current = i;
@@ -343,7 +347,7 @@ function ProjectAccordion() {
                   to={project.slug}
                   tabIndex={open ? 0 : -1}
                   aria-label={`Ver caso de estudio: ${project.title}`}
-                  data-ga-action="project_click"
+                  data-ga-action="case_open"
                   data-ga-category="Projects"
                   data-ga-label={project.title}
                 >

@@ -11,6 +11,8 @@ import { SectionTitle } from "./ds/SectionHeading";
 import { PagerDot } from "./ds/PagerDot";
 import { initials } from "./ds/Avatar";
 import { Container } from "./ds/Container";
+import { trackEvent } from "../../utils/analytics";
+import { useTrackChange } from "../../hooks/useTrackChange";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ES TRABAJAR CONMIGO
@@ -140,6 +142,8 @@ export function Recommendations() {
   const rec = RECOMMENDATIONS[active];
   const long = isLong(rec);
   const showFull = !long || expanded;
+
+  useTrackChange(active, (i) => trackEvent("recommendation_view", { slide_index: i + 1, slide_count: RECOMMENDATIONS.length }));
 
   const go = (i: number) => {
     setActive((i + N) % N);

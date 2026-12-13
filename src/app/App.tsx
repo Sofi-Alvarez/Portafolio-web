@@ -14,6 +14,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { AccessibilityProvider, useA11y } from "./contexts/AccessibilityContext";
 import { AccessibilityToolbar } from "./components/AccessibilityToolbar";
 import { useAnalytics } from "../hooks/useAnalytics";
+import { ConsentBanner } from "./components/ConsentBanner";
 import { scrollBehavior } from "./utils/motion";
 
 /* Cada caso de estudio se descarga recién cuando se visita (code splitting por ruta) */
@@ -177,6 +178,7 @@ export default function App() {
       <AnalyticsLayer />
       <AnimatedRoutes />
       <AccessibilityToolbar />
+      <ConsentBanner />
       <Analytics />
       </MotionLayer>
       </AccessibilityProvider>

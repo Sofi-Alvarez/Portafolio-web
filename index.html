@@ -51,8 +51,23 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      /* Consent Mode v2: todo denegado hasta que la persona acepte el aviso de cookies.
+         La elección guardada (analytics-consent) se aplica antes de configurar GA4. */
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (localStorage.getItem('analytics-consent') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) { /* sin storage: queda denegado */ }
       gtag('js', new Date());
-      gtag('config', 'G-5713WXGF86', { anonymize_ip: true });
+      /* send_page_view:false → los page_view los manda useAnalytics en cada cambio de ruta */
+      gtag('config', 'G-5713WXGF86', { send_page_view: false });
     </script>
   </head>
   <body>

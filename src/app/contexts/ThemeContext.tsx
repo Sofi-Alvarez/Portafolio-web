@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { trackEvent } from "../../utils/analytics";
+import { useTrackChange } from "../../hooks/useTrackChange";
 
 interface ThemeContextType {
   isDark: boolean;
@@ -24,6 +26,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
+
+  useTrackChange(isDark, (dark) => trackEvent("theme_toggle", { theme: dark ? "dark" : "light" }));
 
   const toggleTheme = () => {
     setIsDark((prev) => {

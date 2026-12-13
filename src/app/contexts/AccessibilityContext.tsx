@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import { trackEvent } from "../../utils/analytics";
 
 /* Preferencias de accesibilidad de la persona: se guardan en el navegador y se aplican como
    clases en <html> (ver src/styles/index.css) y como tamaño base de letra (--font-size). */
@@ -101,10 +102,12 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   }, [prefs]);
 
   const setPref = useCallback(<K extends keyof Prefs>(key: K, value: Prefs[K]) => {
+    trackEvent("a11y_setting", { setting: key, value: String(value) });
     setPrefs((p) => ({ ...p, [key]: value }));
   }, []);
 
   const toggleProfile = useCallback((id: ProfileId) => {
+    trackEvent("a11y_profile", { profile: id });
     setPrefs((p) => {
       const on = profileOn(p, id);
       const next = { ...p };
@@ -116,7 +119,10 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const reset = useCallback(() => setPrefs(DEFAULTS), []);
+  const reset = useCallback(() => {
+    trackEvent("a11y_reset");
+    setPrefs(DEFAULTS);
+  }, []);
 
   const value = useMemo<A11yContextType>(() => ({
     prefs,

@@ -53,7 +53,8 @@ export function Contact() {
             href={LINKEDIN}
             target="_blank"
             rel="noopener noreferrer"
-            data-ga-action="linkedin_click"
+            data-ga-action="contact_click"
+            data-ga-method="linkedin"
             data-ga-category="CTA"
             data-ga-label="LinkedIn Contacto"
             size="xl"
@@ -70,7 +71,8 @@ export function Contact() {
           <span>o escribime a{" "}</span>
           <TextLink
             href={`mailto:${EMAIL}`}
-            data-ga-action="email_click"
+            data-ga-action="contact_click"
+            data-ga-method="email"
             data-ga-category="CTA"
             data-ga-label="Email Contacto"
             className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
@@ -82,7 +84,7 @@ export function Contact() {
             href={CV}
             target="_blank"
             rel="noopener noreferrer"
-            data-ga-action="download_cv"
+            data-ga-action="cv_download"
             data-ga-category="CTA"
             data-ga-label="Obtener currículum"
             className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"

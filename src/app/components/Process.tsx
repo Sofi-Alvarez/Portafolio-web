@@ -8,6 +8,8 @@ import { IconButton } from "./ds/IconButton";
 import { Card } from "./ds/Card";
 import { SectionTitle, SectionLead } from "./ds/SectionHeading";
 import { Container } from "./ds/Container";
+import { trackEvent } from "../../utils/analytics";
+import { useTrackChange } from "../../hooks/useTrackChange";
 
 /* ══════════════════════════════════════════════════════════
    CÓMO ENCARO UN PROYECTO
@@ -292,6 +294,7 @@ function StageDetail({
 ══════════════════════════════════════════════════════════ */
 function MobileStages({ pal }: { pal: Pal }) {
   const [open, setOpen] = useState(0);
+  useTrackChange(open, (i) => { if (i >= 0) trackEvent("process_stage_view", { stage: i + 1, stage_name: STAGES[i].name, view: "mobile" }); });
   const reduced = prefersReduced();
   return (
     <ol className="m-0 p-0 list-none flex flex-col">
@@ -430,6 +433,7 @@ export function Process() {
 
   const [width, setWidth] = useState(0);
   const [active, setActive] = useState(0);
+  useTrackChange(active, (i) => trackEvent("process_stage_view", { stage: i + 1, stage_name: STAGES[i].name, view: "desktop" }));
   /* La animación se pausa desde el panel de accesibilidad o con prefers-reduced-motion (WCAG 2.2.2) */
   const { reduceMotion: paused } = useA11y();
   const [visible, setVisible] = useState(false);

@@ -31,6 +31,7 @@ La versión visual con componentes reales vive en la ruta `/design-system` (no i
 | Estrellas por sección (`skyStars`) | `src/app/components/Projects.tsx` |
 | Estado de accesibilidad (`useA11y`) | `src/app/components/AccessibilityToolbar.tsx` |
 | Secciones de la landing | `src/app/components/{Hero,About,Projects,Process,Recommendations,Contact,Footer,Navbar}.tsx` |
+| Analítica: eventos, consentimiento y aviso de cookies (ver [docs/analytics.md](../analytics.md)) | `src/utils/analytics.ts`, `src/hooks/useAnalytics.ts`, `src/app/components/ConsentBanner.tsx` |
 
 ## Cómo mantenerlo
 

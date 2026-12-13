@@ -110,6 +110,9 @@ export function Navbar() {
                       key={item.label}
                       size="md"
                       onClick={() => scrollToSection(item.href)}
+                      data-ga-action="nav_click"
+                      data-ga-label={item.label}
+                      data-ga-menu="desktop"
                       aria-current={active ? "location" : undefined}
                       className={active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}
                     >
@@ -118,7 +121,7 @@ export function Navbar() {
                   );
                 }
                 return (
-                  <NavItem key={item.label} active={active} onClick={() => scrollToSection(item.href)}>
+                  <NavItem key={item.label} active={active} onClick={() => scrollToSection(item.href)} data-ga-action="nav_click" data-ga-label={item.label} data-ga-menu="desktop">
                     {item.label}
                   </NavItem>
                 );
@@ -206,6 +209,9 @@ export function Navbar() {
                         size="xl"
                         fullWidth
                         onClick={() => scrollToSection(item.href)}
+                        data-ga-action="nav_click"
+                        data-ga-label={item.label}
+                        data-ga-menu="mobile"
                         aria-current={active ? "location" : undefined}
                         className={`mt-4 py-3 ${active ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-page" : ""}`}
                       >
@@ -219,6 +225,9 @@ export function Navbar() {
                         transition={{ delay: index * 0.1 }}
                         active={active}
                         onClick={() => scrollToSection(item.href)}
+                        data-ga-action="nav_click"
+                        data-ga-label={item.label}
+                        data-ga-menu="mobile"
                       >
                         {item.label}
                       </MotionDrawerItem>
