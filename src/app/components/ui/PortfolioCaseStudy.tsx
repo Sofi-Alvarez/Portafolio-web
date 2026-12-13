@@ -674,8 +674,8 @@ export function PortfolioCaseStudy() {
               {[
                 { val: "5",      unit: "casos de estudio", sub: "completos y documentados" },
                 { val: "2",      unit: "semanas",          sub: "de concepto a producto publicado" },
-                // TODO: re-medir al terminar el rediseño y actualizar junto con Projects.tsx (ver CLAUDE.md)
-                { val: "225 KB", unit: "carga inicial",    sub: "antes era un HTML único de 33 MB" },
+                // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimado" y actualizar junto con Projects.tsx (ver CLAUDE.md)
+                { val: "275 KB", unit: "carga inicial", sub: "estimada, 35 % menos que antes" },
               ].map(({ val, unit, sub }) => (
                 <motion.div key={unit} whileHover={{ scale: 1.04 }}
                   className="rounded-card bg-surface border border-divider p-6 shadow-sm">

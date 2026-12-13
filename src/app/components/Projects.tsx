@@ -59,8 +59,8 @@ const PROJECTS: ProjectDef[] = [
   {
     slug: "/case-study/portfolio",
     title: "Sitio web personal",
-    /* TODO: re-medir la carga inicial al terminar el rediseño (225 KB vs 33 MB ≈ -99%) */
-    result: { figure: "-99%", caption: "de carga inicial, antes un HTML de 33 MB" },
+    /* TODO: cifra ESTIMADA (~274 KB medidos en local vs ~430 KB del sitio anterior). Re-medir sobre el sitio publicado y quitar "estimado" (ver CLAUDE.md) */
+    result: { figure: "-35%", caption: "de carga inicial vs. la versión anterior del sitio (estimado)" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
     tags: ["Desarrollo asistido por IA", "Accesibilidad", "Responsive"],
