@@ -1207,11 +1207,11 @@ export function IUPICaseStudy() {
                         <td className="px-4 py-3.5 text-caption text-ink-muted max-w-xs">{find}</td>
                         <td className="px-4 py-3.5 text-center">
                           {ok ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-caption font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-tint text-success text-caption font-semibold">
                               <CheckCircle className="w-3 h-3" /> Resuelto
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-caption font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-tint text-warning text-caption font-semibold">
                               ⟳ V2
                             </span>
                           )}
@@ -1221,6 +1221,27 @@ export function IUPICaseStudy() {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </FadeSection>
+
+          {/* Decisión descartada */}
+          <FadeSection className="mt-12" delay={0.1}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Lo que dejamos para V2, y por qué</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Postergado · heurística 7</p>
+                <p className="text-lead font-semibold text-ink mb-2">Onboarding abreviable</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Un camino corto para quien ya tiene experiencia previa, en línea con “flexibilidad y eficiencia de uso”.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido · MVP del hackathon</p>
+                <p className="text-lead font-semibold text-ink mb-2">Perfil de riesgo completo para todos</p>
+                <p className="text-ink-body text-body leading-normal">
+                  El hackathon priorizó el perfil de riesgo completo, así que la versión abreviada quedó para V2.
+                </p>
+              </Card>
             </div>
           </FadeSection>
 

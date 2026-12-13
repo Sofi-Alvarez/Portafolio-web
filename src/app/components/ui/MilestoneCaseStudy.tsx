@@ -326,6 +326,28 @@ export function MilestoneCaseStudy() {
             </p>
           </FadeSection>
 
+          <FadeSection delay={.03}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Descartado · primer sitemap</p>
+                <p className="text-lead font-semibold text-ink mb-2">“Aprender” como sección propia</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Tips y mini-lecciones financieras en un lugar aparte, junto a las otras cinco secciones. Tenía sentido en el papel,
+                  pero nadie había pedido estudiar: habían pedido entender en el momento.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido · navegador final</p>
+                <p className="text-lead font-semibold text-ink mb-2">Tips contextuales dentro de otros flujos</p>
+                <p className="text-ink-body text-body leading-normal">
+                  La sección se disolvió y quedaron cinco piezas: Home, Ahorro, Registrar, Historial y Perfil. La ayuda aparece
+                  donde la persona la necesita, no en una pantalla que hay que ir a buscar.
+                </p>
+              </Card>
+            </div>
+          </FadeSection>
+
           <FadeSection delay={.05}>
             <MilestoneIdeateExplorer />
           </FadeSection>
