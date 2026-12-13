@@ -19,7 +19,7 @@ import bookieCertificado  from "../../../imports/bookie-certificado.png";
 import { Button } from "../ds/Button";
 import { Container } from "../ds/Container";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf } from "./CaseStudyParts";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Constantes ─────────────────────────────────────────────────────────── */
@@ -316,8 +316,8 @@ export function BookieCaseStudy() {
               ★ Logro del proyecto
             </p>
             <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Diseñamos los flujos de una mecánica de juego completamente nueva, convirtiendo una idea abstracta en una{" "}
-              <span className="text-link">experiencia intuitiva</span> que el cliente entendió de inmediato y que se validó con heurísticas de Nielsen."
+              "El cliente tenía clara la historia, capítulos que se abren al llegar a un lugar, pero no cómo debía suceder en la app. Diseñamos ese{" "}
+              <span className="text-link">flujo</span> y llegamos a finalistas."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
@@ -1376,6 +1376,14 @@ export function BookieCaseStudy() {
 
         </div>
       </section>
+
+            <ContributionSection items={[
+        { term: "Research", desc: "Benchmark de plataformas de lectura digital, definición del público objetivo y user persona." },
+        { term: "Arquitectura y flujos", desc: "Mapa de información y 4 flujos, entre ellos la lectura con desbloqueo por GPS." },
+        { term: "Identidad de marca", desc: "Logo y sistema visual que cuentan el producto: lectura y ubicación." },
+        { term: "UI kit y alta fidelidad", desc: "Componentes y pantallas del prototipo navegable en Figma." },
+        { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
+      ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA

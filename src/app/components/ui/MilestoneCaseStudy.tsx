@@ -27,7 +27,7 @@ import { Card } from "../ds/Card";
 import { Alert } from "../ds/Alert";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { skyStars } from "../Projects";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips } from "./CaseStudyParts";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
@@ -232,8 +232,8 @@ export function MilestoneCaseStudy() {
           <FadeSection>
             <p id="logro-titulo" className="eyebrow text-accent-text mb-6">★ Logro del proyecto</p>
             <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Por primera vez en esta categoría de apps, quien se cae del hábito tiene una forma concreta de{" "}
-              <span className="text-link">retomarlo</span>, en lugar de un producto que asume que si no fue perfecto, no vale."
+              "Todas las apps de finanzas asumen que la disciplina va a durar para siempre. Milestone está pensada para{" "}
+              <span className="text-link">quien vuelve</span>, sin culpa."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
@@ -428,6 +428,14 @@ export function MilestoneCaseStudy() {
           </FadeSection>
         </div>
       </section>
+
+            <ContributionSection items={[
+        { term: "Research", desc: "Entrevistas, benchmark y personas que mostraron el patrón de abandono y retorno del hábito, y la desconfianza como principal riesgo." },
+        { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
+        { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },
+        { term: "Validación", desc: "5 sesiones moderadas 1:1 sobre Metas y un test no moderado en Maze sobre el registro diario, más un UAT propio." },
+        { term: "Calidad", desc: "Detección del bug crítico de integridad de datos y 9 correcciones verificadas con flutter analyze y flutter build web." },
+      ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA

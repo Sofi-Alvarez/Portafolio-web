@@ -4,11 +4,14 @@
  *  - StageLabel: marcador de etapa del proceso (01 · Empatizar…)
  *  - ProcessStepper: recorrido de etapas, con anclas
  *  - ToolChips: herramientas como Chip del sistema + ToolGlyph
+ *  - ContributionSection: bloque «Mi aporte al proyecto» (qué hice yo), igual en todos los casos
  * Solo usan tokens y componentes del sistema.
  */
 import type { ElementType, ReactNode } from "react";
 import { motion } from "motion/react";
 import { Chip } from "../ds/Chip";
+import { Card } from "../ds/Card";
+import { SectionTitle } from "../ds/SectionHeading";
 import { ToolGlyph } from "./ToolGlyph";
 import { scrollBehavior } from "../../utils/motion";
 
@@ -92,4 +95,27 @@ export function accentOf(hex: string) {
   if (h === "#ff8300" || h === "#e87500") return ACCENT.orange;
   if (h === "#dc2626") return ACCENT.error;
   return ACCENT.neutral;
+}
+
+/** «Mi aporte al proyecto»: pares área / qué hice. Mismo formato en los cinco casos. */
+export function ContributionSection({ items }: { items: Array<{ term: string; desc: string }> }) {
+  return (
+    <section aria-labelledby="aporte-titulo" className="py-16 md:py-24 bg-page">
+      <div className="max-w-content mx-auto px-6 lg:px-12">
+        <FadeSection>
+          <SectionTitle id="aporte-titulo" className="mb-8">Mi aporte al proyecto</SectionTitle>
+          <Card className="p-6 sm:p-8">
+            <dl className="divide-y divide-divider">
+              {items.map(({ term, desc }) => (
+                <div key={term} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr] sm:gap-8">
+                  <dt className="text-body font-semibold text-ink">{term}</dt>
+                  <dd className="text-body text-ink-body leading-normal">{desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
+        </FadeSection>
+      </div>
+    </section>
+  );
 }

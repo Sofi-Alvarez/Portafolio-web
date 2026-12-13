@@ -17,7 +17,7 @@ import { Button } from "../ds/Button";
 import { Container } from "../ds/Container";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf } from "./CaseStudyParts";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
@@ -276,8 +276,8 @@ export function BankCaseStudy() {
               ★ Logro del proyecto
             </p>
             <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Diseñamos un{" "}<span className="text-link">sistema bancario completo desde cero</span>{" "}en 4 semanas:
-              arquitectura de información, 20+ flujos críticos y un Design System reutilizable."
+              "Sin brief, sin referencias y sin usuarios, el punto de partida fue una hoja en blanco: en 4 semanas, cinco flujos, 20+ pantallas y un{" "}
+              <span className="text-link">Design System</span> reutilizable."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
@@ -823,6 +823,14 @@ export function BankCaseStudy() {
           </FadeSection>
         </div>
       </section>
+
+            <ContributionSection items={[
+        { term: "Research", desc: "Benchmark y definición de tres perfiles: individual, empresa y administrador." },
+        { term: "Arquitectura y alcance", desc: "Mapa de la app y cinco flujos críticos, con acceso biométrico, perfiles múltiples y transferencias." },
+        { term: "Identidad y design system", desc: "Identidad de marca y sistema reutilizable para mobile y desktop." },
+        { term: "Alta fidelidad", desc: "Más de 20 pantallas en Figma, con estados de carga, confirmaciones y estados vacíos." },
+        { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
+      ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA

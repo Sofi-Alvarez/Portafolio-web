@@ -17,7 +17,7 @@ import { Button } from "../ds/Button";
 import { Container } from "../ds/Container";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf } from "./CaseStudyParts";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
@@ -347,8 +347,8 @@ export function PortfolioCaseStudy() {
               ★ Logro del proyecto
             </p>
             <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Diseñé un portfolio profesional completo y dirigí su implementación con Claude Code en{" "}
-              <span className="text-link">2 semanas</span>, validando cada decisión con heurísticas y feedback de diseñadores."
+              "Un HTML de 33 MB no podía mostrar criterio de diseño. Lo rehice como un sitio modular, con{" "}
+              <span className="text-link">un solo sistema</span> para el home y los cinco casos, en 2 semanas."
             </blockquote>
             {/* STAR diagram */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
@@ -834,6 +834,14 @@ export function PortfolioCaseStudy() {
           </FadeSection>
         </div>
       </section>
+
+            <ContributionSection items={[
+        { term: "Research", desc: "Análisis de cómo otros portfolios muestran (o no) su proceso, y de quién los revisa." },
+        { term: "Arquitectura", desc: "Estructura del sitio: identidad, showcase de proyectos y casos de estudio con proceso real." },
+        { term: "Design system", desc: "Tokens, componentes y reglas compartidos por el home y los cinco casos, con modo claro y oscuro." },
+        { term: "Construcción", desc: "Desarrollo asistido por IA con Claude Code sobre React, TypeScript y Tailwind, publicado en Vercel." },
+        { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
+      ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA

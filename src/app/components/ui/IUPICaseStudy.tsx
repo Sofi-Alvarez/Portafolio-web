@@ -25,7 +25,7 @@ import { Button } from "../ds/Button";
 import { Container } from "../ds/Container";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips } from "./CaseStudyParts";
+import { FadeSection, ProcessStepper, StageLabel, ToolChips, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 import { readableTextOn } from "../../utils/color";
 
@@ -298,9 +298,8 @@ export function IUPICaseStudy() {
               ★ Logro del proyecto
             </p>
             <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
-              "En solo 5 semanas transformamos una idea en un{" "}
-              <span className="text-link">MVP fintech completo</span>, para que quienes pagan y
-              ahorran con su billetera puedan invertir en mercado de capitales y cripto desde la misma app."
+              "Las billeteras que la gente usa todos los días no ofrecían inversión. En 5 semanas diseñamos un{" "}
+              <span className="text-link">MVP</span> que integra ahorro, mercado de capitales y cripto en una sola app."
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
@@ -1251,6 +1250,14 @@ export function IUPICaseStudy() {
           </FadeSection>
         </div>
       </section>
+
+            <ContributionSection items={[
+        { term: "Research", desc: "Análisis de competencia directa (IOL Invertir, Cocos Capital) e indirecta (Ualá, Naranja X, Mercado Pago) y detección del diferencial." },
+        { term: "Arquitectura", desc: "Dos ecosistemas, Capital y Cripto, dentro de una sola app sin confundir al usuario." },
+        { term: "Identidad", desc: "Sistema visual que transmite confianza sin la frialdad de la banca tradicional." },
+        { term: "Flujos y prototipo", desc: "5 flujos críticos y un MVP listo para entregar a desarrollo." },
+        { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
+      ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA
