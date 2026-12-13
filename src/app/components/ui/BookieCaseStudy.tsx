@@ -18,6 +18,7 @@ import bookie2 from "../../../imports/Bookie2.svg";
 import bookieCertificado  from "../../../imports/bookie-certificado.png";
 import { Button } from "../ds/Button";
 import { Container } from "../ds/Container";
+import { Card } from "../ds/Card";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
@@ -1189,6 +1190,29 @@ export function BookieCaseStudy() {
                 creación de historias —los dos puntos donde la lógica de la app era más compleja para el usuario y donde
                 la información debía estar más clara.
               </p>
+            </div>
+          </FadeSection>
+
+          {/* Dónde más iteré (sin versión inicial documentada) */}
+          <FadeSection className="mb-10" delay={0.03}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Dónde más iteré</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Pantalla de transición</p>
+                <p className="text-lead font-semibold text-ink mb-2">Separar leer de explorar</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Es el punto donde la lógica de la app era más compleja para el usuario: pasar de leer un capítulo a ir hasta el
+                  siguiente lugar. La versión final muestra progreso, siguiente ubicación y distancia estimada.
+                </p>
+              </Card>
+              <Card className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Flujo de creación</p>
+                <p className="text-lead font-semibold text-ink mb-2">Anclar una historia a un lugar real</p>
+                <p className="text-ink-body text-body leading-normal">
+                  El otro punto donde la información tenía que estar más clara, porque quien escribe decide en qué lugar se
+                  desbloquea cada capítulo.
+                </p>
+              </Card>
             </div>
           </FadeSection>
 
