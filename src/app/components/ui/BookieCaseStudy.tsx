@@ -5,6 +5,7 @@ import {
   ArrowLeft, ArrowRight,
   Users, Search, Lightbulb, Layers, CheckCircle,
   PenLine, MapPin, BookOpen, Smartphone, Info, Route, Github,
+  Map, LockOpen, Trophy, User,
 } from "lucide-react";
 import { SiFigma, SiNotion, SiJira } from "react-icons/si";
 import { CaseStudyHero } from "./CaseStudyHero";
@@ -252,7 +253,7 @@ export function BookieCaseStudy() {
 
               {/* Narrativa + herramientas */}
               <div className="space-y-6">
-                <SectionTitle>El proyecto</SectionTitle>
+                <SectionTitle>Una app de lectura que se desbloquea caminando</SectionTitle>
                 <p className="text-body-lg text-ink-body leading-normal">
                   <strong className="font-semibold text-link">No Country</strong> es un programa de simulación
                   laboral que forma equipos multidisciplinarios con metodología Agile/Scrum para trabajar proyectos de
@@ -287,7 +288,7 @@ export function BookieCaseStudy() {
                     { label: "Sector",    value: "Entretenimiento digital · Geolocalización · Mobile App" },
                     { label: "Duración",  value: "5 semanas" },
                     { label: "Equipo",    value: "Multidisciplinario — Design · Dev · QA · PM" },
-                    { label: "Resultado", value: "Equipo Finalista · Certificado No Country", full: true },
+                    { label: "Resultado", value: "Top 2 equipos finalistas · Certificado No Country", full: true },
                   ].map(({ label, value, full }, idx) => (
                     <motion.div key={label}
                       initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
@@ -320,9 +321,9 @@ export function BookieCaseStudy() {
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Hackathon No Country" },
-                { label: "Tarea",     desc: "App de lectura con mecánica geolocalizada" },
-                { label: "Acción",    desc: "4+ flujos principales diseñados" },
+                { label: "Situación", desc: "Hackathon No Country: el cliente sabía la historia que quería contar, pero no cómo debía suceder dentro de la app" },
+                { label: "Tarea",     desc: "Traducir esa visión en un flujo concreto, una marca y un prototipo navegable" },
+                { label: "Acción",    desc: "4 flujos principales en Figma, validados con heurísticas de Nielsen" },
                 { label: "Resultado", desc: "Top 2 Finalistas" },
               ].map(({ label, desc }) => (
                 <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
@@ -356,7 +357,7 @@ export function BookieCaseStudy() {
           <FadeSection className="mb-12">
             <StageLabel text="01 · Empatizar" />
             <SectionTitle className="mb-2">
-              Benchmark, público objetivo y user persona
+              Wattpad tiene 97 M de usuarios, pero ninguna app de lectura te pide salir a caminar
             </SectionTitle>
             <p className="text-caption text-ink-muted italic mb-8">
               Análisis competitivo · Definición del usuario objetivo · User persona
@@ -695,7 +696,7 @@ export function BookieCaseStudy() {
           <FadeSection className="mb-10">
             <StageLabel text="02 · Definir" />
             <SectionTitle className="mb-2">
-              Arquitectura de información y flujos de usuario
+              Cuatro flujos, y uno es el desbloqueo por GPS
             </SectionTitle>
             <p className="text-caption text-ink-muted italic mb-8">
               Arquitectura de la información · Tipos de usuario · Flujos críticos del MVP
@@ -986,7 +987,7 @@ export function BookieCaseStudy() {
           <FadeSection className="mb-10">
             <StageLabel text="04 · Prototipar" />
             <SectionTitle className="mb-6">
-              UI Kit completo y flujos de alta fidelidad
+              Un capítulo que se abre al llegar al lugar
             </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
@@ -1110,20 +1111,20 @@ export function BookieCaseStudy() {
                 </p>
                 <div className="space-y-2.5">
                   {[
-                    { icon: "🗺️", label: "Mapa interactivo",       desc: "Visualización de historias geolocalizadas cercanas al usuario en tiempo real." },
-                    { icon: "🔓", label: "Desbloqueo por GPS",      desc: "Capítulos que se desbloquean automáticamente al llegar a la ubicación física." },
-                    { icon: "📱", label: "Pantalla de transición",  desc: "Separación entre modo lectura y modo exploración con mapa + distancia estimada." },
-                    { icon: "📖", label: "Lector inmersivo",        desc: "Interfaz de lectura limpia con tipografía ajustable y modo noche." },
-                    { icon: "✍️", label: "Creación de historias",  desc: "Herramienta para anclar narrativas a lugares físicos reales del mundo." },
-                    { icon: "🏆", label: "Sistema de logros",       desc: "Progreso del lector, capítulos desbloqueados y exploración acumulada." },
-                    { icon: "👤", label: "Perfil público",          desc: "Historial de historias leídas y publicadas con reputación de escritor." },
-                  ].map(({ icon, label, desc }, i) => (
+                    { Icon: Map, label: "Mapa interactivo",       desc: "Visualización de historias geolocalizadas cercanas al usuario en tiempo real." },
+                    { Icon: LockOpen, label: "Desbloqueo por GPS",      desc: "Capítulos que se desbloquean automáticamente al llegar a la ubicación física." },
+                    { Icon: Smartphone, label: "Pantalla de transición",  desc: "Separación entre modo lectura y modo exploración con mapa + distancia estimada." },
+                    { Icon: BookOpen, label: "Lector inmersivo",        desc: "Interfaz de lectura limpia con tipografía ajustable y modo noche." },
+                    { Icon: PenLine, label: "Creación de historias",  desc: "Herramienta para anclar narrativas a lugares físicos reales del mundo." },
+                    { Icon: Trophy, label: "Sistema de logros",       desc: "Progreso del lector, capítulos desbloqueados y exploración acumulada." },
+                    { Icon: User, label: "Perfil público",          desc: "Historial de historias leídas y publicadas con reputación de escritor." },
+                  ].map(({ Icon, label, desc }, i) => (
                     <motion.div key={label}
                       initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ duration: 0.38, delay: i * 0.06 }}
                       className="flex items-start gap-3 p-3 rounded-inner bg-surface border border-divider shadow-sm"
                     >
-                      <span className="text-body-lg flex-shrink-0 mt-0.5">{icon}</span>
+                      <Icon aria-hidden="true" className="size-(--size-icon) text-link flex-shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-caption text-ink">{label}</p>
                         <p className="text-caption text-ink-muted leading-snug mt-0.5">{desc}</p>
@@ -1175,7 +1176,7 @@ export function BookieCaseStudy() {
           <FadeSection className="mb-10">
             <StageLabel text="05 · Prueba" />
             <SectionTitle className="mb-6">
-              Iteración basada en heurísticas y sprint reviews
+              Sin usuarios reales, iteramos con heurísticas de Nielsen y sprint reviews
             </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>

@@ -226,7 +226,7 @@ export function BankCaseStudy() {
           <FadeSection>
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
               <div className="space-y-6">
-                <SectionTitle>El proyecto</SectionTitle>
+                <SectionTitle>Una app bancaria desde la hoja en blanco</SectionTitle>
                 <p className="text-body-lg text-ink-body leading-normal">
                   Proyecto de No Country donde el punto de partida fue una hoja en blanco: sin brief de cliente, sin documentación de referencia y sin usuarios asignados.
                   El objetivo fue diseñar una{" "}
@@ -251,7 +251,7 @@ export function BankCaseStudy() {
                     { label: "Duración",     value: "4 semanas" },
                     { label: "Equipo",       value: "Solo" },
                     { label: "Herramientas", value: "Figma · Ai · Ps" },
-                    { label: "Resultado",    value: "5 flujos · 2 plataformas · Design System" },
+                    { label: "Resultado",    value: "4/4 heurísticas · 0 errores críticos · ≤3 pasos por flujo" },
                   ].map(({ label, value }, idx) => (
                     <motion.div key={label} initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }}
                       transition={{ duration:.55, delay: idx * .08 }}
@@ -281,10 +281,10 @@ export function BankCaseStudy() {
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación", desc: "Proyecto No Country sin brief ni referencias" },
-                { label: "Tarea",     desc: "App bancaria completa y responsive" },
+                { label: "Situación", desc: "Proyecto No Country sin brief de cliente, sin documentación de referencia y sin usuarios asignados" },
+                { label: "Tarea",     desc: "Diseñar desde cero una app bancaria digital, completa y responsive, para personas y empresas" },
                 { label: "Acción",    desc: "Benchmark → Identidad → Flujos → Prototipo" },
-                { label: "Resultado", desc: "5 flujos · 100% desde cero" },
+                { label: "Resultado", desc: "5 flujos · 2 plataformas · 20+ pantallas · 4/4 heurísticas de Nielsen cumplidas" },
               ].map(({ label, desc }) => (
                 <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
                   <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
@@ -314,7 +314,7 @@ export function BankCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-3">Investigación y contexto</SectionTitle>
+            <SectionTitle className="mb-3">Seguridad que no se sienta como frialdad</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El proyecto arrancó sin cliente ni brief. La investigación comenzó con un análisis de hábitos de uso financiero en Argentina para identificar qué fallaba en la banca digital local. A partir del benchmarking de apps locales e internacionales se definieron los perfiles de usuario, los flujos críticos y las necesidades que el producto debía resolver.
             </p>
@@ -433,7 +433,7 @@ export function BankCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-3">Arquitectura y alcance</SectionTitle>
+            <SectionTitle className="mb-3">Cinco flujos, un alcance posible en cuatro semanas</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Con el research consolidado, se definió la arquitectura de información de la app y se mapearon los flujos críticos. El foco estuvo en reducir la carga cognitiva en operaciones de alta responsabilidad —especialmente transferencias y gestión de accesos—, garantizando que cada usuario encontrara lo que necesita sin memorizar la estructura.
             </p>
@@ -489,7 +489,7 @@ export function BankCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="03 · Idear" />
-            <SectionTitle className="mb-3">Identidad de marca</SectionTitle>
+            <SectionTitle className="mb-3">Una identidad que transmite confianza</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El naming nació del insight central: las apps bancarias locales hacen sentir al usuario que hay que hacer mucho para lograr poco.{" "}
               <strong className="font-semibold text-ink">Mas+ Bank</strong> invierte esa ecuación —con MAS, hacés más con menos pasos. El símbolo "+" refuerza la idea de suma, crecimiento y perfiles múltiples en un mismo lugar.
@@ -570,7 +570,7 @@ export function BankCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="04 · Prototipar" />
-            <SectionTitle className="mb-3">Alta fidelidad</SectionTitle>
+            <SectionTitle className="mb-3">Biometría como puerta principal</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El prototipo de alta fidelidad cubre los 5 flujos críticos definidos en la etapa anterior. Cada flujo fue diseñado con el principio de{" "}
               <strong className="font-semibold text-ink">confirmación progresiva</strong>: el usuario siempre sabe qué pasó, qué está pasando y qué sigue. Sin sorpresas.
@@ -699,7 +699,7 @@ export function BankCaseStudy() {
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-3">Validación heurística</SectionTitle>
+            <SectionTitle className="mb-3">Sin usuarios reales, cuatro heurísticas decidieron el diseño</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Sin acceso a usuarios reales, la validación se realizó mediante evaluación heurística de Nielsen. Los 4 principios seleccionados son los de mayor impacto en entornos financieros, donde la confianza y la prevención de errores son críticos para la adopción del producto.
             </p>

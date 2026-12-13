@@ -234,7 +234,7 @@ export function IUPICaseStudy() {
             <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
               {/* Left: descripción + herramientas */}
               <div className="space-y-6">
-                <SectionTitle>El proyecto</SectionTitle>
+                <SectionTitle>Ahorrar e invertir desde la billetera de todos los días</SectionTitle>
                 <p className="text-body-lg text-ink-body leading-normal">
                   <strong className="font-semibold text-link">No Country</strong> es un programa
                   de simulación laboral que replica equipos de producto reales. En esta edición, el desafío
@@ -304,10 +304,10 @@ export function IUPICaseStudy() {
             </blockquote>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
               {[
-                { label: "Situación",  desc: "Hackathon No Country" },
-                { label: "Tarea",      desc: "MVP fintech de cero"  },
-                { label: "Acción",     desc: "5 flujos críticos diseñados" },
-                { label: "Resultado",  desc: "2 ecosistemas integrados" },
+                { label: "Situación",  desc: "Hackathon No Country: un brief para incluir financieramente a la población argentina en un contexto económico complejo" },
+                { label: "Tarea",      desc: "Diseñar un MVP fintech de cero para ahorrar e invertir desde una sola plataforma" },
+                { label: "Acción",     desc: "5 flujos críticos diseñados y validados con heurísticas de Nielsen" },
+                { label: "Resultado",  desc: "Capital y cripto integrados en una sola app, presentada en el Demo Day" },
               ].map(({ label, desc }) => (
                 <div key={label}
                   className="rounded-card bg-surface border border-line p-4 text-left"
@@ -348,7 +348,7 @@ export function IUPICaseStudy() {
           <FadeSection className="mb-14">
             <StageLabel text="01 · Empatizar" />
             <SectionTitle className="mb-3">
-              Entendiendo el contexto y el usuario
+              Las billeteras de uso diario no ofrecían inversión
             </SectionTitle>
             <p className="text-caption text-ink-muted mb-8 italic">
               Análisis competitivo · Definición del usuario objetivo · Detección del diferencial
@@ -1077,7 +1077,7 @@ export function IUPICaseStudy() {
           <FadeSection className="mb-12">
             <StageLabel text="05 · Prueba — Validación" />
             <SectionTitle className="mb-6">
-              Validación heurística y presentación al cliente
+              Sin usuarios reales, las heurísticas recortaron el onboarding
             </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
