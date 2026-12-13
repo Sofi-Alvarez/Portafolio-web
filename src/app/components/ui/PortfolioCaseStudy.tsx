@@ -503,6 +503,29 @@ export function PortfolioCaseStudy() {
             </div>
           </FadeSection>
 
+          {/* Decisión descartada */}
+          <FadeSection delay={.08}>
+            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              <Card className="p-6">
+                <p className="eyebrow text-ink-muted mb-2">Descartado · versión inicial</p>
+                <p className="text-lead font-semibold text-ink mb-2">Un solo HTML de 33 MB</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Todo en un archivo, con cada imagen incrustada. Era simple de publicar, pero pesaba demasiado para abrirse
+                  rápido y cada cambio obligaba a volver a bajar todo. Un portfolio que tarda en abrir ya empezó mal el argumento.
+                </p>
+              </Card>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-2">Elegido · versión actual</p>
+                <p className="text-lead font-semibold text-ink mb-2">Un sitio modular</p>
+                <p className="text-ink-body text-body leading-normal">
+                  Archivos separados y cacheables, cada caso de estudio se carga solo al entrar y las imágenes llegan al hacer scroll.
+                  Las capturas pesadas de Figma se recodificaron a WebP, sin pérdida visible de calidad.
+                </p>
+              </Card>
+            </div>
+          </FadeSection>
+
           {/* IA Diagram */}
           <FadeSection delay={.1}>
             <h3 className="text-body-lg font-semibold text-ink-body mb-4">Arquitectura de información</h3>
