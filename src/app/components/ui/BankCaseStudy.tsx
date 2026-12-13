@@ -825,7 +825,7 @@ export function BankCaseStudy() {
       </section>
 
             <ContributionSection items={[
-        { term: "Research", desc: "Benchmark y definición de tres perfiles: individual, empresa y administrador." },
+        { term: "Research", desc: "Análisis de hábitos de uso financiero en Argentina y benchmark de apps locales e internacionales, que llevó a definir tres perfiles: individual, empresa y administrador." },
         { term: "Arquitectura y alcance", desc: "Mapa de la app y cinco flujos críticos, con acceso biométrico, perfiles múltiples y transferencias." },
         { term: "Identidad y design system", desc: "Identidad de marca y sistema reutilizable para mobile y desktop." },
         { term: "Alta fidelidad", desc: "Más de 20 pantallas en Figma, con estados de carga, confirmaciones y estados vacíos." },
