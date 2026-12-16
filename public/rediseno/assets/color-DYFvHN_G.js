@@ -1,0 +1,1 @@
+function s(t){const n=t.replace("#",""),[e,r,a]=[0,2,4].map(o=>{const c=parseInt(n.slice(o,o+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*e+.7152*r+.0722*a}function f(t){const n=s(t),e=1.05/(n+.05),r=(n+.05)/(s("#111827")+.05);return e>=r?"#ffffff":"#111827"}export{f as r};
