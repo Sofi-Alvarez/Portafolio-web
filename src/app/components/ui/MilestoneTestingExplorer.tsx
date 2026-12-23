@@ -56,9 +56,9 @@ function MazePanel() {
         <div className="grid sm:grid-cols-3 gap-4 text-caption">
           <p className="text-ink-body"><strong className="text-ink">11.1%</strong> de abandono</p>
           <p className="text-ink-body">Duración promedio: <strong className="text-ink">89.6s</strong> (dentro del rango esperado)</p>
-          <p className="text-ink-body">Facilidad percibida: <strong className="text-ink">2.0/7</strong> (1 = muy fácil) · nadie la calificó como difícil</p>
+          <p className="text-ink-body">Facilidad percibida: <strong className="text-ink">6.0/7</strong> (7 = muy fácil) · nadie la calificó como difícil</p>
         </div>
-        <p className="text-ink-muted text-caption mt-3">El toggle Ingreso/Gasto se validó como claro; la fricción real se concentró en dos problemas técnicos del prototipo, resueltos en caliente durante la propia recolección.</p>
+        <p className="text-ink-muted text-caption mt-3">El toggle Ingreso/Gasto se validó como claro; la fricción real se concentró en dos problemas técnicos del prototipo, resueltos en caliente durante la propia recolección. La pregunta se hizo con la escala invertida (1 = muy fácil, promedio 2.0); el valor se convirtió a la escala SEQ estándar.</p>
       </div>
     </div>
   );

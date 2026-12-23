@@ -177,7 +177,7 @@ export function MilestoneCaseStudy() {
           <FadeSection delay={.05}>
             <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
               <p className="text-display font-extrabold leading-tight text-link">6.55<span className="text-title-sm">/7</span></p>
-              <p className="text-lead text-ink leading-snug max-w-sm">de facilidad percibida (SEQ) en Metas, el flujo más complejo del producto</p>
+              <p className="text-lead text-ink leading-snug max-w-sm">de facilidad percibida en Metas, el flujo más complejo del producto (escala SEQ, 7 = muy fácil)</p>
             </Card>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {[
