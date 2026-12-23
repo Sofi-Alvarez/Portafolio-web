@@ -40,7 +40,7 @@ function scrollTo(id: string) { document.getElementById(id)?.scrollIntoView({ be
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio",      label: "Mas+ Bank",    Icon: Info },
+  { id: "inicio",      label: "Inicio",    Icon: Info },
   { id: "resumen",     label: "El proyecto",  Icon: Info },
   { id: "metodologia", label: "Metodología",  Icon: Route },
   ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon })),

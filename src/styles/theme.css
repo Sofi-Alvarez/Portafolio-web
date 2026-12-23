@@ -288,9 +288,11 @@
 /* Sin scroll de fondo mientras hay una pantalla ampliada. */
 html:has(dialog[open]) { overflow: hidden; }
 
-/* Casos de estudio: columna para el índice lateral. Los fondos siguen a todo el ancho; en pantallas
-   muy anchas el margen ya alcanza y el contenido queda centrado. */
+/* Casos de estudio: columna para el índice lateral, desde donde aparece (portada, ficha y contacto
+   van a todo el ancho). Los fondos siguen de lado a lado; en pantallas muy anchas el margen ya alcanza. */
 @media (min-width: 80rem) {
   .case-rail-nav ~ main { background-color: var(--page); }
-  .case-rail-nav ~ main > * { padding-left: max(0px, calc(9rem - (100vw - 80rem) / 2)); }
+  .case-rail-nav ~ main > *:not(#inicio, [aria-label="Ficha del proyecto"], #contacto-caso, #contacto-caso ~ *) {
+    padding-left: max(0px, calc(13rem - (100vw - 80rem) / 2));
+  }
 }

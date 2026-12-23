@@ -1,14 +1,14 @@
 /**
  * CaseStudyMenuNav — navegación compartida por todos los casos de estudio.
  *  - Barra fija: «Volver al inicio» a la izquierda y cambio de tema a la derecha (navegación principal).
- *  - Desde 1280 px, índice lateral siempre visible a la izquierda (CaseRail).
+ *  - Desde 1280 px, índice lateral compacto a la izquierda, a partir de la primera sección (CaseRail).
  *  - Por debajo, el índice en un sheet lateral.
  *  - Barra de progreso de lectura (decorativa: el avance no se comunica solo con ella).
  *
  * Solo usa tokens del sistema (ink, page, action, line…). El color propio de cada caso ya no se
  * aplica a la interfaz; las props de color se aceptan por compatibilidad y se ignoran.
  */
-import { ElementType, useEffect, useState } from "react";
+import { ElementType, useEffect, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router";
 import { ArrowLeft, ArrowUp, Moon, Sun, X, Menu } from "lucide-react";
@@ -30,34 +30,29 @@ function scrollTo(id: string) {
 }
 
 /* ─── Índice lateral (desktop) ──
-   El nombre de la sección actual se lee entero; hacia arriba y abajo se achican hasta quedar en rayitas.
-   Con el mouse o el foco encima aparecen todos. Los nombres ocultos siguen disponibles para lectores de pantalla. */
-const RAIL_LABEL = [
-  "text-body font-semibold text-link",
-  "text-caption text-ink-muted opacity-90",
-  "text-[0.75rem] text-ink-muted opacity-80",
-  "text-caption text-ink-muted opacity-0",
-];
-const RAIL_DASH = ["w-6 bg-brand-orange", "w-4 bg-ink-muted/60", "w-3 bg-ink-muted/50", "w-2 bg-ink-muted/40"];
+   Aparece al pasar la portada. Compacto: la sección actual y dos hacia cada lado; con el mouse o el foco
+   encima se despliega entero, sin que la sección actual se mueva de lugar.
+   Usa tokens neutros del sistema (no los del tema del caso), así sirve para cualquiera. */
+const RAIL_ROW = 2; // rem: alto de cada fila
 
 function CaseRail({ sections, activeId }: { sections: CaseStudyIndexSection[]; activeId: string }) {
   const active = Math.max(0, sections.findIndex((s) => s.id === activeId));
+  const vars = { "--above": `${Math.min(2, active) * RAIL_ROW}rem`, "--all": `${active * RAIL_ROW}rem` } as CSSProperties;
   return (
-    <nav aria-label="Índice del caso"
-      className="case-rail-nav group fixed left-3 top-1/2 z-(--z-overlay) hidden w-40 -translate-y-1/2 xl:block">
-      <ul className="rounded-card border border-line bg-surface/95 py-2 shadow-md">
+    <nav aria-label="Índice del caso" style={vars}
+      className={`case-rail-nav group fixed left-4 z-(--z-overlay) hidden w-40 xl:block top-[max(6rem,calc(50vh-var(--above)))] hover:top-[max(6rem,calc(50vh-var(--all)))] focus-within:top-[max(6rem,calc(50vh-var(--all)))] transition-[top,opacity,visibility] duration-(--duration-base) motion-reduce:transition-none ${
+        active === 0 ? "invisible opacity-0" : "visible opacity-100"}`}>
+      <ul className="rounded-card border border-divider bg-surface p-1 shadow-md">
         {sections.map((s, i) => {
-          const d = Math.min(3, Math.abs(i - active));
+          const d = Math.abs(i - active);
           return (
-            <li key={s.id}>
-              <button type="button" onClick={() => scrollTo(s.id)} aria-current={i === active ? "location" : undefined}
-                className="focus-ring flex min-h-8 w-full items-center gap-2 rounded-inner px-3 text-left hover:bg-tint">
-                <span aria-hidden="true" className="flex w-6 shrink-0">
-                  <span className={`h-0.5 rounded-control transition-all motion-reduce:transition-none ${RAIL_DASH[d]}`} />
-                </span>
-                <span className={`leading-tight transition-all motion-reduce:transition-none ${RAIL_LABEL[d]} group-hover:text-caption group-hover:opacity-100 group-focus-within:text-caption group-focus-within:opacity-100`}>
-                  {s.label}
-                </span>
+            <li key={s.id} className={`overflow-hidden transition-[max-height,opacity] duration-(--duration-base) motion-reduce:transition-none ${
+              d <= 2 ? "max-h-8" : "max-h-0 opacity-0 group-hover:max-h-8 group-hover:opacity-100 group-focus-within:max-h-8 group-focus-within:opacity-100"}`}>
+              <button type="button" onClick={() => scrollTo(s.id)} aria-current={d === 0 ? "location" : undefined}
+                className={`focus-ring flex h-8 w-full items-center rounded-inner border-l-2 px-3 text-left text-caption hover:bg-tint hover:text-ink ${
+                  d === 0 ? "border-action bg-tint font-semibold text-ink" : "border-transparent text-ink-muted"} ${
+                  d === 2 ? "opacity-80 group-hover:opacity-100" : ""}`}>
+                {s.label}
               </button>
             </li>
           );

@@ -43,8 +43,7 @@ const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 /* ─── Índice de secciones para el sheet ── */
 interface IndexSection { id: string; label: string; Icon: ElementType; }
 const INDEX_SECTIONS: IndexSection[] = [
-  { id: "inicio",      label: "Portada",      Icon: Info },
-  { id: "resumen",     label: "Ficha",        Icon: Info },
+  { id: "inicio",      label: "Inicio",      Icon: Info },
   { id: "resultados",  label: "Resultados",   Icon: CheckCircle },
   { id: "empatizar",   label: "El problema",  Icon: Users },
   { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb },
