@@ -49,9 +49,9 @@ function scrollTo(id: string) {
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
   { id: "inicio",      label: "Bookie",       Icon: Info },
-  { id: "resumen",     label: "El proyecto",  Icon: Info },
+  { id: "resumen",     label: "El proyecto",  Icon: Info, navLabel: "El proyecto" },
   { id: "metodologia", label: "Metodología",  Icon: Route },
-  ...STEPS.map((s) => ({ id: s.id, label: s.label, Icon: s.Icon })),
+  ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon, navLabel: i === 0 ? "Proceso" : undefined })),
 ];
 
 function ComingSoon({ icon, label }: { icon: string; label: string }) {

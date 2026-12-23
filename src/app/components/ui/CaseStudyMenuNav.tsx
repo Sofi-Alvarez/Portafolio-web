@@ -1,8 +1,9 @@
 /**
- * CaseStudyMenuNav — header + menú lateral compartido por todos los casos de estudio.
- *  - Barra fija con logo y botón de menú (IconButton del sistema).
+ * CaseStudyMenuNav — navegación compartida por todos los casos de estudio.
+ *  - Barra fija: «Volver al inicio» a la izquierda y cambio de tema a la derecha (navegación principal).
+ *  - En desktop (lg), el índice del caso en horizontal, con la sección actual marcada.
+ *  - En mobile y tablet, el índice en un sheet lateral.
  *  - Barra de progreso de lectura (decorativa: el avance no se comunica solo con ella).
- *  - Sheet lateral con 2 niveles: navegación general del sitio y el índice del caso.
  *
  * Solo usa tokens del sistema (ink, page, action, line…). El color propio de cada caso ya no se
  * aplica a la interfaz; las props de color se aceptan por compatibilidad y se ignoran.
@@ -12,7 +13,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router";
 import { ArrowLeft, ArrowUp, Moon, Sun, X, Menu } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
-import { Logo } from "./Logo";
+import { Button } from "../ds/Button";
+import { NavItem } from "../ds/NavItem";
 import { IconButton } from "../ds/IconButton";
 import { DrawerItem } from "../ds/DrawerItem";
 import { scrollBehavior } from "../../utils/motion";
@@ -22,6 +24,11 @@ export interface CaseStudyIndexSection {
   id: string;
   label: string;
   Icon: ElementType;
+  /**
+   * Nombre en el menú horizontal. Si alguna sección lo tiene, solo esas aparecen arriba
+   * y cada una agrupa a las que siguen. Si ninguna lo tiene, aparecen todas con `label`.
+   */
+  navLabel?: string;
 }
 
 function scrollTo(id: string) {
@@ -49,11 +56,10 @@ function ReadingProgressBar() {
 }
 
 /* ─── Menú lateral: sheet con 2 niveles de jerarquía ── */
-function IndexSheet({ open, onClose, activeId, isDark, toggleTheme, title, sections }: {
-  open: boolean; onClose: () => void; activeId: string; isDark: boolean; toggleTheme: () => void;
+function IndexSheet({ open, onClose, activeId, title, sections }: {
+  open: boolean; onClose: () => void; activeId: string;
   title: string; sections: CaseStudyIndexSection[];
 }) {
-  const navigate = useNavigate();
   const sheetRef = useDialogFocus<HTMLDivElement>(open, onClose);
   return (
     <AnimatePresence>
@@ -66,28 +72,14 @@ function IndexSheet({ open, onClose, activeId, isDark, toggleTheme, title, secti
             id="case-study-menu" className="fixed top-0 right-0 bottom-0 z-(--z-nav) w-full max-w-sm bg-page shadow-xl overflow-y-auto"
             role="dialog" aria-modal="true" aria-label="Menú del caso de estudio">
             <div className="flex items-center justify-between pl-6 pr-4 h-16 border-b border-divider">
-              <p className="text-body-lg font-semibold text-ink">Menú</p>
+              <p className="text-body-lg font-semibold text-ink">En este caso</p>
               <IconButton label="Cerrar menú" onClick={onClose}>
                 <X className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
               </IconButton>
             </div>
 
-            {/* Nivel 1: navegación general del sitio */}
-            <div className="p-3 flex flex-col">
-              <DrawerItem onClick={() => { onClose(); navigate("/"); }} className="flex items-center gap-3">
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon) text-link shrink-0" />
-                Volver al inicio
-              </DrawerItem>
-              <DrawerItem onClick={toggleTheme} className="flex items-center gap-3">
-                {isDark
-                  ? <Sun aria-hidden="true" className="size-(--size-icon) text-link shrink-0" />
-                  : <Moon aria-hidden="true" className="size-(--size-icon) text-link shrink-0" />}
-                {isDark ? "Modo claro" : "Modo oscuro"}
-              </DrawerItem>
-            </div>
-
-            {/* Nivel 2: índice del caso actual */}
-            <div className="p-3 border-t border-divider">
+            {/* Índice del caso actual */}
+            <div className="p-3">
               <button type="button" onClick={() => { scrollTo(sections[0].id); onClose(); }}
                 aria-current={activeId === sections[0].id ? "location" : undefined}
                 className="focus-ring flex items-center justify-between w-full min-h-11 px-4 py-3 rounded-inner text-left hover:bg-tint transition-colors duration-(--duration-fast)">
@@ -158,6 +150,13 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
     return () => window.removeEventListener("scroll", h);
   }, [sections]);
 
+  // Índice horizontal: la portada queda afuera; una sección sin navLabel pertenece al ítem anterior.
+  const rest = sections.slice(1);
+  const grouped = rest.some((s) => s.navLabel);
+  const items = grouped ? rest.filter((s) => s.navLabel) : rest;
+  const activeIndex = sections.findIndex((s) => s.id === activeId);
+  const activeItem = [...items].reverse().find((s) => sections.indexOf(s) <= activeIndex);
+
   return (
     <>
       <motion.nav aria-label="Caso de estudio" initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
@@ -165,23 +164,38 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
         className={`fixed top-0 left-0 right-0 z-(--z-nav) transition-colors duration-(--duration-base) ${
           scrolled ? "bg-page shadow-md" : "bg-page/90 backdrop-blur-sm"
         }`}>
-        <div className="max-w-content mx-auto px-6 lg:px-12 flex items-center justify-between h-16 lg:h-20">
-          <button type="button" onClick={() => navigate("/")}
-            className="focus-ring flex items-center justify-center min-w-11 h-11 rounded-inner" aria-label="Ir al inicio">
-            <Logo height={40} />
-          </button>
+        <div className="max-w-content mx-auto px-6 lg:px-12 flex items-center justify-between gap-4 h-16 lg:h-20">
+          <Button variant="neutral" size="md" onClick={() => navigate("/")} className="shrink-0">
+            <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
+            Volver al inicio
+          </Button>
 
-          <IconButton label="Abrir menú" onClick={() => setIndexOpen(true)}
-            aria-expanded={indexOpen} aria-controls="case-study-menu" aria-haspopup="dialog">
-            <Menu className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
-          </IconButton>
+          <div className="hidden lg:flex items-center gap-6">
+            {items.map((s) => (
+              <NavItem key={s.id} active={activeItem?.id === s.id} onClick={() => scrollTo(s.id)}>
+                {s.navLabel ?? s.label}
+              </NavItem>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <IconButton label={isDark ? "Activar modo claro" : "Activar modo oscuro"} onClick={toggleTheme}>
+              {isDark
+                ? <Sun className="size-(--size-icon) text-ink-body" aria-hidden="true" />
+                : <Moon className="size-(--size-icon) text-ink-body" aria-hidden="true" />}
+            </IconButton>
+            <IconButton label="Abrir menú del caso" className="lg:hidden" onClick={() => setIndexOpen(true)}
+              aria-expanded={indexOpen} aria-controls="case-study-menu" aria-haspopup="dialog">
+              <Menu className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
+            </IconButton>
+          </div>
         </div>
 
         <ReadingProgressBar />
       </motion.nav>
 
       <IndexSheet open={indexOpen} onClose={() => setIndexOpen(false)} activeId={activeId}
-        isDark={isDark} toggleTheme={toggleTheme} title={title} sections={sections} />
+        title={title} sections={sections} />
     </>
   );
 }
