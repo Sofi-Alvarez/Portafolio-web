@@ -117,7 +117,7 @@
 /* Foco en el color del caso (el naranja no llega a 3:1 sobre fondo claro); blanco sobre la banda. */
 .case-milestone :focus-visible { outline-color: var(--action); }
 .case-milestone .bg-band :focus-visible { outline-color: #FFFFFF; }
-.case-milestone .bg-band .bg-surface :focus-visible:not(.cursor-zoom-in) { outline-color: var(--action); }
+.case-milestone .bg-band .bg-surface :focus-visible { outline-color: var(--action); }
 
 /* ───────────── Tokens estructurales (no cambian con el tema) ─────────────
    Valores tomados de lo que la landing ya usa. En componentes: duration-(--duration-base),

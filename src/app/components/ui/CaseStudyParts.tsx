@@ -135,10 +135,8 @@ export function StageIntro({ stage, title, lead, visual }: {
 }
 
 /** Problema → decisión → pantalla, compacto para ver varias decisiones a la vez. */
-export function DecisionBlock({ title, problem, decision, shot, backdrop = "bg-tint" }: {
+export function DecisionBlock({ title, problem, decision, shot }: {
   title: string; problem: string; decision: string; shot: Screen;
-  /** Fondo detrás de la pantalla; cada caso puede usar el color de su producto. */
-  backdrop?: string;
 }) {
   return (
     <Card as="article" className="flex h-full flex-col sm:flex-row overflow-hidden">
@@ -149,7 +147,7 @@ export function DecisionBlock({ title, problem, decision, shot, backdrop = "bg-t
         <p className="eyebrow text-accent-text mb-1">Decisión</p>
         <p className="text-body font-semibold text-ink leading-normal">{decision}</p>
       </div>
-      <div className={`flex items-center justify-center p-4 ${backdrop}`}>
+      <div className="flex items-center justify-center border-t sm:border-t-0 sm:border-l border-divider bg-surface p-4">
         <ZoomShot {...shot} className="w-36" />
       </div>
     </Card>

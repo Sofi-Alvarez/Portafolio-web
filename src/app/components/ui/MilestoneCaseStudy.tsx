@@ -232,28 +232,28 @@ export function MilestoneCaseStudy() {
           </FadeSection>
           <div className="grid gap-4 lg:grid-cols-2">
             <FadeSection>
-              <DecisionBlock backdrop={MILESTONE_NAVY}
+              <DecisionBlock
                 title="El Home invita a retomar, no reclama"
                 problem="Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio."
                 decision="«Retomá tu hábito» y un botón para definir una meta, sin números en rojo."
                 shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
             </FadeSection>
             <FadeSection>
-              <DecisionBlock backdrop={MILESTONE_NAVY}
+              <DecisionBlock
                 title="Cada meta nueva se celebra"
                 problem="Registrar no tenía ningún cierre emocional."
                 decision="Una confirmación que reconoce el paso y propone el siguiente."
                 shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
             </FadeSection>
             <FadeSection>
-              <DecisionBlock backdrop={MILESTONE_NAVY}
+              <DecisionBlock
                 title="Un atraso se muestra como algo que se puede resolver"
                 problem="Ver que se está en falta empuja a abandonar."
                 decision="La meta atrasada dice cuánto hace falta por mes para llegar."
                 shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
             </FadeSection>
             <FadeSection>
-              <DecisionBlock backdrop={MILESTONE_NAVY}
+              <DecisionBlock
                 title="La ayuda aparece donde se la necesita"
                 problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
                 decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
