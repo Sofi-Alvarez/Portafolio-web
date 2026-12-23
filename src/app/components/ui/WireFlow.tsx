@@ -13,8 +13,6 @@ export type Step = {
   node?: ReactNode;
   /** Dónde se toca para pasar al siguiente, en % de la pantalla. */
   tap?: [number, number];
-  /** La pantalla entra barriendo por encima de la anterior. */
-  wipe?: boolean;
 };
 
 const HOLD = 1500; // cada pantalla quieta
@@ -41,17 +39,12 @@ export function WireFlow({ steps, label }: { steps: Step[]; label: string }) {
     <div ref={box} className="flex flex-col items-center gap-4">
       <div role="img" aria-label={label}
         className="relative w-52 sm:w-56 aspect-[390/884] overflow-hidden rounded-card-featured border border-line-strong bg-white shadow-capture">
-        {steps.map((s, n) => {
-          // la anterior queda debajo mientras la nueva barre, para que se vea la comparación
-          const under = steps[i].wipe && n === (i - 1 + steps.length) % steps.length;
-          return (
-            <div key={n} aria-hidden="true"
-              className={`absolute inset-0 bg-white ${s.wipe && !reduceMotion ? "transition-[clip-path] duration-1000" : "transition-opacity duration-300"} ${under ? "opacity-100" : n === i ? "z-10 opacity-100" : "opacity-0"}`}
-              style={s.wipe ? { clipPath: n === i || under ? "inset(0 0 0 0)" : "inset(0 100% 0 0)" } : undefined}>
-              {s.src ? <img src={s.src} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : s.node}
-            </div>
-          );
-        })}
+        {steps.map((s, n) => (
+          <div key={n} aria-hidden="true"
+            className={`absolute inset-0 bg-white transition-opacity duration-300 ${n === i ? "opacity-100" : "opacity-0"}`}>
+            {s.src ? <img src={s.src} alt="" loading="lazy" className="h-full w-full object-cover object-top" /> : s.node}
+          </div>
+        ))}
         {tap && (
           <span aria-hidden="true" style={{ left: `${tap[0]}%`, top: `${tap[1]}%` }}
             className={`pointer-events-none absolute z-20 size-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#E8833A] shadow-md transition-all duration-500 ${pressing ? "scale-100 opacity-80" : "scale-[2] opacity-0"}`} />

@@ -161,11 +161,11 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── RESULTADOS ──────────────────────────────────────────── */}
-      <section id="resultados" className="py-16 md:py-24 bg-page scroll-mt-20">
+      <section id="resultados" className={`py-16 md:py-24 ${MILESTONE_NAVY} scroll-mt-20`}>
         <div className="max-w-content mx-auto px-6 lg:px-12">
           <FadeSection className="mb-10">
-            <SectionTitle>El flujo más complejo se pudo usar casi sin ayuda</SectionTitle>
-            <SectionLead className="mt-3 max-w-measure">5 sesiones moderadas 1:1 y un test no moderado en Maze.</SectionLead>
+            <SectionTitle className="text-white!">El flujo más complejo se pudo usar casi sin ayuda</SectionTitle>
+            <SectionLead className="mt-3 max-w-measure text-white/90!">5 sesiones moderadas 1:1 y un test no moderado en Maze.</SectionLead>
           </FadeSection>
           <FadeSection delay={.05}>
             <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
@@ -225,10 +225,10 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── DECISIONES ──────────────────────────────────────────── */}
-      <section id="decisiones" className="py-16 md:py-24 scroll-mt-20 bg-page">
+      <section id="decisiones" className={`py-16 md:py-24 scroll-mt-20 ${MILESTONE_NAVY}`}>
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-10">
           <FadeSection>
-            <SectionTitle>Cuatro decisiones para que volver no cueste</SectionTitle>
+            <SectionTitle className="text-white!">Cuatro decisiones para que volver no cueste</SectionTitle>
           </FadeSection>
           <div className="grid gap-4 lg:grid-cols-2">
             <FadeSection>
@@ -279,7 +279,7 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── ARQUITECTURA ────────────────────────────────────────── */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-page">
+      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-tint">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageIntro stage="Arquitectura"
@@ -309,7 +309,7 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── TESTING ─────────────────────────────────────────────── */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-page">
+      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-tint">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageIntro stage="Testing"
@@ -359,7 +359,7 @@ export function MilestoneCaseStudy() {
         </div>
       </section>
 
-      <ContributionSection items={[
+      <ContributionSection background="bg-tint" items={[
         { term: "Research", desc: "Entrevistas, benchmark y personas que mostraron el patrón de abandono y retorno del hábito, y la desconfianza como principal riesgo." },
         { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
         { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },
@@ -371,7 +371,7 @@ export function MilestoneCaseStudy() {
           CONTACT CTA
       ══════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container layered>
+        <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">
               <p className="eyebrow text-accent-text">¿Siguiente paso?</p>

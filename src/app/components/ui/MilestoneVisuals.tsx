@@ -1,5 +1,6 @@
-/** Recorrido que abre cada etapa del caso Milestone, sobre sus wireframes. */
+/** Lo que abre cada etapa del caso Milestone, sobre sus wireframes. */
 import { WireFlow, GoalWire, type Step } from "./WireFlow";
+import { Shot } from "./CaseStudyParts";
 import inicio from "../../../imports/milestone-inicio-lofi.webp"; // con su barra de navegación
 import registrar from "../../../imports/Registrar (B&N Lo-Fi).png";
 import metas from "../../../imports/Metas (B&N Lo-Fi).png";
@@ -21,11 +22,6 @@ const SECTIONS: Step[] = [
   { src: actividad, tap: [90, 95] },
   { src: perfil, tap: [9, 94] },
 ];
-/* Construcción: el wireframe (antes) pasa a ser la pantalla funcionando (después). */
-const BUILD: Step[] = [
-  { src: registrar },
-  { src: registrarFinal, wipe: true },
-];
 /* Testing: el aporte marcaba la meta como lograda; corregido, avanza un 25 %. */
 const BUG: Step[] = [
   { node: <GoalWire fill="w-0" />, tap: [50, 85] },
@@ -36,5 +32,18 @@ const BUG: Step[] = [
 
 export const ScopeVisual = () => <WireFlow steps={SCOPE} label="Recorrido: desde Ahorro se toca el botón más, se registra un gasto y queda en el historial" />;
 export const ArchitectureVisual = () => <WireFlow steps={SECTIONS} label="Recorrido por las cinco secciones: Inicio, Registrar, Ahorro, Historial y Perfil" />;
-export const BuildVisual = () => <WireFlow steps={BUILD} label="Antes y después: el wireframe de Registrar y la pantalla final" />;
+/** Construcción: el wireframe y la pantalla funcionando, quietos y lado a lado. */
+export const BuildVisual = () => (
+  <div className="flex justify-center gap-4 sm:gap-6">
+    {[
+      { when: "Antes", src: registrar, alt: "Wireframe de la pantalla Registrar" },
+      { when: "Después", src: registrarFinal, alt: "Pantalla final de Registrar" },
+    ].map(({ when, src, alt }) => (
+      <figure key={when} className="w-1/2 max-w-52">
+        <figcaption className="eyebrow mb-3 text-center text-accent-text">{when}</figcaption>
+        <Shot src={src} alt={alt} className="w-full aspect-[390/884] object-cover object-top" />
+      </figure>
+    ))}
+  </div>
+);
 export const GoalBugVisual = () => <WireFlow steps={BUG} label="Con un aporte de 5.000 pesos a una meta de 20.000: antes se marcaba lograda; corregido, muestra 25 por ciento" />;

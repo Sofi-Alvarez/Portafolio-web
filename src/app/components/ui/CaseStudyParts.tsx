@@ -129,7 +129,7 @@ export function StageIntro({ stage, title, lead, visual }: {
         <SectionTitle className="mb-4">{title}</SectionTitle>
         <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
       </div>
-      <div className="rounded-card-featured bg-tint p-4 sm:p-6">{visual}</div>
+      <div className="rounded-card-featured border border-divider bg-surface p-4 sm:p-6">{visual}</div>
     </div>
   );
 }
@@ -177,9 +177,11 @@ export function accentOf(hex: string) {
 }
 
 /** «Mi aporte al proyecto»: pares área / qué hice. Mismo formato en los cinco casos. */
-export function ContributionSection({ items }: { items: Array<{ term: string; desc: string }> }) {
+export function ContributionSection({ items, background = "bg-page" }: {
+  items: Array<{ term: string; desc: string }>; background?: string;
+}) {
   return (
-    <section aria-labelledby="aporte-titulo" className="py-16 md:py-24 bg-page">
+    <section aria-labelledby="aporte-titulo" className={`py-16 md:py-24 ${background}`}>
       <div className="max-w-content mx-auto px-6 lg:px-12">
         <FadeSection>
           <SectionTitle id="aporte-titulo" className="mb-8">Mi aporte al proyecto</SectionTitle>
