@@ -9,28 +9,12 @@ import { motion, AnimatePresence } from "motion/react";
 import { ShieldAlert } from "lucide-react";
 
 
-function StatBadge({ val, label, sub }: { val: string; label: string; sub: string }) {
-  return (
-    <motion.div whileHover={{ scale: 1.04 }}
-      className="rounded-card bg-tint border border-divider p-5 shadow-sm">
-      <p className="text-stat font-extrabold mb-1 text-link">{val}</p>
-      <p className="text-ink font-semibold text-caption">{label}</p>
-      <p className="text-ink-muted text-caption mt-0.5">{sub}</p>
-    </motion.div>
-  );
-}
-
 /* ══════════════════════════════════════════════════════════════════════
    PANEL: SESIONES (moderadas 1:1)
 ══════════════════════════════════════════════════════════════════════ */
 function SesionesPanel() {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-4 mb-8 max-w-md">
-        <StatBadge val="17/20"  label="tarea-sesiones" sub="directas o con ayuda mínima (Metas)" />
-        <StatBadge val="6.55/7" label="facilidad SEQ"  sub="promedio en las 5 sesiones moderadas" />
-      </div>
-
       <h3 className="text-body-lg font-semibold text-ink-body mb-4">Sesiones moderadas — Agustina, Carina, Imanol, Hernán y Rodolfo</h3>
       <div className="grid md:grid-cols-3 gap-5">
         <div className="rounded-card border-2 border-error/55 bg-error-tint p-5">
@@ -41,7 +25,6 @@ function SesionesPanel() {
           <p className="text-ink-body text-caption italic mb-2">
             "En realidad la meta la toma como que eran 20, cuando yo le puse 20.000. Y ahora al agregar 5.000 la toma como lograda la meta." — Hernán
           </p>
-          <p className="text-ink-body text-caption">Una meta de $20.000 se marcó como "lograda" tras un aporte de solo $5.000 — el bug de mayor prioridad de todo el proyecto.</p>
         </div>
         <div className="rounded-card border border-warning/55 bg-warning-tint p-5">
           <p className="text-caption font-semibold eyebrow mb-2 text-accent-text">Confusión de arquitectura</p>
@@ -68,14 +51,10 @@ function SesionesPanel() {
 function MazePanel() {
   return (
     <div>
-      <div className="mb-8 max-w-[220px]">
-        <StatBadge val="88.9%" label="éxito en Maze" sub="registro diario, sin ayuda de nadie" />
-      </div>
-
       <div className="rounded-card border border-divider bg-tint p-6">
         <h3 className="text-body-lg font-semibold text-ink-body mb-3">Test no moderado — Maze, flujo de registro diario</h3>
         <div className="grid sm:grid-cols-3 gap-4 text-caption">
-          <p className="text-ink-body"><strong className="text-ink">88.9%</strong> de éxito · <strong className="text-ink">11.1%</strong> de abandono</p>
+          <p className="text-ink-body"><strong className="text-ink">11.1%</strong> de abandono</p>
           <p className="text-ink-body">Duración promedio: <strong className="text-ink">89.6s</strong> (dentro del rango esperado)</p>
           <p className="text-ink-body">Facilidad percibida: <strong className="text-ink">2.0/7</strong> (1 = muy fácil) · nadie la calificó como difícil</p>
         </div>
@@ -109,10 +88,6 @@ const SEV_STYLE: Record<string, string> = {
 function HallazgosPanel() {
   return (
     <div>
-      <div className="mb-8 max-w-[220px]">
-        <StatBadge val="9" label="fixes a producción" sub="verificados con flutter analyze/build" />
-      </div>
-
       <h3 className="text-body-lg font-semibold text-ink-body mb-4">Hallazgo → severidad → fix → deploy</h3>
       <div className="rounded-card overflow-hidden border border-divider shadow-sm">
         <table className="w-full text-caption">

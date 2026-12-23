@@ -81,8 +81,9 @@ function MilestoneHero() {
       className="relative overflow-hidden bg-page pt-28 md:pt-32 pb-16 md:pb-24 scroll-mt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 5) }} />
 
-      <Container size="narrow" layered className="text-center">
-        <img src={milestoneLogo} alt="Logo de Milestone" width={88} height={88} className="mx-auto mb-5 size-22" />
+      <Container layered className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+        <img src={milestoneLogo} alt="Logo de Milestone" width={88} height={88} className="mb-5 size-22" />
         <motion.p
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -93,24 +94,24 @@ function MilestoneHero() {
         <motion.h1
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-stat sm:text-title lg:text-display font-extrabold leading-tight text-ink">
+          className="text-stat sm:text-title font-extrabold leading-tight text-ink">
           Milestone: <span className="text-link">registro financiero sin culpa</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-lead max-w-measure mx-auto text-ink-body">
+          className="mt-6 text-lead max-w-measure text-ink-body">
           Una app de finanzas personales pensada para dar tranquilidad, no para exigir control.
         </motion.p>
 
-        <ul className="mt-8 flex flex-wrap justify-center gap-2">
+        <ul className="mt-8 flex flex-wrap gap-2">
           {HERO_TAGS.map((tag) => <Chip as="li" key={tag} variant="tag">{tag}</Chip>)}
         </ul>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          className="mt-10 flex flex-col sm:flex-row items-start gap-3">
           <Button href={MILESTONE_APP_URL} target="_blank" rel="noopener noreferrer">
             Ir a Milestone
             <ExternalLink aria-hidden="true" className="size-(--size-icon)" />
@@ -119,7 +120,9 @@ function MilestoneHero() {
           <Button variant="secondary" onClick={() => scrollTo("decisiones")}>Ver decisiones</Button>
         </motion.div>
 
-        <div className="mt-14 flex justify-center items-start gap-3 sm:gap-6">
+        </div>
+
+        <div className="flex items-start gap-3 sm:gap-6">
           <Shot eager src={shotHome} alt="Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" className="w-[45%] max-w-60" />
           <Shot eager src={shotRegistrar} alt="Registrar un ingreso o un gasto" className="w-[45%] max-w-60 mt-10" />
         </div>
@@ -172,16 +175,15 @@ export function MilestoneCaseStudy() {
             <SectionLead className="mt-3 max-w-measure">5 sesiones moderadas 1:1 y un test no moderado en Maze.</SectionLead>
           </FadeSection>
           <FadeSection delay={.05}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-              <Card className="p-8 sm:col-span-2 lg:col-span-1 lg:row-span-2 flex flex-col justify-between gap-6">
-                <p className="text-display font-extrabold leading-tight text-link">6.55<span className="text-title-sm">/7</span></p>
-                <p className="text-lead text-ink leading-snug">de facilidad percibida (SEQ) en Metas, el flujo más complejo del producto</p>
-              </Card>
+            <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+              <p className="text-display font-extrabold leading-tight text-link">6.55<span className="text-title-sm">/7</span></p>
+              <p className="text-lead text-ink leading-snug max-w-sm">de facilidad percibida (SEQ) en Metas, el flujo más complejo del producto</p>
+            </Card>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {[
                 { val: "88.9%", unit: "registró su día sin ayuda" },
                 { val: "17/20", unit: "tareas resueltas solas o con ayuda mínima" },
                 { val: "9",     unit: "correcciones publicadas en producción" },
-                { val: "10",    unit: "días, de la investigación al producto funcionando" },
               ].map(({ val, unit }) => (
                 <Card key={val} className="p-6">
                   <p className="text-stat font-extrabold text-link">{val}</p>
@@ -243,7 +245,7 @@ export function MilestoneCaseStudy() {
               shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
           </FadeSection>
           <FadeSection>
-            <DecisionBlock flip backdrop={MILESTONE_NAVY}
+            <DecisionBlock backdrop={MILESTONE_NAVY}
               title="Cada meta nueva se celebra"
               problem="Registrar no tenía ningún cierre emocional."
               decision="Una confirmación que reconoce el paso y propone el siguiente."
@@ -257,7 +259,7 @@ export function MilestoneCaseStudy() {
               shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
           </FadeSection>
           <FadeSection>
-            <DecisionBlock flip backdrop={MILESTONE_NAVY}
+            <DecisionBlock backdrop={MILESTONE_NAVY}
               title="La ayuda aparece donde se la necesita"
               problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
               decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
@@ -385,14 +387,14 @@ export function MilestoneCaseStudy() {
         { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
         { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },
         { term: "Validación", desc: "5 sesiones moderadas 1:1 sobre Metas y un test no moderado en Maze sobre el registro diario, más un UAT propio." },
-        { term: "Calidad", desc: "Detección del bug crítico de integridad de datos y 9 correcciones verificadas con flutter analyze y flutter build web." },
+        { term: "Calidad", desc: "Detección del bug crítico de integridad de datos y correcciones verificadas con flutter analyze y flutter build web." },
       ]} />
 
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container size="narrow" layered className="text-center">
+        <Container layered>
           <FadeSection className="space-y-8">
             <div className="space-y-4">
               <p className="eyebrow text-accent-text">¿Siguiente paso?</p>

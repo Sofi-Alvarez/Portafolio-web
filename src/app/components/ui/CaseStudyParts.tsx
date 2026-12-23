@@ -90,31 +90,29 @@ export function Shot({ src, alt, className = "", eager = false }: { src: string;
 
 type Screen = { src: string; alt: string };
 
-/** Etapa del proceso: el título afirma algo, la bajada es corta y siempre hay una imagen al lado. */
+/** Etapa del proceso: título que afirma algo, bajada corta y las pantallas debajo, sobre el mismo eje. */
 export function StageIntro({ stage, title, lead, shots }: { stage: string; title: string; lead: string; shots: Screen[] }) {
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_auto] md:gap-12 items-center">
-      <div>
-        <StageLabel text={stage} />
-        <SectionTitle className="mb-4">{title}</SectionTitle>
-        <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
-      </div>
-      <div className="flex justify-center gap-4">
-        {shots.map((sh) => <Shot key={sh.src} {...sh} className="w-36 lg:w-44 aspect-[9/19] object-cover object-top" />)}
+    <div>
+      <StageLabel text={stage} />
+      <SectionTitle className="mb-4 max-w-measure">{title}</SectionTitle>
+      <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
+      <div className="mt-8 flex gap-4 sm:gap-6">
+        {shots.map((sh) => <Shot key={sh.src} {...sh} className="w-1/2 max-w-56 aspect-[9/19] object-cover object-top" />)}
       </div>
     </div>
   );
 }
 
-/** Problema → decisión, con la pantalla que lo resuelve. `flip` alterna el lado de la imagen. */
-export function DecisionBlock({ title, problem, decision, shot, flip = false, backdrop = "bg-tint" }: {
-  title: string; problem: string; decision: string; shot: Screen; flip?: boolean;
+/** Problema → decisión → pantalla. Siempre en ese orden y del mismo lado, para leer sin buscar. */
+export function DecisionBlock({ title, problem, decision, shot, backdrop = "bg-tint" }: {
+  title: string; problem: string; decision: string; shot: Screen;
   /** Fondo detrás de la pantalla; cada caso puede usar el color de su producto. */
   backdrop?: string;
 }) {
   return (
-    <article className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
-      <div className={flip ? "md:order-2" : ""}>
+    <article className="grid gap-8 md:grid-cols-2 md:gap-12 items-start">
+      <div>
         <h3 className="text-title-sm font-extrabold text-ink leading-snug mb-5">{title}</h3>
         <Card className="p-5 mb-3">
           <p className="eyebrow text-ink-muted mb-1">Problema</p>
