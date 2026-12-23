@@ -233,38 +233,40 @@ export function MilestoneCaseStudy() {
 
       {/* ── DECISIONES ──────────────────────────────────────────── */}
       <section id="decisiones" className="py-16 md:py-24 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-16 md:space-y-24">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-10">
           <FadeSection>
             <SectionTitle>Cuatro decisiones para que volver no cueste</SectionTitle>
           </FadeSection>
-          <FadeSection>
-            <DecisionBlock backdrop={MILESTONE_NAVY}
-              title="El Home invita a retomar, no reclama"
-              problem="Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio."
-              decision="«Retomá tu hábito» y un botón para definir una meta, sin números en rojo."
-              shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
-          </FadeSection>
-          <FadeSection>
-            <DecisionBlock backdrop={MILESTONE_NAVY}
-              title="Cada meta nueva se celebra"
-              problem="Registrar no tenía ningún cierre emocional."
-              decision="Una confirmación que reconoce el paso y propone el siguiente."
-              shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
-          </FadeSection>
-          <FadeSection>
-            <DecisionBlock backdrop={MILESTONE_NAVY}
-              title="Un atraso se muestra como algo que se puede resolver"
-              problem="Ver que se está en falta empuja a abandonar."
-              decision="La meta atrasada dice cuánto hace falta por mes para llegar."
-              shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
-          </FadeSection>
-          <FadeSection>
-            <DecisionBlock backdrop={MILESTONE_NAVY}
-              title="La ayuda aparece donde se la necesita"
-              problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
-              decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
-              shot={{ src: shotDetalle, alt: "Detalle de una meta con un tip de ahorro junto al botón de añadir" }} />
-          </FadeSection>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <FadeSection>
+              <DecisionBlock backdrop={MILESTONE_NAVY}
+                title="El Home invita a retomar, no reclama"
+                problem="Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio."
+                decision="«Retomá tu hábito» y un botón para definir una meta, sin números en rojo."
+                shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
+            </FadeSection>
+            <FadeSection>
+              <DecisionBlock backdrop={MILESTONE_NAVY}
+                title="Cada meta nueva se celebra"
+                problem="Registrar no tenía ningún cierre emocional."
+                decision="Una confirmación que reconoce el paso y propone el siguiente."
+                shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
+            </FadeSection>
+            <FadeSection>
+              <DecisionBlock backdrop={MILESTONE_NAVY}
+                title="Un atraso se muestra como algo que se puede resolver"
+                problem="Ver que se está en falta empuja a abandonar."
+                decision="La meta atrasada dice cuánto hace falta por mes para llegar."
+                shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
+            </FadeSection>
+            <FadeSection>
+              <DecisionBlock backdrop={MILESTONE_NAVY}
+                title="La ayuda aparece donde se la necesita"
+                problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
+                decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
+                shot={{ src: shotDetalle, alt: "Detalle de una meta con un tip de ahorro junto al botón de añadir" }} />
+            </FadeSection>
+          </div>
         </div>
       </section>
 
@@ -275,7 +277,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Alcance"
               title="Una app para registrar, no una billetera"
               lead="How Might We y el journey map de Sol dejaron el MVP en tres piezas, con el cierre emocional como diferencial frente a Wallet y Spendee."
-              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección", caption: "Ahorro: total, metas y proyección" }]} />
+              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección" }]} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneDefineExplorer />
@@ -291,8 +293,8 @@ export function MilestoneCaseStudy() {
               title="De un card sorting a cinco secciones"
               lead="El primer mapa incluía «Aprender». Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
               shots={[
-                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes", caption: "Inicio: la meta y los últimos registros" },
-                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto", caption: "Registrar: ingreso o gasto en una pantalla" },
+                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes" },
+                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto" },
               ]} />
           </FadeSection>
           <FadeSection delay={.05}>
@@ -309,8 +311,8 @@ export function MilestoneCaseStudy() {
               title="Las decisiones fueron mías; la IA implementó"
               lead="Cada pantalla de Figma pasó a una especificación y con eso dirigí a Claude Code en Flutter y Firebase."
               shots={[
-                { src: shotCrear, alt: "Crear meta, con simulador de progreso", caption: "Crear meta: un simulador muestra el avance" },
-                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día", caption: "Editar meta: recalcula el ahorro por día" },
+                { src: shotCrear, alt: "Crear meta, con simulador de progreso" },
+                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día" },
               ]} />
           </FadeSection>
           <FadeSection delay={.05}>
@@ -326,7 +328,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Testing"
               title="Probar destapó una meta “lograda” sin estarlo"
               lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito."
-              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas", caption: "Metas logradas: el estado que se activaba antes de tiempo" }]}>
+              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas" }]}>
               <div className="space-y-3">
                 <Alert tone="error" className="p-5 text-body">
                   <b className="block font-semibold mb-1">Antes</b>

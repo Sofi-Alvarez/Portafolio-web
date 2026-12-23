@@ -5,12 +5,14 @@
  *  - ProcessStepper: recorrido de etapas, con anclas
  *  - ToolChips: herramientas como Chip del sistema + ToolGlyph
  *  - Shot: captura del producto, con marco
+ *  - ZoomShot: miniatura que se amplía en una ventana
  *  - StageIntro: etapa del proceso con título-conclusión, bajada corta e imagen
  *  - DecisionBlock: problema → decisión, con la pantalla que lo resuelve
  *  - ContributionSection: bloque «Mi aporte al proyecto» (qué hice yo), igual en todos los casos
  * Solo usan tokens y componentes del sistema.
  */
-import type { ElementType, ReactNode } from "react";
+import { useRef, type ElementType, type ReactNode } from "react";
+import { X, ZoomIn } from "lucide-react";
 import { motion } from "motion/react";
 import { Chip } from "../ds/Chip";
 import { Card } from "../ds/Card";
@@ -90,56 +92,71 @@ export function Shot({ src, alt, className = "", eager = false }: { src: string;
 
 type Screen = { src: string; alt: string };
 
+/** Miniatura de una pantalla que se abre en grande. <dialog> resuelve foco, Esc y lectores de pantalla. */
+export function ZoomShot({ src, alt, className = "" }: Screen & { className?: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`Ampliar pantalla: ${alt}`}
+        className={`group relative block shrink-0 cursor-zoom-in rounded-card-featured ${className}`}>
+        <Shot src={src} alt="" className="w-full aspect-[9/18] object-cover object-top" />
+        <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-action text-on-action shadow-md transition-transform group-hover:scale-110">
+          <ZoomIn className="size-5" />
+        </span>
+      </button>
+      {/* Un clic en cualquier parte (fondo, imagen o botón) cierra. */}
+      <dialog ref={dialog} aria-label={alt} onClick={() => dialog.current?.close()}
+        className="m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-black/80">
+        <button type="button" aria-label="Cerrar" className="fixed top-4 right-4 grid size-11 place-items-center rounded-full bg-page text-ink">
+          <X className="size-6" />
+        </button>
+        <img src={src} alt={alt} className="max-h-[88vh] max-w-[92vw] rounded-card-featured" />
+      </dialog>
+    </>
+  );
+}
+
 /**
- * Etapa del proceso: texto a la izquierda y sus pantallas al lado, cada una con un epígrafe que dice qué mirar.
+ * Etapa del proceso: texto a la izquierda y sus pantallas al lado, en miniatura.
  * En desktop título e imágenes se ven juntos, sin scroll de por medio.
  */
 export function StageIntro({ stage, title, lead, shots, children }: {
-  stage: string; title: string; lead: string; shots: Array<Screen & { caption: string }>; children?: ReactNode;
+  stage: string; title: string; lead: string; shots: Screen[]; children?: ReactNode;
 }) {
   return (
-    <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
+    <div className="grid gap-8 md:grid-cols-[1fr_auto] md:gap-12 items-center">
       <div>
         <StageLabel text={stage} />
         <SectionTitle className="mb-4">{title}</SectionTitle>
         <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
         {children && <div className="mt-6">{children}</div>}
       </div>
-      <div className="flex justify-center items-start gap-4 sm:gap-6 rounded-card-featured bg-tint p-5 sm:p-8">
-        {shots.map(({ caption, ...shot }) => (
-          <figure key={shot.src} className="w-1/2 max-w-52">
-            <Shot {...shot} className="w-full aspect-[9/18] object-cover object-top" />
-            <figcaption className="mt-3 text-caption text-ink-body leading-snug">{caption}</figcaption>
-          </figure>
-        ))}
+      <div className="flex justify-center gap-4 rounded-card-featured bg-tint p-4 sm:p-6">
+        {shots.map((shot) => <ZoomShot key={shot.src} {...shot} className="w-36 sm:w-40" />)}
       </div>
     </div>
   );
 }
 
-/** Problema → decisión → pantalla. Siempre en ese orden y del mismo lado, para leer sin buscar. */
+/** Problema → decisión → pantalla, compacto para ver varias decisiones a la vez. */
 export function DecisionBlock({ title, problem, decision, shot, backdrop = "bg-tint" }: {
   title: string; problem: string; decision: string; shot: Screen;
   /** Fondo detrás de la pantalla; cada caso puede usar el color de su producto. */
   backdrop?: string;
 }) {
   return (
-    <article className="grid gap-8 md:grid-cols-2 md:gap-12 items-start">
-      <div>
+    <Card as="article" className="flex h-full flex-col sm:flex-row overflow-hidden">
+      <div className="flex-1 p-6">
         <h3 className="text-title-sm font-extrabold text-ink leading-snug mb-5">{title}</h3>
-        <Card className="p-5 mb-3">
-          <p className="eyebrow text-ink-muted mb-1">Problema</p>
-          <p className="text-body text-ink-body leading-normal">{problem}</p>
-        </Card>
-        <Card border="strong" className="p-5">
-          <p className="eyebrow text-accent-text mb-1">Decisión</p>
-          <p className="text-body-lg font-semibold text-ink leading-snug">{decision}</p>
-        </Card>
+        <p className="eyebrow text-ink-muted mb-1">Problema</p>
+        <p className="text-body text-ink-body leading-normal mb-4">{problem}</p>
+        <p className="eyebrow text-accent-text mb-1">Decisión</p>
+        <p className="text-body font-semibold text-ink leading-normal">{decision}</p>
       </div>
-      <div className={`flex justify-center rounded-card-featured p-6 sm:p-10 ${backdrop}`}>
-        <Shot {...shot} className="w-full max-w-64" />
+      <div className={`flex items-center justify-center p-4 ${backdrop}`}>
+        <ZoomShot {...shot} className="w-36" />
       </div>
-    </article>
+    </Card>
   );
 }
 

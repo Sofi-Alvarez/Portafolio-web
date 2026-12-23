@@ -222,3 +222,6 @@
 @utility bg-brand-line {
   background: linear-gradient(90deg, #025959, #4ECFCF 45%, #FF8300);
 }
+
+/* Sin scroll de fondo mientras hay una pantalla ampliada. */
+html:has(dialog[open]) { overflow: hidden; }
