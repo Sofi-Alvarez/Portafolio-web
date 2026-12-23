@@ -293,6 +293,6 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (min-width: 80rem) {
   .case-rail-nav ~ main { background-color: var(--page); }
   .case-rail-nav ~ main > *:not(#inicio, [aria-label="Ficha del proyecto"], #contacto-caso, #contacto-caso ~ *) {
-    padding-left: max(0px, calc(13rem - (100vw - 80rem) / 2));
+    padding-left: max(0px, min(15rem, 109rem - 100vw));
   }
 }
