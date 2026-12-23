@@ -6,7 +6,7 @@
  *  - ToolChips: herramientas como Chip del sistema + ToolGlyph
  *  - Shot: captura del producto, con marco
  *  - ZoomShot: miniatura que se amplía en una ventana
- *  - StageIntro: etapa del proceso con título-conclusión, bajada corta e imagen
+ *  - StageIntro: etapa del proceso con título-conclusión, bajada corta y gráfico
  *  - DecisionBlock: problema → decisión, con la pantalla que lo resuelve
  *  - ContributionSection: bloque «Mi aporte al proyecto» (qué hice yo), igual en todos los casos
  * Solo usan tokens y componentes del sistema.
@@ -117,23 +117,19 @@ export function ZoomShot({ src, alt, className = "" }: Screen & { className?: st
 }
 
 /**
- * Etapa del proceso: texto a la izquierda y sus pantallas al lado, en miniatura.
- * En desktop título e imágenes se ven juntos, sin scroll de por medio.
+ * Etapa del proceso: texto a la izquierda y al lado un gráfico que muestra lo que dice el título.
  */
-export function StageIntro({ stage, title, lead, shots, children }: {
-  stage: string; title: string; lead: string; shots: Screen[]; children?: ReactNode;
+export function StageIntro({ stage, title, lead, visual }: {
+  stage: string; title: string; lead: string; visual: ReactNode;
 }) {
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_auto] md:gap-12 items-center">
+    <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
       <div>
         <StageLabel text={stage} />
         <SectionTitle className="mb-4">{title}</SectionTitle>
         <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
-        {children && <div className="mt-6">{children}</div>}
       </div>
-      <div className="flex justify-center gap-4 rounded-card-featured bg-tint p-4 sm:p-6">
-        {shots.map((shot) => <ZoomShot key={shot.src} {...shot} className="w-36 sm:w-40" />)}
-      </div>
+      <div className="rounded-card-featured bg-tint p-4 sm:p-6">{visual}</div>
     </div>
   );
 }

@@ -188,7 +188,7 @@ function MVPPanel() {
         <div className="flex flex-wrap gap-5">
           {DIFFERENTIATORS.map((d) => (
             <div key={d.title} className="flex-1 min-w-[180px]">
-              <p className="text-caption font-semibold text-white mb-1">{d.title}</p>
+              <p className="text-caption font-semibold text-ink mb-1">{d.title}</p>
               <p className="text-caption text-ink-muted">{d.desc}</p>
             </div>
           ))}

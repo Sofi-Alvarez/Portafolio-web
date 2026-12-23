@@ -25,24 +25,17 @@ import { Button } from "../ds/Button";
 import { Chip } from "../ds/Chip";
 import { Container } from "../ds/Container";
 import { Card } from "../ds/Card";
-import { Alert } from "../ds/Alert";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { skyStars } from "../Projects";
 import { FadeSection, StageLabel, ToolChips, ContributionSection, Shot, StageIntro, DecisionBlock } from "./CaseStudyParts";
+import { ScopeVisual, ArchitectureVisual, BuildVisual, GoalBugVisual } from "./MilestoneVisuals";
 import { scrollBehavior } from "../../utils/motion";
-import shotAhorro from "../../../imports/Section - Ahorro.png";
 import shotActivas from "../../../imports/Metas activas.png";
-import shotLogradas from "../../../imports/Metas logradas.png";
 import shotDetalle from "../../../imports/Vista detalle meta activa.png";
-import shotCrear from "../../../imports/Crear meta.png";
-import shotEditar from "../../../imports/Editar meta.png";
 import shotCreada from "../../../imports/Meta creada.png";
 import milestoneLogo from "../../../imports/milestone-logo.webp";
 import shotHome from "../../../imports/milestone-home.webp";
 import shotRegistrar from "../../../imports/milestone-registrar.webp";
-import loFiInicio from "../../../imports/Inicio (B&N Lo-Fi).png";
-import loFiRegistrar from "../../../imports/Registrar (B&N Lo-Fi).png";
-import loFiMetas from "../../../imports/Metas (B&N Lo-Fi).png";
 
 /* Azul de la identidad de Milestone (Figma): fondo de las pantallas y de la frase del caso. */
 const MILESTONE_NAVY = "bg-[#4A4E78]";
@@ -277,7 +270,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Alcance"
               title="Una app para registrar, no una billetera"
               lead="How Might We y el journey map de Sol dejaron el MVP en tres piezas, con el cierre emocional como diferencial frente a Wallet y Spendee."
-              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección" }]} />
+              visual={<ScopeVisual />} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneDefineExplorer />
@@ -292,10 +285,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Arquitectura"
               title="De un card sorting a cinco secciones"
               lead="El primer mapa incluía «Aprender». Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
-              shots={[
-                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes" },
-                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto" },
-              ]} />
+              visual={<ArchitectureVisual />} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneIdeateExplorer />
@@ -310,10 +300,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Construcción"
               title="Las decisiones fueron mías; la IA implementó"
               lead="Cada pantalla de Figma pasó a una especificación y con eso dirigí a Claude Code en Flutter y Firebase."
-              shots={[
-                { src: shotCrear, alt: "Crear meta, con simulador de progreso" },
-                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día" },
-              ]} />
+              visual={<BuildVisual />} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestonePrototypeExplorer />
@@ -327,19 +314,8 @@ export function MilestoneCaseStudy() {
           <FadeSection>
             <StageIntro stage="Testing"
               title="Probar destapó una meta “lograda” sin estarlo"
-              lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito."
-              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas" }]}>
-              <div className="space-y-3">
-                <Alert tone="error" className="p-5 text-body">
-                  <b className="block font-semibold mb-1">Antes</b>
-                  Una meta de $20.000 se marcaba «lograda» con un aporte de $5.000.
-                </Alert>
-                <Card border="strong" className="p-5">
-                  <p className="eyebrow text-accent-text mb-1">Después</p>
-                  <p className="text-body text-ink leading-normal">Corregí el cálculo de progreso y lo publiqué en producción.</p>
-                </Card>
-              </div>
-            </StageIntro>
+              lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito. Corregí el cálculo y lo publiqué en producción."
+              visual={<GoalBugVisual />} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneTestingExplorer />
