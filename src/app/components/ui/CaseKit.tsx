@@ -6,7 +6,7 @@
  * Fondos: `band` solo para resultados, decisiones y contacto; el resto alterna `page` y `alt`.
  */
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { Button } from "../ds/Button";
 import { Card } from "../ds/Card";
@@ -310,23 +310,44 @@ export function CaseContact({ name }: { name: string }) {
   );
 }
 
-export function CaseEnd({ next, nextLabel }: { next: string; nextLabel: string }) {
-  const navigate = useNavigate();
+/** Orden de los casos, el mismo de la home. */
+const CASES: Array<[path: string, name: string]> = [
+  ["/case-study/milestone", "Milestone"],
+  ["/case-study/iupi", "IUPI"],
+  ["/case-study/portfolio", "Portfolio Web"],
+  ["/case-study/+bank", "Mas+ Bank"],
+  ["/case-study/bookie", "Bookie"],
+];
+
+/** Pasa al proyecto anterior (izquierda) o al siguiente (derecha). El primero y el último muestran solo uno. */
+export function CaseEnd() {
+  const { pathname } = useLocation();
+  const at = CASES.findIndex(([path]) => path === decodeURIComponent(pathname).replace(/\/$/, ""));
+  const prev = at > 0 ? CASES[at - 1] : undefined;
+  const next = at >= 0 ? CASES[at + 1] : undefined;
+  const link =
+    "group flex min-h-11 items-center gap-2 sm:gap-3 min-[360px]:whitespace-nowrap rounded-control py-2 transition-colors duration-(--duration-fast) " +
+    "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-link";
+  const name = "block text-body-lg sm:text-title-sm font-semibold text-link group-hover:underline underline-offset-4";
   return (
-    <section className="py-10 bg-page border-t border-divider">
+    <nav aria-label="Otros proyectos" className="py-10 bg-page border-t border-divider">
       <Container>
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-            <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-            Volver al portfolio
-          </Button>
-          <Button variant="secondary" size="md" onClick={() => navigate(next)}>
-            {nextLabel}
-            <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
-          </Button>
+        <div className="flex items-center justify-between gap-2 sm:gap-6">
+          {prev && (
+            <Link to={prev[0]} className={link}>
+              <ArrowLeft aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
+              <span><span className="block text-caption text-ink-muted">Proyecto anterior</span> <span className={name}>{prev[1]}</span></span>
+            </Link>
+          )}
+          {next && (
+            <Link to={next[0]} className={`${link} ml-auto text-right`}>
+              <span><span className="block text-caption text-ink-muted">Proyecto siguiente</span> <span className={name}>{next[1]}</span></span>
+              <ArrowRight aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
+            </Link>
+          )}
         </div>
       </Container>
-    </section>
+    </nav>
   );
 }
 

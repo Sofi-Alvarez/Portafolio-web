@@ -19,6 +19,8 @@ import { Table, Td, Th, Tr } from "../ds/Table";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, FadeSection } from "./CaseStudyParts";
 import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
+import { Evidence } from "./Evidence";
+import { IDENTITY_DOCS, ONBOARDING_DOCS, PROTOTYPE_DOCS, VALIDATION_DOCS } from "./IUPIEvidence";
 import { WireFlow, type Step } from "./WireFlow";
 
 /* Recorridos sobre los bocetos en papel. */
@@ -116,6 +118,7 @@ export function IUPICaseStudy() {
         visual={<WireFlow steps={ACCESO} frame="aspect-[9/16]" label="Recorrido en papel: ingreso, registro, completar perfil y perfil de inversor" />}>
         <Versus no={["Quedó para la V2", "Un camino corto", "Para quien ya tiene experiencia y no necesita la guía."]}
           yes={["Elegimos para el MVP", "El perfil completo para todos", "Con cinco semanas, priorizamos a quien nunca invirtió: sin perfil de riesgo no hay recomendación posible."]} />
+        <Evidence docs={ONBOARDING_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Identidad" title="Confianza, sin la frialdad de un banco"
@@ -125,6 +128,7 @@ export function IUPICaseStudy() {
           { hex: "#004AAC", name: "Azul", role: "Capitales: solidez" },
           { hex: "#FFA400", name: "Ámbar", role: "Cripto: energía", dark: true },
         ]} />
+        <Evidence docs={IDENTITY_DOCS} />
       </Stage>
 
       <Stage id="prototipar" stage="Prototipo" title="El inicio casi no cambió desde el papel"
@@ -132,7 +136,9 @@ export function IUPICaseStudy() {
         visual={<Pair items={[
           { when: "Antes", src: wHome, alt: "Boceto en papel del inicio" },
           { when: "Después", src: homeCapital, alt: "Inicio en alta fidelidad" },
-        ]} />} />
+        ]} />}>
+        <Evidence docs={PROTOTYPE_DOCS} />
+      </Stage>
 
       <Stage id="prueba" alt stage="Validación" title="Sin usuarios reales, revisamos con heurísticas"
         lead="El equipo cruzó revisiones de cada flujo. Los mayores cambios fueron en el onboarding y en el paso entre mercados."
@@ -143,6 +149,7 @@ export function IUPICaseStudy() {
           ["¿Se puede evitar un error?", "Resumen de la operación antes de confirmar"],
           ["¿Los dos mercados se sienten iguales?", "Un mismo estilo de tarjetas"],
         ]} />
+        <Evidence docs={VALIDATION_DOCS} />
       </Stage>
 
       <Reflection title="Lo que me llevo" cards={[
@@ -159,7 +166,7 @@ export function IUPICaseStudy() {
         { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
       ]} />
       <CaseContact name="IUPI" />
-      <CaseEnd next="/case-study/portfolio" nextLabel="Ver Portfolio Web" />
+      <CaseEnd />
     </CaseShell>
   );
 }

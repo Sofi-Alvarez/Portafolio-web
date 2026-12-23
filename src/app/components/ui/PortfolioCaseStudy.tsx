@@ -13,6 +13,8 @@ import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, Shot } from "./CaseStudyParts";
 import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { Evidence } from "./Evidence";
+import { BUILD_DOCS, ITERATION_DOCS, PROBLEM_DOCS, STRUCTURE_DOCS, SYSTEM_DOCS } from "./PortfolioEvidence";
 import { WireFlow, type Step } from "./WireFlow";
 
 /* Recorridos sobre capturas del propio sitio. */
@@ -72,6 +74,7 @@ export function PortfolioCaseStudy() {
           ["Alguien que busca contratar", "Problemas reales resueltos"],
           ["Alguien que diseña", "El porqué de cada decisión"],
         ]} />
+        <Evidence docs={PROBLEM_DOCS} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para que se entienda rápido" items={[
@@ -89,6 +92,7 @@ export function PortfolioCaseStudy() {
           ["¿Qué hacés?", "Los proyectos, con su contexto."],
           ["¿Cómo pensás?", "Los casos, contados por decisiones."],
         ]} />
+        <Evidence docs={STRUCTURE_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Sistema visual" title="Una base común y un color por proyecto"
@@ -99,6 +103,7 @@ export function PortfolioCaseStudy() {
           { hex: "#FF8300", name: "Naranja", role: "Acentos", dark: true },
           { hex: "#4ECFCF", name: "Teal claro", role: "Marca en modo oscuro", dark: true },
         ]} />
+        <Evidence docs={SYSTEM_DOCS} />
       </Stage>
 
       <Stage id="prototipar" stage="Construcción" title="El prototipo es el producto"
@@ -106,6 +111,7 @@ export function PortfolioCaseStudy() {
         visual={<Shot src={dClaro} alt="El portfolio en computadora" className="w-full" />}>
         <Versus no={["Primera versión", "Un solo archivo de 33 MB", "Simple de publicar, pero lento para abrir."]}
           yes={["Versión actual", "Un sitio en partes", "Cada caso se carga al entrar y las imágenes, al llegar a ellas. Un portfolio que tarda en abrir ya empezó mal."]} />
+        <Evidence docs={BUILD_DOCS} />
       </Stage>
 
       <Stage id="prueba" alt stage="Iteración" title="Volví a leer mis casos como quien los recibe"
@@ -119,6 +125,7 @@ export function PortfolioCaseStudy() {
           ["El mismo dato en varias secciones", "Cada dato una sola vez"],
           ["Todos los casos se veían iguales", "La paleta de cada producto, en claro y oscuro"],
         ]} />
+        <Evidence docs={ITERATION_DOCS} />
       </Stage>
 
       <Reflection title="Lo que me llevo" cards={[
@@ -135,7 +142,7 @@ export function PortfolioCaseStudy() {
         { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
       ]} />
       <CaseContact name="Portfolio Web" />
-      <CaseEnd next="/case-study/+bank" nextLabel="Ver Mas+ Bank" />
+      <CaseEnd />
     </CaseShell>
   );
 }

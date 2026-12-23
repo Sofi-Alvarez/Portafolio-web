@@ -11,6 +11,8 @@ import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, Shot } from "./CaseStudyParts";
 import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
+import { Evidence } from "./Evidence";
+import { PROBLEM_DOCS, SCOPE_DOCS, VALIDATION_DOCS } from "./BankEvidence";
 import { WireFlow, type Step } from "./WireFlow";
 
 /* Recorrido sobre las pantallas del prototipo. */
@@ -66,6 +68,7 @@ export function BankCaseStudy() {
           ["N26: flujos cortos y poca carga", "Varios perfiles en una misma app"],
           ["Revolut: claridad en todos los dispositivos", "Adaptarse a cómo se usa la plata acá"],
         ]} />
+        <Evidence docs={PROBLEM_DOCS} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para operar con confianza" items={[
@@ -84,6 +87,7 @@ export function BankCaseStudy() {
           ["Quien paga lo mismo cada mes: no olvidarse", "Envíos programados"],
           ["Quien administra: controlar los accesos", "Panel de seguridad e historial"],
         ]} />
+        <Evidence docs={SCOPE_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Identidad" title="«Con Mas, hacés más»"
@@ -112,6 +116,7 @@ export function BankCaseStudy() {
           ["Que sea difícil equivocarse", "Confirmación doble en lo que no se puede deshacer"],
           ["Que no haga falta recordar", "Etiquetas visibles en toda la navegación"],
         ]} />
+        <Evidence docs={VALIDATION_DOCS} />
       </Stage>
 
       <Reflection alt title="Lo que me llevo" cards={[
@@ -128,7 +133,7 @@ export function BankCaseStudy() {
         { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
       ]} />
       <CaseContact name="Mas+ Bank" />
-      <CaseEnd next="/case-study/bookie" nextLabel="Ver Bookie" />
+      <CaseEnd />
     </CaseShell>
   );
 }

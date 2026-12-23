@@ -143,7 +143,7 @@ export function MilestoneCaseStudy() {
         { term: "Calidad", desc: "Ordené nueve hallazgos por severidad, llevé las correcciones a producción y verifiqué cada una con flutter analyze y flutter build web." },
       ]} />
       <CaseContact name="Milestone" />
-      <CaseEnd next="/case-study/iupi" nextLabel="Ver IUPI" />
+      <CaseEnd />
     </CaseShell>
   );
 }

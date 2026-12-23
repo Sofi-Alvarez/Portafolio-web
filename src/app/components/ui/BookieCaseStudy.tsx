@@ -12,6 +12,8 @@ import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection } from "./CaseStudyParts";
 import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { Evidence } from "./Evidence";
+import { ITERATION_DOCS, PROBLEM_DOCS, USERS_DOCS } from "./BookieEvidence";
 import { WireFlow, type Step } from "./WireFlow";
 
 /* Recorridos sobre las pantallas del prototipo. */
@@ -78,6 +80,7 @@ export function BookieCaseStudy() {
           ["Galatea: audiolibros y texto ajustable", "Menos contenido por pantalla"],
           ["Sueñavela: un ingreso claro y atractivo", "Elementos más grandes en el inicio"],
         ]} />
+        <Evidence docs={PROBLEM_DOCS} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para leer en movimiento" items={[
@@ -95,6 +98,7 @@ export function BookieCaseStudy() {
           ["Quien escribe", "Recorre los escenarios y decide qué pasa en cada uno."],
           ["Quien viaja", "Encuentra historias en cada ciudad que visita."],
         ]} />
+        <Evidence docs={USERS_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Marca" title="Un logo que explica la app sin palabras"
@@ -119,6 +123,7 @@ export function BookieCaseStudy() {
         visual={<WireFlow steps={CAMINAR} label="Recorrido: de la lectura de un capítulo al mapa hacia el próximo lugar" />}>
         <Versus no={["Lo que evité", "Leer y explorar en una sola vista", "Dos tareas compitiendo por la atención."]}
           yes={["Lo que diseñé", "Una transición entre las dos", "Muestra cuánto avanzaste, cuál es el próximo lugar y a qué distancia está. Se puede volver al mapa sin perder el progreso."]} />
+        <Evidence docs={ITERATION_DOCS} />
       </Stage>
 
       <Reflection alt title="Lo que me llevo" cards={[
@@ -135,7 +140,7 @@ export function BookieCaseStudy() {
         { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
       ]} />
       <CaseContact name="Bookie" />
-      <CaseEnd next="/case-study/milestone" nextLabel="Ver Milestone" />
+      <CaseEnd />
     </CaseShell>
   );
 }

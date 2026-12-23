@@ -62,7 +62,7 @@ export function Evidence({ docs }: { docs: Doc[] }) {
                   <div className="mt-6 space-y-6">{d.body}</div>
                   <button type="button" onClick={(e) => closeFrom(e.currentTarget)}
                     className="focus-ring mt-6 inline-flex min-h-11 items-center gap-2 rounded-full text-body font-semibold text-link hover:underline">
-                    <ChevronUp aria-hidden="true" className="size-5" /> Cerrar {d.name.toLowerCase()}
+                    <ChevronUp aria-hidden="true" className="size-5" /> Cerrar {d.name.charAt(0).toLowerCase() + d.name.slice(1)}
                   </button>
                 </div>
               </details>
