@@ -152,10 +152,11 @@ export function IUPICaseStudy() {
       ]} />
 
       <ContributionSection background="bg-alt" items={[
-        { term: "Investigación", desc: "Análisis de competencia y definición del espacio que podía ocupar IUPI." },
-        { term: "UX", desc: "Arquitectura, bocetos en papel y flujos." },
-        { term: "UI", desc: "Identidad, sistema de componentes y pantallas en alta fidelidad." },
-        { term: "Entrega", desc: "Prototipo navegable y especificaciones para front-end." },
+        { term: "Investigación", desc: "Análisis de competencia directa (IOL Invertir, Cocos Capital) e indirecta (Ualá, Naranja X, Mercado Pago) y detección del diferencial." },
+        { term: "Arquitectura", desc: "Dos ecosistemas, Capital y Cripto, dentro de una sola app sin confundir al usuario." },
+        { term: "Identidad", desc: "Sistema visual que transmite confianza sin la frialdad de la banca tradicional." },
+        { term: "Flujos y prototipo", desc: "5 flujos críticos y un MVP listo para entregar a desarrollo." },
+        { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
       ]} />
       <CaseContact name="IUPI" />
       <CaseEnd next="/case-study/portfolio" nextLabel="Ver Portfolio Web" />

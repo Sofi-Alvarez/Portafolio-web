@@ -128,10 +128,11 @@ export function PortfolioCaseStudy() {
       ]} roadmap={["Pruebas con usuarios", "Medir qué casos se leen", "Sección de notas de diseño"]} />
 
       <ContributionSection background="bg-alt" items={[
-        { term: "Estrategia", desc: "A quién le habla el sitio y qué tiene que demostrar." },
-        { term: "Contenido", desc: "Estructura y redacción de los casos." },
-        { term: "Diseño", desc: "Design system, modo oscuro y accesibilidad." },
-        { term: "Desarrollo", desc: "Especificación, dirección y revisión del código generado con IA." },
+        { term: "Investigación", desc: "Análisis de cómo otros portfolios muestran (o no) su proceso, y de quién los revisa." },
+        { term: "Arquitectura", desc: "Estructura del sitio: identidad, showcase de proyectos y casos de estudio con proceso real." },
+        { term: "Design system", desc: "Tokens, componentes y reglas compartidos por el home y los cinco casos, con modo claro y oscuro." },
+        { term: "Construcción", desc: "Desarrollo asistido por IA con Claude Code sobre React, TypeScript y Tailwind, publicado en Vercel." },
+        { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
       ]} />
       <CaseContact name="Portfolio Web" />
       <CaseEnd next="/case-study/+bank" nextLabel="Ver Mas+ Bank" />

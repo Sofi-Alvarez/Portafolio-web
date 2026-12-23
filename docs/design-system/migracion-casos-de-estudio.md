@@ -58,7 +58,10 @@ Las piezas están en `CaseKit.tsx` y los cinco casos las usan. `Quote`: dos por 
 2. Cada título es una conclusión, con dos o tres líneas debajo. Cada dato aparece una sola vez.
 3. Siempre hay algo destacado: un número real o un aporte concreto, con su prueba al lado si existe (certificado). Nunca cifras inventadas; las autoevaluaciones se dicen.
 4. Las imágenes son pantallas o wireframes del producto, no diagramas de texto ni epígrafes. Al lado del título de cada etapa, sin zoom; en las decisiones, pantalla chica con zoom.
-5. Sin desplegables. Cada bloque se queda a la vista, se reescribe o sale: si hay que esconderlo, no hace falta.
+5. La conclusión, siempre a la vista; la documentación, a un clic. Nada de acordeones con texto corrido.
+   `Evidence` cierra la sección con una tarjeta por documento (nombre y un dato) y lo abre en un panel lateral:
+   entrevistas, benchmark, mapas, wireframes, sesiones, hallazgos. Cada documento tiene título-conclusión y un formato propio.
+   «Mi aporte» y «Lo que me llevo» cuentan qué hice, con qué y qué cambió; no son una lista de áreas.
    Un solo componente por sección, según lo que cuenta: `Rows` (hallazgo → respuesta), `Versus` (descartado y elegido),
    `Terms` (tres ideas cortas), `IdentityBoard` (color y tipografía) o `Table` (comparar varias cosas).
    Las etapas no son fijas: si una sección repite a otra, se une o se quita.

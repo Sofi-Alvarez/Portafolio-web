@@ -121,10 +121,11 @@ export function BankCaseStudy() {
       ]} roadmap={["Pruebas con usuarios", "Notificaciones push", "Inversiones y tarjetas"]} />
 
       <ContributionSection items={[
-        { term: "Investigación", desc: "Hábitos financieros en Argentina, comparación de apps y definición de perfiles." },
-        { term: "UX", desc: "Alcance, arquitectura y flujos." },
-        { term: "Marca", desc: "Nombre, logo, color y tipografía." },
-        { term: "UI", desc: "Design system y pantallas para los dos formatos." },
+        { term: "Investigación", desc: "Análisis de hábitos de uso financiero en Argentina y benchmark de apps locales e internacionales, que llevó a definir tres perfiles: individual, empresa y administrador." },
+        { term: "Arquitectura y alcance", desc: "Mapa de la app y cinco flujos críticos, con acceso biométrico, perfiles múltiples y transferencias." },
+        { term: "Identidad y design system", desc: "Identidad de marca y sistema reutilizable para mobile y desktop." },
+        { term: "Alta fidelidad", desc: "Más de 20 pantallas en Figma, con estados de carga, confirmaciones y estados vacíos." },
+        { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
       ]} />
       <CaseContact name="Mas+ Bank" />
       <CaseEnd next="/case-study/bookie" nextLabel="Ver Bookie" />

@@ -1,8 +1,8 @@
 /**
  * Estructura de un caso de estudio, con las decisiones tomadas sobre Milestone:
  * portada a la izquierda, ficha, resultados, problema, decisiones, etapas con imagen al lado,
- * aprendizajes, contacto centrado. Sin desplegables: lo que no ayuda a entender el caso no va, y lo que
- * ayuda se muestra con un solo componente por sección (Rows, Versus, Terms, IdentityBoard).
+ * aprendizajes, contacto centrado. La conclusión de cada sección queda a la vista, con un solo
+ * componente (Rows, Versus, Terms, IdentityBoard); los documentos que la sostienen se abren desde `Evidence`.
  * Fondos: `band` solo para resultados, decisiones y contacto; el resto alterna `page` y `alt`.
  */
 import type { ReactNode } from "react";
@@ -255,15 +255,16 @@ export function Stage({ id, alt, stage, title, lead, visual, children }: {
   );
 }
 
-export function Reflection({ title, cards, roadmap, alt }: {
-  title: string; cards: Array<[string, string]>; roadmap?: string[]; alt?: boolean;
+export function Reflection({ title, lead, cards, roadmap, alt }: {
+  title: string; lead?: string; cards: Array<[string, string]>; roadmap?: string[]; alt?: boolean;
 }) {
   return (
     <section id="reflexion" className={`py-16 md:py-20 scroll-mt-20 ${alt ? "bg-alt" : "bg-page"}`}>
       <div className={`${INNER} space-y-10`}>
         <FadeSection>
-          <SectionTitle className="mb-8">{title}</SectionTitle>
-          <div className="grid gap-4 md:grid-cols-3">
+          <SectionTitle>{title}</SectionTitle>
+          {lead && <p className="mt-4 text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>}
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {cards.map(([t, d]) => (
               <Card key={t} className="p-6">
                 <p className="text-lead font-semibold text-ink mb-2 leading-snug">{t}</p>

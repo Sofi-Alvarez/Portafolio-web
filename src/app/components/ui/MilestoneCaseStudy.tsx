@@ -10,6 +10,8 @@ import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection } from "./CaseStudyParts";
 import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Quote, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { Evidence } from "./Evidence";
+import { ARCHITECTURE_DOCS, BUILD_DOCS, PROBLEM_DOCS, SCOPE_DOCS, TESTING_DOCS } from "./MilestoneEvidence";
 import { ArchitectureVisual, BuildVisual, GoalBugVisual, ScopeVisual } from "./MilestoneVisuals";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
@@ -53,13 +55,14 @@ export function MilestoneCaseStudy() {
         ]} />
 
       <ProblemSection title="No faltaban herramientas: sostener el registro pesaba"
-        lead="Entrevisté a tres personas que ya anotaban sus gastos y habían dejado de hacerlo. Volvían al sentirse perdidas con su plata y abandonaban al recuperar la calma."
+        lead="En tres entrevistas apareció el mismo ciclo: se vuelve a registrar al sentirse perdido con la plata y se abandona al recuperar la calma."
         quote="Milestone está pensada para quien vuelve, sin culpa.">
         <Rows head={["Lo que escuché", "Lo que entendí"]} items={[
           ["«Capaz te olvidás un día y ya se te arruina el traqueo.» María", "Un solo olvido alcanza para abandonar"],
           ["«Necesito algo que yo pueda decir: esto ya está pagado.» Rossana", "Registrar no tiene un cierre"],
           ["«Cuando estoy cómodo trato de no darle bola.» Gabriel", "El hábito se corta cuando llega el alivio"],
         ]} />
+        <Evidence stage="El problema" docs={PROBLEM_DOCS} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para que volver no cueste" items={[
@@ -77,13 +80,15 @@ export function MilestoneCaseStudy() {
           ["Quedó para después", "Simulador de ahorro, logros y exportar datos."],
           ["Quedó afuera", "Conectar cuentas bancarias y compartir con otras personas."],
         ]} />
+        <Evidence stage="Alcance" docs={SCOPE_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Arquitectura" title="De un card sorting a cinco secciones"
         lead="El primer mapa tenía seis. Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
         visual={<ArchitectureVisual />}>
-        <Versus no={["Descartado", "Una sección «Aprender»", "Estaba en el primer mapa, pero nadie había pedido estudiar finanzas."]}
+        <Versus no={["Descartado", "Una sección «Aprender»", "Estaba en el primer mapa, pero separaba el consejo del momento en que hace falta."]}
           yes={["Elegido", "Aprender mientras se usa", "Las entrevistas pedían entender en el momento. La sección se disolvió dentro de los otros flujos."]} />
+        <Evidence stage="Arquitectura" docs={ARCHITECTURE_DOCS} />
       </Stage>
 
       <Stage id="identidad" stage="Identidad" title="Que se sienta un acompañante, no un banco"
@@ -104,6 +109,7 @@ export function MilestoneCaseStudy() {
           ["Dirigí", "Claude Code construyó la app a partir de esas instrucciones."],
           ["Verifiqué", "Probé cada cambio antes de publicarlo."],
         ]} />
+        <Evidence stage="Construcción" docs={BUILD_DOCS} />
       </Stage>
 
       <Stage id="prueba" stage="Testing" title="Probar destapó una meta «lograda» sin estarlo"
@@ -115,20 +121,26 @@ export function MilestoneCaseStudy() {
           ["Para editar había que acertarle al ícono", "Alcanza con tocar la fila"],
           ["En el celular, la web mostraba un marco de demostración", "Se adapta a la pantalla real"],
         ]} />
+        <Evidence stage="Testing" docs={TESTING_DOCS} />
         <Quote by="Agustina, al completar su meta en una sesión">«Es como ese festejo por algo propio.»</Quote>
       </Stage>
 
-      <Reflection alt title="Lo que me llevo" cards={[
-        ["El problema era emocional", "Mi hipótesis de apps complejas o frías se quedaba corta."],
-        ["La evidencia cambia el diseño", "Una sección entera salió cuando chocó con las entrevistas."],
-        ["Testear antes de lanzar", "El error más importante apareció recién con personas usando el producto."],
-      ]} roadmap={["Respuesta visual al sumar a una meta", "Historial de metas cumplidas", "Aclarar en el onboarding que la app no maneja plata"]} />
+      <Reflection alt title="Lo que me llevo"
+        lead="Lo más valioso no fue diseñar la pantalla que se ve bien, sino sostener la investigación, el testing y la revisión hasta que apareciera el problema que en verdad importaba."
+        cards={[
+          ["El problema era emocional", "Arranqué creyendo que las apps eran complejas o frías. Las entrevistas mostraron que el hábito se corta cuando llega la calma, y por eso el Home recibe a quien vuelve."],
+          ["La evidencia también sirve para sacar", "«Aprender» venía del card sorting, pero chocó con las entrevistas al llegar a los wireframes. La convertí en tips dentro de cada flujo."],
+          ["Testear antes de lanzar cuida la confianza", "El error de la meta le habría dado la razón a la desconfianza que encontré al investigar. Apareció porque cinco personas usaron el producto."],
+        ]} roadmap={["Respuesta visual al sumar a una meta", "Historial de metas cumplidas", "Aclarar en el onboarding que la app no maneja plata", "Simulador de ahorro y logros (segunda fase)"]} />
 
       <ContributionSection items={[
-        { term: "Investigación", desc: "Entrevistas, comparación de apps y card sorting." },
-        { term: "Diseño", desc: "Arquitectura, identidad, sistema de componentes y pantallas." },
-        { term: "Construcción", desc: "Especificación y dirección del desarrollo con IA." },
-        { term: "Testing", desc: "Planificación, sesiones, análisis y correcciones." },
+        { term: "Investigación", desc: "Hice tres entrevistas, comparé Wallet y Spendee en cinco criterios y armé la persona y el mapa de dolores. De ahí salió el patrón de abandono y retorno del hábito." },
+        { term: "Arquitectura", desc: "Hice un card sorting abierto en Useberry, prioricé 25 funciones y llevé el mapa a ocho wireframes en baja fidelidad." },
+        { term: "Producto", desc: "Rediseñé el Home para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
+        { term: "Sistema de diseño", desc: "Definí la identidad y documenté 61 variantes de componentes sobre Material Design 3, en Figma." },
+        { term: "Construcción", desc: "Traduje cada pantalla a una especificación y dirigí a Claude Code para construir la app en Flutter y Firebase." },
+        { term: "Validación", desc: "Hice cinco sesiones moderadas sobre Metas y un test no moderado en Maze sobre el registro diario, después de una verificación propia." },
+        { term: "Calidad", desc: "Ordené nueve hallazgos por severidad, llevé las correcciones a producción y verifiqué cada una con flutter analyze y flutter build web." },
       ]} />
       <CaseContact name="Milestone" />
       <CaseEnd next="/case-study/iupi" nextLabel="Ver IUPI" />

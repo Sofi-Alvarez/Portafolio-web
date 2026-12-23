@@ -128,10 +128,11 @@ export function BookieCaseStudy() {
       ]} />
 
       <ContributionSection items={[
-        { term: "Investigación", desc: "Análisis de plataformas de lectura, público y user persona." },
-        { term: "UX", desc: "Del pedido del cliente a una arquitectura y un flujo navegable." },
-        { term: "Marca", desc: "Logo, paleta y tipografía." },
-        { term: "UI", desc: "UI Kit y prototipo en alta fidelidad." },
+        { term: "Investigación", desc: "Benchmark de plataformas de lectura digital, definición del público objetivo y user persona." },
+        { term: "Arquitectura y flujos", desc: "Mapa de información y 4 flujos, entre ellos la lectura con desbloqueo por GPS." },
+        { term: "Identidad de marca", desc: "Logo y sistema visual que cuentan el producto: lectura y ubicación." },
+        { term: "UI kit y alta fidelidad", desc: "Componentes y pantallas del prototipo navegable en Figma." },
+        { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
       ]} />
       <CaseContact name="Bookie" />
       <CaseEnd next="/case-study/milestone" nextLabel="Ver Milestone" />
