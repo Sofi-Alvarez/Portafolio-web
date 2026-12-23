@@ -114,15 +114,14 @@ export function IdentityBoard({ colors, type }: {
 }
 
 /** Portada del caso. Título, descripción y etiquetas son los de la home (data/projects.ts). */
-export function CaseHero({ logo, logoAlt, children, visual }: {
-  logo?: string; logoAlt?: string; children?: ReactNode; visual: ReactNode;
+export function CaseHero({ children, visual }: {
+  children?: ReactNode; visual: ReactNode;
 }) {
   const project = PROJECTS[projectIndex(useLocation().pathname)];
   return (
     <section id="inicio" aria-label="Presentación del caso de estudio" className="bg-page pt-28 md:pt-32 pb-16 md:pb-24 scroll-mt-20">
       <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
-          {logo && <img src={logo} alt={logoAlt ?? ""} className="mb-5 h-20 w-auto rounded-card" />}
           <p className="eyebrow text-accent-text mb-8">Caso de estudio</p>
           <h1 className="text-stat sm:text-title font-extrabold leading-tight text-ink">
             {project?.heading[0]}: <span className="text-link">{project?.heading[1]}</span>

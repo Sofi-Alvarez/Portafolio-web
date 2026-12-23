@@ -22,8 +22,7 @@ export function MilestoneCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Alcance"],
       ["idear", "Arquitectura"], ["identidad", "Identidad"], ["prototipar", "Construcción"], ["prueba", "Testing"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={milestoneLogo} logoAlt="Logo de Milestone"
-        visual={<HeroShots shots={[
+      <CaseHero visual={<HeroShots shots={[
           { src: shotHome, alt: "Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" },
           { src: shotRegistrar, alt: "Registrar un ingreso o un gasto" },
         ]} />}>

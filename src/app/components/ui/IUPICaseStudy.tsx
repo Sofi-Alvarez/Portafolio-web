@@ -57,8 +57,7 @@ export function IUPICaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Onboarding"],
       ["idear", "Identidad"], ["prototipar", "Prototipo"], ["prueba", "Validación"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={logo} logoAlt="Logo de IUPI, ahorro e inversiones"
-        visual={<HeroShots shots={[
+      <CaseHero visual={<HeroShots shots={[
           { src: homeCapital, alt: "Inicio de IUPI en la sección Capital, en azul" },
           { src: shotInvertir, alt: "Detalle de un instrumento, con su gráfico" },
         ]} />}>

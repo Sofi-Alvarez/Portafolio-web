@@ -33,8 +33,7 @@ export function BookieCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Usuarios"],
       ["idear", "Marca"], ["prueba", "Iteración"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={logo} logoAlt="Logo de Bookie"
-        visual={<HeroShots shots={[
+      <CaseHero visual={<HeroShots shots={[
           { src: sMapa, alt: "Mapa con historias cercanas" },
           { src: sBiblio, alt: "Biblioteca con las historias en curso" },
         ]} />}>
