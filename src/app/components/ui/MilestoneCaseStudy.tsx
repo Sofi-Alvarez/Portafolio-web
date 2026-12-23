@@ -62,7 +62,7 @@ export function MilestoneCaseStudy() {
           ["«Necesito algo que yo pueda decir: esto ya está pagado.» Rossana", "Registrar no tiene un cierre"],
           ["«Cuando estoy cómodo trato de no darle bola.» Gabriel", "El hábito se corta cuando llega el alivio"],
         ]} />
-        <Evidence stage="El problema" docs={PROBLEM_DOCS} />
+        <Evidence docs={PROBLEM_DOCS} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para que volver no cueste" items={[
@@ -80,7 +80,7 @@ export function MilestoneCaseStudy() {
           ["Quedó para después", "Simulador de ahorro, logros y exportar datos."],
           ["Quedó afuera", "Conectar cuentas bancarias y compartir con otras personas."],
         ]} />
-        <Evidence stage="Alcance" docs={SCOPE_DOCS} />
+        <Evidence docs={SCOPE_DOCS} />
       </Stage>
 
       <Stage id="idear" alt stage="Arquitectura" title="De un card sorting a cinco secciones"
@@ -88,7 +88,7 @@ export function MilestoneCaseStudy() {
         visual={<ArchitectureVisual />}>
         <Versus no={["Descartado", "Una sección «Aprender»", "Estaba en el primer mapa, pero separaba el consejo del momento en que hace falta."]}
           yes={["Elegido", "Aprender mientras se usa", "Las entrevistas pedían entender en el momento. La sección se disolvió dentro de los otros flujos."]} />
-        <Evidence stage="Arquitectura" docs={ARCHITECTURE_DOCS} />
+        <Evidence docs={ARCHITECTURE_DOCS} />
       </Stage>
 
       <Stage id="identidad" stage="Identidad" title="Que se sienta un acompañante, no un banco"
@@ -109,7 +109,7 @@ export function MilestoneCaseStudy() {
           ["Dirigí", "Claude Code construyó la app a partir de esas instrucciones."],
           ["Verifiqué", "Probé cada cambio antes de publicarlo."],
         ]} />
-        <Evidence stage="Construcción" docs={BUILD_DOCS} />
+        <Evidence docs={BUILD_DOCS} />
       </Stage>
 
       <Stage id="prueba" stage="Testing" title="Probar destapó una meta «lograda» sin estarlo"
@@ -121,7 +121,7 @@ export function MilestoneCaseStudy() {
           ["Para editar había que acertarle al ícono", "Alcanza con tocar la fila"],
           ["En el celular, la web mostraba un marco de demostración", "Se adapta a la pantalla real"],
         ]} />
-        <Evidence stage="Testing" docs={TESTING_DOCS} />
+        <Evidence docs={TESTING_DOCS} />
         <Quote by="Agustina, al completar su meta en una sesión">«Es como ese festejo por algo propio.»</Quote>
       </Stage>
 

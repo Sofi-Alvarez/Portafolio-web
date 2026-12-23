@@ -426,8 +426,3 @@ html:has(dialog[open]) { overflow: hidden; }
     padding-left: max(0px, min(15rem, 109rem - 100vw));
   }
 }
-
-/* Panel lateral de documentación de los casos: entra desde la derecha. */
-.evidence-sheet[open] { animation: evidence-in .28s cubic-bezier(.22,1,.36,1); }
-@keyframes evidence-in { from { transform: translateX(3rem); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .evidence-sheet[open] { animation: none; } }

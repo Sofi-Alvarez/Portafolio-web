@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import { Card } from "../ds/Card";
 import { Button } from "../ds/Button";
 import { Table, Td, Th, Tr } from "../ds/Table";
+import { ZoomShot } from "./CaseStudyParts";
 import type { Doc } from "./Evidence";
-import loInicio from "../../../imports/Inicio (B&N Lo-Fi).png";
+import loInicio from "../../../imports/milestone-inicio-lofi.webp";
 import loRegistrar from "../../../imports/Registrar (B&N Lo-Fi).png";
 import loActividad from "../../../imports/Actividad (B&N Lo-Fi).png";
 import loDetalle from "../../../imports/Detalle (B&N Lo-Fi).png";
@@ -59,7 +60,7 @@ const Grid = ({ children, three }: { children: ReactNode; three?: boolean }) => 
 const Block = ({ title, tag, children }: { title: string; tag?: string; children: ReactNode }) => (
   <Card className="p-5">
     {tag && <p className="eyebrow mb-2 text-accent-text">{tag}</p>}
-    <h3 className="text-lead font-semibold leading-snug text-ink">{title}</h3>
+    <h4 className="text-lead font-semibold leading-snug text-ink">{title}</h4>
     <div className="mt-2 space-y-2 text-body leading-normal text-ink-body">{children}</div>
   </Card>
 );
@@ -72,7 +73,7 @@ const Gallery = ({ items }: { items: Array<[string, string]> }) => (
     {items.map(([name, src]) => (
       <li key={name}>
         <p className="mb-2 text-caption font-semibold text-ink">{name}</p>
-        <img src={src} alt={`Pantalla ${name}`} className="w-full rounded-card border border-divider bg-surface" />
+        <ZoomShot src={src} alt={name} className="w-full" />
       </li>
     ))}
   </ul>
@@ -105,7 +106,7 @@ export const PROBLEM_DOCS: Doc[] = [
     lead: "Cada cita lleva el tema que abrió. De ahí salió el mapa de dolores.",
     body: PEOPLE.map(([who, quotes]) => (
       <section key={who}>
-        <h3 className="mb-3 text-lead font-semibold text-ink">{who}</h3>
+        <h4 className="mb-3 text-lead font-semibold text-ink">{who}</h4>
         <ul className="grid gap-3 sm:grid-cols-2">
           {quotes.map(([q, tag]) => (
             <Card as="li" key={q} className="p-5">
