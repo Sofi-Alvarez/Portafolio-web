@@ -44,14 +44,14 @@ const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 interface IndexSection { id: string; label: string; Icon: ElementType; }
 const INDEX_SECTIONS: IndexSection[] = [
   { id: "inicio",      label: "Portada",      Icon: Info },
-  { id: "resultados",  label: "Resultados",   Icon: CheckCircle, navLabel: "Resultados" },
-  { id: "empatizar",   label: "El problema",  Icon: Users, navLabel: "Problema" },
-  { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb, navLabel: "Decisiones" },
-  { id: "definir",     label: "Alcance",      Icon: Search, navLabel: "Proceso" },
+  { id: "resultados",  label: "Resultados",   Icon: CheckCircle },
+  { id: "empatizar",   label: "El problema",  Icon: Users },
+  { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb },
+  { id: "definir",     label: "Alcance",      Icon: Search },
   { id: "idear",       label: "Arquitectura", Icon: Layers },
   { id: "prototipar",  label: "Construcción", Icon: Layers },
   { id: "prueba",      label: "Testing",      Icon: CheckCircle },
-  { id: "reflexion",   label: "Aprendizajes", Icon: Compass, navLabel: "Aprendizajes" },
+  { id: "reflexion",   label: "Aprendizajes", Icon: Compass },
 ];
 
 /* Herramientas: ToolBadge resuelve el glifo por nombre */

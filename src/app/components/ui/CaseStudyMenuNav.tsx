@@ -1,7 +1,7 @@
 /**
  * CaseStudyMenuNav — navegación compartida por todos los casos de estudio.
  *  - Barra fija: «Volver al inicio» a la izquierda y cambio de tema a la derecha (navegación principal).
- *  - En desktop (lg), el índice del caso en horizontal, con la sección actual marcada.
+ *  - En desktop, el índice del caso en horizontal, con la sección actual marcada (lg; xl si hay más de 5 ítems).
  *  - En mobile y tablet, el índice en un sheet lateral.
  *  - Barra de progreso de lectura (decorativa: el avance no se comunica solo con ella).
  *
@@ -156,6 +156,8 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
   const items = grouped ? rest.filter((s) => s.navLabel) : rest;
   const activeIndex = sections.findIndex((s) => s.id === activeId);
   const activeItem = [...items].reverse().find((s) => sections.indexOf(s) <= activeIndex);
+  // Con muchos ítems el índice horizontal entra recién desde 1280 px; antes queda el menú desplegable.
+  const many = items.length > 5;
 
   return (
     <>
@@ -170,7 +172,7 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
             Volver al inicio
           </Button>
 
-          <div className="hidden lg:flex items-center gap-6">
+          <div className={`hidden items-center whitespace-nowrap ${many ? "xl:flex gap-1" : "lg:flex gap-6"}`}>
             {items.map((s) => (
               <NavItem key={s.id} active={activeItem?.id === s.id} onClick={() => scrollTo(s.id)}>
                 {s.navLabel ?? s.label}
@@ -184,7 +186,7 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
                 ? <Sun className="size-(--size-icon) text-ink-body" aria-hidden="true" />
                 : <Moon className="size-(--size-icon) text-ink-body" aria-hidden="true" />}
             </IconButton>
-            <IconButton label="Abrir menú del caso" className="lg:hidden" onClick={() => setIndexOpen(true)}
+            <IconButton label="Abrir menú del caso" className={many ? "xl:hidden" : "lg:hidden"} onClick={() => setIndexOpen(true)}
               aria-expanded={indexOpen} aria-controls="case-study-menu" aria-haspopup="dialog">
               <Menu className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
             </IconButton>
