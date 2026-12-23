@@ -17,6 +17,8 @@
   --line: rgba(2,89,89,.24);         /* borde de tarjeta */
   --line-strong: rgba(2,89,89,.35);  /* borde de elementos flotantes */
   --divider: #E5E7EB;        /* separador interno de tarjeta */
+  --band: #025959;           /* sección destacada de un caso de estudio (texto blanco) */
+  --alt: var(--page-top);    /* fondo alternado entre secciones de un caso */
   --action: #025959;         /* fondo del botón primario */
   --action-hover: #014040;
   --on-action: #FFFFFF;      /* texto sobre el botón primario */
@@ -58,6 +60,64 @@
   --glow: 0 10px 28px rgba(78,207,207,.25);
   --glow-hover: 0 14px 32px rgba(78,207,207,.35);
 }
+
+/* ───────────── Temas por caso de estudio ─────────────
+   El cuerpo de un caso redefine su color principal con el de la identidad del producto.
+   Tipografía, componentes, naranja de acento, navbar y footer siguen siendo los del portfolio. */
+.case-milestone {
+  --color-brand-teal: #4A4E78;
+  --color-brand-teal-light: #B4B8E8;
+  --ink: #0F1019;
+  --ink-body: #3D3F4F;
+  --ink-muted: #4A4C60;
+  --page: #ECEDF4;
+  --page-top: #F8F8FB;
+  --surface: #FFFFFF;
+  --band: #4A4E78;
+  --alt: #F8F8FB;
+  --line: rgba(74,78,120,.24);
+  --line-strong: rgba(74,78,120,.35);
+  --action: #4A4E78;
+  --action-hover: #343757;
+  --on-action: #FFFFFF;
+  --tint: rgba(74,78,120,.10);
+  --field-border: #74779A;
+  --glow: 0 10px 28px rgba(74,78,120,.30);
+  --glow-hover: 0 14px 32px rgba(74,78,120,.40);
+}
+.dark .case-milestone {
+  --ink: #FFFFFF;
+  --ink-body: #E0E1EC;
+  --ink-muted: #BDBFD2;
+  --page: #0A0B12;
+  --page-top: #05060A;
+  --surface: #16182A;
+  --band: #2E3150;
+  --alt: #10121E;
+  --line: rgba(180,184,232,.30);
+  --line-strong: rgba(180,184,232,.40);
+  --divider: #282B42;
+  --action: #B4B8E8;
+  --action-hover: #CBCEF2;
+  --on-action: #0F1019;
+  --tint: rgba(255,255,255,.10);
+  --field-border: #6E719A;
+  --glow: 0 10px 28px rgba(180,184,232,.25);
+  --glow-hover: 0 14px 32px rgba(180,184,232,.35);
+}
+/* Los tokens derivados se resuelven donde se declaran: hay que repetirlos dentro del tema. */
+.case-milestone {
+  --link: var(--action);
+  --info: var(--link);
+  --success-tint: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --error-tint: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --warning-tint: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  --info-tint: color-mix(in srgb, var(--info) 12%, var(--surface));
+}
+/* Foco en el color del caso (el naranja no llega a 3:1 sobre fondo claro); blanco sobre la banda. */
+.case-milestone :focus-visible { outline-color: var(--action); }
+.case-milestone .bg-band :focus-visible { outline-color: #FFFFFF; }
+.case-milestone .bg-band .bg-surface :focus-visible:not(.cursor-zoom-in) { outline-color: var(--action); }
 
 /* ───────────── Tokens estructurales (no cambian con el tema) ─────────────
    Valores tomados de lo que la landing ya usa. En componentes: duration-(--duration-base),
@@ -154,6 +214,8 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-divider: var(--divider);
+  --color-band: var(--band);
+  --color-alt: var(--alt);
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-on-action: var(--on-action);

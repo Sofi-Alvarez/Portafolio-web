@@ -100,7 +100,7 @@ export function ZoomShot({ src, alt, className = "" }: Screen & { className?: st
       <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`Ampliar pantalla: ${alt}`}
         className={`group relative block shrink-0 cursor-zoom-in rounded-card-featured ${className}`}>
         <Shot src={src} alt="" className="w-full aspect-[9/18] object-cover object-top" />
-        <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-action text-on-action shadow-md transition-transform group-hover:scale-110">
+        <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full border-2 border-on-action bg-action text-on-action shadow-md transition-transform group-hover:scale-110">
           <ZoomIn className="size-5" />
         </span>
       </button>

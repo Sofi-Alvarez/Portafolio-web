@@ -37,8 +37,8 @@ import milestoneLogo from "../../../imports/milestone-logo.webp";
 import shotHome from "../../../imports/milestone-home.webp";
 import shotRegistrar from "../../../imports/milestone-registrar.webp";
 
-/* Azul de la identidad de Milestone (Figma): fondo de las pantallas y de la frase del caso. */
-const MILESTONE_NAVY = "bg-[#4A4E78]";
+/* Fondo destacado del tema de Milestone (ver .case-milestone en theme.css). */
+const MILESTONE_NAVY = "bg-band";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 
@@ -135,13 +135,13 @@ export function MilestoneCaseStudy() {
   return (
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title="Milestone" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="case-milestone outline-none">
 
       {/* ── HERO ────────────────────────────────────────────────── */}
       <MilestoneHero />
 
       {/* ── FICHA ───────────────────────────────────────────────── */}
-      <section id="resumen" aria-label="Ficha del proyecto" className="py-10 bg-page border-y border-divider scroll-mt-20">
+      <section id="resumen" aria-label="Ficha del proyecto" className="py-10 bg-alt border-y border-divider scroll-mt-20">
         <Container>
           <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -279,7 +279,7 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── ARQUITECTURA ────────────────────────────────────────── */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-tint">
+      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-alt">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageIntro stage="Arquitectura"
@@ -309,7 +309,7 @@ export function MilestoneCaseStudy() {
       </section>
 
       {/* ── TESTING ─────────────────────────────────────────────── */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-tint">
+      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-alt">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
             <StageIntro stage="Testing"
@@ -359,7 +359,7 @@ export function MilestoneCaseStudy() {
         </div>
       </section>
 
-      <ContributionSection background="bg-tint" items={[
+      <ContributionSection background="bg-alt" items={[
         { term: "Research", desc: "Entrevistas, benchmark y personas que mostraron el patrón de abandono y retorno del hábito, y la desconfianza como principal riesgo." },
         { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
         { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },

@@ -8,7 +8,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron 
 - [x] Portfolio · [x] +Bank · [x] IUPI · [x] Bookie
 
 ### Criterios que se fijaron con Milestone
-- El color propio de cada producto **no** se aplica a la interfaz del caso (botones, pestañas, progreso, estados): sale del sistema. Sí se conserva como **contenido** cuando es lo que se muestra: paleta y pantallas del producto, tags de entrevistas, íconos de herramientas.
+- Cada caso puede redefinir su color principal con el del producto (ver «Temas por caso de estudio» en [color](fundamentos/color.md)); nunca con hex sueltos en los componentes. También se conserva como **contenido** cuando es lo que se muestra: paleta y pantallas del producto, tags de entrevistas, íconos de herramientas.
 - Etiquetas de sección: se quitan. Solo queda el marcador de etapa (`01 · Discover`) como `eyebrow text-accent-text`.
 - Callouts oscuros y degradés de color de producto → `Card` / `Alert` (error, warning, success) con tokens de estado.
 - Chips de herramientas: `Chip variant="tool"` + `ToolGlyph` (ya no `LegacyToolBadge`). Maze lleva `color="currentColor"` para verse en oscuro.

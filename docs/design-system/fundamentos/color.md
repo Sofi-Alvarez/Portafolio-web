@@ -43,6 +43,20 @@ Tokens de marca con un solo uso: `brand-orange-hover` (`#FF9A33`, hover del bot�
 `#014040` (hover del botón primario en claro) también es el primer color de la barra de las tarjetas de proyecto. Degradé de barra (`BAR_GRADIENT`): `#014040 → #3D8F86 → #FF8300`.
 Degradé del separador del footer: `#025959 → #4ECFCF (45%) → #FF8300`.
 
+## Temas por caso de estudio
+
+Cada caso puede redefinir su color principal con el de la identidad del producto, con una clase en su `<main>` (hoy `.case-milestone`, en `theme.css`). Cambian los tokens de acción, fondos, bordes y tinta; se mantienen tipografía, componentes, naranja de acento, navbar y footer.
+
+| Token | Claro | Oscuro |
+|---|---|---|
+| `action` / `link` | `#4A4E78` | `#B4B8E8` |
+| `page` | `#ECEDF4` | `#0A0B12` |
+| `alt` (fondo alternado) | `#F8F8FB` | `#10121E` |
+| `band` (sección destacada, texto blanco) | `#4A4E78` | `#2E3150` |
+| `surface` | `#FFFFFF` | `#16182A` |
+
+Ritmo: `page` y `alt` se alternan; `band` queda para lo más importante (resultados y decisiones). Un tema nuevo tiene que medir contraste en claro y oscuro.
+
 ## Reglas de contraste
 
 - Texto normal: **4,5:1** mínimo. Texto grande (≥ 24 px, o ≥ 18,66 px en negrita): **3:1**.
