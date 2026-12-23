@@ -107,8 +107,10 @@ export function StageIntro({ stage, title, lead, shots }: { stage: string; title
 }
 
 /** Problema → decisión, con la pantalla que lo resuelve. `flip` alterna el lado de la imagen. */
-export function DecisionBlock({ title, problem, decision, shot, flip = false }: {
+export function DecisionBlock({ title, problem, decision, shot, flip = false, backdrop = "bg-tint" }: {
   title: string; problem: string; decision: string; shot: Screen; flip?: boolean;
+  /** Fondo detrás de la pantalla; cada caso puede usar el color de su producto. */
+  backdrop?: string;
 }) {
   return (
     <article className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
@@ -123,7 +125,7 @@ export function DecisionBlock({ title, problem, decision, shot, flip = false }: 
           <p className="text-body-lg font-semibold text-ink leading-snug">{decision}</p>
         </Card>
       </div>
-      <div className="flex justify-center rounded-card-featured bg-tint p-6 sm:p-10">
+      <div className={`flex justify-center rounded-card-featured p-6 sm:p-10 ${backdrop}`}>
         <Shot {...shot} className="w-full max-w-64" />
       </div>
     </article>

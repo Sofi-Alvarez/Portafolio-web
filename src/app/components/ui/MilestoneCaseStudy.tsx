@@ -37,9 +37,15 @@ import shotDetalle from "../../../imports/Vista detalle meta activa.png";
 import shotCrear from "../../../imports/Crear meta.png";
 import shotEditar from "../../../imports/Editar meta.png";
 import shotCreada from "../../../imports/Meta creada.png";
+import milestoneLogo from "../../../imports/milestone-logo.webp";
+import shotHome from "../../../imports/milestone-home.webp";
+import shotRegistrar from "../../../imports/milestone-registrar.webp";
 import loFiInicio from "../../../imports/Inicio (B&N Lo-Fi).png";
 import loFiRegistrar from "../../../imports/Registrar (B&N Lo-Fi).png";
 import loFiMetas from "../../../imports/Metas (B&N Lo-Fi).png";
+
+/* Azul de la identidad de Milestone (Figma): fondo de las pantallas y de la frase del caso. */
+const MILESTONE_NAVY = "bg-[#4A4E78]";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 
@@ -76,6 +82,7 @@ function MilestoneHero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 5) }} />
 
       <Container size="narrow" layered className="text-center">
+        <img src={milestoneLogo} alt="Logo de Milestone" width={88} height={88} className="mx-auto mb-5 size-22" />
         <motion.p
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -113,9 +120,8 @@ function MilestoneHero() {
         </motion.div>
 
         <div className="mt-14 flex justify-center items-start gap-3 sm:gap-6">
-          <Shot eager src={shotActivas} alt="Pantalla de metas activas con el avance de cada una" className="w-1/3 max-w-52 mt-8" />
-          <Shot eager src={shotDetalle} alt="Detalle de una meta: 75 % completada y ahorro sugerido por día" className="w-1/3 max-w-56 aspect-[390/940]" />
-          <Shot eager src={shotCreada} alt="Confirmación de meta creada: «Hoy empezaste algo importante»" className="w-1/3 max-w-52 mt-8" />
+          <Shot eager src={shotHome} alt="Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" className="w-[45%] max-w-60" />
+          <Shot eager src={shotRegistrar} alt="Registrar un ingreso o un gasto" className="w-[45%] max-w-60 mt-10" />
         </div>
       </Container>
     </section>
@@ -211,7 +217,7 @@ export function MilestoneCaseStudy() {
                 </Card>
               ))}
             </ol>
-            <blockquote className="mt-4 rounded-card-featured bg-action text-on-action p-8 sm:p-12">
+            <blockquote className={`mt-4 rounded-card-featured ${MILESTONE_NAVY} text-white p-8 sm:p-12`}>
               <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">
                 Milestone está pensada para quien vuelve, sin culpa.
               </p>
@@ -227,24 +233,31 @@ export function MilestoneCaseStudy() {
       <section id="decisiones" className="py-16 md:py-24 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-16 md:space-y-24">
           <FadeSection>
-            <SectionTitle>Tres decisiones para que volver no cueste</SectionTitle>
+            <SectionTitle>Cuatro decisiones para que volver no cueste</SectionTitle>
           </FadeSection>
           <FadeSection>
-            <DecisionBlock
+            <DecisionBlock backdrop={MILESTONE_NAVY}
+              title="El Home invita a retomar, no reclama"
+              problem="Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio."
+              decision="«Retomá tu hábito» y un botón para definir una meta, sin números en rojo."
+              shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
+          </FadeSection>
+          <FadeSection>
+            <DecisionBlock flip backdrop={MILESTONE_NAVY}
               title="Cada meta nueva se celebra"
               problem="Registrar no tenía ningún cierre emocional."
               decision="Una confirmación que reconoce el paso y propone el siguiente."
               shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
           </FadeSection>
           <FadeSection>
-            <DecisionBlock flip
+            <DecisionBlock backdrop={MILESTONE_NAVY}
               title="Un atraso se muestra como algo que se puede resolver"
               problem="Ver que se está en falta empuja a abandonar."
               decision="La meta atrasada dice cuánto hace falta por mes para llegar."
               shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
           </FadeSection>
           <FadeSection>
-            <DecisionBlock
+            <DecisionBlock flip backdrop={MILESTONE_NAVY}
               title="La ayuda aparece donde se la necesita"
               problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
               decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
