@@ -67,5 +67,5 @@ Las piezas están en `CaseKit.tsx` y los cinco casos las usan. `Quote`: dos por 
    `Terms` (tres ideas cortas), `IdentityBoard` (color y tipografía) o `Table` (comparar varias cosas).
    Las etapas no son fijas: si una sección repite a otra, se une o se quita.
 6. Color del producto (de su Figma) en claro y oscuro, con contraste medido. `bg-band` solo en resultados, decisiones y contacto; sin estrellas.
-7. Al final de cada caso, `CaseEnd` lleva al proyecto anterior (izquierda) y al siguiente (derecha), por su nombre y en el orden de la home. No repite «Volver al inicio».
+7. Al final de cada caso, `CaseShell` lleva al proyecto anterior (izquierda) y al siguiente (derecha), por su nombre y en el orden de la home. No repite «Volver al inicio». Es navegación general: usa el botón de la barra y los colores del portfolio, no los del caso.
 8. Barra: «Volver al inicio» y tema. Índice lateral desde 1280 px, a 100 px o más del contenido.

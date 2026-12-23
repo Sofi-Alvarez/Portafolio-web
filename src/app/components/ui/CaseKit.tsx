@@ -5,8 +5,8 @@
  * componente (Rows, Versus, Terms, IdentityBoard); los documentos que la sostienen se abren desde `Evidence`.
  * Fondos: `band` solo para resultados, decisiones y contacto; el resto alterna `page` y `alt`.
  */
-import type { ReactNode } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import type { MouseEvent, ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { Button } from "../ds/Button";
 import { Card } from "../ds/Card";
@@ -29,6 +29,7 @@ export function CaseShell({ title, theme, sections, children }: {
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title={title} sections={index} />
       <main id="main" tabIndex={-1} className={`${theme} outline-none`}>{children}</main>
+      <ProjectNav />
       <footer className="py-6 bg-page border-t border-divider text-center">
         <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
       </footer>
@@ -319,33 +320,31 @@ const CASES: Array<[path: string, name: string]> = [
   ["/case-study/bookie", "Bookie"],
 ];
 
-/** Pasa al proyecto anterior (izquierda) o al siguiente (derecha). El primero y el último muestran solo uno. */
-export function CaseEnd() {
+/**
+ * Pasa al proyecto anterior (izquierda) o al siguiente (derecha). El primero y el último muestran solo uno.
+ * Es navegación general, como la barra: va fuera de <main> para usar los colores del portfolio y no los del caso.
+ */
+function ProjectNav() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const at = CASES.findIndex(([path]) => path === decodeURIComponent(pathname).replace(/\/$/, ""));
-  const prev = at > 0 ? CASES[at - 1] : undefined;
-  const next = at >= 0 ? CASES[at + 1] : undefined;
-  const link =
-    "group flex min-h-11 items-center gap-2 sm:gap-3 min-[360px]:whitespace-nowrap rounded-control py-2 transition-colors duration-(--duration-fast) " +
-    "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-link";
-  const name = "block text-body-lg sm:text-title-sm font-semibold text-link group-hover:underline underline-offset-4";
+  const link = (item: [path: string, name: string] | undefined, side: "prev" | "next") => item && (
+    <Button variant="neutral" size="md" href={item[0]} className={side === "next" ? "ml-auto" : ""}
+      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // abrir en otra pestaña
+        e.preventDefault();
+        navigate(item[0]);
+      }}>
+      {side === "prev" && <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />}
+      <span><span className="sr-only">{side === "prev" ? "Proyecto anterior: " : "Proyecto siguiente: "}</span>{item[1]}</span>
+      {side === "next" && <ArrowRight aria-hidden="true" className="size-(--size-icon)" />}
+    </Button>
+  );
   return (
     <nav aria-label="Otros proyectos" className="py-10 bg-page border-t border-divider">
-      <Container>
-        <div className="flex items-center justify-between gap-2 sm:gap-6">
-          {prev && (
-            <Link to={prev[0]} className={link}>
-              <ArrowLeft aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
-              <span><span className="block text-caption text-ink-muted">Proyecto anterior</span> <span className={name}>{prev[1]}</span></span>
-            </Link>
-          )}
-          {next && (
-            <Link to={next[0]} className={`${link} ml-auto text-right`}>
-              <span><span className="block text-caption text-ink-muted">Proyecto siguiente</span> <span className={name}>{next[1]}</span></span>
-              <ArrowRight aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
-            </Link>
-          )}
-        </div>
+      <Container className="flex flex-wrap items-center justify-between gap-3">
+        {link(at > 0 ? CASES[at - 1] : undefined, "prev")}
+        {link(at >= 0 ? CASES[at + 1] : undefined, "next")}
       </Container>
     </nav>
   );

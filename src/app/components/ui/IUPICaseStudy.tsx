@@ -18,7 +18,7 @@ import { Button } from "../ds/Button";
 import { Table, Td, Th, Tr } from "../ds/Table";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, FadeSection } from "./CaseStudyParts";
-import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
+import { CaseContact, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
 import { Evidence } from "./Evidence";
 import { IDENTITY_DOCS, ONBOARDING_DOCS, PROTOTYPE_DOCS, VALIDATION_DOCS } from "./IUPIEvidence";
 import { WireFlow, type Step } from "./WireFlow";
@@ -166,7 +166,6 @@ export function IUPICaseStudy() {
         { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
       ]} />
       <CaseContact name="IUPI" />
-      <CaseEnd />
     </CaseShell>
   );
 }

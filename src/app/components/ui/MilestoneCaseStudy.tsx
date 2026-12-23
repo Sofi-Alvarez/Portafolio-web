@@ -9,7 +9,7 @@ import shotRegistrar from "../../../imports/milestone-registrar.webp";
 import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection } from "./CaseStudyParts";
-import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Quote, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { CaseContact, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Quote, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
 import { Evidence } from "./Evidence";
 import { ARCHITECTURE_DOCS, BUILD_DOCS, PROBLEM_DOCS, SCOPE_DOCS, TESTING_DOCS } from "./MilestoneEvidence";
 import { ArchitectureVisual, BuildVisual, GoalBugVisual, ScopeVisual } from "./MilestoneVisuals";
@@ -143,7 +143,6 @@ export function MilestoneCaseStudy() {
         { term: "Calidad", desc: "Ordené nueve hallazgos por severidad, llevé las correcciones a producción y verifiqué cada una con flutter analyze y flutter build web." },
       ]} />
       <CaseContact name="Milestone" />
-      <CaseEnd />
     </CaseShell>
   );
 }

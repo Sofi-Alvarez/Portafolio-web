@@ -10,7 +10,7 @@ import sWeb from "../../../imports/fig-bank-web.webp";
 import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, Shot } from "./CaseStudyParts";
-import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
+import { CaseContact, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
 import { Evidence } from "./Evidence";
 import { PROBLEM_DOCS, SCOPE_DOCS, VALIDATION_DOCS } from "./BankEvidence";
 import { WireFlow, type Step } from "./WireFlow";
@@ -133,7 +133,6 @@ export function BankCaseStudy() {
         { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
       ]} />
       <CaseContact name="Mas+ Bank" />
-      <CaseEnd />
     </CaseShell>
   );
 }

@@ -11,7 +11,7 @@ import certificado from "../../../imports/bookie-certificado.png";
 import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection } from "./CaseStudyParts";
-import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { CaseContact, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
 import { Evidence } from "./Evidence";
 import { ITERATION_DOCS, PROBLEM_DOCS, USERS_DOCS } from "./BookieEvidence";
 import { WireFlow, type Step } from "./WireFlow";
@@ -140,7 +140,6 @@ export function BookieCaseStudy() {
         { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
       ]} />
       <CaseContact name="Bookie" />
-      <CaseEnd />
     </CaseShell>
   );
 }

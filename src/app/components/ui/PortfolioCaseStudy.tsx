@@ -12,7 +12,7 @@ import dCaso from "../../../imports/pf-desk-caso.webp";
 import { Button } from "../ds/Button";
 import { scrollBehavior } from "../../utils/motion";
 import { ContributionSection, Shot } from "./CaseStudyParts";
-import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { CaseContact, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, Pair, ProblemSection, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
 import { Evidence } from "./Evidence";
 import { BUILD_DOCS, ITERATION_DOCS, PROBLEM_DOCS, STRUCTURE_DOCS, SYSTEM_DOCS } from "./PortfolioEvidence";
 import { WireFlow, type Step } from "./WireFlow";
@@ -142,7 +142,6 @@ export function PortfolioCaseStudy() {
         { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
       ]} />
       <CaseContact name="Portfolio Web" />
-      <CaseEnd />
     </CaseShell>
   );
 }
