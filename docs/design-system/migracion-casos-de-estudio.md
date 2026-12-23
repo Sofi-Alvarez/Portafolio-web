@@ -56,8 +56,11 @@ Las piezas están en `CaseKit.tsx`; Milestone es el modelo.
 
 1. Orden: portada, ficha, resultados, problema, decisiones, etapas, aprendizajes, «Mi aporte», contacto.
 2. Cada título es una conclusión, con dos o tres líneas debajo. Cada dato aparece una sola vez.
-3. Siempre hay algo destacado: un número real o un aporte concreto. Nunca cifras inventadas; las autoevaluaciones se dicen.
+3. Siempre hay algo destacado: un número real o un aporte concreto, con su prueba al lado si existe (certificado). Nunca cifras inventadas; las autoevaluaciones se dicen.
 4. Las imágenes son pantallas o wireframes del producto, no diagramas de texto ni epígrafes. Al lado del título de cada etapa, sin zoom; en las decisiones, pantalla chica con zoom.
-5. El texto y las tablas no se borran: van en un desplegable «Ver…» (`Detail`).
+5. Sin desplegables. Cada bloque se queda a la vista, se reescribe o sale: si hay que esconderlo, no hace falta.
+   Un solo componente por sección, según lo que cuenta: `Rows` (hallazgo → respuesta), `Versus` (descartado y elegido),
+   `Terms` (tres ideas cortas), `IdentityBoard` (color y tipografía) o `Table` (comparar varias cosas).
+   Las etapas no son fijas: si una sección repite a otra, se une o se quita.
 6. Color del producto (de su Figma) en claro y oscuro, con contraste medido. `bg-band` solo en resultados, decisiones y contacto; sin estrellas.
 7. Barra: «Volver al inicio» y tema. Índice lateral desde 1280 px, a 100 px o más del contenido.

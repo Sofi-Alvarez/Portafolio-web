@@ -1,13 +1,5 @@
-import { motion } from "motion/react";
-import { Users, Smartphone, Shield, CreditCard, User, Building2, Lock, TrendingUp, Info } from "lucide-react";
-import { CaseStudyHero } from "./CaseStudyHero";
-import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
-import { Button } from "../ds/Button";
-import { Card } from "../ds/Card";
-import { FadeSection, accentOf, ContributionSection } from "./CaseStudyParts";
-import { scrollBehavior } from "../../utils/motion";
-
-import bankLogo from "../../../imports/fig-bank-logo.webp";
+import { ExternalLink } from "lucide-react";
+import logo from "../../../imports/fig-bank-logo.webp";
 import sLogin from "../../../imports/fig-bank-login.webp";
 import sBio from "../../../imports/fig-bank-bio.webp";
 import sHome from "../../../imports/fig-bank-home.webp";
@@ -15,762 +7,127 @@ import sHuella from "../../../imports/fig-bank-huella.webp";
 import sNotif from "../../../imports/fig-bank-notif.webp";
 import sContactos from "../../../imports/fig-bank-contactos.webp";
 import sWeb from "../../../imports/fig-bank-web.webp";
-import { ExternalLink as HeroLink } from "lucide-react";
-import { CaseHero, HeroShots, Ficha, Results, ProblemSection, Decisions, Stage, Reflection, Detail, CaseContact, CaseEnd, Pair } from "./CaseKit";
-import { WireFlow, type Step as FlowStep } from "./WireFlow";
+import { Button } from "../ds/Button";
+import { scrollBehavior } from "../../utils/motion";
+import { ContributionSection, Shot } from "./CaseStudyParts";
+import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Reflection, Results, Rows, Stage, Versus } from "./CaseKit";
+import { WireFlow, type Step } from "./WireFlow";
 
-/* ─── Types ──────────────────────────────────────────────────────────────── */
-/* ─── Steps ─────────────────────────────────────────────────────────────── */
-
-const TOOL_NAMES = ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"];
-
-/* ─── Helpers ────────────────────────────────────────────────────────────── */
-function scrollTo(id: string) { document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block:"start" }); }
-
-/* HeroCanvas removed — replaced by <CaseStudyHero /> */
-
-/* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
-/* Recorridos sobre las pantallas del prototipo. */
-const FLOW_ACCESO: FlowStep[] = [
-  { src: sLogin, tap: [50, 92] },
-  { src: sBio },
-  { src: sHome },
-];
-const FLOW_TRANSFERIR: FlowStep[] = [
+/* Recorrido sobre las pantallas del prototipo. */
+const TRANSFERIR: Step[] = [
   { src: sHome, tap: [32, 50] },
   { src: sContactos, tap: [50, 92] },
   { src: sHuella, tap: [50, 85] },
 ];
 
-const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio", label: "Inicio", Icon: Info },
-  { id: "resultados", label: "Resultados", Icon: Info },
-  { id: "empatizar", label: "El problema", Icon: Info },
-  { id: "decisiones", label: "Decisiones", Icon: Info },
-  { id: "definir", label: "Alcance", Icon: Info },
-  { id: "idear", label: "Identidad", Icon: Info },
-  { id: "prototipar", label: "Prototipo", Icon: Info },
-  { id: "prueba", label: "Validación", Icon: Info },
-  { id: "reflexion", label: "Aprendizajes", Icon: Info },
-  { id: "aporte", label: "Mi aporte", Icon: Info },
-  { id: "contacto-caso", label: "Contacto", Icon: Info },
-];
-
-/* ─── Bank IA Diagram ────────────────────────────────────────────────────── */
-function BankIADiagram() {
-  const bg       = "var(--surface)";
-  const lineClr  = "var(--tint)";
-  const l2Bg     = "var(--tint)";
-  const l2Border = "var(--tint)";
-  const txtL2    = "var(--ink-body)";
-  const l1Y = 62, l1W = 90, l1H = 26;
-  const l2Y0 = 108, l2W = 82, l2H = 22, l2Gap = 30;
-  const rootCX = 270;
-
-  const cols: Array<{ cx: number; label: string; color: string; items: Array<{ t: string; hl?: boolean }> }> = [
-    { cx:  54, label: "Acceso",   color: "var(--link)", items: [{ t: "Login" }, { t: "Biometria" }, { t: "PIN" }] },
-    { cx: 162, label: "Cuentas",  color: "var(--link)", items: [{ t: "Individual" }, { t: "Empresa" }, { t: "Saldo" }] },
-    { cx: 270, label: "Transfer", color: "var(--link)", items: [{ t: "Simple" }, { t: "Programada", hl: true }, { t: "Historial" }] },
-    { cx: 378, label: "Seguridad",color: "var(--link)", items: [{ t: "Alertas" }, { t: "Control" }, { t: "Panel" }] },
-    { cx: 486, label: "Perfil",   color: "var(--ink-muted)", items: [{ t: "Datos" }, { t: "Config." }, { t: "Soporte" }] },
-  ];
-
-  return (
-    <svg viewBox="0 0 540 218" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="540" height="218" rx="12" fill={bg} />
-      {cols.map((col) => (
-        <line key={col.label + "-fan"} x1={rootCX} y1={34} x2={col.cx} y2={l1Y} stroke={lineClr} strokeWidth="1.5" />
-      ))}
-      <rect x={rootCX - 48} y={14} width={96} height={24} rx={12} fill="#025959" />
-      <text x={rootCX} y={30} textAnchor="middle" fontSize="9" fontWeight="700" fill="white">Mas+ Bank</text>
-      {cols.map((col) => (
-        <g key={col.label}>
-          <rect x={col.cx - l1W / 2} y={l1Y} width={l1W} height={l1H} rx={8} fill={col.color} />
-          <text x={col.cx} y={l1Y + 15} textAnchor="middle" fontSize="8" fontWeight="700" fill="white" letterSpacing="0.3">{col.label}</text>
-          {col.items.map((item, i) => {
-            const y = l2Y0 + i * l2Gap;
-            return (
-              <g key={item.t}>
-                <line x1={col.cx} y1={l1Y + l1H} x2={col.cx} y2={y} stroke={lineClr} strokeWidth="1" />
-                <rect x={col.cx - l2W / 2} y={y} width={l2W} height={l2H} rx={6}
-                  fill={item.hl ? "#FF8300" : l2Bg}
-                  stroke={item.hl ? "#FF8300" : l2Border}
-                  strokeWidth={item.hl ? 0 : 1} />
-                <text x={col.cx} y={y + 14} textAnchor="middle" fontSize="7.5"
-                  fontWeight={item.hl ? "700" : "500"}
-                  fill={item.hl ? "white" : txtL2}>{item.t}</text>
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      <text x="270" y="210" textAnchor="middle" fontSize="7" fill={"var(--ink-muted)"} letterSpacing="1.5">
-        ARQUITECTURA DE INFORMACION · 5 AREAS · 15 PANTALLAS
-      </text>
-    </svg>
-  );
-}
-
-/* ─── Bank Flow Diagram ──────────────────────────────────────────────────── */
-function BankFlowDiagram() {
-  const bg      = "var(--surface)";
-  const nodeBg  = "var(--tint)";
-  const border  = "var(--tint)";
-  const txt     = "var(--ink)";
-  const muted   = "var(--ink-muted)";
-  const lineClr = "var(--tint)";
-  const purple  = "#025959";
-  const orange  = "var(--color-brand-orange)";
-
-  /* node helper */
-  const N = (x: number, y: number, w: number, h: number, label: string, sub: string, highlight?: "purple" | "orange") => {
-    const fill   = highlight === "purple" ? purple : highlight === "orange" ? orange : nodeBg;
-    const stroke = highlight ? "none" : border;
-    const tFill  = highlight ? "white" : txt;
-    const sFill  = highlight ? "rgba(255,255,255,0.75)" : muted;
-    return (
-      <g key={label}>
-        <rect x={x - w/2} y={y} width={w} height={h} rx={8} fill={fill} stroke={stroke} strokeWidth="1" />
-        <text x={x} y={y + h/2 - 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={tFill}>{label}</text>
-        {sub && <text x={x} y={y + h/2 + 9} textAnchor="middle" fontSize="6.5" fill={sFill}>{sub}</text>}
-      </g>
-    );
-  };
-
-  return (
-    <svg viewBox="0 0 280 400" className="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="280" height="400" rx="12" fill={bg} />
-
-      {/* Inicio */}
-      {N(140, 14, 90, 28, "Inicio", "", "purple")}
-
-      {/* F1: Autenticacion */}
-      <line x1="140" y1="42" x2="140" y2="56" stroke={lineClr} strokeWidth="1.5" markerEnd="url(#arr)" />
-      {N(140, 56, 110, 30, "F1 Autenticacion", "Biometria / PIN", "purple")}
-
-      {/* Dashboard */}
-      <line x1="140" y1="86" x2="140" y2="100" stroke={lineClr} strokeWidth="1.5" />
-      {N(140, 100, 90, 26, "Dashboard", "Home principal")}
-
-      {/* Branch lines from dashboard */}
-      <line x1="62"  y1="113" x2="140" y2="113" stroke={lineClr} strokeWidth="1" />
-      <line x1="218" y1="113" x2="140" y2="113" stroke={lineClr} strokeWidth="1" />
-      <line x1="62"  y1="113" x2="62"  y2="134" stroke={lineClr} strokeWidth="1" />
-      <line x1="218" y1="113" x2="218" y2="134" stroke={lineClr} strokeWidth="1" />
-      <line x1="140" y1="126" x2="140" y2="134" stroke={lineClr} strokeWidth="1" />
-
-      {/* F2: Perfiles */}
-      {N(62, 134, 94, 30, "F2 Perfiles", "Individual / Empresa")}
-      {/* F3: Transferencias */}
-      {N(140, 134, 94, 30, "F3 Transfer.", "Simples")}
-      {/* F5: Panel */}
-      {N(218, 134, 94, 30, "F5 Seguridad", "Panel control")}
-
-      {/* F4: Programadas (below F3) */}
-      <line x1="140" y1="164" x2="140" y2="178" stroke={lineClr} strokeWidth="1.5" />
-      {N(140, 178, 104, 30, "F4 Programadas", "Envios automaticos", "orange")}
-
-      {/* Loop arrow */}
-      <path d="M 218 208 Q 250 230 250 270 Q 250 290 218 290 L 218 286" stroke={lineClr} strokeWidth="1" fill="none" strokeDasharray="4 3" />
-      <line x1="218" y1="285" x2="218" y2="290" stroke={lineClr} strokeWidth="1" />
-
-      {/* Legend */}
-      <rect x="10" y="308" width="260" height="80" rx="8" fill={"var(--tint)"} stroke={border} strokeWidth="1" />
-      <text x="20" y="323" fontSize="6.5" fontWeight="700" fill={muted} letterSpacing="1.2">FLUJOS CRITICOS</text>
-      {[
-        ["F1","Acceso seguro y biometrico"],
-        ["F2","Gestion de perfiles multiples"],
-        ["F3","Transferencias simples"],
-        ["F4","Envios programados"],
-        ["F5","Panel de seguridad y control"],
-      ].map(([num, label], i) => (
-        <g key={num}>
-          <rect x="18" y={330 + i * 11} width={14} height={8} rx="3"
-            fill={num === "F4" ? orange : purple} />
-          <text x="24" y={337 + i * 11} textAnchor="middle" fontSize="5.5" fontWeight="700" fill="white">{num}</text>
-          <text x="38" y={337 + i * 11} fontSize="7" fill={txt}>{label}</text>
-        </g>
-      ))}
-
-      <defs>
-        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L6,3 Z" fill={purple} />
-        </marker>
-      </defs>
-    </svg>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   MAIN EXPORT
-═══════════════════════════════════════════════════════════ */
 export function BankCaseStudy() {
   return (
-    <div className="min-h-screen bg-surface transition-colors duration-300">
-      <CaseStudyMenuNav title="Mas+ Bank" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="case-bank outline-none">
-
-      <CaseHero logo={bankLogo} logoAlt="Logo de Mas+ Bank" eyebrow="Caso de estudio · Mas+ Bank" title="Mas+ Bank:" accent="banca responsive"
-        description="Diseño integral de una banca digital multi-dispositivo: seguridad biométrica, perfiles personalizados y una interfaz coherente entre web y mobile."
-        tags={["Proyecto No Country", "UX/UI Designer", "2025"]}
-        visual={<HeroShots shots={[{ src: sHome, alt: "Inicio mobile con cuentas, accesos rápidos y servicios por vencer" }, { src: sLogin, alt: "Ingreso con huella" }]} />}>
+    <CaseShell title="Mas+ Bank" theme="case-bank" sections={[
+      ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Alcance"],
+      ["idear", "Identidad"], ["prueba", "Validación"], ["reflexion", "Aprendizajes"],
+    ]}>
+      <CaseHero logo={logo} logoAlt="Logo de Mas+ Bank" eyebrow="Caso de estudio · Mas+ Bank"
+        title="Mas+ Bank:" accent="una banca que no se siente un trámite"
+        description="Banca digital para personas y empresas, diseñada desde cero para celular y computadora."
+        tags={["UX/UI Designer", "Proyecto No Country", "2025"]}
+        visual={<HeroShots shots={[
+          { src: sHome, alt: "Inicio mobile con cuentas, accesos rápidos y servicios por vencer" },
+          { src: sContactos, alt: "Elegir a quién transferir" },
+        ]} />}>
         <Button href="https://www.figma.com/proto/yW44WZR6kdyE271Cpys0Dp/MVP-Mas-Bank?node-id=1-12371" target="_blank" rel="noopener noreferrer">
           Ver prototipo
-          <HeroLink aria-hidden="true" className="size-(--size-icon)" />
+          <ExternalLink aria-hidden="true" className="size-(--size-icon)" />
           <span className="sr-only"> (se abre en una pestaña nueva)</span>
         </Button>
         <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
       </CaseHero>
 
-      <Ficha items={[["Rol", "UX/UI Designer"], ["Duración", "4 semanas"], ["Equipo", "Solo"], ["Sector", "Fintech · Mobile y desktop"]]} tools={TOOL_NAMES} />
+      <Ficha tools={["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"]} items={[
+        ["Rol", "UX/UI Designer"],
+        ["Duración", "4 semanas"],
+        ["Equipo", "Proyecto individual"],
+        ["Punto de partida", "Sin brief, sin cliente y sin usuarios asignados"],
+      ]} />
 
-      <Results title="De una hoja en blanco a una banca mobile y desktop" lead="Sin brief, sin referencias y sin usuarios asignados."
-        value="5" text="flujos críticos diseñados en solitario: acceso, perfiles, transferencias, envíos programados y seguridad"
-        stats={[{"val": "20+", "unit": "pantallas en Figma con un design system reutilizable"}, {"val": "4/4", "unit": "heurísticas de Nielsen cumplidas, en mi propia evaluación"}]} />
+      <Results title="De una hoja en blanco a una banca completa"
+        lead="Sin documento de partida, la investigación hizo de brief."
+        value="5" text="flujos resueltos: acceso, perfiles, transferencias, envíos programados y seguridad"
+        stats={[
+          { val: "20+", unit: "pantallas en alta fidelidad" },
+          { val: "2 formatos", unit: "celular y computadora, con un mismo design system" },
+        ]} />
 
-      <ProblemSection title="Seguridad que no se sienta como frialdad" lead="Partí de hábitos de uso financiero en Argentina y de un benchmark de apps locales e internacionales."
-        cards={[["Individual", "Quiere transferir en pocos pasos, sin errores."], ["Empresa", "Necesita ver varias cuentas desde un mismo panel."], ["Administrador", "Controla accesos y revisa el historial."]]}
-        quote="Con las apps locales hay que hacer mucho para lograr poco.">
-        <Detail label="Ver historias de usuario y benchmark">
-        <div className="max-w-measure space-y-4 pb-10">
-                <p className="text-body-lg text-ink-body leading-normal">
-                  Proyecto de No Country donde el punto de partida fue una hoja en blanco: sin brief de cliente, sin documentación de referencia y sin usuarios asignados.
-                  El objetivo fue diseñar una{" "}
-                  <strong className="font-semibold text-link">app bancaria digital completa y responsive</strong>{" "}
-                  que simplificara la gestión financiera cotidiana tanto para usuarios individuales como para empresas.
-                </p>
-                <p className="text-body-lg text-ink-body leading-normal">
-                  El desafío: construir desde cero la arquitectura de información, los flujos críticos —transferencias, seguridad biométrica, gestión de perfiles múltiples— y un Design System completo sin referencias previas. El rigor en el proceso fue el brief.
-                </p>
-        </div>
-        <div className=" space-y-12">
-          <FadeSection>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              El proyecto arrancó sin cliente ni brief. La investigación comenzó con un análisis de hábitos de uso financiero en Argentina para identificar qué fallaba en la banca digital local. A partir del benchmarking de apps locales e internacionales se definieron los perfiles de usuario, los flujos críticos y las necesidades que el producto debía resolver.
-            </p>
-          </FadeSection>
-
-          {/* User Stories */}
-          <FadeSection delay={.05}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">User Stories</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                { role: "Usuario individual", story: "Quiero transferir dinero en pocos pasos para evitar errores y fricciones innecesarias." },
-                { role: "Empresa",            story: "Necesito gestionar múltiples cuentas desde un mismo panel sin cambiar de aplicación." },
-                { role: "Usuario recurrente", story: "Quiero programar envíos automáticos para no olvidar pagos fijos mensuales." },
-              ].map(({ role, story }) => (
-                <motion.div key={role} whileHover={{ y: -3 }}
-                  className="rounded-card border border-divider bg-tint p-5">
-                  <p className="eyebrow text-link mb-2">Como {role}…</p>
-                  <p className="text-ink-body text-caption leading-normal">"{story}"</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* Features */}
-          <FadeSection delay={.08}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Funcionalidades clave identificadas</h3>
-            <div className="flex flex-wrap gap-3">
-              {[
-                { Icon: Lock,       label: "Autenticación biométrica" },
-                { Icon: Users,      label: "Perfiles múltiples" },
-                { Icon: CreditCard, label: "Transferencias simples" },
-                { Icon: Smartphone, label: "Envíos programados" },
-              ].map(({ Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full border border-divider bg-surface text-caption text-ink-body">
-                  <Icon className="w-4 h-4 text-link" />
-                  {label}
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* User Types */}
-          <FadeSection delay={.1}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Tipos de usuario</h3>
-            <div className="grid md:grid-cols-3 gap-5">
-              {[
-                { Icon: User,      label: "Individual",  color: "#025959", desc: "Usuario de banca personal. Prioriza velocidad, seguridad y claridad en sus operaciones cotidianas." },
-                { Icon: Building2, label: "Empresa",     color: "#FF8300", desc: "Gestiona múltiples cuentas y requiere visibilidad centralizada de movimientos y perfiles." },
-                { Icon: Shield,    label: "Administrador",color:"#025959", desc: "Supervisa el sistema, controla accesos y revisa el historial completo de operaciones." },
-              ].map(({ Icon, label, color, desc }, idx) => (
-                <motion.div key={label} initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }}
-                  transition={{ duration:.5, delay: idx * .08 }} whileHover={{ y:-4 }}
-                  className="rounded-card bg-surface border border-divider p-6 shadow-sm transition-shadow">
-                  <div className={`w-12 h-12 rounded-inner flex items-center justify-center mb-4 ${accentOf(color).tint}`}>
-                    <Icon aria-hidden="true" className={`w-6 h-6 ${accentOf(color).icon}`} />
-                  </div>
-                  <h4 className="font-semibold text-ink mb-2">{label}</h4>
-                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* Benchmark */}
-          <FadeSection delay={.1}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Benchmark competitivo</h3>
-            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
-              <table className="w-full text-caption">
-                <thead>
-                  <tr className="text-left bg-action">
-                    <th className="px-4 py-3 text-on-action eyebrow">App</th>
-                    <th className="px-4 py-3 text-on-action eyebrow">Tipo</th>
-                    <th className="px-4 py-3 text-on-action eyebrow">Destacado</th>
-                    <th className="px-4 py-3 text-on-action eyebrow">Oportunidad</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { app: "Brubank",  tipo: "Local",         dest: "Onboarding fluido, seguridad con feedback visual",            op: "Mejorar visualización de historial" },
-                    { app: "Wilobank", tipo: "Local",         dest: "Cuentas simplificadas, transferencias más cargadas",          op: "Simplificar transferencias programadas" },
-                    { app: "Revolut",  tipo: "Internacional", dest: "Claridad visual, multi-dispositivo, referente design system", op: "Adaptación al contexto local" },
-                    { app: "N26",      tipo: "Internacional", dest: "Mínima carga cognitiva, flujos cortos eficientes",            op: "Soporte para perfiles múltiples" },
-                  ].map(({ app, tipo, dest, op }, i) => (
-                    <tr key={app} className={i % 2 === 0 ? "bg-surface" : "bg-tint"}>
-                      <td className="px-4 py-3 font-semibold text-ink">{app}</td>
-                      <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded-full text-caption ${tipo === "Local"
-                          ? "bg-action/10 text-link"
-                          : "bg-brand-orange/10 text-ink"}`}>{tipo}</span>
-                      </td>
-                      <td className="px-4 py-3 text-ink-body">{dest}</td>
-                      <td className="px-4 py-3 text-ink-muted text-caption">{op}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeSection>
-
-          {/* Hallazgo central */}
-          <FadeSection delay={.12}>
-            <div className="rounded-card p-6 text-center bg-tint border border-line">
-              <p className="eyebrow mb-2 text-link">Hallazgo central</p>
-              <p className="text-ink-body text-body-lg font-semibold leading-normal max-w-2xl mx-auto">
-                "Las apps bancarias locales priorizan funcionalidad sobre claridad: el usuario abandona antes de completar una transferencia."
-              </p>
-            </div>
-          </FadeSection>
-        </div>
-        </Detail>
+      <ProblemSection title="Mucho para hacer, poco para lograr"
+        lead="Comparé dos bancos digitales locales y dos internacionales. Cada uno resolvía bien una parte y dejaba otra pendiente."
+        quote="Las apps bancarias locales priorizan la funcionalidad sobre la claridad.">
+        <Rows head={["Lo que hacen bien", "Lo que quedaba por resolver"]} items={[
+          ["Brubank: ingreso fluido y seguridad que da respuesta", "Un historial más fácil de leer"],
+          ["Wilobank: cuentas simples", "Programar envíos sin tantos pasos"],
+          ["N26: flujos cortos y poca carga", "Varios perfiles en una misma app"],
+          ["Revolut: claridad en todos los dispositivos", "Adaptarse a cómo se usa la plata acá"],
+        ]} />
       </ProblemSection>
 
       <Decisions title="Cuatro decisiones para operar con confianza" items={[
-        { title: "La biometría es la puerta principal", problem: "El formulario tradicional hace sentir la seguridad como un trámite.", decision: "Saludo por nombre y «Ingresar con huella» como acción principal.", shot: { src: sLogin, alt: "Ingreso: ¡Hola Andrés!, contraseña e Ingresar con huella" } },
-        { title: "Confirmar antes de mover plata", problem: "Un error en una transferencia cuesta caro.", decision: "Resumen editable y confirmación con huella antes de enviar.", shot: { src: sHuella, alt: "Transferencia: verificá que todo esté correcto y autenticá con tu huella" } },
-        { title: "Siempre se ve qué está pasando", problem: "Una espera sin señales hace dudar si la app respondió.", decision: "Cada validación tiene su estado intermedio.", shot: { src: sBio, alt: "Validación biométrica en curso" } },
-        { title: "Si alguien entra, te enterás", problem: "La seguridad que no se ve no tranquiliza.", decision: "Una notificación avisa del ingreso desde otro dispositivo y qué hacer.", shot: { src: sNotif, alt: "Notificación de inicio de sesión en otro dispositivo" } },
+        { title: "La huella es la puerta principal", problem: "Usuario y contraseña hacen sentir la seguridad como un obstáculo.", decision: "Un saludo por nombre y la huella como acción principal.", shot: { src: sLogin, alt: "Ingreso: ¡Hola Andrés!, contraseña e Ingresar con huella" } },
+        { title: "Revisar antes de enviar", problem: "Una transferencia equivocada cuesta caro.", decision: "Un resumen editable y la huella como segunda confirmación.", shot: { src: sHuella, alt: "Transferencia: verificá que todo esté correcto y autenticá con tu huella" } },
+        { title: "Siempre se ve qué está pasando", problem: "Una espera en silencio hace dudar si la app respondió.", decision: "Cada acción tiene un estado intermedio visible.", shot: { src: sBio, alt: "Validación biométrica en curso" } },
+        { title: "Si alguien entra, te enterás", problem: "La seguridad que no se ve no tranquiliza.", decision: "Un aviso cuando se inicia sesión en otro dispositivo.", shot: { src: sNotif, alt: "Notificación de inicio de sesión en otro dispositivo" } },
       ]} />
 
-      <Stage id="definir" stage="Alcance" title="Cinco flujos, un alcance posible en cuatro semanas"
-        lead="El acceso es el primero: de la huella al inicio con las cuentas a la vista."
-        visual={<WireFlow steps={FLOW_ACCESO} label="Recorrido: ingreso con huella, validación biométrica e inicio" />}>
-        <Detail label="Ver el alcance y la arquitectura">
-        <div className=" space-y-12">
-          <FadeSection>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              Con el research consolidado, se definió la arquitectura de información de la app y se mapearon los flujos críticos. El foco estuvo en reducir la carga cognitiva en operaciones de alta responsabilidad —especialmente transferencias y gestión de accesos—, garantizando que cada usuario encontrara lo que necesita sin memorizar la estructura.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              La IA organiza la app en 5 áreas principales, con rutas claras y sin callejones sin salida. Cada área responde a una necesidad identificada en la investigación.
-            </p>
-          </FadeSection>
-
-          {/* 3 Key Areas */}
-          <FadeSection delay={.05}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">3 áreas de enfoque</h3>
-            <div className="grid md:grid-cols-3 gap-5">
-              {[
-                { num: "01", title: "Gestión de perfiles múltiples",       desc: "Individual y Empresa con acceso segmentado desde el mismo dispositivo." },
-                { num: "02", title: "Transferencias simples y programadas", desc: "Flujos cortos, confirmación progresiva y sin fricción innecesaria." },
-                { num: "03", title: "Seguridad percibida sin frialdad",     desc: "Biometría y feedback visual que genera confianza sin intimidar al usuario." },
-              ].map(({ num, title, desc }, idx) => (
-                <motion.div key={num} initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }}
-                  transition={{ duration:.5, delay: idx * .08 }} whileHover={{ y:-4 }}
-                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
-                  <span aria-hidden="true" className="text-stat font-extrabold mb-3 block text-ink-muted">{num}</span>
-                  <h4 className="font-semibold text-ink mb-2 text-caption">{title}</h4>
-                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* Por qué importa callout */}
-          <FadeSection delay={.08}>
-            <div className="border-l-4 border-action rounded-r-xl p-5 bg-tint">
-              <p className="eyebrow mb-1 text-link">Por qué esto importa</p>
-              <p className="text-ink-body font-semibold">
-                En fintech, la confianza no se declara: se diseña. Cada decisión de arquitectura es una decisión de seguridad percibida.
-              </p>
-            </div>
-          </FadeSection>
-
-          {/* IA Diagram */}
-          <FadeSection delay={.1}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Arquitectura de información</h3>
-            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
-              <BankIADiagram />
-            </div>
-          </FadeSection>
-        </div>
-        </Detail>
+      <Stage id="definir" stage="Alcance" title="Cada flujo responde a una necesidad concreta"
+        lead="En cuatro semanas no entraba todo. Partí de lo que cada perfil necesita resolver y dejé afuera inversiones y tarjetas."
+        visual={<WireFlow steps={TRANSFERIR} label="Recorrido: del inicio se elige Enviar, se eligen beneficiarios y se confirma con huella" />}>
+        <Rows head={["Necesidad", "Respuesta"]} items={[
+          ["Persona: transferir rápido y sin errores", "Un flujo corto con doble confirmación"],
+          ["Empresa: ver varias cuentas sin cambiar de app", "Perfiles Individual y Empresa, a un toque"],
+          ["Quien paga lo mismo cada mes: no olvidarse", "Envíos programados"],
+          ["Quien administra: controlar los accesos", "Panel de seguridad e historial"],
+        ]} />
       </Stage>
 
-      <Stage id="idear" alt stage="Identidad" title="Violeta para no ser un banco más"
-        lead="«Con MAS, hacés más»: menos pasos, y una marca que se distingue del azul bancario."
-        visual={<div className="space-y-4"><img src={sWeb} alt="Ingreso web de Mas+ Bank, con la marca en violeta" loading="lazy" className="w-full rounded-card border border-divider shadow-capture" /></div>}>
-        <Detail label="Ver nombre, tipografía y paleta">
-        <div className=" space-y-12">
-          <FadeSection>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              El naming nació del insight central: las apps bancarias locales hacen sentir al usuario que hay que hacer mucho para lograr poco.{" "}
-              <strong className="font-semibold text-ink">Mas+ Bank</strong> invierte esa ecuación —con MAS, hacés más con menos pasos. El símbolo "+" refuerza la idea de suma, crecimiento y perfiles múltiples en un mismo lugar.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              La identidad visual se construyó sobre un sistema de color monocromático en violeta que transmite autoridad y modernidad sin la frialdad del azul corporativo tradicional. La tipografía combina Poppins para display (assertivo, geométrico) con Inter para body (legible, neutro).
-            </p>
-          </FadeSection>
-
-          {/* Brand identity */}
-          <FadeSection delay={.06}>
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Naming + tagline */}
-              <div className="rounded-card border border-divider bg-tint p-8 flex flex-col justify-between">
-                <div>
-                  <p className="eyebrow text-ink-muted mb-4">Nombre y concepto</p>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="text-title font-extrabold text-[#7C3AED] dark:text-[#DDD6FE]">Mas+</span>
-                    <span className="text-title-sm font-light text-ink-muted">Bank</span>
-                  </div>
-                  <p className="text-ink-muted text-caption italic mb-6">"Con MAS, hacés más"</p>
-                </div>
-                <div className="space-y-2">
-                  <p className="eyebrow text-ink-muted mb-3">Tipografía</p>
-                  <div className="flex items-end gap-4">
-                    <div>
-                      <p className="text-stat font-semibold text-[#7C3AED] dark:text-[#DDD6FE]" style={{ fontFamily: "Poppins, sans-serif" }}>Poppins</p>
-                      <p className="text-caption eyebrow text-ink-muted mt-0.5">Display · Titulares</p>
-                    </div>
-                    <div>
-                      <p className="text-lead font-normal text-ink-body">Inter</p>
-                      <p className="text-caption eyebrow text-ink-muted mt-0.5">Body · Interfaz</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Color palette */}
-              <div className="rounded-card border border-divider bg-tint p-8">
-                <p className="eyebrow text-ink-muted mb-5">Paleta de color</p>
-                <div className="space-y-3">
-                  {[
-                    { color: "#7C3AED", name: "Violeta principal", hex: "#7C3AED" },
-                    { color: "#9F5DE2", name: "Violeta medio",     hex: "#9F5DE2" },
-                    { color: "#DDD6FE", name: "Violeta claro",     hex: "#DDD6FE" },
-                    { color: "#1F2937", name: "Neutro oscuro",     hex: "#1F2937" },
-                  ].map(({ color, name, hex }) => (
-                    <div key={hex} className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-inner flex-shrink-0 shadow-sm border border-white/20"
-                        style={{ background: color }} />
-                      <div>
-                        <p className="text-caption font-semibold text-ink-body">{name}</p>
-                        <p className="text-caption font-mono text-ink-muted">{hex}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeSection>
-
-          {/* Decisión descartada */}
-          <FadeSection delay={.08}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
-            <div className="grid md:grid-cols-2 gap-5">
-              <Card className="p-6">
-                <p className="eyebrow text-ink-muted mb-2">Descartado de entrada</p>
-                <p className="text-lead font-semibold text-ink mb-2">El azul bancario convencional</p>
-                <p className="text-ink-body text-body leading-normal">
-                  No lo probé: fue una decisión de criterio, no el resultado de una prueba. El azul es lo que se espera de un banco,
-                  y con un proyecto sin cliente ni referencias, repetirlo era no tomar ninguna decisión de marca.
-                </p>
-              </Card>
-              <Card border="strong" className="p-6">
-                <p className="eyebrow text-accent-text mb-2">Elegido</p>
-                <p className="text-lead font-semibold text-ink mb-2">Violeta como color primario</p>
-                <p className="text-ink-body text-body leading-normal">
-                  Diferencia la marca y conecta con un perfil de usuario más joven y digital, sin perder credibilidad ni seriedad.
-                </p>
-              </Card>
-            </div>
-          </FadeSection>
-        </div>
-        </Detail>
+      <Stage id="idear" alt stage="Identidad" title="«Con Mas, hacés más»"
+        lead="El nombre da vuelta el problema: más resultado con menos pasos. El signo + habla de sumar cuentas y perfiles."
+        visual={<img src={logo} alt="Logo de Mas+ Bank" loading="lazy" className="mx-auto w-44 rounded-card-featured" />}>
+        <Versus no={["Descartado", "El azul bancario", "Es lo que se espera de un banco. Repetirlo era no decidir nada."]}
+          yes={["Elegido", "Violeta", "Se distingue y se acerca a un público más joven, sin perder seriedad. Fue una decisión de criterio, no de una prueba."]} />
+        <IdentityBoard type="Poppins en los títulos e Inter en la interfaz" colors={[
+          { hex: "#830AD1", name: "Violeta", role: "Marca y acciones" },
+          { hex: "#DDD6FE", name: "Violeta claro", role: "Fondos y apoyos", dark: true },
+          { hex: "#1F2937", name: "Neutro", role: "Texto" },
+        ]} />
       </Stage>
 
-      <Stage id="prototipar" stage="Prototipo" title="Transferir en pocos pasos"
-        lead="Confirmación progresiva: siempre se sabe qué pasó, qué pasa y qué sigue."
-        visual={<WireFlow steps={FLOW_TRANSFERIR} label="Recorrido: del inicio se elige Enviar, se eligen beneficiarios y se confirma con huella" />}>
-        <Detail label="Ver flujos, decisiones y prototipo navegable">
-        <div className=" space-y-12">
-          <FadeSection>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              El prototipo de alta fidelidad cubre los 5 flujos críticos definidos en la etapa anterior. Cada flujo fue diseñado con el principio de{" "}
-              <strong className="font-semibold text-ink">confirmación progresiva</strong>: el usuario siempre sabe qué pasó, qué está pasando y qué sigue. Sin sorpresas.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              Se construyó un Design System modular en Figma con componentes reutilizables para asegurar consistencia visual en los dos layouts principales —mobile y desktop— con el mismo lenguaje visual.
-            </p>
-          </FadeSection>
-
-          {/* 5 Flows + Flow Diagram */}
-          <FadeSection delay={.05}>
-            <div className="grid md:grid-cols-2 gap-8 items-start">
-              <div className="rounded-card bg-surface border border-divider p-6 shadow-sm">
-                <p className="eyebrow mb-4 text-link">5 flujos críticos</p>
-                <ol className="space-y-3">
-                  {[
-                    "Acceso seguro y biométrico",
-                    "Gestión de perfiles múltiples",
-                    "Transferencias simples",
-                    "Envíos programados",
-                    "Panel de seguridad y control",
-                  ].map((flow, i) => (
-                    <li key={flow} className="flex items-center gap-3">
-                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-caption font-semibold flex-shrink-0 ${i === 3 ? "bg-brand-orange text-on-orange" : "bg-action text-on-action"}`}>
-                        {i + 1}
-                      </span>
-                      <span className="text-ink-body text-caption">{flow}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className="rounded-card overflow-hidden border border-divider shadow-sm">
-                <BankFlowDiagram />
-              </div>
-            </div>
-          </FadeSection>
-
-          {/* Design decisions */}
-          <FadeSection delay={.07}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Decisiones de diseño</h3>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                { title: "Biometría como puerta principal",   desc: "Elimina el formulario tradicional y posiciona la seguridad como feature, no como obstáculo." },
-                { title: "Perfiles con tabs claros",          desc: "El cambio entre Individual y Empresa ocurre en un tap, con contexto visual diferenciado." },
-                { title: "Confirmación en 2 pasos",           desc: "Transferencias con doble confirmación reduce errores sin aumentar la fricción percibida." },
-                { title: "Estados de carga visibles",         desc: "Cada acción tiene un estado intermedio que confirma al usuario que el sistema está trabajando." },
-              ].map(({ title, desc }) => (
-                <motion.div key={title} whileHover={{ y: -3 }}
-                  className="rounded-inner bg-surface border border-divider p-5 shadow-sm">
-                  <p className="font-semibold text-ink text-caption mb-1">{title}</p>
-                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
-
-
-
-          {/* Figma embed — ancho completo */}
-          <FadeSection delay={.1}>
-            <p className="eyebrow text-link mb-4">
-              Prototipo interactivo · Figma
-            </p>
-            {/* Desktop: iframe centrado, ancho completo de la grid */}
-            <div className="hidden md:block w-full rounded-card overflow-hidden border border-divider shadow-lg bg-tint mb-8"
-              style={{ height: "620px" }}>
-              <iframe loading="lazy"
-                src="https://embed.figma.com/proto/yW44WZR6kdyE271Cpys0Dp/MVP-Mas-Bank?node-id=1-12371&p=f&viewport=231%2C349%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A12371&show-proto-sidebar=1&page-id=0%3A1&embed-host=share"
-                className="w-full h-full border-0"
-                allowFullScreen
-                title="Prototipo Mas+ Bank en Figma"
-              />
-            </div>
-            {/* Mobile: botón CTA */}
-            <div className="md:hidden flex flex-col items-center justify-center gap-4 p-10 rounded-card border border-divider bg-tint mb-8">
-              <Button href="https://www.figma.com/proto/yW44WZR6kdyE271Cpys0Dp/MVP-Mas-Bank?node-id=1-12371" target="_blank" rel="noopener noreferrer">
-                Ver prototipo en Figma →
-                <span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </Button>
-            </div>
-
-            {/* Funcionalidades — debajo del embed */}
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Funcionalidades del prototipo</h3>
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {[
-                "Autenticación biométrica (Face ID / huella)",
-                "Perfil Individual y Empresa en un mismo dispositivo",
-                "Transferencias inmediatas con confirmación progresiva",
-                "Envíos programados y recurrentes",
-                "Panel de seguridad con control total de accesos",
-                "Historial de operaciones filtrable",
-                "Dark mode nativo",
-              ].map((feat) => (
-                <li key={feat} className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-action/10">
-                    <TrendingUp className="w-3 h-3 text-link" />
-                  </span>
-                  <span className="text-ink-body text-caption">{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </FadeSection>
-        </div>
-        </Detail>
+      <Stage id="prueba" stage="Validación" title="Verse igual en todos lados también da confianza"
+        lead="Sin usuarios reales, evalué cuatro heurísticas clave en finanzas. La consistencia entre pantallas fue la que más pesó."
+        visual={
+          <div className="relative pb-6 pr-10 sm:pr-14">
+            <Shot src={sWeb} alt="Ingreso de Mas+ Bank en computadora" className="w-full" />
+            <Shot src={sLogin} alt="El mismo ingreso en celular" className="absolute bottom-0 right-0 w-[24%] rounded-card!" />
+          </div>
+        }>
+        <Rows head={["Qué evalué", "Dónde se ve"]} items={[
+          ["Que siempre se sepa qué pasa", "Cargas, confirmaciones y estados vacíos"],
+          ["Que todo se comporte igual", "Un mismo sistema en celular y computadora"],
+          ["Que sea difícil equivocarse", "Confirmación doble en lo que no se puede deshacer"],
+          ["Que no haga falta recordar", "Etiquetas visibles en toda la navegación"],
+        ]} />
       </Stage>
 
-      <Stage id="prueba" alt stage="Validación" title="Sin usuarios reales, cuatro heurísticas"
-        lead="Elegí las de mayor impacto en finanzas: estado, consistencia, errores y reconocimiento."
-        visual={<Pair items={[{ when: "Revisar", src: sHuella, alt: "Confirmación de transferencia" }, { when: "Avisar", src: sNotif, alt: "Aviso de ingreso desde otro dispositivo" }]} />}>
-        <Detail label="Ver la validación completa">
-        <div className=" space-y-12">
-          <FadeSection>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              Sin acceso a usuarios reales, la validación se realizó mediante evaluación heurística de Nielsen. Los 4 principios seleccionados son los de mayor impacto en entornos financieros, donde la confianza y la prevención de errores son críticos para la adopción del producto.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              El prototipo superó los 4 criterios sin errores críticos. Las oportunidades de mejora identificadas quedaron documentadas como próximas iteraciones del proyecto.
-            </p>
-          </FadeSection>
+      <Reflection alt title="Lo que me llevo" cards={[
+        ["Sin brief, el proceso ordena", "Cada decisión tuvo que apoyarse en algo investigado."],
+        ["La confianza se diseña", "No alcanza con ser seguro: se tiene que notar."],
+        ["Mi evaluación no reemplaza a nadie", "El próximo paso es probarlo con personas."],
+      ]} roadmap={["Pruebas con usuarios", "Notificaciones push", "Inversiones y tarjetas"]} />
 
-          {/* 4 Heuristics */}
-          <FadeSection delay={.05}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Heurísticas aplicadas</h3>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                { num: "01", title: "Visibilidad del estado del sistema", desc: "Loaders, confirmaciones y estados vacíos presentes en cada flujo." },
-                { num: "02", title: "Consistencia y estándares",          desc: "Design System aplicado uniformemente en todas las pantallas." },
-                { num: "03", title: "Prevención de errores",              desc: "Confirmación doble en transferencias y en acciones irreversibles." },
-                { num: "04", title: "Reconocimiento antes que recuerdo",  desc: "Labels visibles en todo momento; el usuario no depende de su memoria." },
-              ].map(({ num, title, desc }, idx) => (
-                <motion.div key={num} initial={{ opacity:0, y:16 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }}
-                  transition={{ duration:.5, delay: idx * .07 }} whileHover={{ y:-3 }}
-                  className="rounded-card border border-line p-5 bg-surface">
-                  <span className="eyebrow mb-2 block text-link">H{num}</span>
-                  <h4 className="font-semibold text-ink mb-1 text-caption">{title}</h4>
-                  <p className="text-ink-muted text-caption leading-normal">{desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* Projected Metrics */}
-          <FadeSection delay={.07}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Métricas proyectadas</h3>
-            <div className="grid grid-cols-3 gap-5 text-center">
-              {[
-                { val: "4/4",  label: "heurísticas cumplidas" },
-                { val: "0",    label: "errores críticos en validación" },
-                { val: "≤3",   label: "pasos promedio por flujo" },
-              ].map(({ val, label }) => (
-                <div key={label} className="rounded-card bg-tint border border-divider p-5">
-                  <p className="text-stat font-extrabold mb-1 text-link">{val}</p>
-                  <p className="text-ink-body text-caption">{label}</p>
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-
-          {/* Aprendizaje callout */}
-          <FadeSection delay={.08}>
-            <div className="border-l-4 border-action rounded-r-xl p-5 bg-tint">
-              <p className="eyebrow mb-1 text-link">Aprendizaje</p>
-              <p className="text-ink-body">
-                La mayor restricción fue no contar con usuarios reales para testear. La validación heurística reveló que la{" "}
-                <strong className="font-semibold">consistencia visual</strong> es el factor clave de confianza percibida en productos fintech.
-              </p>
-            </div>
-          </FadeSection>
-
-          {/* Próximos pasos callout */}
-          <FadeSection delay={.08}>
-            <div className="border-l-4 border-brand-orange rounded-r-xl p-5 bg-brand-orange/5">
-              <p className="eyebrow text-link mb-1">Próximos pasos</p>
-              <p className="text-ink-body">
-                Testeo con usuarios reales · Integración de notificaciones push · Flujo de inversiones y tarjetas
-              </p>
-            </div>
-          </FadeSection>
-
-          {/* Validation Table */}
-          <FadeSection delay={.1}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">Tabla de validación</h3>
-            <div className="rounded-card overflow-hidden border border-divider shadow-sm">
-              <table className="w-full text-caption">
-                <thead>
-                  <tr className="text-left bg-tint">
-                    <th className="px-4 py-3 text-ink-muted eyebrow">#</th>
-                    <th className="px-4 py-3 text-ink-muted eyebrow">Heurística</th>
-                    <th className="px-4 py-3 text-ink-muted eyebrow">Flujo clave</th>
-                    <th className="px-4 py-3 text-ink-muted eyebrow">Estado</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { n: "H01", h: "Visibilidad del estado del sistema", f: "Transferencias",         s: "Cumple" },
-                    { n: "H02", h: "Consistencia y estándares",          f: "Todos los flujos",       s: "Cumple" },
-                    { n: "H03", h: "Prevención de errores",              f: "Transferencias programadas", s: "Cumple" },
-                    { n: "H04", h: "Reconocimiento antes que recuerdo",  f: "Acceso biométrico",      s: "Cumple" },
-                  ].map(({ n, h, f, s }, i) => (
-                    <tr key={n} className={i % 2 === 0 ? "bg-surface" : "bg-tint"}>
-                      <td className="px-4 py-3 font-mono text-caption font-semibold text-link">{n}</td>
-                      <td className="px-4 py-3 font-semibold text-ink">{h}</td>
-                      <td className="px-4 py-3 text-ink-body">{f}</td>
-                      <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded-full text-caption font-semibold bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400">✓ {s}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeSection>
-
-          {/* Impact Banner */}
-          <FadeSection delay={.12}>
-            <Card className="p-8 text-center">
-              <p className="text-lead sm:text-title-sm font-extrabold leading-normal text-ink">
-                5 flujos críticos · 2 plataformas · 100% desde cero
-              </p>
-              <p className="text-ink-body mt-3 max-w-xl mx-auto">
-                Mas+ Bank demostró que el rigor en el proceso es el brief cuando el cliente no existe.
-              </p>
-            </Card>
-          </FadeSection>
-
-          {/* Quote */}
-          <FadeSection delay={.13}>
-            <blockquote className="border-l-4 border-brand-orange pl-6 py-2">
-              <p className="text-body-lg italic text-ink-body leading-normal">
-                "Se diseñó un sistema fintech completo que transforma procesos financieros complejos en experiencias claras, consistentes y centradas en el usuario."
-              </p>
-            </blockquote>
-          </FadeSection>
-        </div>
-        </Detail>
-      </Stage>
-
-      <Reflection title="Lo que me llevo" cards={[["El proceso fue el brief", "Sin cliente, el rigor ordenó las decisiones."], ["La consistencia da confianza", "Fue el factor clave en la revisión heurística."], ["Falta probarlo", "Testear con usuarios reales es lo próximo."]]} roadmap={["Testeo con usuarios reales", "Notificaciones push", "Inversiones y tarjetas"]}>
-      </Reflection>
-
-      <ContributionSection background="bg-alt" items={[
-        { term: "Research", desc: "Análisis de hábitos de uso financiero en Argentina y benchmark de apps locales e internacionales, que llevó a definir tres perfiles: individual, empresa y administrador." },
-        { term: "Arquitectura y alcance", desc: "Mapa de la app y cinco flujos críticos, con acceso biométrico, perfiles múltiples y transferencias." },
-        { term: "Identidad y design system", desc: "Identidad de marca y sistema reutilizable para mobile y desktop." },
-        { term: "Alta fidelidad", desc: "Más de 20 pantallas en Figma, con estados de carga, confirmaciones y estados vacíos." },
-        { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
+      <ContributionSection items={[
+        { term: "Investigación", desc: "Hábitos financieros en Argentina, comparación de apps y definición de perfiles." },
+        { term: "UX", desc: "Alcance, arquitectura y flujos." },
+        { term: "Marca", desc: "Nombre, logo, color y tipografía." },
+        { term: "UI", desc: "Design system y pantallas para los dos formatos." },
       ]} />
-
       <CaseContact name="Mas+ Bank" />
       <CaseEnd next="/case-study/bookie" nextLabel="Ver Bookie" />
-      </main>
-      <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
-      </footer>
-    </div>
+    </CaseShell>
   );
 }

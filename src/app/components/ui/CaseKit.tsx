@@ -1,31 +1,113 @@
 /**
  * Estructura de un caso de estudio, con las decisiones tomadas sobre Milestone:
  * portada a la izquierda, ficha, resultados, problema, decisiones, etapas con imagen al lado,
- * aprendizajes, contacto centrado. El texto largo no se borra: va en `Detail`.
+ * aprendizajes, contacto centrado. Sin desplegables: lo que no ayuda a entender el caso no va, y lo que
+ * ayuda se muestra con un solo componente por sección (Rows, Versus, Terms, IdentityBoard).
  * Fondos: `band` solo para resultados, decisiones y contacto; el resto alterna `page` y `alt`.
  */
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { Button } from "../ds/Button";
 import { Card } from "../ds/Card";
 import { Chip } from "../ds/Chip";
 import { Container } from "../ds/Container";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
-import { DecisionBlock, FadeSection, StageIntro, StageLabel, ToolChips, Shot } from "./CaseStudyParts";
+import { DecisionBlock, FadeSection, StageIntro, StageLabel, ToolChips, Shot, ZoomShot } from "./CaseStudyParts";
+import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
 
 const INNER = "max-w-content mx-auto px-6 lg:px-12";
 
-/** Texto y material completo de una sección, plegado para que no compita con el resumen. */
-export function Detail({ label, children }: { label: string; children: ReactNode }) {
+/** Marco común: barra, índice, tema del producto y pie. */
+export function CaseShell({ title, theme, sections, children }: {
+  title: string; theme: string; sections: Array<[id: string, label: string]>; children: ReactNode;
+}) {
+  const index: CaseStudyIndexSection[] = [
+    ["inicio", "Inicio"], ...sections, ["aporte", "Mi aporte"], ["contacto-caso", "Contacto"],
+  ].map(([id, label]) => ({ id, label, Icon: Info }));
   return (
-    <details className="group rounded-card-featured border border-divider bg-surface">
-      <summary className="focus-ring flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-card-featured px-6 py-4 text-body font-semibold text-ink [&::-webkit-details-marker]:hidden">
-        {label}
-        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-link transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="border-t border-divider bg-page p-4 sm:p-8">{children}</div>
-    </details>
+    <div className="min-h-screen bg-surface transition-colors duration-300">
+      <CaseStudyMenuNav title={title} sections={index} />
+      <main id="main" tabIndex={-1} className={`${theme} outline-none`}>{children}</main>
+      <footer className="py-6 bg-page border-t border-divider text-center">
+        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
+      </footer>
+    </div>
+  );
+}
+
+/** Dos columnas que se leen de a pares: hallazgo → respuesta, criterio → cambio. */
+export function Rows({ head, items }: { head: [string, string]; items: Array<[string, string]> }) {
+  return (
+    <FadeSection>
+      <table className="w-full border-collapse text-left text-body">
+        <thead className="max-sm:sr-only">
+          <tr>{head.map((h) => <th key={h} scope="col" className="eyebrow w-1/2 border-b border-line-strong pb-3 pr-6 text-ink-muted">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {items.map(([l, r]) => (
+            <tr key={l} className="border-b border-divider max-sm:block max-sm:py-4">
+              <td className="py-4 pr-6 align-top text-ink-body max-sm:block max-sm:p-0">{l}</td>
+              <td className="py-4 align-top font-semibold text-ink max-sm:block max-sm:p-0 max-sm:pt-1">{r}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </FadeSection>
+  );
+}
+
+/** Opción descartada y elegida. La elegida pesa más. */
+export function Versus({ no, yes }: { no: [tag: string, title: string, text: string]; yes: [tag: string, title: string, text: string] }) {
+  return (
+    <FadeSection className="grid gap-4 md:grid-cols-[2fr_3fr]">
+      <Card className="p-6 sm:p-8">
+        <p className="eyebrow mb-6 text-ink-muted">{no[0]}</p>
+        <h3 className="text-title-sm font-extrabold leading-snug text-ink">{no[1]}</h3>
+        <p className="mt-2 text-body leading-normal text-ink-body">{no[2]}</p>
+      </Card>
+      <div className="rounded-card bg-action p-6 text-on-action sm:p-8">
+        <p className="eyebrow mb-6">{yes[0]}</p>
+        <h3 className="text-stat font-extrabold leading-snug">{yes[1]}</h3>
+        <p className="mt-2 text-body-lg leading-normal">{yes[2]}</p>
+      </div>
+    </FadeSection>
+  );
+}
+
+/** Tres ideas cortas, sin tarjeta: título y una línea. */
+export function Terms({ items }: { items: Array<[string, string]> }) {
+  return (
+    <FadeSection>
+      <dl className="grid gap-6 border-t border-line-strong pt-6 md:grid-cols-3 md:gap-8">
+        {items.map(([t, d]) => (
+          <div key={t}>
+            <dt className="text-lead font-semibold text-ink">{t}</dt>
+            <dd className="mt-1 text-body leading-normal text-ink-body">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </FadeSection>
+  );
+}
+
+/** Colores de la marca, grandes y con su función, y la tipografía. */
+export function IdentityBoard({ colors, type }: {
+  colors: Array<{ hex: string; name: string; role: string; dark?: boolean }>; type: string;
+}) {
+  return (
+    <FadeSection>
+      <ul className="grid gap-4 sm:grid-flow-col sm:auto-cols-fr">
+        {colors.map(({ hex, name, role, dark }) => (
+          <li key={hex} style={{ backgroundColor: hex, color: dark ? "#111111" : "#FFFFFF" }}
+            className="flex min-h-40 flex-col justify-between rounded-card border border-divider p-6">
+            <p className="text-body font-semibold">{role}</p>
+            <p className="text-caption">{name} · {hex}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-body text-ink-body"><strong className="font-semibold text-ink">Tipografía:</strong> {type}</p>
+    </FadeSection>
   );
 }
 
@@ -82,8 +164,10 @@ export function Ficha({ items, tools }: { items: Array<[string, string]>; tools:
 }
 
 /** Un resultado principal y, debajo, los secundarios. Ningún dato se repite en otra parte. */
-export function Results({ title, lead, value, text, stats }: {
+export function Results({ title, lead, value, text, stats, proof }: {
   title: string; lead: string; value: string; text: string; stats: Array<{ val: string; unit: string }>;
+  /** Certificado: va al lado del dato que respalda. */
+  proof?: { src: string; alt: string };
 }) {
   return (
     <section id="resultados" className="py-16 md:py-24 bg-band scroll-mt-20">
@@ -94,8 +178,9 @@ export function Results({ title, lead, value, text, stats }: {
         </FadeSection>
         <FadeSection delay={.05}>
           <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-            <p className="text-display font-extrabold leading-tight text-link whitespace-nowrap">{value}</p>
+            <p className="text-display font-extrabold leading-tight text-link sm:whitespace-nowrap">{value}</p>
             <p className="text-lead text-ink leading-snug max-w-sm">{text}</p>
+            {proof && <ZoomShot {...proof} wide className="w-44 sm:ml-auto" />}
           </Card>
           <div className={`mt-4 grid gap-4 ${stats.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {stats.map(({ val, unit }) => (
@@ -111,32 +196,25 @@ export function Results({ title, lead, value, text, stats }: {
   );
 }
 
-export function ProblemSection({ title, lead, cards, quote, children }: {
-  title: string; lead: string; cards: Array<[string, string]>; quote: string; children: ReactNode;
+/** La evidencia (`children`) la elige cada caso; cierra con una frase. */
+export function ProblemSection({ title, lead, quote, by, children }: {
+  title: string; lead: string; quote: string; by?: string; children: ReactNode;
 }) {
   return (
     <section id="empatizar" className="py-16 md:py-24 scroll-mt-20 bg-page">
-      <div className={`${INNER} space-y-12`}>
+      <div className={`${INNER} space-y-10`}>
         <FadeSection>
           <StageLabel text="El problema" />
           <SectionTitle className="mb-4">{title}</SectionTitle>
           <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
         </FadeSection>
-        <FadeSection delay={.05}>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {cards.map(([t, d], i) => (
-              <Card as="li" key={t} className="p-6">
-                <p className="text-stat font-extrabold text-accent-text">{i + 1}</p>
-                <p className="text-lead font-semibold text-ink">{t}</p>
-                <p className="text-body text-ink-body mt-1 leading-snug">{d}</p>
-              </Card>
-            ))}
-          </ol>
-          <blockquote className="mt-4 rounded-card-featured bg-band text-white p-8 sm:p-12">
+        {children}
+        <FadeSection>
+          <blockquote className="rounded-card-featured bg-band text-white p-8 sm:p-12">
             <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">{quote}</p>
+            {by && <footer className="mt-4 text-body text-white/90">{by}</footer>}
           </blockquote>
         </FadeSection>
-        {children}
       </div>
     </section>
   );
@@ -170,11 +248,11 @@ export function Stage({ id, alt, stage, title, lead, visual, children }: {
   );
 }
 
-export function Reflection({ title, cards, roadmap, children }: {
-  title: string; cards: Array<[string, string]>; roadmap?: string[]; children?: ReactNode;
+export function Reflection({ title, cards, roadmap, alt }: {
+  title: string; cards: Array<[string, string]>; roadmap?: string[]; alt?: boolean;
 }) {
   return (
-    <section id="reflexion" className="py-16 md:py-20 bg-page scroll-mt-20">
+    <section id="reflexion" className={`py-16 md:py-20 scroll-mt-20 ${alt ? "bg-alt" : "bg-page"}`}>
       <div className={`${INNER} space-y-10`}>
         <FadeSection>
           <SectionTitle className="mb-8">{title}</SectionTitle>
@@ -195,7 +273,6 @@ export function Reflection({ title, cards, roadmap, children }: {
             </ul>
           </FadeSection>
         )}
-        {children}
       </div>
     </section>
   );
