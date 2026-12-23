@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ── Primary meta ──────────────────────────────────────────── -->
+    <title>Sofía Álvarez — Product Designer</title>
+    <meta name="description" content="Portfolio de Sofía Álvarez, Product Designer especializada en apps fintech, mobile y productos digitales centrados en el usuario. Buenos Aires, Argentina." />
+    <meta name="keywords" content="product designer, design engineer, diseñadora UX UI, portfolio UX UI, fintech design, mobile app design, Buenos Aires, Sofía Álvarez, case study, Figma" />
+    <meta name="author" content="Sofía Álvarez" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://sofia-alvarez-ux-iu.vercel.app/" />
+
+    <!-- ── Open Graph ─────────────────────────────────────────────── -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="Sofía Álvarez — Product Designer" />
+    <meta property="og:description" content="Portfolio de Sofía Álvarez, Product Designer especializada en apps fintech, mobile y productos digitales centrados en el usuario." />
+    <meta property="og:url"         content="https://sofia-alvarez-ux-iu.vercel.app/" />
+    <meta property="og:image"       content="https://sofia-alvarez-ux-iu.vercel.app/og-cover.jpg" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Sofía Álvarez, Product Designer & Design Engineer" />
+    <meta property="og:locale"      content="es_AR" />
+    <meta property="og:site_name"   content="Sofía Álvarez · Product Designer" />
+
+    <!-- ── Twitter Card ──────────────────────────────────────────── -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="Sofía Álvarez — Product Designer" />
+    <meta name="twitter:description" content="Portfolio de Sofía Álvarez, Product Designer especializada en apps fintech, mobile y productos digitales centrados en el usuario." />
+    <meta name="twitter:image"       content="https://sofia-alvarez-ux-iu.vercel.app/og-cover.jpg" />
+
+    <!-- ── Favicon ───────────────────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="/rediseno/favicon.svg" />
+    <link rel="apple-touch-icon" href="/rediseno/favicon.svg" />
+
+    <!-- ── Tema antes de pintar (elección guardada o preferencia del sistema) — evita el destello ── -->
+    <script>
+      (function () {
+        var dark = false;
+        try {
+          var saved = localStorage.getItem("theme");
+          dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+
+    <!-- ── Google Analytics (gtag.js) ────────────────────────────── -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5713WXGF86"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      /* Consent Mode v2: todo denegado hasta que la persona acepte el aviso de cookies.
+         La elección guardada (analytics-consent) se aplica antes de configurar GA4. */
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (localStorage.getItem('analytics-consent') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) { /* sin storage: queda denegado */ }
+      gtag('js', new Date());
+      /* send_page_view:false → los page_view los manda useAnalytics en cada cambio de ruta */
+      gtag('config', 'G-5713WXGF86', { send_page_view: false });
+    </script>
+    <script type="module" crossorigin src="/rediseno/assets/index-D9i1rLFL.js"></script>
+    <link rel="stylesheet" crossorigin href="/rediseno/assets/index-qI1Koexp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
