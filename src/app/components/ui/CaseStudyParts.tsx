@@ -95,10 +95,21 @@ type Screen = { src: string; alt: string; wide?: boolean };
 /** Miniatura de una pantalla que se abre en grande. <dialog> resuelve foco, Esc y lectores de pantalla. */
 export function ZoomShot({ src, alt, wide, className = "" }: Screen & { className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  /* Abrir suma un paso al historial: el gesto «atrás» cierra la imagen en lugar de salir del caso. */
+  const open = () => {
+    dialog.current?.showModal();
+    window.history.pushState({ ...window.history.state, zoom: true }, "");
+    const onBack = () => dialog.current?.close();
+    window.addEventListener("popstate", onBack);
+    dialog.current?.addEventListener("close", () => {
+      window.removeEventListener("popstate", onBack);
+      if (window.history.state?.zoom) window.history.back();
+    }, { once: true });
+  };
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`Ampliar pantalla: ${alt}`}
-        className={`group relative block shrink-0 cursor-zoom-in rounded-card-featured ${className}`}>
+      <button type="button" onClick={open} aria-label={`Ampliar pantalla: ${alt}`}
+        className={`focus-ring group relative block shrink-0 cursor-zoom-in rounded-card-featured ${className}`}>
         <Shot src={src} alt="" className={`w-full object-cover object-top ${wide ? "aspect-[16/10]" : "aspect-[9/18]"}`} />
         <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full border-2 border-on-action bg-action text-on-action shadow-md transition-transform group-hover:scale-110">
           <ZoomIn className="size-5" />
@@ -107,7 +118,7 @@ export function ZoomShot({ src, alt, wide, className = "" }: Screen & { classNam
       {/* Un clic en cualquier parte (fondo, imagen o botón) cierra. */}
       <dialog ref={dialog} aria-label={alt} onClick={() => dialog.current?.close()}
         className="m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-black/80">
-        <button type="button" aria-label="Cerrar" className="fixed top-4 right-4 grid size-11 place-items-center rounded-full bg-page text-ink">
+        <button type="button" aria-label="Cerrar" className="focus-ring fixed top-4 right-4 grid size-11 place-items-center rounded-full bg-page text-ink">
           <X className="size-6" />
         </button>
         <img src={src} alt={alt} className="max-h-[88vh] max-w-[92vw] rounded-card-featured" />

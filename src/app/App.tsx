@@ -39,10 +39,12 @@ const PAGE_TITLES: Record<string, string> = {
 /* Posición del scroll del home, para devolverla al volver de un caso de estudio.
    "Atrás/adelante" del navegador se detecta con popstate (los navigate() de la app no lo disparan) */
 let homeScrollY = 0;
+let currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
 let lastNavWasHistory = false;
 let arrivedByHistory = false;
 if (typeof window !== "undefined") {
-  window.addEventListener("popstate", () => { lastNavWasHistory = true; });
+  /* Solo si cambia de página: cerrar una imagen ampliada también pasa por el historial */
+  window.addEventListener("popstate", () => { lastNavWasHistory = window.location.pathname !== currentPath; });
 }
 
 /* Al montar el home: si se llegó con atrás/adelante del navegador, vuelve a donde estaba la persona;
@@ -109,6 +111,7 @@ function ScrollToTop() {
     arrivedByHistory = lastNavWasHistory;
     lastNavWasHistory = false;
     prevPath.current = pathname;
+    currentPath = pathname;
     document.title = PAGE_TITLES[pathname] ?? PAGE_TITLES["/"];
     /* URL canónica y og:url de la página actual (ahora que cada caso tiene URL propia) */
     const url = `https://sofia-alvarez-ux-iu.vercel.app${pathname === "/" ? "/" : pathname}`;
