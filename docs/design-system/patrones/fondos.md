@@ -18,6 +18,7 @@ Capa teal + naranja que sobresale `-top-[480px] -bottom-[480px]`; la sección es
 Ver [navbar y footer](../componentes/navbar-y-footer.md).
 
 ## Reglas
+- Las estrellas y demás fondos decorativos son de la landing. **Los casos de estudio van con fondo liso**, salvo que se pida para uno en particular.
 - Decoración no transmite información y no recibe foco.
 - Nunca baja el contraste del texto: medir sobre el punto más claro del fondo.
 - Se detiene con `reduceMotion`.

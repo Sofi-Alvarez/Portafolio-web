@@ -19,14 +19,12 @@ import { MilestoneDefineExplorer } from "./MilestoneDefineExplorer";
 import { MilestoneIdeateExplorer } from "./MilestoneIdeateExplorer";
 import { MilestonePrototypeExplorer } from "./MilestonePrototypeExplorer";
 import { MilestoneTestingExplorer } from "./MilestoneTestingExplorer";
-import { useTheme } from "../../contexts/ThemeContext";
 import { CaseStudyMenuNav } from "./CaseStudyMenuNav";
 import { Button } from "../ds/Button";
 import { Chip } from "../ds/Chip";
 import { Container } from "../ds/Container";
 import { Card } from "../ds/Card";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
-import { skyStars } from "../Projects";
 import { FadeSection, StageLabel, ToolChips, ContributionSection, Shot, StageIntro, DecisionBlock } from "./CaseStudyParts";
 import { ScopeVisual, ArchitectureVisual, BuildVisual, GoalBugVisual } from "./MilestoneVisuals";
 import { scrollBehavior } from "../../utils/motion";
@@ -68,11 +66,9 @@ function scrollTo(id: string) {
 const HERO_TAGS = ["Proyecto individual", "Spec-driven development", "App en producción"];
 
 function MilestoneHero() {
-  const { isDark } = useTheme();
   return (
     <section id="inicio" aria-label="Presentación del caso de estudio"
       className="relative overflow-hidden bg-page pt-28 md:pt-32 pb-16 md:pb-24 scroll-mt-20">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 5) }} />
 
       <Container layered className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>

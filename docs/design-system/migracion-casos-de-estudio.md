@@ -3,7 +3,7 @@
 Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron **con el sistema de la landing**. El estilo heredado (`legacy-casos.css`, `LegacyToolBadge`) ya se borró. Este checklist sirve para cualquier caso nuevo. Para cada caso:
 
 ## Estado
-- [x] **Piezas compartidas**: `CaseStudyMenuNav` (barra, progreso y menú lateral) y `CaseStudyHero` usan solo tokens y componentes del sistema (`IconButton`, `DrawerItem`, `Chip`, `Container`, `skyStars`). Sus props de color de marca (`primaryColor`, `brandColor`…) están `@deprecated` y se ignoran: borrarlas de las llamadas al migrar cada caso.
+- [x] **Piezas compartidas**: `CaseStudyMenuNav` (barra, progreso y menú lateral) y `CaseStudyHero` usan solo tokens y componentes del sistema (`IconButton`, `DrawerItem`, `Chip`, `Container`). Sus props de color de marca (`primaryColor`, `brandColor`…) están `@deprecated` y se ignoran: borrarlas de las llamadas al migrar cada caso.
 - [x] **Milestone** (`MilestoneCaseStudy` y sus 5 Explorers).
 - [x] Portfolio · [x] +Bank · [x] IUPI · [x] Bookie
 
@@ -33,7 +33,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron 
 
 ## 3. Patrones
 - [ ] Encabezado de sección con `SectionTitle` y, si hace falta, `SectionLead` (sin eyebrow: la landing no lo usa en encabezados).
-- [ ] Fondo decorativo (si lleva) con `skyStars` y `aria-hidden`.
+- [ ] Sin fondo decorativo (estrellas), salvo pedido expreso.
 
 ## 4. Accesibilidad
 - [ ] Contraste AA medido (incluye texto sobre imagen o degradé).

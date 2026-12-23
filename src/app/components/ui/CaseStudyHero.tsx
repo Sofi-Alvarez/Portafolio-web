@@ -1,7 +1,7 @@
 /**
  * CaseStudyHero — portada compartida de los casos de estudio.
  *
- *  - Fondo bg-page con estrellas del sistema (skyStars, decorativas y aria-hidden)
+ *  - Fondo liso bg-page (las estrellas son de la landing; un caso solo las lleva si se pide)
  *  - Eyebrow, h1, bajada y chips del sistema
  *  - Mockup de dispositivos a la derecha
  *
@@ -14,10 +14,8 @@
  */
 
 import { motion } from "motion/react";
-import { useTheme } from "../../contexts/ThemeContext";
 import { Chip } from "../ds/Chip";
 import { Container } from "../ds/Container";
-import { skyStars } from "../Projects";
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 export interface CaseStudyHeroProps {
@@ -109,14 +107,12 @@ export function CaseStudyHero({
   imageMobileSmall,
   variant = "phones",
 }: CaseStudyHeroProps) {
-  const { isDark } = useTheme();
 
   return (
     <section
       aria-label="Presentación del caso de estudio"
       className="relative min-h-screen overflow-hidden bg-page pt-24 md:pt-28 pb-16 md:pb-24"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: skyStars(isDark, 5) }} />
 
       {/* ── Etiqueta (centrada) ── */}
       <Container layered className="mb-12 flex justify-center">
