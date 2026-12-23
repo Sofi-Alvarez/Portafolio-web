@@ -34,10 +34,7 @@ export function PortfolioCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Estructura"],
       ["idear", "Sistema visual"], ["prototipar", "Construcción"], ["prueba", "Iteración"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero eyebrow="Caso de estudio · Portfolio Web"
-        title="Portfolio Web:" accent="el sitio que estás viendo"
-        description="Lo diseñé y lo construí con Claude Code. Las decisiones son mías; la IA implementa."
-        tags={["Proyecto personal", "Desarrollo asistido por IA", "2025"]}
+      <CaseHero title="Portfolio Web:" accent="el sitio que estás viendo"
         visual={<HeroShots shots={[
           { src: mHome, alt: "Inicio del portfolio en el celular" },
           { src: mProyectos, alt: "Proyectos seleccionados en el celular" },
@@ -52,18 +49,18 @@ export function PortfolioCaseStudy() {
 
       <Ficha tools={["Figma Make", "Lápiz y Papel", "Claude Code", "Lovable", "ChatGPT"]} items={[
         ["Rol", "Product Designer & Design Engineer"],
-        ["Formato", "Proyecto individual"],
+        ["Formato", "Proyecto individual, 2025"],
         ["Stack", "React · TypeScript · Tailwind"],
         ["Publicado en", "Vercel"],
       ]} />
 
       <Results title="De la idea a un sitio publicado, sin pasar por un prototipo"
         lead="Diseño y desarrollo avanzaron en paralelo, directamente en el navegador."
-        value="2 semanas" text="para diseñar, construir y publicar la primera versión"
+        // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimado" y actualizar junto con data/projects.ts (ver CLAUDE.md)
+        value="-35%" text="de carga inicial vs. la versión anterior del sitio: 275 KB (estimado)"
         stats={[
+          { val: "2 semanas", unit: "para diseñar, construir y publicar la primera versión" },
           { val: "5 casos", unit: "sobre un mismo sistema, en modo claro y oscuro" },
-          // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimada" y actualizar junto con Projects.tsx (ver CLAUDE.md)
-          { val: "275 KB", unit: "de carga inicial estimada, 35 % menos que antes" },
         ]} />
 
       <ProblemSection title="Quien revisa un portfolio decide en segundos"

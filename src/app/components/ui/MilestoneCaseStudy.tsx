@@ -22,10 +22,8 @@ export function MilestoneCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Alcance"],
       ["idear", "Arquitectura"], ["identidad", "Identidad"], ["prototipar", "Construcción"], ["prueba", "Testing"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={milestoneLogo} logoAlt="Logo de Milestone" eyebrow="Caso de estudio · Milestone"
+      <CaseHero logo={milestoneLogo} logoAlt="Logo de Milestone"
         title="Milestone:" accent="registro financiero sin culpa"
-        description="Una app de finanzas personales pensada para dar tranquilidad, no para exigir control."
-        tags={["Proyecto individual", "Spec-driven development", "App en producción"]}
         visual={<HeroShots shots={[
           { src: shotHome, alt: "Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" },
           { src: shotRegistrar, alt: "Registrar un ingreso o un gasto" },
@@ -42,7 +40,7 @@ export function MilestoneCaseStudy() {
         ["Rol", "Product Designer & Design Engineer"],
         ["Duración", "10 días"],
         ["Sector", "Finanzas personales (no maneja dinero real)"],
-        ["Stack", "Flutter · Firebase"],
+        ["Formato", "Proyecto individual, con la app en producción"],
       ]} />
 
       <Results title="El flujo más complejo se pudo usar casi sin ayuda"

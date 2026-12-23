@@ -28,10 +28,8 @@ export function BankCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Alcance"],
       ["idear", "Identidad"], ["prueba", "Validación"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={logo} logoAlt="Logo de Mas+ Bank" eyebrow="Caso de estudio · Mas+ Bank"
+      <CaseHero logo={logo} logoAlt="Logo de Mas+ Bank"
         title="Mas+ Bank:" accent="una banca que no se siente un trámite"
-        description="Banca digital para personas y empresas, diseñada desde cero para celular y computadora."
-        tags={["UX/UI Designer", "Proyecto No Country", "2025"]}
         visual={<HeroShots shots={[
           { src: sHome, alt: "Inicio mobile con cuentas, accesos rápidos y servicios por vencer" },
           { src: sContactos, alt: "Elegir a quién transferir" },
@@ -46,17 +44,17 @@ export function BankCaseStudy() {
 
       <Ficha tools={["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"]} items={[
         ["Rol", "UX/UI Designer"],
-        ["Duración", "4 semanas"],
-        ["Equipo", "Proyecto individual"],
+        ["Duración", "4 semanas, en 2025"],
+        ["Formato", "Proyecto individual, en No Country"],
         ["Punto de partida", "Sin brief, sin cliente y sin usuarios asignados"],
       ]} />
 
       <Results title="De una hoja en blanco a una banca completa"
         lead="Sin documento de partida, la investigación hizo de brief."
-        value="5" text="flujos resueltos: acceso, perfiles, transferencias, envíos programados y seguridad"
+        value="5" text="flujos críticos en Mobile y Desktop: acceso, perfiles, transferencias, envíos programados y seguridad"
         stats={[
           { val: "20+", unit: "pantallas en alta fidelidad" },
-          { val: "2 formatos", unit: "celular y computadora, con un mismo design system" },
+          { val: "2 perfiles", unit: "Individual y Empresa, en un mismo dispositivo" },
         ]} />
 
       <ProblemSection title="Mucho para hacer, poco para lograr"

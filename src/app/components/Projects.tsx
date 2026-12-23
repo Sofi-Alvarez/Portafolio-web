@@ -13,6 +13,7 @@ import { Card } from "./ds/Card";
 import { Chip } from "./ds/Chip";
 import { SectionTitle } from "./ds/SectionHeading";
 import { Container } from "./ds/Container";
+import { PROJECTS as PROJECT_DATA, type Project } from "../data/projects";
 import { trackEvent } from "../../utils/analytics";
 import { useTrackChange } from "../../hooks/useTrackChange";
 
@@ -21,78 +22,21 @@ import { useTrackChange } from "../../hooks/useTrackChange";
    Orden de cada tarjeta: métodos (etiquetas), título, qué hice (máx. 25 palabras),
    resultado destacado (cifra y leyenda) y el enlace al caso. Todo sale de los casos de estudio.
 ══════════════════════════════════════════════════════════ */
-interface ProjectDef {
-  slug: string;
-  title: string;
-  /* Resultado destacado: la cifra o dato clave y su leyenda (juntas dicen el resultado completo) */
-  result: { figure: string; caption: string };
-  description: string;
-  tags: string[];
-  /* Herramientas elegidas para cada proyecto. Por ahora no se muestran en la card (el nombre coincide con el de ToolGlyph). */
-  tools: string[];
+interface ProjectDef extends Project {
   image: string;
   /* "contain": la portada se ve completa con margen (mockup sobre fondo transparente); "cover": llena la tarjeta */
   fit: "contain" | "cover";
 }
 
-const PROJECTS: ProjectDef[] = [
-  {
-    slug: "/case-study/milestone",
-    title: "Finanzas personales",
-    result: { figure: "6,55/7", caption: "facilidad percibida en el flujo más complejo" },
-    description:
-      "Las apps asumen disciplina perfecta. Diseñé un Home que recibe a quien volvió con una invitación a ajustar su meta, sin números en rojo.",
-    tags: ["Research", "Testing", "Spec-driven"],
-    tools: ["Figma", "Claude Code", "Lovable"],
-    image: milestonePort,
-    fit: "contain",
-  },
-  {
-    slug: "/case-study/iupi",
-    title: "Fintech inversión y cripto",
-    result: { figure: "2", caption: "ecosistemas integrados" },
-    description:
-      "Vi que las billeteras no ofrecían inversión. Diseñé el recorrido para quien no se define inversor: registro, onboarding, dashboard, capitales y cripto.",
-    tags: ["Agile/Scrum", "Dashboard", "Handoff"],
-    tools: ["Figma", "Illustrator", "Lápiz y Papel"],
-    image: iupiPort,
-    fit: "cover",
-  },
-  {
-    slug: "/case-study/portfolio",
-    title: "Sitio web personal",
-    /* TODO: cifra ESTIMADA (~274 KB medidos en local vs ~430 KB del sitio anterior). Re-medir sobre el sitio publicado y quitar "estimado" (ver CLAUDE.md) */
-    result: { figure: "-35%", caption: "de carga inicial vs. la versión anterior del sitio (estimado)" },
-    description:
-      "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
-    tags: ["Desarrollo asistido por IA", "Accesibilidad", "Responsive"],
-    tools: ["Figma Make", "Claude Code", "Lovable"],
-    image: vibeDesign1,
-    fit: "cover",
-  },
-  {
-    slug: "/case-study/+bank",
-    title: "Banca digital",
-    result: { figure: "5", caption: "flujos críticos en Mobile y Desktop" },
-    description:
-      "Diseñé acceso biométrico, transferencias simples y perfiles Individual y Empresa en un mismo dispositivo, con un Design System modular en Figma.",
-    tags: ["Prototipado", "Responsive", "Arquitectura de información"],
-    tools: ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"],
-    image: bankPort,
-    fit: "cover",
-  },
-  {
-    slug: "/case-study/bookie",
-    title: "App de lectura inmersiva",
-    result: { figure: "Top 2", caption: "equipos finalistas del hackathon" },
-    description:
-      "Traduje la visión del cliente en flujos concretos: realicé un benchmark y diseñé 4 flujos críticos, la marca y un UI Kit.",
-    tags: ["Benchmark", "UI Kit", "Prototipado"],
-    tools: ["Figma", "Photoshop", "DALL·E", "Midjourney"],
-    image: bookiePort,
-    fit: "cover",
-  },
-];
+/* Portada de cada proyecto. El resto de los datos está en data/projects.ts */
+const COVERS: Record<string, Pick<ProjectDef, "image" | "fit">> = {
+  "/case-study/milestone": { image: milestonePort, fit: "contain" },
+  "/case-study/iupi": { image: iupiPort, fit: "cover" },
+  "/case-study/portfolio": { image: vibeDesign1, fit: "cover" },
+  "/case-study/+bank": { image: bankPort, fit: "cover" },
+  "/case-study/bookie": { image: bookiePort, fit: "cover" },
+};
+const PROJECTS: ProjectDef[] = PROJECT_DATA.map((p) => ({ ...p, ...COVERS[p.slug] }));
 
 /* Campo de estrellas fijo del fondo de la sección: [tamaño px, x %, y %, opacidad] */
 const STARS: [number, number, number, number][] = [

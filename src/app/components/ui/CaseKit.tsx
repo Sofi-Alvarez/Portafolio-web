@@ -5,8 +5,9 @@
  * componente (Rows, Versus, Terms, IdentityBoard); los documentos que la sostienen se abren desde `Evidence`.
  * Fondos: `band` solo para resultados, decisiones y contacto; el resto alterna `page` y `alt`.
  */
-import type { MouseEvent, ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router";
+import type { ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { PROJECTS, projectIndex } from "../../data/projects";
 import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { Button } from "../ds/Button";
 import { Card } from "../ds/Card";
@@ -112,22 +113,23 @@ export function IdentityBoard({ colors, type }: {
   );
 }
 
-export function CaseHero({ logo, logoAlt, eyebrow, title, accent, description, tags, children, visual }: {
-  logo?: string; logoAlt?: string; eyebrow: string; title: string; accent: string;
-  description: string; tags: string[]; children?: ReactNode; visual: ReactNode;
+/** Portada del caso. Título, descripción y etiquetas son los de la home (data/projects.ts). */
+export function CaseHero({ logo, logoAlt, title, accent, children, visual }: {
+  logo?: string; logoAlt?: string; title: string; accent: string; children?: ReactNode; visual: ReactNode;
 }) {
+  const project = PROJECTS[projectIndex(useLocation().pathname)];
   return (
     <section id="inicio" aria-label="Presentación del caso de estudio" className="bg-page pt-28 md:pt-32 pb-16 md:pb-24 scroll-mt-20">
       <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           {logo && <img src={logo} alt={logoAlt ?? ""} className="mb-5 h-20 w-auto rounded-card" />}
-          <p className="eyebrow text-accent-text mb-8">{eyebrow}</p>
+          <p className="eyebrow text-accent-text mb-8">Caso de estudio · {project?.title}</p>
           <h1 className="text-stat sm:text-title font-extrabold leading-tight text-ink">
             {title} <span className="text-link">{accent}</span>
           </h1>
-          <p className="mt-6 text-lead max-w-measure text-ink-body">{description}</p>
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {tags.map((t) => <Chip as="li" key={t} variant="tag">{t}</Chip>)}
+          <p className="mt-6 text-lead max-w-measure text-ink-body">{project?.description}</p>
+          <ul aria-label="Métodos" className="mt-8 flex flex-wrap gap-2">
+            {project?.tags.map((t) => <Chip as="li" key={t} variant="tag">{t}</Chip>)}
           </ul>
           {children && <div className="mt-10 flex flex-col sm:flex-row items-start gap-3">{children}</div>}
         </div>
@@ -311,40 +313,33 @@ export function CaseContact({ name }: { name: string }) {
   );
 }
 
-/** Orden de los casos, el mismo de la home. */
-const CASES: Array<[path: string, name: string]> = [
-  ["/case-study/milestone", "Milestone"],
-  ["/case-study/iupi", "IUPI"],
-  ["/case-study/portfolio", "Portfolio Web"],
-  ["/case-study/+bank", "Mas+ Bank"],
-  ["/case-study/bookie", "Bookie"],
-];
-
 /**
  * Pasa al proyecto anterior (izquierda) o al siguiente (derecha). El primero y el último muestran solo uno.
  * Es navegación general, como la barra: va fuera de <main> para usar los colores del portfolio y no los del caso.
  */
 function ProjectNav() {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const at = CASES.findIndex(([path]) => path === decodeURIComponent(pathname).replace(/\/$/, ""));
-  const link = (item: [path: string, name: string] | undefined, side: "prev" | "next") => item && (
-    <Button variant="neutral" size="md" href={item[0]} className={side === "next" ? "ml-auto" : ""}
-      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // abrir en otra pestaña
-        e.preventDefault();
-        navigate(item[0]);
-      }}>
-      {side === "prev" && <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />}
-      <span><span className="sr-only">{side === "prev" ? "Proyecto anterior: " : "Proyecto siguiente: "}</span>{item[1]}</span>
-      {side === "next" && <ArrowRight aria-hidden="true" className="size-(--size-icon)" />}
-    </Button>
-  );
+  const at = projectIndex(useLocation().pathname);
+  const prev = at > 0 ? PROJECTS[at - 1] : undefined;
+  const next = at >= 0 ? PROJECTS[at + 1] : undefined;
+  const link =
+    "group flex min-h-11 items-center gap-2 sm:gap-3 min-[360px]:whitespace-nowrap rounded-control py-2 transition-colors duration-(--duration-fast) " +
+    "focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(--focus-offset) focus-visible:outline-brand-orange";
+  const name = "block text-body-lg sm:text-title-sm font-semibold text-link group-hover:underline underline-offset-4";
   return (
     <nav aria-label="Otros proyectos" className="py-10 bg-page border-t border-divider">
-      <Container className="flex flex-wrap items-center justify-between gap-3">
-        {link(at > 0 ? CASES[at - 1] : undefined, "prev")}
-        {link(at >= 0 ? CASES[at + 1] : undefined, "next")}
+      <Container className="flex items-center justify-between gap-2 sm:gap-6">
+        {prev && (
+          <Link to={prev.slug} className={link}>
+            <ArrowLeft aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
+            <span><span className="block text-caption text-ink-muted">Proyecto anterior</span> <span className={name}>{prev.name}</span></span>
+          </Link>
+        )}
+        {next && (
+          <Link to={next.slug} className={`${link} ml-auto text-right`}>
+            <span><span className="block text-caption text-ink-muted">Proyecto siguiente</span> <span className={name}>{next.name}</span></span>
+            <ArrowRight aria-hidden="true" className="size-(--size-icon) shrink-0 text-link" />
+          </Link>
+        )}
       </Container>
     </nav>
   );

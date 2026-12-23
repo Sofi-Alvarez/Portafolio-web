@@ -33,10 +33,8 @@ export function BookieCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Usuarios"],
       ["idear", "Marca"], ["prueba", "Iteración"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={logo} logoAlt="Logo de Bookie" eyebrow="Caso de estudio · Bookie"
+      <CaseHero logo={logo} logoAlt="Logo de Bookie"
         title="Bookie:" accent="lectura que se desbloquea caminando"
-        description="Cada capítulo se abre al llegar al lugar donde ocurre la historia."
-        tags={["UX/UI Designer", "Hackathon No Country", "2024"]}
         visual={<HeroShots shots={[
           { src: sMapa, alt: "Mapa con historias cercanas" },
           { src: sBiblio, alt: "Biblioteca con las historias en curso" },
@@ -59,7 +57,7 @@ export function BookieCaseStudy() {
         ["Rol", "UX/UI Designer"],
         ["Duración", "5 semanas"],
         ["Equipo", "Multidisciplinario, con cliente"],
-        ["Sector", "Lectura digital y geolocalización"],
+        ["Contexto", "Hackathon No Country, 2024"],
       ]} />
 
       <Results title="Finalistas del hackathon"

@@ -57,10 +57,8 @@ export function IUPICaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Onboarding"],
       ["idear", "Identidad"], ["prototipar", "Prototipo"], ["prueba", "Validación"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero logo={logo} logoAlt="Logo de IUPI, ahorro e inversiones" eyebrow="Caso de estudio · IUPI"
+      <CaseHero logo={logo} logoAlt="Logo de IUPI, ahorro e inversiones"
         title="IUPI:" accent="invertir desde la billetera de todos los días"
-        description="Una app para que cualquier persona pueda ahorrar e invertir, aunque nunca lo haya hecho."
-        tags={["UX/UI Designer", "Hackathon No Country", "2025"]}
         visual={<HeroShots shots={[
           { src: homeCapital, alt: "Inicio de IUPI en la sección Capital, en azul" },
           { src: shotInvertir, alt: "Detalle de un instrumento, con su gráfico" },
@@ -77,16 +75,16 @@ export function IUPICaseStudy() {
         ["Rol", "UX/UI Designer, de la investigación al handoff"],
         ["Duración", "5 semanas"],
         ["Equipo", "Front-end, back-end, QA, PM y diseño"],
-        ["Contexto", "Simulación laboral con 10 equipos en competencia"],
+        ["Contexto", "Hackathon No Country 2025, con 10 equipos"],
       ]} />
 
       <Results title="Un MVP completo, listo para desarrollo"
         lead="Lo presentamos en el Demo Day ante evaluadores de la industria fintech, que destacaron la claridad del flujo y la propuesta de valor."
-        value="5" text="flujos entregados al equipo de front-end: registro, onboarding, inicio, capitales y cripto"
+        value="2" text="ecosistemas integrados: capitales y cripto, con reglas distintas en una misma app"
         proof={{ src: certificado, alt: "Certificado de participación en el hackathon de No Country" }}
         stats={[
           { val: "9/10", unit: "heurísticas de Nielsen resueltas, según la revisión del equipo" },
-          { val: "2 mercados", unit: "con reglas distintas, en una misma app" },
+          { val: "5 flujos", unit: "entregados al equipo de front-end: registro, onboarding, dashboard, capitales y cripto" },
         ]} />
 
       <ProblemSection title="Invertir quedaba lejos de la billetera de todos los días"
