@@ -51,7 +51,7 @@ const INDEX_SECTIONS: IndexSection[] = [
   { id: "idear",       label: "Arquitectura", Icon: Layers },
   { id: "prototipar",  label: "Construcción", Icon: Layers },
   { id: "prueba",      label: "Testing",      Icon: CheckCircle },
-  { id: "reflexion",   label: "Aprendizajes", Icon: Compass, navLabel: "Cierre" },
+  { id: "reflexion",   label: "Aprendizajes", Icon: Compass, navLabel: "Aprendizajes" },
 ];
 
 /* Herramientas: ToolBadge resuelve el glifo por nombre */
