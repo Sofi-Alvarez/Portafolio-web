@@ -275,7 +275,7 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Alcance"
               title="Una app para registrar, no una billetera"
               lead="How Might We y el journey map de Sol dejaron el MVP en tres piezas, con el cierre emocional como diferencial frente a Wallet y Spendee."
-              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección" }]} />
+              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección", caption: "Ahorro: total, metas y proyección" }]} />
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneDefineExplorer />
@@ -291,8 +291,8 @@ export function MilestoneCaseStudy() {
               title="De un card sorting a cinco secciones"
               lead="El primer mapa incluía «Aprender». Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
               shots={[
-                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes" },
-                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto" },
+                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes", caption: "Inicio: la meta y los últimos registros" },
+                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto", caption: "Registrar: ingreso o gasto en una pantalla" },
               ]} />
           </FadeSection>
           <FadeSection delay={.05}>
@@ -309,8 +309,8 @@ export function MilestoneCaseStudy() {
               title="Las decisiones fueron mías; la IA implementó"
               lead="Cada pantalla de Figma pasó a una especificación y con eso dirigí a Claude Code en Flutter y Firebase."
               shots={[
-                { src: shotCrear, alt: "Crear meta, con simulador de progreso" },
-                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día" },
+                { src: shotCrear, alt: "Crear meta, con simulador de progreso", caption: "Crear meta: un simulador muestra el avance" },
+                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día", caption: "Editar meta: recalcula el ahorro por día" },
               ]} />
           </FadeSection>
           <FadeSection delay={.05}>
@@ -326,19 +326,18 @@ export function MilestoneCaseStudy() {
             <StageIntro stage="Testing"
               title="Probar destapó una meta “lograda” sin estarlo"
               lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito."
-              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas" }]} />
-          </FadeSection>
-          <FadeSection delay={.03}>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Alert tone="error" className="p-6 text-body">
-                <b className="block font-semibold mb-1">Antes</b>
-                Una meta de $20.000 se marcaba «lograda» con un aporte de $5.000.
-              </Alert>
-              <Card border="strong" className="p-6">
-                <p className="eyebrow text-accent-text mb-1">Después</p>
-                <p className="text-body text-ink leading-normal">Corregí el cálculo de progreso y lo publiqué en producción.</p>
-              </Card>
-            </div>
+              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas", caption: "Metas logradas: el estado que se activaba antes de tiempo" }]}>
+              <div className="space-y-3">
+                <Alert tone="error" className="p-5 text-body">
+                  <b className="block font-semibold mb-1">Antes</b>
+                  Una meta de $20.000 se marcaba «lograda» con un aporte de $5.000.
+                </Alert>
+                <Card border="strong" className="p-5">
+                  <p className="eyebrow text-accent-text mb-1">Después</p>
+                  <p className="text-body text-ink leading-normal">Corregí el cálculo de progreso y lo publiqué en producción.</p>
+                </Card>
+              </div>
+            </StageIntro>
           </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneTestingExplorer />

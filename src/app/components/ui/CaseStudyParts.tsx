@@ -90,15 +90,28 @@ export function Shot({ src, alt, className = "", eager = false }: { src: string;
 
 type Screen = { src: string; alt: string };
 
-/** Etapa del proceso: título que afirma algo, bajada corta y las pantallas debajo, sobre el mismo eje. */
-export function StageIntro({ stage, title, lead, shots }: { stage: string; title: string; lead: string; shots: Screen[] }) {
+/**
+ * Etapa del proceso: texto a la izquierda y sus pantallas al lado, cada una con un epígrafe que dice qué mirar.
+ * En desktop título e imágenes se ven juntos, sin scroll de por medio.
+ */
+export function StageIntro({ stage, title, lead, shots, children }: {
+  stage: string; title: string; lead: string; shots: Array<Screen & { caption: string }>; children?: ReactNode;
+}) {
   return (
-    <div>
-      <StageLabel text={stage} />
-      <SectionTitle className="mb-4 max-w-measure">{title}</SectionTitle>
-      <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
-      <div className="mt-8 flex gap-4 sm:gap-6">
-        {shots.map((sh) => <Shot key={sh.src} {...sh} className="w-1/2 max-w-56 aspect-[9/19] object-cover object-top" />)}
+    <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
+      <div>
+        <StageLabel text={stage} />
+        <SectionTitle className="mb-4">{title}</SectionTitle>
+        <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
+        {children && <div className="mt-6">{children}</div>}
+      </div>
+      <div className="flex justify-center items-start gap-4 sm:gap-6 rounded-card-featured bg-tint p-5 sm:p-8">
+        {shots.map(({ caption, ...shot }) => (
+          <figure key={shot.src} className="w-1/2 max-w-52">
+            <Shot {...shot} className="w-full aspect-[9/18] object-cover object-top" />
+            <figcaption className="mt-3 text-caption text-ink-body leading-snug">{caption}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   );
