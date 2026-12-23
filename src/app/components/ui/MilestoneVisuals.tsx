@@ -5,7 +5,6 @@ import registrar from "../../../imports/Registrar (B&N Lo-Fi).png";
 import metas from "../../../imports/Metas (B&N Lo-Fi).png";
 import actividad from "../../../imports/Actividad (B&N Lo-Fi).png";
 import perfil from "../../../imports/Perfil (B&N Lo-Fi).png";
-import homeFinal from "../../../imports/milestone-home.webp";
 import registrarFinal from "../../../imports/milestone-registrar.webp";
 
 /* Alcance: registrar un gasto y verlo anotado. */
@@ -22,12 +21,10 @@ const SECTIONS: Step[] = [
   { src: actividad, tap: [90, 95] },
   { src: perfil, tap: [9, 94] },
 ];
-/* Construcción: cada wireframe pasa a ser la pantalla funcionando. */
+/* Construcción: el wireframe (antes) pasa a ser la pantalla funcionando (después). */
 const BUILD: Step[] = [
   { src: registrar },
   { src: registrarFinal, wipe: true },
-  { src: inicio },
-  { src: homeFinal, wipe: true },
 ];
 /* Testing: el aporte marcaba la meta como lograda; corregido, avanza un 25 %. */
 const BUG: Step[] = [
@@ -39,5 +36,5 @@ const BUG: Step[] = [
 
 export const ScopeVisual = () => <WireFlow steps={SCOPE} label="Recorrido: desde Ahorro se toca el botón más, se registra un gasto y queda en el historial" />;
 export const ArchitectureVisual = () => <WireFlow steps={SECTIONS} label="Recorrido por las cinco secciones: Inicio, Registrar, Ahorro, Historial y Perfil" />;
-export const BuildVisual = () => <WireFlow steps={BUILD} label="Los wireframes de Registrar e Inicio se transforman en las pantallas finales" />;
+export const BuildVisual = () => <WireFlow steps={BUILD} label="Antes y después: el wireframe de Registrar y la pantalla final" />;
 export const GoalBugVisual = () => <WireFlow steps={BUG} label="Con un aporte de 5.000 pesos a una meta de 20.000: antes se marcaba lograda; corregido, muestra 25 por ciento" />;
