@@ -46,8 +46,8 @@ export const PROJECTS: Project[] = [
     name: "Portfolio Web",
     title: "Sitio web personal",
     heading: ["Portfolio", "sitio web personal"],
-    /* TODO: cifra ESTIMADA (~274 KB medidos en local vs ~430 KB del sitio anterior). Re-medir sobre el sitio publicado y quitar "estimado" (ver CLAUDE.md) */
-    result: { figure: "-35%", caption: "de carga inicial vs. la versión anterior del sitio (estimado)" },
+    /* Medido el 2026-12-23 en el sitio publicado: 321 KB, contra 446 KB (computadora) y 424 KB (celular) de la versión anterior */
+    result: { figure: "-28%", caption: "de carga inicial en desktop vs. la versión anterior del sitio" },
     description:
       "Diseñé el sitio y dirigí su implementación con Claude Code: las decisiones de diseño son mías y la IA implementa, con ramas y pull requests.",
     tags: ["Desarrollo asistido por IA", "Accesibilidad", "Responsive"],

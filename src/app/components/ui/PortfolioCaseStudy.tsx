@@ -55,8 +55,7 @@ export function PortfolioCaseStudy() {
 
       <Results title="De la idea a un sitio publicado, sin pasar por un prototipo"
         lead="Diseño y desarrollo avanzaron en paralelo, directamente en el navegador."
-        // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimado" y actualizar junto con data/projects.ts (ver CLAUDE.md)
-        value="-35%" text="de carga inicial vs. la versión anterior del sitio: 275 KB (estimado)"
+        value="-28%" text="de carga inicial en desktop vs. la versión anterior: de 446 a 321 KB. En mobile, 24% menos"
         stats={[
           { val: "2 semanas", unit: "para diseñar, construir y publicar la primera versión" },
           { val: "5 casos", unit: "sobre un mismo sistema, en modo claro y oscuro" },
