@@ -55,7 +55,7 @@ Cada caso puede redefinir su color principal con el de la identidad del producto
 | `band` (sección destacada, texto blanco) | `#4A4E78` | `#2E3150` |
 | `surface` | `#FFFFFF` | `#16182A` |
 
-Ritmo: `page` y `alt` se alternan; `band` queda para lo más importante (resultados y decisiones). Un tema nuevo tiene que medir contraste en claro y oscuro.
+Ritmo: `page` y `alt` se alternan; `band` queda para lo más importante (resultados, decisiones y contacto). Un tema nuevo tiene que medir contraste en claro y oscuro.
 
 ## Reglas de contraste
 

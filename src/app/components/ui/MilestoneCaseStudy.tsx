@@ -370,16 +370,16 @@ export function MilestoneCaseStudy() {
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-page py-16 md:py-24">
+      <section className="relative overflow-hidden bg-band py-24 md:py-32">
         <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">
-              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
-              <SectionTitle>
-                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
+              <p className="eyebrow text-white/90">¿Siguiente paso?</p>
+              <SectionTitle className="text-white!">
+                ¿Querés trabajar conmigo? <span className="text-brand-orange">Escribime.</span>
               </SectionTitle>
             </div>
-            <Button size="xl" className="py-4"
+            <Button variant="on-brand" size="xl" className="py-4"
               onClick={() => navigate("/", { state: { section: "contact" } })}
               data-ga-action="contact_click"
               data-ga-method="case_cta"
