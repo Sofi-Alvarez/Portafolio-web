@@ -29,7 +29,6 @@ export function BankCaseStudy() {
       ["idear", "Identidad"], ["prueba", "Validación"], ["reflexion", "Aprendizajes"],
     ]}>
       <CaseHero logo={logo} logoAlt="Logo de Mas+ Bank"
-        title="Mas+ Bank:" accent="una banca que no se siente un trámite"
         visual={<HeroShots shots={[
           { src: sHome, alt: "Inicio mobile con cuentas, accesos rápidos y servicios por vencer" },
           { src: sContactos, alt: "Elegir a quién transferir" },

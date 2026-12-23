@@ -34,7 +34,7 @@ export function PortfolioCaseStudy() {
       ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Estructura"],
       ["idear", "Sistema visual"], ["prototipar", "Construcción"], ["prueba", "Iteración"], ["reflexion", "Aprendizajes"],
     ]}>
-      <CaseHero title="Portfolio Web:" accent="el sitio que estás viendo"
+      <CaseHero
         visual={<HeroShots shots={[
           { src: mHome, alt: "Inicio del portfolio en el celular" },
           { src: mProyectos, alt: "Proyectos seleccionados en el celular" },

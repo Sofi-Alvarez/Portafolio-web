@@ -68,5 +68,5 @@ Las piezas están en `CaseKit.tsx` y los cinco casos las usan. `Quote`: dos por 
    Las etapas no son fijas: si una sección repite a otra, se une o se quita.
 6. Color del producto (de su Figma) en claro y oscuro, con contraste medido. `bg-band` solo en resultados, decisiones y contacto; sin estrellas.
 7. Al final de cada caso, `CaseShell` lleva al proyecto anterior (izquierda) y al siguiente (derecha), por su nombre y en el orden de la home. No repite «Volver al inicio». Es navegación general: va fuera de `<main>` y usa los colores del portfolio, no los del caso.
-   La portada toma etiquetas, título y descripción de `data/projects.ts`, el mismo archivo de la home, y el dato principal de resultados es el de la home.
+   La portada toma etiquetas, título y descripción de `data/projects.ts`, el mismo archivo de la home (el título dice el nombre y qué es el producto: «IUPI: aplicación mobile fintech de inversión y cripto»), y el dato principal de resultados es el de la home.
 8. Barra: «Volver al inicio» y tema. Índice lateral desde 1280 px, a 100 px o más del contenido.
