@@ -44,6 +44,7 @@ const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 interface IndexSection { id: string; label: string; Icon: ElementType; }
 const INDEX_SECTIONS: IndexSection[] = [
   { id: "inicio",      label: "Portada",      Icon: Info },
+  { id: "resumen",     label: "Ficha",        Icon: Info },
   { id: "resultados",  label: "Resultados",   Icon: CheckCircle },
   { id: "empatizar",   label: "El problema",  Icon: Users },
   { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb },
@@ -52,6 +53,8 @@ const INDEX_SECTIONS: IndexSection[] = [
   { id: "prototipar",  label: "Construcción", Icon: Layers },
   { id: "prueba",      label: "Testing",      Icon: CheckCircle },
   { id: "reflexion",   label: "Aprendizajes", Icon: Compass },
+  { id: "aporte",      label: "Mi aporte",    Icon: Info },
+  { id: "contacto-caso", label: "Contacto",   Icon: Info },
 ];
 
 /* Herramientas: ToolBadge resuelve el glifo por nombre */
@@ -366,7 +369,7 @@ export function MilestoneCaseStudy() {
       {/* ══════════════════════════════════════════
           CONTACT CTA
       ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-band py-24 md:py-32">
+      <section id="contacto-caso" className="relative overflow-hidden bg-band py-24 md:py-32">
         <Container size="narrow" layered className="text-center">
           <FadeSection className="space-y-8">
             <div className="space-y-4">

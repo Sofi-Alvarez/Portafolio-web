@@ -1,8 +1,8 @@
 /**
  * CaseStudyMenuNav — navegación compartida por todos los casos de estudio.
  *  - Barra fija: «Volver al inicio» a la izquierda y cambio de tema a la derecha (navegación principal).
- *  - En desktop, el índice del caso en horizontal, con la sección actual marcada (lg; xl si hay más de 5 ítems).
- *  - En mobile y tablet, el índice en un sheet lateral.
+ *  - Desde 1280 px, índice lateral siempre visible a la izquierda (CaseRail).
+ *  - Por debajo, el índice en un sheet lateral.
  *  - Barra de progreso de lectura (decorativa: el avance no se comunica solo con ella).
  *
  * Solo usa tokens del sistema (ink, page, action, line…). El color propio de cada caso ya no se
@@ -14,7 +14,6 @@ import { useNavigate } from "react-router";
 import { ArrowLeft, ArrowUp, Moon, Sun, X, Menu } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { Button } from "../ds/Button";
-import { NavItem } from "../ds/NavItem";
 import { IconButton } from "../ds/IconButton";
 import { DrawerItem } from "../ds/DrawerItem";
 import { scrollBehavior } from "../../utils/motion";
@@ -24,15 +23,48 @@ export interface CaseStudyIndexSection {
   id: string;
   label: string;
   Icon: ElementType;
-  /**
-   * Nombre en el menú horizontal. Si alguna sección lo tiene, solo esas aparecen arriba
-   * y cada una agrupa a las que siguen. Si ninguna lo tiene, aparecen todas con `label`.
-   */
-  navLabel?: string;
 }
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+}
+
+/* ─── Índice lateral (desktop) ──
+   El nombre de la sección actual se lee entero; hacia arriba y abajo se achican hasta quedar en rayitas.
+   Con el mouse o el foco encima aparecen todos. Los nombres ocultos siguen disponibles para lectores de pantalla. */
+const RAIL_LABEL = [
+  "text-body font-semibold text-link",
+  "text-caption text-ink-muted opacity-90",
+  "text-[0.75rem] text-ink-muted opacity-80",
+  "text-caption text-ink-muted opacity-0",
+];
+const RAIL_DASH = ["w-6 bg-brand-orange", "w-4 bg-ink-muted/60", "w-3 bg-ink-muted/50", "w-2 bg-ink-muted/40"];
+
+function CaseRail({ sections, activeId }: { sections: CaseStudyIndexSection[]; activeId: string }) {
+  const active = Math.max(0, sections.findIndex((s) => s.id === activeId));
+  return (
+    <nav aria-label="Índice del caso"
+      className="case-rail-nav group fixed left-3 top-1/2 z-(--z-overlay) hidden w-40 -translate-y-1/2 xl:block">
+      <ul className="rounded-card border border-line bg-surface/95 py-2 shadow-md">
+        {sections.map((s, i) => {
+          const d = Math.min(3, Math.abs(i - active));
+          return (
+            <li key={s.id}>
+              <button type="button" onClick={() => scrollTo(s.id)} aria-current={i === active ? "location" : undefined}
+                className="focus-ring flex min-h-8 w-full items-center gap-2 rounded-inner px-3 text-left hover:bg-tint">
+                <span aria-hidden="true" className="flex w-6 shrink-0">
+                  <span className={`h-0.5 rounded-control transition-all motion-reduce:transition-none ${RAIL_DASH[d]}`} />
+                </span>
+                <span className={`leading-tight transition-all motion-reduce:transition-none ${RAIL_LABEL[d]} group-hover:text-caption group-hover:opacity-100 group-focus-within:text-caption group-focus-within:opacity-100`}>
+                  {s.label}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
 }
 
 /* ─── Barra de progreso de lectura ── */
@@ -141,7 +173,11 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
       let current = sections[0].id;
       for (const s of sections) {
         const el = document.getElementById(s.id);
-        if (el && el.offsetTop <= y) current = s.id;
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = s.id;
+      }
+      // Las últimas secciones no llegan arriba de la ventana: al final de la página vale la última.
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
       }
       setActiveId(current);
     };
@@ -149,15 +185,6 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
     window.addEventListener("scroll", h, { passive: true });
     return () => window.removeEventListener("scroll", h);
   }, [sections]);
-
-  // Índice horizontal: la portada queda afuera; una sección sin navLabel pertenece al ítem anterior.
-  const rest = sections.slice(1);
-  const grouped = rest.some((s) => s.navLabel);
-  const items = grouped ? rest.filter((s) => s.navLabel) : rest;
-  const activeIndex = sections.findIndex((s) => s.id === activeId);
-  const activeItem = [...items].reverse().find((s) => sections.indexOf(s) <= activeIndex);
-  // Con muchos ítems el índice horizontal entra recién desde 1280 px; antes queda el menú desplegable.
-  const many = items.length > 5;
 
   return (
     <>
@@ -172,21 +199,13 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
             Volver al inicio
           </Button>
 
-          <div className={`hidden items-center whitespace-nowrap ${many ? "xl:flex gap-1" : "lg:flex gap-6"}`}>
-            {items.map((s) => (
-              <NavItem key={s.id} active={activeItem?.id === s.id} onClick={() => scrollTo(s.id)}>
-                {s.navLabel ?? s.label}
-              </NavItem>
-            ))}
-          </div>
-
           <div className="flex items-center gap-2 shrink-0">
             <IconButton label={isDark ? "Activar modo claro" : "Activar modo oscuro"} onClick={toggleTheme}>
               {isDark
                 ? <Sun className="size-(--size-icon) text-ink-body" aria-hidden="true" />
                 : <Moon className="size-(--size-icon) text-ink-body" aria-hidden="true" />}
             </IconButton>
-            <IconButton label="Abrir menú del caso" className={many ? "xl:hidden" : "lg:hidden"} onClick={() => setIndexOpen(true)}
+            <IconButton label="Abrir menú del caso" className="xl:hidden" onClick={() => setIndexOpen(true)}
               aria-expanded={indexOpen} aria-controls="case-study-menu" aria-haspopup="dialog">
               <Menu className="size-(--size-icon-lg) text-ink-body" aria-hidden="true" />
             </IconButton>
@@ -195,6 +214,8 @@ export function CaseStudyMenuNav({ title, sections }: CaseStudyMenuNavProps) {
 
         <ReadingProgressBar />
       </motion.nav>
+
+      <CaseRail sections={sections} activeId={activeId} />
 
       <IndexSheet open={indexOpen} onClose={() => setIndexOpen(false)} activeId={activeId}
         title={title} sections={sections} />

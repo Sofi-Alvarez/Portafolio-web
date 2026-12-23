@@ -3,7 +3,7 @@
 Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron **con el sistema de la landing**. El estilo heredado (`legacy-casos.css`, `LegacyToolBadge`) ya se borró. Este checklist sirve para cualquier caso nuevo. Para cada caso:
 
 ## Estado
-- [x] **Piezas compartidas**: `CaseStudyMenuNav` («Volver al inicio» y tema en la barra, índice horizontal en desktop, menú lateral en mobile y progreso; `navLabel` agrupa secciones en el índice horizontal) y `CaseStudyHero` usan solo tokens y componentes del sistema (`IconButton`, `DrawerItem`, `Chip`, `Container`). Sus props de color de marca (`primaryColor`, `brandColor`…) están `@deprecated` y se ignoran: borrarlas de las llamadas al migrar cada caso.
+- [x] **Piezas compartidas**: `CaseStudyMenuNav` («Volver al inicio» y tema en la barra, índice lateral fijo desde 1280 px, menú desplegable por debajo y progreso) y `CaseStudyHero` usan solo tokens y componentes del sistema (`IconButton`, `DrawerItem`, `Chip`, `Container`). Sus props de color de marca (`primaryColor`, `brandColor`…) están `@deprecated` y se ignoran: borrarlas de las llamadas al migrar cada caso.
 - [x] **Milestone** (`MilestoneCaseStudy` y sus 5 Explorers).
 - [x] Portfolio · [x] +Bank · [x] IUPI · [x] Bookie
 

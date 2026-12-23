@@ -179,7 +179,7 @@ export function ContributionSection({ items, background = "bg-page" }: {
   items: Array<{ term: string; desc: string }>; background?: string;
 }) {
   return (
-    <section aria-labelledby="aporte-titulo" className={`py-16 md:py-24 ${background}`}>
+    <section id="aporte" aria-labelledby="aporte-titulo" className={`py-16 md:py-24 ${background}`}>
       <div className="max-w-content mx-auto px-6 lg:px-12">
         <FadeSection>
           <SectionTitle id="aporte-titulo" className="mb-8">Mi aporte al proyecto</SectionTitle>
