@@ -75,7 +75,7 @@ const FILTERS: { key: FilterKey; label: string; hint: string }[] = [
 
 function FilterStepper({ active, onChange }: { active: FilterKey; onChange: (k: FilterKey) => void }) {
   return (
-    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-6 lg:px-12 py-3 bg-white/90 backdrop-blur-md border-b border-divider">
+    <div className="sticky top-16 md:top-20 z-30 -mx-4 sm:-mx-6 lg:-mx-12 px-6 lg:px-12 py-3 bg-page/90 backdrop-blur-md border-b border-divider">
       <div className="flex flex-wrap items-center gap-2 max-w-content mx-auto">
         {FILTERS.map((f) => {
           const isActive = active === f.key;

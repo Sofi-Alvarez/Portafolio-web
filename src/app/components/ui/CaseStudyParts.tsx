@@ -4,6 +4,9 @@
  *  - StageLabel: marcador de etapa del proceso (01 · Empatizar…)
  *  - ProcessStepper: recorrido de etapas, con anclas
  *  - ToolChips: herramientas como Chip del sistema + ToolGlyph
+ *  - Shot: captura del producto, con marco
+ *  - StageIntro: etapa del proceso con título-conclusión, bajada corta e imagen
+ *  - DecisionBlock: problema → decisión, con la pantalla que lo resuelve
  *  - ContributionSection: bloque «Mi aporte al proyecto» (qué hice yo), igual en todos los casos
  * Solo usan tokens y componentes del sistema.
  */
@@ -74,6 +77,56 @@ export function ToolChips({ names }: { names: string[] }) {
         </Chip>
       ))}
     </ul>
+  );
+}
+
+/** Captura del producto. `className` fija el ancho; la imagen conserva su proporción. */
+export function Shot({ src, alt, className = "", eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
+  return (
+    <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async"
+      className={`block rounded-card-featured border border-line-strong bg-capture shadow-capture ${className}`} />
+  );
+}
+
+type Screen = { src: string; alt: string };
+
+/** Etapa del proceso: el título afirma algo, la bajada es corta y siempre hay una imagen al lado. */
+export function StageIntro({ stage, title, lead, shots }: { stage: string; title: string; lead: string; shots: Screen[] }) {
+  return (
+    <div className="grid gap-8 md:grid-cols-[1fr_auto] md:gap-12 items-center">
+      <div>
+        <StageLabel text={stage} />
+        <SectionTitle className="mb-4">{title}</SectionTitle>
+        <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
+      </div>
+      <div className="flex justify-center gap-4">
+        {shots.map((sh) => <Shot key={sh.src} {...sh} className="w-36 lg:w-44 aspect-[9/19] object-cover object-top" />)}
+      </div>
+    </div>
+  );
+}
+
+/** Problema → decisión, con la pantalla que lo resuelve. `flip` alterna el lado de la imagen. */
+export function DecisionBlock({ title, problem, decision, shot, flip = false }: {
+  title: string; problem: string; decision: string; shot: Screen; flip?: boolean;
+}) {
+  return (
+    <article className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
+      <div className={flip ? "md:order-2" : ""}>
+        <h3 className="text-title-sm font-extrabold text-ink leading-snug mb-5">{title}</h3>
+        <Card className="p-5 mb-3">
+          <p className="eyebrow text-ink-muted mb-1">Problema</p>
+          <p className="text-body text-ink-body leading-normal">{problem}</p>
+        </Card>
+        <Card border="strong" className="p-5">
+          <p className="eyebrow text-accent-text mb-1">Decisión</p>
+          <p className="text-body-lg font-semibold text-ink leading-snug">{decision}</p>
+        </Card>
+      </div>
+      <div className="flex justify-center rounded-card-featured bg-tint p-6 sm:p-10">
+        <Shot {...shot} className="w-full max-w-64" />
+      </div>
+    </article>
   );
 }
 

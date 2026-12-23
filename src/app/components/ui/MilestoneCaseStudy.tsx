@@ -1,9 +1,9 @@
 /**
  * MilestoneCaseStudy — case study de Milestone.
  * Header sticky con menú (índice del caso de estudio + navegación general)
- * y barra de progreso de lectura. Cada etapa del proceso (Discover, Define,
- * Ideate, Prototipar, Testing) usa un explorador con stepper horizontal
- * que filtra entre sus distintas vistas.
+ * y barra de progreso de lectura. Orden por importancia: resultados, problema,
+ * decisiones (cada una con su pantalla) y proceso. El detalle de cada etapa
+ * queda en su explorador, que filtra entre distintas vistas.
  */
 import "./milestoneFonts";
 import { ElementType } from "react";
@@ -12,7 +12,7 @@ import { useNavigate } from "react-router";
 import {
   ArrowLeft, ArrowRight, ExternalLink,
   Users, Search, Lightbulb, Layers, CheckCircle,
-  Info, Compass, Route,
+  Info, Compass,
 } from "lucide-react";
 import { MilestoneDiscoverExplorer } from "./MilestoneDiscoverExplorer";
 import { MilestoneDefineExplorer } from "./MilestoneDefineExplorer";
@@ -28,34 +28,33 @@ import { Card } from "../ds/Card";
 import { Alert } from "../ds/Alert";
 import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { skyStars } from "../Projects";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, ContributionSection } from "./CaseStudyParts";
+import { FadeSection, StageLabel, ToolChips, ContributionSection, Shot, StageIntro, DecisionBlock } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
+import shotAhorro from "../../../imports/Section - Ahorro.png";
+import shotActivas from "../../../imports/Metas activas.png";
+import shotLogradas from "../../../imports/Metas logradas.png";
+import shotDetalle from "../../../imports/Vista detalle meta activa.png";
+import shotCrear from "../../../imports/Crear meta.png";
+import shotEditar from "../../../imports/Editar meta.png";
+import shotCreada from "../../../imports/Meta creada.png";
+import loFiInicio from "../../../imports/Inicio (B&N Lo-Fi).png";
+import loFiRegistrar from "../../../imports/Registrar (B&N Lo-Fi).png";
+import loFiMetas from "../../../imports/Metas (B&N Lo-Fi).png";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 
-/* ─── Steps (nav de proceso, 5 etapas) ── */
-interface Step { id: string; num: string; label: string; Icon: ElementType; }
-const STEPS: Step[] = [
-  { id: "empatizar",  num: "01", label: "Empatizar",   Icon: Users },
-  { id: "definir",    num: "02", label: "Definir",     Icon: Search },
-  { id: "idear",      num: "03", label: "Idear",     Icon: Lightbulb },
-  { id: "prototipar", num: "04", label: "Prototipar", Icon: Layers },
-  { id: "prueba",     num: "05", label: "Prueba",    Icon: CheckCircle },
-];
-
-/* ─── Índice completo — secciones para el sheet ── */
+/* ─── Índice de secciones para el sheet ── */
 interface IndexSection { id: string; label: string; Icon: ElementType; }
 const INDEX_SECTIONS: IndexSection[] = [
-  { id: "inicio",      label: "Portada",        Icon: Info },
-  { id: "resultados",  label: "Resultados",     Icon: CheckCircle },
-  { id: "resumen",     label: "El proyecto",    Icon: Info },
-  { id: "metodologia", label: "Metodología",    Icon: Route },
-  { id: "empatizar",   label: "Empatizar",       Icon: Users },
-  { id: "definir",     label: "Definir",         Icon: Search },
-  { id: "idear",       label: "Idear",         Icon: Lightbulb },
-  { id: "prototipar",  label: "Prototipar",     Icon: Layers },
-  { id: "prueba",      label: "Prueba",        Icon: CheckCircle },
-  { id: "reflexion",   label: "Reflexión final",Icon: Compass },
+  { id: "inicio",      label: "Portada",      Icon: Info },
+  { id: "resultados",  label: "Resultados",   Icon: CheckCircle },
+  { id: "empatizar",   label: "El problema",  Icon: Users },
+  { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb },
+  { id: "definir",     label: "Alcance",      Icon: Search },
+  { id: "idear",       label: "Arquitectura", Icon: Layers },
+  { id: "prototipar",  label: "Construcción", Icon: Layers },
+  { id: "prueba",      label: "Testing",      Icon: CheckCircle },
+  { id: "reflexion",   label: "Aprendizajes", Icon: Compass },
 ];
 
 /* Herramientas: ToolBadge resuelve el glifo por nombre */
@@ -110,8 +109,14 @@ function MilestoneHero() {
             <ExternalLink aria-hidden="true" className="size-(--size-icon)" />
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </Button>
-          <Button variant="secondary" onClick={() => scrollTo("empatizar")}>Conocer proceso</Button>
+          <Button variant="secondary" onClick={() => scrollTo("decisiones")}>Ver decisiones</Button>
         </motion.div>
+
+        <div className="mt-14 flex justify-center items-start gap-3 sm:gap-6">
+          <Shot eager src={shotActivas} alt="Pantalla de metas activas con el avance de cada una" className="w-1/3 max-w-52 mt-8" />
+          <Shot eager src={shotDetalle} alt="Detalle de una meta: 75 % completada y ahorro sugerido por día" className="w-1/3 max-w-56 aspect-[390/940]" />
+          <Shot eager src={shotCreada} alt="Confirmación de meta creada: «Hoy empezaste algo importante»" className="w-1/3 max-w-52 mt-8" />
+        </div>
       </Container>
     </section>
   );
@@ -133,285 +138,216 @@ export function MilestoneCaseStudy() {
       {/* ── HERO ────────────────────────────────────────────────── */}
       <MilestoneHero />
 
-      {/* ── RESULTADOS ──────────────────────────────────────────── */}
-      <section id="resultados" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>Un bug que habría roto la confianza, detectado antes de publicar</SectionTitle>
-            <SectionLead className="mt-3 max-w-measure mx-auto">
-              Dos estudios complementarios sobre el producto funcionando: un test no moderado en Maze y 5 sesiones moderadas 1:1.
-            </SectionLead>
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { val: "6.55/7", unit: "SEQ en Metas",          sub: "Facilidad percibida en el flujo más complejo, en 5 sesiones moderadas" },
-                { val: "88.9%",  unit: "registro sin ayuda",    sub: "Completó el registro diario en el test no moderado de Maze" },
-                { val: "17/20",  unit: "tareas resueltas",      sub: "De forma directa o con ayuda mínima" },
-                { val: "9",      unit: "fixes a producción",    sub: "Cada uno verificado con flutter analyze y flutter build web" },
-              ].map(({ val, unit, sub }) => (
-                <Card key={unit} className="p-6">
-                  <p className="text-stat font-extrabold mb-1 text-link">{val}</p>
-                  <p className="text-ink font-semibold text-body">{unit}</p>
-                  <p className="text-ink-body text-caption mt-1 leading-snug">{sub}</p>
-                </Card>
-              ))}
-            </div>
-          </FadeSection>
-          <FadeSection delay={.08}>
-            <Alert tone="error" className="mt-6 p-5 text-body">
-              <b className="block font-semibold mb-1">1 bug crítico detectado antes de publicar</b>
-              Una meta se marcaba como lograda con un aporte parcial chico. Era un problema de integridad de datos que habría roto la confianza del usuario, justo lo que el research había identificado como el enemigo del hábito.
-            </Alert>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── DESCRIPCIÓN + FICHA ─────────────────────────────────── */}
-      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection>
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-              <div className="space-y-6">
-                <SectionTitle>Una app para volver al hábito, no para castigar la caída</SectionTitle>
-                <p className="text-body-lg text-ink-body leading-normal">
-                  El research encontró un patrón que ninguna app de finanzas termina de resolver: la persona vuelve a registrar sus gastos cuando se siente perdida con su plata, sostiene el hábito mientras recupera el control, y en el momento en que se siente tranquila, lo abandona.{" "}
-                  <strong className="font-semibold text-ink">Todas las apps existentes asumen que esa disciplina va a durar para siempre</strong>, y cuando no dura, reciben a quien vuelve con saldos en rojo, rachas rotas o silencio.
-                </p>
-                <p className="text-body-lg text-ink-body leading-normal">
-                  Milestone se diseñó para ese momento exacto de la vuelta. El Home no abre con un número en rojo: abre con una invitación a ajustar la meta a la situación real, sin borrar el progreso ni hacer sentir a la persona en falta por el tiempo que estuvo sin registrar.{" "}
-                  <strong className="font-semibold text-ink">No maneja dinero real</strong>: registra lo que el usuario carga, sin conectar cuentas bancarias.
-                </p>
-                <div className="pt-2">
-                  <p className="text-caption eyebrow text-ink-muted mb-4">Herramientas utilizadas</p>
-                  <ToolChips names={TOOLS} />
-                </div>
+      {/* ── FICHA ───────────────────────────────────────────────── */}
+      <section id="resumen" aria-label="Ficha del proyecto" className="py-10 bg-page border-y border-divider scroll-mt-20">
+        <Container>
+          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "Rol",     value: "Product Designer & Design Engineer" },
+              { label: "Formato", value: "Proyecto individual · 10 días" },
+              { label: "Sector",  value: "Finanzas personales (no maneja dinero real)" },
+              { label: "Stack",   value: "Flutter · Firebase · Claude Code · Figma" },
+            ].map(({ label, value }) => (
+              <div key={label}>
+                <dt className="eyebrow text-ink-muted mb-1.5">{label}</dt>
+                <dd className="text-body font-semibold text-ink">{value}</dd>
               </div>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {[
-                    { label: "Rol",          value: "Product Designer & Design Engineer" },
-                    { label: "Sector",       value: "Finanzas personales (sin dinero real)" },
-                    { label: "Validación",   value: "5 sesiones moderadas + Maze" },
-                    { label: "Formato",      value: "Proyecto individual · 10 días" },
-                    { label: "Stack",        value: "Flutter · Firebase · Claude Code · Figma" },
-                    { label: "Resultado",    value: "Bug crítico detectado y corregido antes de producción" },
-                  ].map(({ label, value }, idx) => (
-                    <motion.div key={label} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }} transition={{ duration: .55, delay: idx * .08 }}>
-                      <Card className="p-4 h-full">
-                        <p className="eyebrow text-ink-muted mb-1.5">{label}</p>
-                        <p className="text-ink text-body font-semibold">{value}</p>
-                      </Card>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <Card className="p-4 mt-2">
-                  <p className="eyebrow text-ink-muted mb-2">Método de validación</p>
-                  <div className="space-y-1.5">
-                    {[
-                      "5 sesiones moderadas 1:1 sobre el flujo de Metas",
-                      "Test no moderado en Maze sobre el registro diario",
-                      "UAT propio antes de exponer el producto a usuarios reales",
-                    ].map((v) => (
-                      <p key={v} className="text-body text-ink-body flex items-start gap-2">
-                        <span aria-hidden="true" className="text-link mt-0.5 flex-shrink-0">✓</span>{v}
-                      </p>
-                    ))}
-                  </div>
-                </Card>
-              </div>
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── STAR / LOGRO ────────────────────────────────────────── */}
-      <section aria-labelledby="logro-titulo" className="py-16 md:py-24 bg-page">
-        <Container size="narrow" className="text-center">
-          <FadeSection>
-            <p id="logro-titulo" className="eyebrow text-accent-text mb-6">★ Logro del proyecto</p>
-            <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Todas las apps de finanzas asumen que la disciplina va a durar para siempre. Milestone está pensada para{" "}
-              <span className="text-link">quien vuelve</span>, sin culpa."
-            </blockquote>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-              {[
-                { label: "Situación", desc: "Las apps de finanzas asumen disciplina perfecta y castigan a quien deja de registrar" },
-                { label: "Tarea",     desc: "Diseñar un producto que reciba de vuelta a quien abandonó el hábito, sin culpa" },
-                { label: "Acción",    desc: "Home rediseñado, construcción spec-driven con Claude Code y testing con 5 sesiones moderadas + Maze" },
-                { label: "Resultado", desc: "SEQ 6.55/7 en Metas · bug crítico de confianza detectado y corregido a tiempo" },
-              ].map(({ label, desc }) => (
-                <Card key={label} className="p-4 text-left">
-                  <p className="eyebrow text-accent-text">{label}</p>
-                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
-                </Card>
-              ))}
-            </div>
-          </FadeSection>
+            ))}
+          </dl>
+          <div className="mt-6"><ToolChips names={TOOLS} /></div>
         </Container>
       </section>
 
-      {/* ── PROCESO ─────────────────────────────────────────────── */}
-      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
+      {/* ── RESULTADOS ──────────────────────────────────────────── */}
+      <section id="resultados" className="py-16 md:py-24 bg-page scroll-mt-20">
         <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>El proceso, contado en decisiones</SectionTitle>
-            <SectionLead className="mt-3 max-w-measure mx-auto">
-              Más que una checklist de entregables: el research corrigiendo a la arquitectura, la arquitectura corrigiendo al wireframe, el testing corrigiendo al prototipo.
-            </SectionLead>
+          <FadeSection className="mb-10">
+            <SectionTitle>El flujo más complejo se pudo usar casi sin ayuda</SectionTitle>
+            <SectionLead className="mt-3 max-w-measure">5 sesiones moderadas 1:1 y un test no moderado en Maze.</SectionLead>
           </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
+          <FadeSection delay={.05}>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+              <Card className="p-8 sm:col-span-2 lg:col-span-1 lg:row-span-2 flex flex-col justify-between gap-6">
+                <p className="text-display font-extrabold leading-tight text-link">6.55<span className="text-title-sm">/7</span></p>
+                <p className="text-lead text-ink leading-snug">de facilidad percibida (SEQ) en Metas, el flujo más complejo del producto</p>
+              </Card>
+              {[
+                { val: "88.9%", unit: "registró su día sin ayuda" },
+                { val: "17/20", unit: "tareas resueltas solas o con ayuda mínima" },
+                { val: "9",     unit: "correcciones publicadas en producción" },
+                { val: "10",    unit: "días, de la investigación al producto funcionando" },
+              ].map(({ val, unit }) => (
+                <Card key={val} className="p-6">
+                  <p className="text-stat font-extrabold text-link">{val}</p>
+                  <p className="text-ink-body text-body leading-snug mt-1">{unit}</p>
+                </Card>
+              ))}
+            </div>
+          </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          01 · DISCOVER
-      ══════════════════════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-20 scroll-mt-20 bg-page">
+      {/* ── EL PROBLEMA ─────────────────────────────────────────── */}
+      <section id="empatizar" className="py-16 md:py-24 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-4">La hipótesis que se quedaba corta</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              La hipótesis inicial era la típica: la gente no controla sus finanzas porque las apps que existen son muy complejas, muy frías, o no generan hábito. Después de hablar con tres personas reales (Rossana, Gabriel y María) quedó claro que esa hipótesis, aunque no estaba mal, se quedaba corta.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              El problema no era de herramientas ni de información. Era emocional. Las tres personas ya usaban algo (una app del banco, una billetera digital, un Excel, un cuaderno) y las tres, en algún momento, habían dejado de anotar. No por vagas: porque el esfuerzo de sostener el registro les pesaba más que el beneficio de tenerlo.
+            <StageLabel text="El problema" />
+            <SectionTitle className="mb-4">No faltaban herramientas: sostener el registro pesaba</SectionTitle>
+            <p className="text-body-lg text-ink-body max-w-measure leading-normal">
+              Rossana, Gabriel y María ya usaban algo para anotar, y las tres personas habían dejado de hacerlo.
             </p>
           </FadeSection>
-
-          {/* Explorador filtrable — Entrevistas / Benchmark / Personas / Dolores */}
           <FadeSection delay={.05}>
+            <ol className="grid gap-4 md:grid-cols-3">
+              {[
+                { n: "1", t: "Vuelve",    d: "Cuando se siente perdida con su plata." },
+                { n: "2", t: "Sostiene",  d: "Mientras recupera el control." },
+                { n: "3", t: "Abandona",  d: "Cuando se tranquiliza. Las apps la reciben con rojo, rachas rotas o silencio." },
+              ].map(({ n, t, d }) => (
+                <Card as="li" key={n} className="p-6">
+                  <p className="text-stat font-extrabold text-accent-text">{n}</p>
+                  <p className="text-lead font-semibold text-ink">{t}</p>
+                  <p className="text-body text-ink-body mt-1 leading-snug">{d}</p>
+                </Card>
+              ))}
+            </ol>
+            <blockquote className="mt-4 rounded-card-featured bg-action text-on-action p-8 sm:p-12">
+              <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">
+                Milestone está pensada para quien vuelve, sin culpa.
+              </p>
+            </blockquote>
+          </FadeSection>
+          <FadeSection delay={.08}>
             <MilestoneDiscoverExplorer />
           </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          02 · DEFINE
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── DECISIONES ──────────────────────────────────────────── */}
+      <section id="decisiones" className="py-16 md:py-24 scroll-mt-20 bg-page">
+        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-16 md:space-y-24">
+          <FadeSection>
+            <SectionTitle>Tres decisiones para que volver no cueste</SectionTitle>
+          </FadeSection>
+          <FadeSection>
+            <DecisionBlock
+              title="Cada meta nueva se celebra"
+              problem="Registrar no tenía ningún cierre emocional."
+              decision="Una confirmación que reconoce el paso y propone el siguiente."
+              shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
+          </FadeSection>
+          <FadeSection>
+            <DecisionBlock flip
+              title="Un atraso se muestra como algo que se puede resolver"
+              problem="Ver que se está en falta empuja a abandonar."
+              decision="La meta atrasada dice cuánto hace falta por mes para llegar."
+              shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
+          </FadeSection>
+          <FadeSection>
+            <DecisionBlock
+              title="La ayuda aparece donde se la necesita"
+              problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
+              decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
+              shot={{ src: shotDetalle, alt: "Detalle de una meta con un tip de ahorro junto al botón de añadir" }} />
+          </FadeSection>
+        </div>
+      </section>
+
+      {/* ── ALCANCE ─────────────────────────────────────────────── */}
       <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-4">Tres piezas, un MVP con foco</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              Con los dolores mapeados, definir no fue armar una lista de features: fue decidir qué versión de Milestone merecía construirse primero, con evidencia y no por intuición. How Might We tradujo los tres dolores más críticos en preguntas de diseño accionables, evitando la trampa de resolver todo desde un solo ángulo al ser una sola persona detrás del proyecto.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              El journey map de Sol, de la frustración inicial al hábito sostenido, mostró en qué momento exacto el producto tenía que intervenir. Cruzando esas dos piezas quedó un alcance claro: una app de registro, no una billetera, con el cierre emocional como diferencial frente a Wallet y Spendee.
-            </p>
+            <StageIntro stage="Alcance"
+              title="Una app para registrar, no una billetera"
+              lead="How Might We y el journey map de Sol dejaron el MVP en tres piezas, con el cierre emocional como diferencial frente a Wallet y Spendee."
+              shots={[{ src: loFiMetas, alt: "Wireframe de la sección Ahorro, con metas y proyección" }]} />
           </FadeSection>
-
           <FadeSection delay={.05}>
             <MilestoneDefineExplorer />
           </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          03 · IDEATE
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── ARQUITECTURA ────────────────────────────────────────── */}
       <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <StageLabel text="03 · Idear" />
-            <SectionTitle className="mb-4">La decisión que se revisó al chocar con evidencia</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              La arquitectura de información no salió de un sitemap armado a criterio propio: nació de un card sorting abierto en Useberry, con personas reales agrupando funcionalidades a su manera. Ese primer sitemap todavía tenía "Aprender" como sección propia, pero al bajarlo a wireframes lo-fi esa decisión chocó con el research: nadie había pedido estudiar, habían pedido entender en el momento. La sección se disolvió en tips contextuales dentro de otros flujos.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              Con la arquitectura ya puesta a prueba, el flujo completo se mapeó paso a paso en Figma, desde el primer registro hasta el hábito sostenido, y quedó un navegador final de cinco piezas: Home, Ahorro, Registrar, Historial y Perfil, con el Home rediseñado para invitar a definir una meta en lugar de mostrar números en rojo. Las 8 pantallas del flujo se bocetaron en baja fidelidad, a mano y con Stitch para ganar velocidad, validando estructura antes de invertir en color.
-            </p>
+            <StageIntro stage="Arquitectura"
+              title="De un card sorting a cinco secciones"
+              lead="El primer mapa incluía «Aprender». Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
+              shots={[
+                { src: loFiInicio, alt: "Wireframe de Inicio con la meta semanal y los registros recientes" },
+                { src: loFiRegistrar, alt: "Wireframe para registrar un ingreso o un gasto" },
+              ]} />
           </FadeSection>
-
-          <FadeSection delay={.03}>
-            <h3 className="text-body-lg font-semibold text-ink-body mb-4">La decisión que descarté</h3>
-            <div className="grid md:grid-cols-2 gap-5">
-              <Card className="p-6">
-                <p className="eyebrow text-ink-muted mb-2">Descartado · primer sitemap</p>
-                <p className="text-lead font-semibold text-ink mb-2">“Aprender” como sección propia</p>
-                <p className="text-ink-body text-body leading-normal">
-                  Tips y mini-lecciones financieras en un lugar aparte, junto a las otras cinco secciones. Tenía sentido en el papel,
-                  pero nadie había pedido estudiar: habían pedido entender en el momento.
-                </p>
-              </Card>
-              <Card border="strong" className="p-6">
-                <p className="eyebrow text-accent-text mb-2">Elegido · navegador final</p>
-                <p className="text-lead font-semibold text-ink mb-2">Tips contextuales dentro de otros flujos</p>
-                <p className="text-ink-body text-body leading-normal">
-                  La sección se disolvió y quedaron cinco piezas: Home, Ahorro, Registrar, Historial y Perfil. La ayuda aparece
-                  donde la persona la necesita, no en una pantalla que hay que ir a buscar.
-                </p>
-              </Card>
-            </div>
-          </FadeSection>
-
           <FadeSection delay={.05}>
             <MilestoneIdeateExplorer />
           </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          04 · PROTOTIPAR (UI + construcción con IA + UAT)
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── CONSTRUCCIÓN ────────────────────────────────────────── */}
       <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <StageLabel text="04 · Prototipar" />
-            <SectionTitle className="mb-4">De pantalla diseñada a producto vivo</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              El branding se pensó a propósito no financiero: paleta y tipografía que alejaran a Milestone de la estética bancaria tradicional, construidas sobre los roles de color de Material Design 3, en modo claro y oscuro, con contraste verificado contra WCAG AA. En vez de subir las 30-40 pantallas de la app a alta fidelidad antes de saber si algo funcionaba, se priorizó un solo flujo completo (Metas de ahorro, el que ya se sabía que se iba a testear) para sentar ahí un sistema de componentes real; el resto se resolvió más rápido con Stitch.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              El salto de pantalla diseñada a producto vivo fue una construcción guiada por especificación (spec-driven): antes del primer prompt, cada pantalla de Figma se tradujo a una especificación sin ambigüedad, y con eso dirigí el desarrollo con Claude Code en Flutter y Firebase. Las decisiones de diseño fueron mías; la IA implementó. El prototipo de testing se armó al revés de lo habitual, del código ya desarrollado a Figma con el MCP de Claude, y antes de exponerlo a nadie hubo una etapa de UAT propio que detectó a tiempo un ícono roto que hubiera arruinado la credibilidad del prototipo en Maze.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              El design system también vive en el código: los tokens están en <code className="text-caption">lib/theme/app_theme.dart</code> y un inventario (<code className="text-caption">ui_inventory.html</code>) cataloga 46 variantes reales de UI, entre botones, inputs, cards, modales y navegación, reconstruidas con esos tokens y enlazadas a su archivo y línea.
-            </p>
+            <StageIntro stage="Construcción"
+              title="Las decisiones fueron mías; la IA implementó"
+              lead="Cada pantalla de Figma pasó a una especificación y con eso dirigí a Claude Code en Flutter y Firebase."
+              shots={[
+                { src: shotCrear, alt: "Crear meta, con simulador de progreso" },
+                { src: shotEditar, alt: "Editar meta, con el ahorro sugerido por día" },
+              ]} />
           </FadeSection>
-
           <FadeSection delay={.05}>
             <MilestonePrototypeExplorer />
           </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          05 · TESTING
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── TESTING ─────────────────────────────────────────────── */}
       <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-page">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
           <FadeSection>
-            <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-4">Dos estudios, un hallazgo crítico: una meta “lograda” sin estarlo</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              El plan de testing se armó como dos estudios complementarios: un test no moderado en Maze sobre el registro diario de gastos e ingresos, y cinco sesiones moderadas 1:1 sobre Metas, el flujo con más componentes y jerarquía visual del producto. Los resultados validaron la apuesta (6.55/7 de facilidad percibida en Metas, 88.9% de éxito en el registro diario sin ayuda y 17 de 20 tareas resueltas de forma directa o con ayuda mínima), pero lo más valioso no fueron los números, sino lo que las sesiones moderadas destaparon.
-            </p>
-            <p className="text-ink-body max-w-2xl leading-normal mt-3">
-              Ahí apareció el hallazgo crítico del proyecto: una meta de $20.000 se marcaba como "lograda" tras un aporte de solo $5.000, un bug de integridad de datos que hubiera validado exactamente la desconfianza que todo el research había identificado como el enemigo del hábito. Cada hallazgo pasó por severidad, fix y deploy: 9 fixes a producción, cada uno verificado con flutter analyze y flutter build web antes de publicarse. Entre ellos, faltaba la meta viewport y los celulares reales mostraban el mockup de escritorio, el botón "+" de la barra solo respondía en la mitad de su círculo y los formularios no mostraban errores de validación.
-            </p>
+            <StageIntro stage="Testing"
+              title="Probar destapó una meta “lograda” sin estarlo"
+              lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito."
+              shots={[{ src: shotLogradas, alt: "Pantalla de metas logradas" }]} />
           </FadeSection>
-
+          <FadeSection delay={.03}>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Alert tone="error" className="p-6 text-body">
+                <b className="block font-semibold mb-1">Antes</b>
+                Una meta de $20.000 se marcaba «lograda» con un aporte de $5.000.
+              </Alert>
+              <Card border="strong" className="p-6">
+                <p className="eyebrow text-accent-text mb-1">Después</p>
+                <p className="text-body text-ink leading-normal">Corregí el cálculo de progreso y lo publiqué en producción.</p>
+              </Card>
+            </div>
+          </FadeSection>
           <FadeSection delay={.05}>
             <MilestoneTestingExplorer />
           </FadeSection>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════
-          LO QUE ESTE PROYECTO ME DEJA
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── APRENDIZAJES ────────────────────────────────────────── */}
       <section id="reflexion" className="py-16 md:py-20 bg-page scroll-mt-20">
         <div className="max-w-content mx-auto px-6 lg:px-12 space-y-10">
           <FadeSection>
-            <SectionTitle className="mb-4">Rigor sobre el código hasta que aparece el problema que importa</SectionTitle>
-            <p className="text-ink-body max-w-2xl leading-normal">
-              La pregunta no era cómo hacer una app de finanzas más completa, sino cómo hacer una que alguien realmente sostenga. El testing confirmó una parte de esa apuesta (el flujo más complejo se pudo usar sin instrucciones en la gran mayoría de los casos), pero, sobre todo, confirmó por qué vale la pena testear antes de lanzar: el bug que encontró es exactamente el tipo de falla que le hubiera dado la razón, por las razones equivocadas, a la desconfianza que todo el research había identificado como el verdadero enemigo del hábito financiero.
-            </p>
+            <SectionTitle className="mb-8">Lo que me llevo</SectionTitle>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                { t: "El problema era emocional", d: "La hipótesis de apps complejas o frías se quedaba corta." },
+                { t: "La evidencia cambia el diseño", d: "Una sección entera salió cuando chocó con el research." },
+                { t: "Testear antes de lanzar", d: "El error que más importaba apareció recién con personas usando el producto." },
+              ].map(({ t, d }) => (
+                <Card key={t} className="p-6">
+                  <p className="text-lead font-semibold text-ink mb-2 leading-snug">{t}</p>
+                  <p className="text-body text-ink-body leading-normal">{d}</p>
+                </Card>
+              ))}
+            </div>
           </FadeSection>
 
           <FadeSection delay={.06}>
@@ -428,31 +364,10 @@ export function MilestoneCaseStudy() {
             </ul>
           </FadeSection>
 
-          <FadeSection delay={.08}>
-            <blockquote className="border-l-4 border-brand-orange pl-6 py-2">
-              <p className="text-lead text-ink-body leading-normal">
-                "La parte más valiosa de este proceso no fue diseñar la pantalla que se ve bien, sino sostener el rigor de research, testing y QA sobre el propio código el tiempo suficiente para que apareciera el problema que en verdad importaba, y no quedarme solo con el que era más fácil de ver."
-              </p>
-            </blockquote>
-          </FadeSection>
-
-          <FadeSection delay={.1}>
-            <Card className="p-8 text-center">
-              <p className="text-lead sm:text-title-sm font-extrabold leading-normal max-w-2xl mx-auto text-ink">
-                El hábito no se rompe por un mal día: quien deja de registrar encuentra una invitación a volver, no un castigo.
-              </p>
-              <p className="text-ink-body mt-4 text-body">
-                SEQ 6.55/7 en Metas, el flujo más complejo del producto · 88.9% completó el registro diario sin ayuda de nadie.
-              </p>
-              <p className="text-accent-text mt-4 eyebrow">
-                Proyecto individual · Diseño + desarrollo asistido por IA
-              </p>
-            </Card>
-          </FadeSection>
         </div>
       </section>
 
-            <ContributionSection items={[
+      <ContributionSection items={[
         { term: "Research", desc: "Entrevistas, benchmark y personas que mostraron el patrón de abandono y retorno del hábito, y la desconfianza como principal riesgo." },
         { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
         { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },
