@@ -1,423 +1,137 @@
-/**
- * MilestoneCaseStudy — case study de Milestone.
- * Header sticky con menú (índice del caso de estudio + navegación general)
- * y barra de progreso de lectura. Orden por importancia: resultados, problema,
- * decisiones (cada una con su pantalla) y proceso. El detalle de cada etapa
- * queda en su explorador, que filtra entre distintas vistas.
- */
-import "./milestoneFonts";
-import { ElementType } from "react";
-import { motion } from "motion/react";
-import { useNavigate } from "react-router";
-import {
-  ArrowLeft, ArrowRight, ExternalLink,
-  Users, Search, Lightbulb, Layers, CheckCircle,
-  Info, Compass,
-} from "lucide-react";
-import { MilestoneDiscoverExplorer } from "./MilestoneDiscoverExplorer";
-import { MilestoneDefineExplorer } from "./MilestoneDefineExplorer";
-import { MilestoneIdeateExplorer } from "./MilestoneIdeateExplorer";
-import { MilestonePrototypeExplorer } from "./MilestonePrototypeExplorer";
-import { MilestoneTestingExplorer } from "./MilestoneTestingExplorer";
-import { CaseStudyMenuNav } from "./CaseStudyMenuNav";
-import { Button } from "../ds/Button";
-import { Chip } from "../ds/Chip";
-import { Container } from "../ds/Container";
-import { Card } from "../ds/Card";
-import { SectionTitle, SectionLead } from "../ds/SectionHeading";
-import { FadeSection, StageLabel, ToolChips, ContributionSection, Shot, StageIntro, DecisionBlock } from "./CaseStudyParts";
-import { ScopeVisual, ArchitectureVisual, BuildVisual, GoalBugVisual } from "./MilestoneVisuals";
-import { scrollBehavior } from "../../utils/motion";
+/** Caso de estudio de Milestone. Estructura y piezas compartidas en CaseKit. */
+import { ExternalLink } from "lucide-react";
 import shotActivas from "../../../imports/Metas activas.png";
 import shotDetalle from "../../../imports/Vista detalle meta activa.png";
 import shotCreada from "../../../imports/Meta creada.png";
 import milestoneLogo from "../../../imports/milestone-logo.webp";
 import shotHome from "../../../imports/milestone-home.webp";
 import shotRegistrar from "../../../imports/milestone-registrar.webp";
-
-/* Fondo destacado del tema de Milestone (ver .case-milestone en theme.css). */
-const MILESTONE_NAVY = "bg-band";
+import { Button } from "../ds/Button";
+import { scrollBehavior } from "../../utils/motion";
+import { ContributionSection } from "./CaseStudyParts";
+import { CaseContact, CaseEnd, CaseHero, CaseShell, Decisions, Ficha, HeroShots, IdentityBoard, ProblemSection, Quote, Reflection, Results, Rows, Stage, Terms, Versus } from "./CaseKit";
+import { ArchitectureVisual, BuildVisual, GoalBugVisual, ScopeVisual } from "./MilestoneVisuals";
 
 const MILESTONE_APP_URL = "https://milestone-cc9af.web.app/";
 
-/* ─── Índice de secciones para el sheet ── */
-interface IndexSection { id: string; label: string; Icon: ElementType; }
-const INDEX_SECTIONS: IndexSection[] = [
-  { id: "inicio",      label: "Inicio",      Icon: Info },
-  { id: "resultados",  label: "Resultados",   Icon: CheckCircle },
-  { id: "empatizar",   label: "El problema",  Icon: Users },
-  { id: "decisiones",  label: "Decisiones",   Icon: Lightbulb },
-  { id: "definir",     label: "Alcance",      Icon: Search },
-  { id: "idear",       label: "Arquitectura", Icon: Layers },
-  { id: "prototipar",  label: "Construcción", Icon: Layers },
-  { id: "prueba",      label: "Testing",      Icon: CheckCircle },
-  { id: "reflexion",   label: "Aprendizajes", Icon: Compass },
-  { id: "aporte",      label: "Mi aporte",    Icon: Info },
-  { id: "contacto-caso", label: "Contacto",   Icon: Info },
-];
-
-/* Herramientas: ToolBadge resuelve el glifo por nombre */
-const TOOLS = ["Figma", "Flutter", "Firebase", "Claude Code", "Stitch", "Figma Make", "Lovable", "Maze", "Lápiz y Papel"];
-
-/* ─── Helpers compartidos ── */
-function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-}
-
-/* ─── Hero ── */
-const HERO_TAGS = ["Proyecto individual", "Spec-driven development", "App en producción"];
-
-function MilestoneHero() {
-  return (
-    <section id="inicio" aria-label="Presentación del caso de estudio"
-      className="relative overflow-hidden bg-page pt-28 md:pt-32 pb-16 md:pb-24 scroll-mt-20">
-
-      <Container layered className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-        <div>
-        <img src={milestoneLogo} alt="Logo de Milestone" width={88} height={88} className="mb-5 size-22" />
-        <motion.p
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow text-accent-text mb-8">
-          Caso de estudio · Milestone
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-stat sm:text-title font-extrabold leading-tight text-ink">
-          Milestone: <span className="text-link">registro financiero sin culpa</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-lead max-w-measure text-ink-body">
-          Una app de finanzas personales pensada para dar tranquilidad, no para exigir control.
-        </motion.p>
-
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {HERO_TAGS.map((tag) => <Chip as="li" key={tag} variant="tag">{tag}</Chip>)}
-        </ul>
-
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-col sm:flex-row items-start gap-3">
-          <Button href={MILESTONE_APP_URL} target="_blank" rel="noopener noreferrer">
-            Ir a Milestone
-            <ExternalLink aria-hidden="true" className="size-(--size-icon)" />
-            <span className="sr-only"> (se abre en una pestaña nueva)</span>
-          </Button>
-          <Button variant="secondary" onClick={() => scrollTo("decisiones")}>Ver decisiones</Button>
-        </motion.div>
-
-        </div>
-
-        <div className="flex items-start gap-3 sm:gap-6">
-          <Shot eager src={shotHome} alt="Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" className="w-[45%] max-w-60" />
-          <Shot eager src={shotRegistrar} alt="Registrar un ingreso o un gasto" className="w-[45%] max-w-60 mt-10" />
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   MAIN EXPORT
-═══════════════════════════════════════════════════════════ */
 export function MilestoneCaseStudy() {
-  const navigate = useNavigate();
-
-  /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
-
   return (
-    <div className="min-h-screen bg-surface transition-colors duration-300">
-      <CaseStudyMenuNav title="Milestone" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="case-milestone outline-none">
+    <CaseShell title="Milestone" theme="case-milestone" sections={[
+      ["resultados", "Resultados"], ["empatizar", "El problema"], ["decisiones", "Decisiones"], ["definir", "Alcance"],
+      ["idear", "Arquitectura"], ["identidad", "Identidad"], ["prototipar", "Construcción"], ["prueba", "Testing"], ["reflexion", "Aprendizajes"],
+    ]}>
+      <CaseHero logo={milestoneLogo} logoAlt="Logo de Milestone" eyebrow="Caso de estudio · Milestone"
+        title="Milestone:" accent="registro financiero sin culpa"
+        description="Una app de finanzas personales pensada para dar tranquilidad, no para exigir control."
+        tags={["Proyecto individual", "Spec-driven development", "App en producción"]}
+        visual={<HeroShots shots={[
+          { src: shotHome, alt: "Home de Milestone: «Retomá tu hábito», con un botón para definir una meta" },
+          { src: shotRegistrar, alt: "Registrar un ingreso o un gasto" },
+        ]} />}>
+        <Button href={MILESTONE_APP_URL} target="_blank" rel="noopener noreferrer">
+          Ir a Milestone
+          <ExternalLink aria-hidden="true" className="size-(--size-icon)" />
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </Button>
+        <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
+      </CaseHero>
 
-      {/* ── HERO ────────────────────────────────────────────────── */}
-      <MilestoneHero />
-
-      {/* ── FICHA ───────────────────────────────────────────────── */}
-      <section id="resumen" aria-label="Ficha del proyecto" className="py-10 bg-alt border-y border-divider scroll-mt-20">
-        <Container>
-          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: "Rol",     value: "Product Designer & Design Engineer" },
-              { label: "Formato", value: "Proyecto individual · 10 días" },
-              { label: "Sector",  value: "Finanzas personales (no maneja dinero real)" },
-              { label: "Stack",   value: "Flutter · Firebase · Claude Code · Figma" },
-            ].map(({ label, value }) => (
-              <div key={label}>
-                <dt className="eyebrow text-ink-muted mb-1.5">{label}</dt>
-                <dd className="text-body font-semibold text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6"><ToolChips names={TOOLS} /></div>
-        </Container>
-      </section>
-
-      {/* ── RESULTADOS ──────────────────────────────────────────── */}
-      <section id="resultados" className={`py-16 md:py-24 ${MILESTONE_NAVY} scroll-mt-20`}>
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="mb-10">
-            <SectionTitle className="text-white!">El flujo más complejo se pudo usar casi sin ayuda</SectionTitle>
-            <SectionLead className="mt-3 max-w-measure text-white/90!">5 sesiones moderadas 1:1 y un test no moderado en Maze.</SectionLead>
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-              <p className="text-display font-extrabold leading-tight text-link">6.55<span className="text-title-sm">/7</span></p>
-              <p className="text-lead text-ink leading-snug max-w-sm">de facilidad percibida en Metas, el flujo más complejo del producto (escala SEQ, 7 = muy fácil)</p>
-            </Card>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {[
-                { val: "88.9%", unit: "registró su día sin ayuda" },
-                { val: "17/20", unit: "tareas resueltas solas o con ayuda mínima" },
-                { val: "9",     unit: "correcciones publicadas en producción" },
-              ].map(({ val, unit }) => (
-                <Card key={val} className="p-6">
-                  <p className="text-stat font-extrabold text-link">{val}</p>
-                  <p className="text-ink-body text-body leading-snug mt-1">{unit}</p>
-                </Card>
-              ))}
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── EL PROBLEMA ─────────────────────────────────────────── */}
-      <section id="empatizar" className="py-16 md:py-24 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageLabel text="El problema" />
-            <SectionTitle className="mb-4">No faltaban herramientas: sostener el registro pesaba</SectionTitle>
-            <p className="text-body-lg text-ink-body max-w-measure leading-normal">
-              Rossana, Gabriel y María ya usaban algo para anotar, y las tres personas habían dejado de hacerlo.
-            </p>
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <ol className="grid gap-4 md:grid-cols-3">
-              {[
-                { n: "1", t: "Vuelve",    d: "Cuando se siente perdida con su plata." },
-                { n: "2", t: "Sostiene",  d: "Mientras recupera el control." },
-                { n: "3", t: "Abandona",  d: "Cuando se tranquiliza. Las apps la reciben con rojo, rachas rotas o silencio." },
-              ].map(({ n, t, d }) => (
-                <Card as="li" key={n} className="p-6">
-                  <p className="text-stat font-extrabold text-accent-text">{n}</p>
-                  <p className="text-lead font-semibold text-ink">{t}</p>
-                  <p className="text-body text-ink-body mt-1 leading-snug">{d}</p>
-                </Card>
-              ))}
-            </ol>
-            <blockquote className={`mt-4 rounded-card-featured ${MILESTONE_NAVY} text-white p-8 sm:p-12`}>
-              <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">
-                Milestone está pensada para quien vuelve, sin culpa.
-              </p>
-            </blockquote>
-          </FadeSection>
-          <FadeSection delay={.08}>
-            <MilestoneDiscoverExplorer />
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── DECISIONES ──────────────────────────────────────────── */}
-      <section id="decisiones" className={`py-16 md:py-24 scroll-mt-20 ${MILESTONE_NAVY}`}>
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-10">
-          <FadeSection>
-            <SectionTitle className="text-white!">Cuatro decisiones para que volver no cueste</SectionTitle>
-          </FadeSection>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <FadeSection>
-              <DecisionBlock
-                title="El Home invita a retomar, no reclama"
-                problem="Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio."
-                decision="«Retomá tu hábito» y un botón para definir una meta, sin números en rojo."
-                shot={{ src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" }} />
-            </FadeSection>
-            <FadeSection>
-              <DecisionBlock
-                title="Cada meta nueva se celebra"
-                problem="Registrar no tenía ningún cierre emocional."
-                decision="Una confirmación que reconoce el paso y propone el siguiente."
-                shot={{ src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" }} />
-            </FadeSection>
-            <FadeSection>
-              <DecisionBlock
-                title="Un atraso se muestra como algo que se puede resolver"
-                problem="Ver que se está en falta empuja a abandonar."
-                decision="La meta atrasada dice cuánto hace falta por mes para llegar."
-                shot={{ src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" }} />
-            </FadeSection>
-            <FadeSection>
-              <DecisionBlock
-                title="La ayuda aparece donde se la necesita"
-                problem="Nadie había pedido estudiar finanzas: habían pedido entender en el momento."
-                decision="Descarté la sección «Aprender» y la convertí en tips dentro de cada flujo."
-                shot={{ src: shotDetalle, alt: "Detalle de una meta con un tip de ahorro junto al botón de añadir" }} />
-            </FadeSection>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ALCANCE ─────────────────────────────────────────────── */}
-      <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageIntro stage="Alcance"
-              title="Una app para registrar, no una billetera"
-              lead="How Might We y el journey map de Sol dejaron el MVP en tres piezas, con el cierre emocional como diferencial frente a Wallet y Spendee."
-              visual={<ScopeVisual />} />
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <MilestoneDefineExplorer />
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── ARQUITECTURA ────────────────────────────────────────── */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-alt">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageIntro stage="Arquitectura"
-              title="De un card sorting a cinco secciones"
-              lead="El primer mapa incluía «Aprender». Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
-              visual={<ArchitectureVisual />} />
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <MilestoneIdeateExplorer />
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── CONSTRUCCIÓN ────────────────────────────────────────── */}
-      <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageIntro stage="Construcción"
-              title="Las decisiones fueron mías; la IA implementó"
-              lead="Cada pantalla de Figma pasó a una especificación y con eso dirigí a Claude Code en Flutter y Firebase."
-              visual={<BuildVisual />} />
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <MilestonePrototypeExplorer />
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── TESTING ─────────────────────────────────────────────── */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-alt">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageIntro stage="Testing"
-              title="Probar destapó una meta “lograda” sin estarlo"
-              lead="Era el error que más podía romper la confianza, justo lo que la investigación había señalado como enemigo del hábito. Corregí el cálculo y lo publiqué en producción."
-              visual={<GoalBugVisual />} />
-          </FadeSection>
-          <FadeSection delay={.05}>
-            <MilestoneTestingExplorer />
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── APRENDIZAJES ────────────────────────────────────────── */}
-      <section id="reflexion" className="py-16 md:py-20 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-10">
-          <FadeSection>
-            <SectionTitle className="mb-8">Lo que me llevo</SectionTitle>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                { t: "El problema era emocional", d: "La hipótesis de apps complejas o frías se quedaba corta." },
-                { t: "La evidencia cambia el diseño", d: "Una sección entera salió cuando chocó con el research." },
-                { t: "Testear antes de lanzar", d: "El error que más importaba apareció recién con personas usando el producto." },
-              ].map(({ t, d }) => (
-                <Card key={t} className="p-6">
-                  <p className="text-lead font-semibold text-ink mb-2 leading-snug">{t}</p>
-                  <p className="text-body text-ink-body leading-normal">{d}</p>
-                </Card>
-              ))}
-            </div>
-          </FadeSection>
-
-          <FadeSection delay={.06}>
-            <p className="eyebrow mb-3 text-accent-text">Roadmap</p>
-            <ul className="flex flex-wrap gap-2">
-              {[
-                "Feedback visual inmediato tras cada aporte a una meta",
-                "Vista de historial de metas cumplidas",
-                "Reforzar en el onboarding que Milestone registra plata, no la maneja",
-                "Simulador de ahorro y gamificación (Fase 2, ya definidos desde Define)",
-              ].map((item) => (
-                <Chip as="li" key={item} variant="tool" className="whitespace-normal">{item}</Chip>
-              ))}
-            </ul>
-          </FadeSection>
-
-        </div>
-      </section>
-
-      <ContributionSection background="bg-alt" items={[
-        { term: "Research", desc: "Entrevistas, benchmark y personas que mostraron el patrón de abandono y retorno del hábito, y la desconfianza como principal riesgo." },
-        { term: "Producto", desc: "Home rediseñado para recibir a quien vuelve: invita a ajustar la meta sin borrar el progreso ni mostrar números en rojo." },
-        { term: "Construcción", desc: "Producto funcionando en Flutter y Firebase, con construcción spec-driven asistida por Claude Code." },
-        { term: "Validación", desc: "5 sesiones moderadas 1:1 sobre Metas y un test no moderado en Maze sobre el registro diario, más un UAT propio." },
-        { term: "Calidad", desc: "Detección del bug crítico de integridad de datos y correcciones verificadas con flutter analyze y flutter build web." },
+      <Ficha tools={["Figma", "Flutter", "Firebase", "Claude Code", "Stitch", "Figma Make", "Lovable", "Maze", "Lápiz y Papel"]} items={[
+        ["Rol", "Product Designer & Design Engineer"],
+        ["Duración", "10 días"],
+        ["Sector", "Finanzas personales (no maneja dinero real)"],
+        ["Stack", "Flutter · Firebase"],
       ]} />
 
-      {/* ══════════════════════════════════════════
-          CONTACT CTA
-      ══════════════════════════════════════════ */}
-      <section id="contacto-caso" className="relative overflow-hidden bg-band py-24 md:py-32">
-        <Container size="narrow" layered className="text-center">
-          <FadeSection className="space-y-8">
-            <div className="space-y-4">
-              <p className="eyebrow text-white/90">¿Siguiente paso?</p>
-              <SectionTitle className="text-white!">
-                ¿Querés trabajar conmigo? <span className="text-brand-orange">Escribime.</span>
-              </SectionTitle>
-            </div>
-            <Button variant="on-brand" size="xl" className="py-4"
-              onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="contact_click"
-              data-ga-method="case_cta"
-              data-ga-category="CTA"
-              data-ga-label="Contactar - Milestone">
-              Ir a contacto
-            </Button>
-          </FadeSection>
-        </Container>
-      </section>
+      <Results title="El flujo más complejo se pudo usar casi sin ayuda"
+        lead="Lo probé en 5 sesiones moderadas y en un test no moderado en Maze."
+        value="6,55/7" text="de facilidad percibida en Metas, el flujo de ahorro (escala SEQ, 7 = muy fácil)"
+        stats={[
+          { val: "88,9 %", unit: "registró su día sin ayuda" },
+          { val: "17/20", unit: "tareas resueltas sin ayuda o con ayuda mínima" },
+          { val: "9", unit: "problemas detectados y corregidos" },
+        ]} />
 
-      {/* ══════════════════════════════════════════
-          NAVEGACIÓN
-      ══════════════════════════════════════════ */}
-      <section className="py-10 bg-page border-t border-divider">
-        <Container>
-          <FadeSection>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-                Volver al portfolio
-              </Button>
-              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/iupi")}>
-                Ver IUPI
-                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
-              </Button>
-            </div>
-          </FadeSection>
-        </Container>
-      </section>
+      <ProblemSection title="No faltaban herramientas: sostener el registro pesaba"
+        lead="Entrevisté a tres personas que ya anotaban sus gastos y habían dejado de hacerlo. Volvían al sentirse perdidas con su plata y abandonaban al recuperar la calma."
+        quote="Milestone está pensada para quien vuelve, sin culpa.">
+        <Rows head={["Lo que escuché", "Lo que entendí"]} items={[
+          ["«Capaz te olvidás un día y ya se te arruina el traqueo.» María", "Un solo olvido alcanza para abandonar"],
+          ["«Necesito algo que yo pueda decir: esto ya está pagado.» Rossana", "Registrar no tiene un cierre"],
+          ["«Cuando estoy cómodo trato de no darle bola.» Gabriel", "El hábito se corta cuando llega el alivio"],
+        ]} />
+      </ProblemSection>
 
-      {/* ══════════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════════ */}
-      </main>
-      <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">
-          © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
-        </p>
-      </footer>
-    </div>
+      <Decisions title="Cuatro decisiones para que volver no cueste" items={[
+        { title: "El Home invita a retomar, no reclama", problem: "Quien vuelve se encuentra con saldos en rojo, rachas rotas o silencio.", decision: "«Retomá tu hábito» y un botón para definir una meta, sin números en rojo.", shot: { src: shotHome, alt: "Home sin meta activa: «Retomá tu hábito» y el botón Definir meta" } },
+        { title: "Cada meta nueva se celebra", problem: "Anotar un gasto o un ahorro no se sentía como un avance.", decision: "Una confirmación que reconoce el paso y propone el siguiente.", shot: { src: shotCreada, alt: "Meta creada: «Hoy empezaste algo importante», con un tip de ahorro" } },
+        { title: "Un atraso se muestra como algo que se puede resolver", problem: "Ver que se está en falta empuja a abandonar.", decision: "La meta atrasada dice cuánto hace falta por mes para llegar.", shot: { src: shotActivas, alt: "Metas activas: en tiempo, atrasada con el monto mensual requerido, y adelantada" } },
+        { title: "La ayuda aparece donde se la necesita", problem: "Un consejo fuera de contexto no se aplica.", decision: "Tips cortos dentro de cada flujo, junto a la acción.", shot: { src: shotDetalle, alt: "Detalle de una meta con un tip de ahorro junto al botón de añadir" } },
+      ]} />
+
+      <Stage id="definir" stage="Alcance" title="Una app para registrar, no una billetera"
+        lead="Comparé Wallet y Spendee: ninguna ayuda a sostener el hábito. Ahí puse el foco de la primera versión."
+        visual={<ScopeVisual />}>
+        <Terms items={[
+          ["Entró", "Registro rápido, metas de ahorro, historial y tips."],
+          ["Quedó para después", "Simulador de ahorro, logros y exportar datos."],
+          ["Quedó afuera", "Conectar cuentas bancarias y compartir con otras personas."],
+        ]} />
+      </Stage>
+
+      <Stage id="idear" alt stage="Arquitectura" title="De un card sorting a cinco secciones"
+        lead="El primer mapa tenía seis. Al bajarlo a wireframes quedaron Home, Ahorro, Registrar, Historial y Perfil."
+        visual={<ArchitectureVisual />}>
+        <Versus no={["Descartado", "Una sección «Aprender»", "Estaba en el primer mapa, pero nadie había pedido estudiar finanzas."]}
+          yes={["Elegido", "Aprender mientras se usa", "Las entrevistas pedían entender en el momento. La sección se disolvió dentro de los otros flujos."]} />
+      </Stage>
+
+      <Stage id="identidad" stage="Identidad" title="Que se sienta un acompañante, no un banco"
+        lead="Alejé el color y el tono de la estética financiera. Los componentes parten de Material Design 3, con ajustes propios."
+        visual={<img src={milestoneLogo} alt="Logo de Milestone" loading="lazy" className="mx-auto size-44" />}>
+        <IdentityBoard type="Manrope" colors={[
+          { hex: "#4A4E78", name: "Azul", role: "Marca y acciones" },
+          { hex: "#B08B5A", name: "Arena", role: "Acentos", dark: true },
+          { hex: "#7C9885", name: "Salvia", role: "Ingresos, metas y logros", dark: true },
+        ]} />
+      </Stage>
+
+      <Stage id="prototipar" alt stage="Construcción" title="Las decisiones fueron mías; la IA implementó"
+        lead="Diseñé primero un flujo completo, Metas, para sentar las bases del sistema. El resto se apoyó en él."
+        visual={<BuildVisual />}>
+        <Terms items={[
+          ["Especifiqué", "Cada pantalla de Figma se tradujo en instrucciones sin ambigüedad."],
+          ["Dirigí", "Claude Code construyó la app a partir de esas instrucciones."],
+          ["Verifiqué", "Probé cada cambio antes de publicarlo."],
+        ]} />
+      </Stage>
+
+      <Stage id="prueba" stage="Testing" title="Probar destapó una meta «lograda» sin estarlo"
+        lead="Hernán creó una meta de $20.000, agregó $5.000 y la app la dio por cumplida. Era el error que más podía romper la confianza: corregí el cálculo y lo publiqué."
+        visual={<GoalBugVisual />}>
+        <Rows head={["Qué más encontré", "Qué cambié"]} items={[
+          ["Los formularios no avisaban los errores", "Un mensaje en cada campo"],
+          ["El botón «+» respondía solo en una mitad", "Toda su superficie se puede tocar"],
+          ["Para editar había que acertarle al ícono", "Alcanza con tocar la fila"],
+          ["En el celular, la web mostraba un marco de demostración", "Se adapta a la pantalla real"],
+        ]} />
+        <Quote by="Agustina, al completar su meta en una sesión">«Es como ese festejo por algo propio.»</Quote>
+      </Stage>
+
+      <Reflection alt title="Lo que me llevo" cards={[
+        ["El problema era emocional", "Mi hipótesis de apps complejas o frías se quedaba corta."],
+        ["La evidencia cambia el diseño", "Una sección entera salió cuando chocó con las entrevistas."],
+        ["Testear antes de lanzar", "El error más importante apareció recién con personas usando el producto."],
+      ]} roadmap={["Respuesta visual al sumar a una meta", "Historial de metas cumplidas", "Aclarar en el onboarding que la app no maneja plata"]} />
+
+      <ContributionSection items={[
+        { term: "Investigación", desc: "Entrevistas, comparación de apps y card sorting." },
+        { term: "Diseño", desc: "Arquitectura, identidad, sistema de componentes y pantallas." },
+        { term: "Construcción", desc: "Especificación y dirección del desarrollo con IA." },
+        { term: "Testing", desc: "Planificación, sesiones, análisis y correcciones." },
+      ]} />
+      <CaseContact name="Milestone" />
+      <CaseEnd next="/case-study/iupi" nextLabel="Ver IUPI" />
+    </CaseShell>
   );
 }

@@ -52,7 +52,7 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron 
 
 ## Estructura de un caso (decisiones tomadas)
 
-Las piezas están en `CaseKit.tsx`; Milestone es el modelo.
+Las piezas están en `CaseKit.tsx` y los cinco casos las usan. `Quote`: dos por caso, como mucho.
 
 1. Orden: portada, ficha, resultados, problema, decisiones, etapas, aprendizajes, «Mi aporte», contacto.
 2. Cada título es una conclusión, con dos o tres líneas debajo. Cada dato aparece una sola vez.

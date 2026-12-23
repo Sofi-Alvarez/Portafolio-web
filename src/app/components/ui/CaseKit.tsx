@@ -196,6 +196,18 @@ export function Results({ title, lead, value, text, stats, proof }: {
   );
 }
 
+/** Una frase para recordar. Como mucho, dos por caso. */
+export function Quote({ by, children }: { by?: string; children: ReactNode }) {
+  return (
+    <FadeSection>
+      <blockquote className="rounded-card-featured bg-band text-white p-8 sm:p-12">
+        <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">{children}</p>
+        {by && <footer className="mt-4 text-body text-white/90">{by}</footer>}
+      </blockquote>
+    </FadeSection>
+  );
+}
+
 /** La evidencia (`children`) la elige cada caso; cierra con una frase. */
 export function ProblemSection({ title, lead, quote, by, children }: {
   title: string; lead: string; quote: string; by?: string; children: ReactNode;
@@ -209,12 +221,7 @@ export function ProblemSection({ title, lead, quote, by, children }: {
           <p className="text-body-lg text-ink-body max-w-measure leading-normal">{lead}</p>
         </FadeSection>
         {children}
-        <FadeSection>
-          <blockquote className="rounded-card-featured bg-band text-white p-8 sm:p-12">
-            <p className="text-title-sm sm:text-stat font-extrabold leading-snug max-w-measure">{quote}</p>
-            {by && <footer className="mt-4 text-body text-white/90">{by}</footer>}
-          </blockquote>
-        </FadeSection>
+        <Quote by={by}>{quote}</Quote>
       </div>
     </section>
   );

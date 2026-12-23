@@ -112,7 +112,7 @@ export function PortfolioCaseStudy() {
         lead="Sin pruebas con usuarios, me apoyé en heurísticas, devoluciones de otros diseñadores y mi propia relectura."
         visual={<Pair items={[
           { when: "Antes", src: mAntes, alt: "Versión anterior del caso Milestone: el problema contado en párrafos largos" },
-          { when: "Después", src: mDespues, alt: "Versión actual: una conclusión, dos líneas y tarjetas" },
+          { when: "Después", src: mDespues, alt: "Versión actual: una conclusión, tres líneas y las entrevistas en pares" },
         ]} />}>
         <Rows head={["Lo que no funcionaba", "Lo que cambié"]} items={[
           ["Párrafos largos para explicar cada etapa", "Un título que concluye y dos líneas"],
