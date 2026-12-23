@@ -1,35 +1,27 @@
-import { ElementType, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router";
-import {
-  ArrowLeft, ArrowRight,
-  Users, Search, Lightbulb, Layers, CheckCircle,
-  PenLine, Code2, Palette, LayoutDashboard, Smartphone,
-  Eye, BookOpen, Briefcase, Info, Route, Github, ExternalLink,
-} from "lucide-react";
+import { motion } from "motion/react";
+import { Users, Code2, Palette, LayoutDashboard, Smartphone, Eye, Briefcase, Info, ExternalLink } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
-import { portfolioPort } from "../../../imports/portfolioPortImage";
-import vibeDesign1 from "../../../imports/Portfolio vibe-design1.webp";
-import vibeDesign2 from "../../../imports/Portfolio vibe-design2.webp";
 import { Button } from "../ds/Button";
-import { Container } from "../ds/Container";
-import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
+import { FadeSection, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
+
+import mHome from "../../../imports/pf-home.webp";
+import mProyectos from "../../../imports/pf-proyectos.webp";
+import mCaso from "../../../imports/pf-caso.webp";
+import mDark from "../../../imports/pf-dark.webp";
+import mA11y from "../../../imports/pf-a11y.webp";
+import dClaro from "../../../imports/pf-desk.webp";
+import dOscuro from "../../../imports/pf-desk-dark.webp";
+import dCaso from "../../../imports/pf-desk-caso.webp";
+import { ExternalLink as HeroLink } from "lucide-react";
+import { CaseHero, HeroShots, Ficha, Results, ProblemSection, Decisions, Stage, Reflection, Detail, CaseContact, CaseEnd, Pair } from "./CaseKit";
+import { WireFlow, type Step as FlowStep } from "./WireFlow";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 /* ─── Steps ──────────────────────────────────────────────────────────────── */
-interface Step { id: string; num: string; label: string; Icon: ElementType; }
-const STEPS: Step[] = [
-  { id: "empatizar",  num: "01", label: "Empatizar",  Icon: Users },
-  { id: "definir",    num: "02", label: "Definir",    Icon: Search },
-  { id: "idear",      num: "03", label: "Idear",      Icon: Lightbulb },
-  { id: "prototipar", num: "04", label: "Prototipar", Icon: Layers },
-  { id: "prueba",     num: "05", label: "Prueba",     Icon: CheckCircle },
-];
 
 const TOOL_NAMES = ["Figma Make", "Lápiz y Papel", "Claude Code", "Lovable", "ChatGPT"];
 
@@ -41,11 +33,29 @@ function scrollTo(id: string) {
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
+/* Recorridos sobre capturas del propio sitio. */
+const FLOW_ESTRUCTURA: FlowStep[] = [
+  { src: mHome, tap: [70, 75] },
+  { src: mProyectos, tap: [15, 94] },
+  { src: mCaso },
+];
+const FLOW_CONSTRUIDO: FlowStep[] = [
+  { src: mHome, tap: [83, 4] },
+  { src: mDark, tap: [83, 4] },
+];
+
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio",      label: "Inicio", Icon: Info },
-  { id: "resumen",     label: "El proyecto",   Icon: Info },
-  { id: "metodologia", label: "Metodología",   Icon: Route },
-  ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon })),
+  { id: "inicio", label: "Inicio", Icon: Info },
+  { id: "resultados", label: "Resultados", Icon: Info },
+  { id: "empatizar", label: "El problema", Icon: Info },
+  { id: "decisiones", label: "Decisiones", Icon: Info },
+  { id: "definir", label: "Estructura", Icon: Info },
+  { id: "idear", label: "Sistema visual", Icon: Info },
+  { id: "prototipar", label: "Construcción", Icon: Info },
+  { id: "prueba", label: "Validación", Icon: Info },
+  { id: "reflexion", label: "Aprendizajes", Icon: Info },
+  { id: "aporte", label: "Mi aporte", Icon: Info },
+  { id: "contacto-caso", label: "Contacto", Icon: Info },
 ];
 
 /* ─── Portfolio IA Diagram ───────────────────────────────────────────────── */
@@ -240,153 +250,49 @@ function AIBuildDiagram() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function PortfolioCaseStudy() {
-  const navigate = useNavigate();
-
-  /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
-
   return (
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title="Portfolio Web" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="case-portfolio outline-none">
 
-      {/* ── HERO ────────────────────────────────────────────────── */}
-      <div id="inicio">
-        <CaseStudyHero
-          badgeLabel="Caso de estudio · Portfolio Web"
-          titlePrefix="Portfolio Web:"
-          titleAccent="diseñado y programado"
-          description="De brief en blanco a producto publicado: un portfolio diseñado por mí e implementado con Claude Code, con desarrollo asistido por IA."
-          tags={["Proyecto personal", "Diseño + desarrollo con IA", "2025"]}
-          image={portfolioPort}
-          imageAlt="Portfolio Web: vista general"
-          imageDesktop={vibeDesign1}
-          imageMobileSmall={vibeDesign2}
-          variant="desktop-phone"
-        />
-      </div>
+      <CaseHero eyebrow="Caso de estudio · Portfolio Web" title="Portfolio Web:" accent="diseñado y programado"
+        description="De brief en blanco a producto publicado: un portfolio diseñado por mí e implementado con Claude Code, con desarrollo asistido por IA."
+        tags={["Proyecto personal", "Diseño + desarrollo con IA", "2025"]}
+        visual={<HeroShots shots={[{ src: mHome, alt: "Inicio del portfolio en el celular" }, { src: mProyectos, alt: "Proyectos seleccionados en el celular" }]} />}>
+        <Button href="https://github.com/Sofi-Alvarez/Portafolio-web" target="_blank" rel="noopener noreferrer">
+          Ver el código
+          <HeroLink aria-hidden="true" className="size-(--size-icon)" />
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </Button>
+        <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
+      </CaseHero>
 
-      {/* ── DESCRIPCIÓN + FICHA ─────────────────────────────────── */}
-      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection>
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-              <div className="space-y-6">
-                <SectionTitle>Un portfolio que muestra el proceso, no solo el resultado</SectionTitle>
-                {/* Éxito logrado — primer párrafo */}
+      <Ficha items={[["Rol", "Product Designer & Design Engineer"], ["Duración", "2 semanas"], ["Sector", "Portfolio personal"], ["Stack", "React · TypeScript · Tailwind · Vercel"]]} tools={TOOL_NAMES} />
+
+      <Results title="De un HTML de 33 MB a un sitio modular" lead="Publicado y validado con heurísticas y feedback de otros diseñadores, sin testeo con usuarios."
+        value="5" text="casos de estudio con un solo sistema compartido con el home, en modo claro y oscuro"
+        stats={[
+          // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimado" y actualizar junto con Projects.tsx (ver CLAUDE.md)
+          { val: "275 KB", unit: "carga inicial estimada, 35 % menos que antes" },
+          { val: "4/4", unit: "heurísticas documentadas como cumplidas, en mi propia revisión" },
+        ]} />
+
+      <ProblemSection title="Quien revisa un portfolio decide en segundos" lead="Sin entrevistas formales: analicé qué necesita ver cada visitante y cómo lo resuelven otros portfolios."
+        cards={[["Reclutadores", "Buscan proceso y criterio, con claridad y jerarquía."], ["Clientes potenciales", "Buscan evidencia de problemas reales resueltos."], ["Otros diseñadores", "Miran decisiones, design system y coherencia."]]}
+        quote="Mostrar solo resultados finales no demuestra criterio.">
+        <Detail label="Ver la investigación y el benchmark">
+        <div className="max-w-measure space-y-4 pb-10">
                 <p className="text-body-lg text-ink-body leading-normal">
                   Este portfolio existe porque el trabajo de una diseñadora no puede vivir en carpetas locales. El resultado, el propio sitio que estás viendo, es también el punto de partida de la historia:{" "}
                   <strong className="font-semibold text-link">design system propio, cinco casos de estudio completos, modo claro y oscuro, diseño responsive y transiciones de página</strong>, hecho en 2 semanas.
                 </p>
-                {/* Método — segundo párrafo */}
                 <p className="text-body-lg text-ink-body leading-normal">
                   La metodología fue tan importante como el resultado:{" "}
                   <strong className="font-semibold text-ink">desarrollo asistido por IA con Claude Code</strong>. El sitio arrancó como un export de Figma Make y evolucionó en código, con diseño y desarrollo en paralelo y cada cambio por ramas y pull requests. Las decisiones de diseño son mías; la IA implementa. Cada decisión visual se validó con heurísticas, feedback de otros diseñadores y principios de referentes del diseño.
                 </p>
-                <p>
-                  <a href="https://github.com/Sofi-Alvarez/Portafolio-web" target="_blank" rel="noopener noreferrer"
-                    data-ga-action="code_click" data-ga-category="CTA" data-ga-label="Código Portfolio"
-                    className="inline-flex items-center gap-2 min-h-11 text-caption font-semibold text-link hover:underline">
-                    <Github className="w-4 h-4" />
-                    Ver el código en GitHub
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  <span className="sr-only"> (se abre en una pestaña nueva)</span></a>
-                </p>
-                <div className="pt-2">
-                  <p className="text-caption eyebrow text-ink-muted mb-4">Herramientas utilizadas</p>
-                  <div className="flex flex-wrap gap-3">
-                    <ToolChips names={TOOL_NAMES} />
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {[
-                    { label: "Rol",          value: "Product Designer & Design Engineer" },
-                    { label: "Sector",       value: "Portfolio personal" },
-                    { label: "Duración",     value: "2 semanas" },
-                    { label: "Herramientas", value: "Figma Make · Claude Code · Lovable" },
-                    { label: "Stack",        value: "React · TypeScript · Tailwind · Vercel" },
-                    { label: "Resultado",    value: "De un HTML único de 33 MB a un sitio modular con 5 casos de estudio" },
-                  ].map(({ label, value }, idx) => (
-                    <motion.div key={label} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }} transition={{ duration: .55, delay: idx * .08 }}
-                      whileHover={{ y: -3, boxShadow: "0 8px 24px rgba(2,89,89,.12)" }}
-                      className="bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow">
-                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
-                      <p className="text-link text-caption font-semibold">{value}</p>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Validation note */}
-                <div className="rounded-inner border border-divider bg-surface p-4 mt-2">
-                  <p className="eyebrow text-ink-muted mb-2">Método de validación</p>
-                  <div className="space-y-1.5">
-                    {[
-                      "Heurísticas de Nielsen (10 principios)",
-                      "Feedback de otros diseñadores",
-                      "Principios de referentes del diseño (Norman, Rams)",
-                    ].map((v) => (
-                      <p key={v} className="text-caption text-ink-body flex items-start gap-2">
-                        <span className="text-link mt-0.5 flex-shrink-0">✓</span>{v}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </FadeSection>
         </div>
-      </section>
-
-      {/* ── STAR / LOGRO ────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-page">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+        <div className=" space-y-12">
           <FadeSection>
-            <p className="eyebrow text-accent-text mb-6">
-              ★ Logro del proyecto
-            </p>
-            <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Un HTML de 33 MB no podía mostrar criterio de diseño. Lo rehice como un sitio modular, con{" "}
-              <span className="text-link">un solo sistema</span> para el home y los cinco casos, en 2 semanas."
-            </blockquote>
-            {/* STAR diagram */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-              {[
-                { label: "Situación", desc: "Un HTML único de 33 MB, pesado de abrir y de mantener, que no mostraba proceso ni criterio de diseño" },
-                { label: "Tarea",     desc: "Rediseñar y desarrollar el portfolio completo desde cero" },
-                { label: "Acción",    desc: "Desarrollo asistido por IA con Claude Code + iteraciones heurísticas continuas" },
-                { label: "Resultado", desc: "5 casos de estudio · Modo oscuro · Responsive · 2 semanas" },
-              ].map(({ label, desc }) => (
-                <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
-                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
-                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── PROCESO ─────────────────────────────────────────────── */}
-      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>Mi proceso de diseño</SectionTitle>
-            <p className="text-ink-muted mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
-          </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          01 · EMPATIZAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-3">Quien revisa un portfolio decide en segundos</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El usuario más importante de este portfolio era yo misma, pero representando a todos los que llegarían después. Sin entrevistas formales ni encuestas, la investigación fue analítica: ¿qué necesita ver un reclutador de UX/UI en menos de 30 segundos? ¿Qué comunica un portfolio antes de que se lea una sola línea?
             </p>
@@ -454,16 +360,22 @@ export function PortfolioCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </ProblemSection>
 
-      {/* ══════════════════════════════════════════════════════════
-          02 · DEFINIR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Decisions title="Cuatro decisiones para que se entienda rápido" items={[
+        { title: "Cada proyecto cuenta una historia", problem: "Una galería de pantallas no muestra cómo se decide.", decision: "Tarjetas con contexto y un caso de estudio por proyecto.", shot: { src: mProyectos, alt: "Tarjeta de proyecto con etiquetas, descripción y dato destacado" } },
+        { title: "Volver está siempre a mano", problem: "Dentro de un caso largo es fácil perderse.", decision: "Un botón fijo para volver al inicio y el índice del caso.", shot: { src: dCaso, alt: "Un caso de estudio en desktop, con «Volver al inicio» arriba", wide: true } },
+        { title: "Oscuro es un tema, no un filtro", problem: "Invertir colores rompe el contraste y la marca.", decision: "El teal se aclara y los fondos se redefinen con tokens propios.", shot: { src: dOscuro, alt: "Inicio del portfolio en modo oscuro", wide: true } },
+        { title: "La accesibilidad a un toque", problem: "No todas las personas leen la pantalla igual.", decision: "Un panel con perfiles y ajustes de texto, contraste y movimiento.", shot: { src: mA11y, alt: "Panel de accesibilidad abierto en el celular" } },
+      ]} />
+
+      <Stage id="definir" stage="Estructura" title="Un caso por proyecto, con el proceso a la vista"
+        lead="Quién soy, qué hago y cómo pienso: del inicio al proyecto y del proyecto a su caso."
+        visual={<WireFlow steps={FLOW_ESTRUCTURA} label="Recorrido: del inicio a los proyectos y de un proyecto a su caso de estudio" />}>
+        <Detail label="Ver la arquitectura de información">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-3">Un caso por proyecto, con el proceso a la vista</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Con el hallazgo central claro, se definió la estructura del portfolio en base a una premisa: cada proyecto debe contar una historia, no solo mostrar pantallas. La arquitectura de información responde a tres preguntas que se hace cualquier visitante al llegar.
             </p>
@@ -537,16 +449,15 @@ export function PortfolioCaseStudy() {
             </p>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          03 · IDEAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="idear" alt stage="Sistema visual" title="Un solo sistema para el home y los cinco casos"
+        lead="Dos colores complementarios, una tipografía y componentes compartidos, en claro y oscuro."
+        visual={<WireFlow steps={FLOW_CONSTRUIDO} label="El inicio del portfolio cambiando de modo claro a oscuro" />}>
+        <Detail label="Ver paleta, tipografía y principios">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="03 · Idear" />
-            <SectionTitle className="mb-3">Un solo sistema para el home y los cinco casos</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Antes de escribir una línea de código, se definieron los fundamentos visuales: un sistema de color basado en dos colores primarios complementarios, una tipografía única con alta legibilidad y un conjunto de microinteracciones coherentes. El resultado es el mismo Design System que aplico a mis proyectos de clientes.
             </p>
@@ -619,16 +530,15 @@ export function PortfolioCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          04 · PROTOTIPAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="prototipar" stage="Construcción" title="El prototipo es el producto final"
+        lead="Diseño y desarrollo en paralelo: boceto, especificación, Claude Code y revisión en el navegador."
+        visual={<div className="space-y-4"><img src={dClaro} alt="El portfolio publicado, en desktop" loading="lazy" className="w-full rounded-card border border-divider shadow-capture" /></div>}>
+        <Detail label="Ver el proceso, el stack y los componentes">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="04 · Prototipar" />
-            <SectionTitle className="mb-3">Construcción directa en código</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El portfolio arrancó como un export de Figma Make y evolucionó directamente en React + TypeScript, sin un prototipo de alta fidelidad aparte. Diseño y desarrollo avanzaron en paralelo: boceto, especificación y prompt, Claude Code, resultado en el navegador, revisión de diseño y siguiente iteración, cada cambio en su rama y su pull request.
             </p>
@@ -668,24 +578,7 @@ export function PortfolioCaseStudy() {
             </div>
           </FadeSection>
 
-          {/* 3 Metrics */}
-          <FadeSection delay={.09}>
-            <div className="grid grid-cols-3 gap-5 text-center">
-              {[
-                { val: "5",      unit: "casos de estudio", sub: "completos y documentados" },
-                { val: "2",      unit: "semanas",          sub: "de concepto a producto publicado" },
-                // TODO: cifra ESTIMADA (medida en local). Re-medir sobre el sitio publicado, quitar "estimado" y actualizar junto con Projects.tsx (ver CLAUDE.md)
-                { val: "275 KB", unit: "carga inicial", sub: "estimada, 35 % menos que antes" },
-              ].map(({ val, unit, sub }) => (
-                <motion.div key={unit} whileHover={{ scale: 1.04 }}
-                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
-                  <p className="text-stat font-extrabold text-link mb-1">{val}</p>
-                  <p className="text-ink font-semibold text-caption">{unit}</p>
-                  <p className="text-ink-muted text-caption mt-0.5">{sub}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
+
 
           {/* Flow diagram */}
           <FadeSection delay={.1}>
@@ -718,16 +611,15 @@ export function PortfolioCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          05 · PRUEBA
-      ══════════════════════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="prueba" alt stage="Validación" title="Sin usuarios, validado con heurísticas y colegas"
+        lead="No invento métricas: la revisión fue heurística, con otros diseñadores y contra referentes."
+        visual={<Pair items={[{ when: "Claro", src: mHome, alt: "Inicio en modo claro" }, { when: "Oscuro", src: mDark, alt: "Inicio en modo oscuro" }]} />}>
+        <Detail label="Ver los métodos y la tabla heurística">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-3">Sin usuarios, validado con heurísticas y feedback de diseñadores</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               <strong className="font-semibold text-ink">No hay datos de testeo con usuarios reales.</strong> Este es un producto nuevo y aún no se realizaron pruebas formales con personas externas. La transparencia en este punto es una decisión de diseño: no inventar métricas que no existen.
             </p>
@@ -856,9 +748,13 @@ export function PortfolioCaseStudy() {
             </blockquote>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-            <ContributionSection items={[
+      <Reflection title="Lo que me llevo" cards={[["La IA implementa, yo decido", "Acelera el ciclo y exige saber por qué algo funciona."], ["El peso también es diseño", "Un portfolio que tarda en abrir ya empezó mal."], ["Sin datos, se dice", "La validación con usuarios queda como próximo paso."]]} roadmap={["Testeo con usuarios reales", "Métricas de engagement", "Colores de marca como tokens", "Blog de diseño"]}>
+      </Reflection>
+
+      <ContributionSection background="bg-alt" items={[
         { term: "Research", desc: "Análisis de cómo otros portfolios muestran (o no) su proceso, y de quién los revisa." },
         { term: "Arquitectura", desc: "Estructura del sitio: identidad, showcase de proyectos y casos de estudio con proceso real." },
         { term: "Design system", desc: "Tokens, componentes y reglas compartidos por el home y los cinco casos, con modo claro y oscuro." },
@@ -866,58 +762,11 @@ export function PortfolioCaseStudy() {
         { term: "Validación", desc: "Evaluación con heurísticas de Nielsen y feedback de otros diseñadores, sin usuarios reales." },
       ]} />
 
-      {/* ══════════════════════════════════════════
-          CONTACT CTA
-      ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container size="narrow" layered className="text-center">
-          <FadeSection className="space-y-8">
-            <div className="space-y-4">
-              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
-              <SectionTitle>
-                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
-              </SectionTitle>
-            </div>
-            <Button size="xl" className="py-4"
-              onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="contact_click"
-              data-ga-method="case_cta"
-              data-ga-category="CTA"
-              data-ga-label="Contactar - Portfolio">
-              Ir a contacto
-            </Button>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          NAVEGACIÓN
-      ══════════════════════════════════════════ */}
-      <section className="py-10 bg-page border-t border-divider">
-        <Container>
-          <FadeSection>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-                Volver al portfolio
-              </Button>
-              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/+bank")}>
-                Ver Mas+ Bank
-                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
-              </Button>
-            </div>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════════ */}
+      <CaseContact name="Portfolio Web" />
+      <CaseEnd next="/case-study/+bank" nextLabel="Ver Mas+ Bank" />
       </main>
       <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">
-          © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
-        </p>
+        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
       </footer>
     </div>
   );

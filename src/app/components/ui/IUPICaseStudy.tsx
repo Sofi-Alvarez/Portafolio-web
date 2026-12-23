@@ -1,46 +1,42 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router";
-import {
-  ArrowLeft, ArrowRight,
-  Users, Search, Lightbulb, Layers, CheckCircle,
-  TrendingUp, Award, PenLine, Info, Route,
-} from "lucide-react";
-import { SiFigma, SiNotion, SiJira } from "react-icons/si";
+import { useRef, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight, Users, Search, Layers, CheckCircle, TrendingUp, Award, Info } from "lucide-react";
+import { SiFigma } from "react-icons/si";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
-import iupiPort from "../../../imports/iupi port.jpg";
 import iupiExploracion from "../../../imports/iupi-exploracion.webp";
 import iupiErrores from "../../../imports/iupi-errores.webp";
 import iupiOnboarding from "../../../imports/iupi-onboarding.webp";
 import iupiDashboard from "../../../imports/iupi-dashboard.webp";
-import iupi1 from "../../../imports/IUPI1.svg";
-import iupi2 from "../../../imports/IUPI2.svg";
 import iupiCapital from "../../../imports/iupi-capital.webp";
 import iupiMercado from "../../../imports/iupi-mercado.webp";
 import iupiCripto from "../../../imports/iupi-cripto.webp";
 import iupiComunidad from "../../../imports/iupi-comunidad.webp";
-import iupiCertificado from "../../../imports/iupi-certificado.png";
 import { Button } from "../ds/Button";
-import { Container } from "../ds/Container";
-import { SectionTitle, SectionLead } from "../ds/SectionHeading";
+import { SectionTitle } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, ContributionSection } from "./CaseStudyParts";
+import { FadeSection, ToolChips, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
 import { readableTextOn } from "../../utils/color";
 
-/* ─── Pasos del proceso ─────────────────────────────────────────────────── */
-interface Step {
-  id: string; num: string; label: string;
-  Icon: React.ElementType; color: string;
-}
-const STEPS: Step[] = [
-  { id: "empatizar",  num: "01", label: "Empatizar",  Icon: Users,       color: "#025959" },
-  { id: "definir",    num: "02", label: "Definir",    Icon: Search,      color: "#025959" },
-  { id: "idear",      num: "03", label: "Idear",      Icon: Lightbulb,   color: "#FF8300" },
-  { id: "prototipar", num: "04", label: "Prototipar", Icon: Layers,      color: "#025959" },
-  { id: "prueba",     num: "05", label: "Prueba",     Icon: CheckCircle, color: "#FF8300" },
-];
+import iupiLogo from "../../../imports/IUPI logo.webp";
+import homeCapital from "../../../imports/fig-iupi-home-capital.webp";
+import homeCripto from "../../../imports/fig-iupi-home-cripto.webp";
+import shotPerfil from "../../../imports/fig-iupi-perfil.webp";
+import shotAgregar from "../../../imports/fig-iupi-objetivos.webp";
+import shotInvertir from "../../../imports/fig-iupi-invertir.webp";
+import wLogin from "../../../imports/wire-iupi-e1.webp";
+import wRegistro from "../../../imports/wire-iupi-e2.webp";
+import wCompletar from "../../../imports/wire-iupi-e3.webp";
+import wInversor from "../../../imports/wire-iupi-o3.webp";
+import wCodigo from "../../../imports/wire-iupi-r0.webp";
+import wOk from "../../../imports/wire-iupi-r1.webp";
+import wError from "../../../imports/wire-iupi-r2.webp";
+import wHome from "../../../imports/wire-iupi-home.webp";
+import { ExternalLink as HeroLink } from "lucide-react";
+import { CaseHero, HeroShots, Ficha, Results, ProblemSection, Decisions, Stage, Reflection, Detail, CaseContact, CaseEnd, Pair } from "./CaseKit";
+import { WireFlow, type Step as FlowStep } from "./WireFlow";
+
 
 /* ─── Datos del proyecto ────────────────────────────────────────────────── */
 const FUNCS = [
@@ -65,12 +61,32 @@ function scrollTo(id: string) {
 /* ════════════════════════════════════════════════════════════
    ÍNDICE — para el menú hamburguesa compartido (CaseStudyMenuNav)
 ════════════════════════════════════════════════════════════ */
+/* Recorridos sobre los wireframes en papel. */
+const WIRE_ACCESO: FlowStep[] = [
+  { src: wLogin, tap: [66, 87] },
+  { src: wRegistro, tap: [50, 74] },
+  { src: wCompletar, tap: [50, 80] },
+  { src: wInversor, tap: [50, 82] },
+];
+const WIRE_VERIFICAR: FlowStep[] = [
+  { src: wCodigo, tap: [50, 63] },
+  { src: wError, tap: [52, 80] },
+  { src: wCodigo, tap: [50, 63] },
+  { src: wOk },
+];
+
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio",      label: "Inicio",         Icon: Info },
-  { id: "resumen",     label: "El proyecto",  Icon: Info },
-  { id: "metodologia", label: "Metodología",  Icon: Route },
-  ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon })),
-  { id: "impacto",     label: "Impacto",      Icon: TrendingUp },
+  { id: "inicio", label: "Inicio", Icon: Info },
+  { id: "resultados", label: "Resultados", Icon: Info },
+  { id: "empatizar", label: "El problema", Icon: Info },
+  { id: "decisiones", label: "Decisiones", Icon: Info },
+  { id: "definir", label: "Arquitectura", Icon: Info },
+  { id: "idear", label: "Identidad", Icon: Info },
+  { id: "prototipar", label: "Prototipo", Icon: Info },
+  { id: "prueba", label: "Validación", Icon: Info },
+  { id: "reflexion", label: "Impacto", Icon: Info },
+  { id: "aporte", label: "Mi aporte", Icon: Info },
+  { id: "contacto-caso", label: "Contacto", Icon: Info },
 ];
 
 /* ════════════════════════════════════════════════════════════
@@ -198,43 +214,34 @@ function WireframeCarousel({ items }: { items: WireframeItem[] }) {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function IUPICaseStudy() {
-  const navigate = useNavigate();
-
-  /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
-
   return (
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title="IUPI" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="case-iupi outline-none">
 
-      {/* ══════════════════════════════════════════
-          1. HERO
-      ══════════════════════════════════════════ */}
-      <div id="inicio">
-        <CaseStudyHero
-          badgeLabel="Caso de estudio · IUPI"
-          titlePrefix="IUPI:"
-          titleAccent="fintech de ahorro e inversión"
-          description="Una experiencia fintech pensada para incluir financieramente a la población argentina: simple, segura y amigable, incluso en un contexto económico complejo."
-          tags={["UX/UI Designer", "Fintech", "2024"]}
-          image={iupiPort}
-          imageAlt="Pantalla de la app IUPI"
-          imageMobile1={iupi1}
-          imageMobile2={iupi2}
-          variant="phones"
-        />
-      </div>
+      <CaseHero logo={iupiLogo} logoAlt="Logo de IUPI, ahorro e inversiones" eyebrow="Caso de estudio · IUPI" title="IUPI:" accent="fintech de ahorro e inversión"
+        description="Una experiencia fintech pensada para incluir financieramente a la población argentina: simple, segura y amigable, incluso en un contexto económico complejo."
+        tags={["UX/UI Designer", "Hackathon No Country", "2024"]}
+        visual={<HeroShots shots={[{ src: homeCapital, alt: "Inicio de IUPI en la sección Capital, en azul" }, { src: shotPerfil, alt: "Pantalla para completar el perfil" }]} />}>
+        <Button href="https://www.figma.com/proto/l5F2V6tPaMkSCUYLInM8rQ/H4-03-Fintech?node-id=18-72" target="_blank" rel="noopener noreferrer">
+          Ver prototipo
+          <HeroLink aria-hidden="true" className="size-(--size-icon)" />
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </Button>
+        <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
+      </CaseHero>
 
-      {/* ══════════════════════════════════════════
-          2. DESCRIPCIÓN GENERAL + FICHA
-      ══════════════════════════════════════════ */}
-      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection>
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-              {/* Left: descripción + herramientas */}
-              <div className="space-y-6">
-                <SectionTitle>Ahorrar e invertir desde la billetera de todos los días</SectionTitle>
+      <Ficha items={[["Rol", "UX/UI Designer"], ["Duración", "5 semanas"], ["Equipo", "Multidisciplinario · 10 equipos en competencia"], ["Sector", "Fintech · Ahorro e inversiones"]]} tools={TOOL_NAMES} />
+
+      <Results title="Capital y cripto en una sola app, presentada en el Demo Day" lead="MVP validado con las heurísticas de Nielsen, sin usuarios reales."
+        value="5" text="flujos críticos diseñados de punta a punta y entregados «Ready for dev» al equipo de front-end"
+        stats={[{"val": "9/10", "unit": "heurísticas resueltas en la revisión del equipo; la restante quedó para V2"}, {"val": "2", "unit": "mercados integrados: capitales y cripto"}]} />
+
+      <ProblemSection title="Las billeteras de uso diario no ofrecían inversión" lead="Comparé plataformas de inversión y billeteras para encontrar el espacio de IUPI."
+        cards={[["Plataformas de inversión", "IOL y Cocos ofrecen mercados, pensadas para quien ya invierte."], ["Billeteras diarias", "Mercado Pago, Ualá y Naranja X no integran ambos mercados."], ["La persona", "De 18 a 50 años, con ingresos, quiere superar plazo fijo y dólar sin saber de finanzas."]]}
+        quote="Invertir desde la billetera, sin tener que ser inversor.">
+        <Detail label="Ver el contexto y el benchmark">
+        <div className="max-w-measure space-y-4 pb-10">
                 <p className="text-body-lg text-ink-body leading-normal">
                   <strong className="font-semibold text-link">No Country</strong> es un programa
                   de simulación laboral que replica equipos de producto reales. En esta edición, el desafío
@@ -251,104 +258,11 @@ export function IUPICaseStudy() {
                   Mi rol cubrió desde la investigación de competencia hasta el handoff del prototipo
                   navegable en Figma: la capa completa de diseño UX/UI del producto.
                 </p>
-                <div className="pt-2">
-                  <p className="text-caption eyebrow text-ink-muted mb-4">
-                    Herramientas utilizadas
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <ToolChips names={TOOL_NAMES} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: ficha del proyecto */}
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { label: "Rol",         value: "UX/UI Designer" },
-                    { label: "Sector",      value: "Fintech · Ahorro e inversiones · Web app" },
-                    { label: "Duración",    value: "5 semanas" },
-                    { label: "Equipo",      value: "Multidisciplinario — 10 equipos en competencia" },
-                    { label: "Validación",  value: "Heurísticas + principios de diseño validados por referentes oficiales" },
-                  ].map(({ label, value }, idx) => (
-                    <motion.div key={label}
-                      initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
-                      viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
-                      whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
-                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${label === "Validación" ? "col-span-2" : ""}`}
-                    >
-                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
-                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeSection>
         </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          3. LOGRO STAR
-      ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-page">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-          <FadeSection>
-            <p className="eyebrow text-accent-text mb-6">
-              ★ Logro del proyecto
-            </p>
-            <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Las billeteras que la gente usa todos los días no ofrecían inversión. En 5 semanas diseñamos un{" "}
-              <span className="text-link">MVP</span> que integra ahorro, mercado de capitales y cripto en una sola app."
-            </blockquote>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-              {[
-                { label: "Situación",  desc: "Hackathon No Country: un brief para incluir financieramente a la población argentina en un contexto económico complejo" },
-                { label: "Tarea",      desc: "Diseñar un MVP fintech de cero para ahorrar e invertir desde una sola plataforma" },
-                { label: "Acción",     desc: "5 flujos críticos diseñados y validados con heurísticas de Nielsen" },
-                { label: "Resultado",  desc: "Capital y cripto integrados en una sola app, presentada en el Demo Day" },
-              ].map(({ label, desc }) => (
-                <div key={label}
-                  className="rounded-card bg-surface border border-line p-4 text-left"
-                >
-                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
-                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          4. DIAGRAMA DE PROCESO
-      ══════════════════════════════════════════ */}
-      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>Mi proceso de diseño</SectionTitle>
-            <p className="text-ink-muted mt-3 max-w-lg mx-auto">
-              5 etapas iterativas para construir una solución centrada en el usuario.
-              Clic en cada nodo para ir a esa sección.
-            </p>
-          </FadeSection>
-
-          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          5. EMPATIZAR
-      ══════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+        <div className="">
 
           {/* Narrativa */}
           <FadeSection className="mb-14">
-            <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-3">
-              Las billeteras de uso diario no ofrecían inversión
-            </SectionTitle>
             <p className="text-caption text-ink-muted mb-8 italic">
               Análisis competitivo · Definición del usuario objetivo · Detección del diferencial
             </p>
@@ -453,20 +367,24 @@ export function IUPICaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </ProblemSection>
 
-      {/* ══════════════════════════════════════════
-          6. DEFINIR
-      ══════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Decisions title="Cuatro decisiones para invertir sin experiencia" items={[
+        { title: "Dos mercados, un mismo inicio", problem: "Capitales y cripto tienen lógicas, horarios y riesgos distintos.", decision: "Un selector arriba cambia de mercado y de color, sin cambiar de app.", shot: { src: homeCripto, alt: "Inicio de la sección Cripto, con acentos en naranja" } },
+        { title: "El perfil se pide explicando para qué", problem: "Sin perfil de riesgo no hay recomendaciones, y pedir datos genera desconfianza.", decision: "Un paso previo que dice para qué se usan los datos y cuánto lleva.", shot: { src: shotPerfil, alt: "Completar perfil, con el botón Empezar ahora" } },
+        { title: "Agregar dinero en una sola pregunta", problem: "Quien recién empieza necesita saber con cuánto cuenta.", decision: "Un campo, el teclado y el disponible a la vista.", shot: { src: shotAgregar, alt: "¿Cuánto dinero querés agregar?, con el disponible en cuenta" } },
+        { title: "El error dice qué hacer", problem: "Operar sin saldo deja a la persona sin saber cómo seguir.", decision: "El aviso explica el problema y propone ingresar dinero.", shot: { src: shotInvertir, alt: "Detalle de un instrumento con gráfico y aviso de saldo insuficiente" } },
+      ]} />
+
+      <Stage id="definir" stage="Arquitectura" title="Dos ecosistemas, una sola app, sin confundir"
+        lead="Del ingreso al perfil de inversor, en pocos pasos y pensados primero en papel."
+        visual={<WireFlow steps={WIRE_ACCESO} frame="aspect-[9/16]" label="Recorrido en papel: ingreso, registro, completar perfil y perfil de inversor" />}>
+        <Detail label="Ver la arquitectura completa">
+        <div className="">
 
           {/* Texto */}
           <FadeSection className="mb-14">
-            <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-3">
-              Dos ecosistemas, una sola app — sin confundir al usuario
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-8 lg:gap-14 mt-6">
               <p className="text-body-lg text-ink-body leading-normal">
                 El principal desafío arquitectónico fue integrar dos mundos con lógicas radicalmente
@@ -582,20 +500,17 @@ export function IUPICaseStudy() {
             </p>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          7. IDEAR
-      ══════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="idear" alt stage="Identidad" title="Confianza sin la frialdad de la banca"
+        lead="Azul para dar solidez y ámbar para dar energía: el color dice en qué mercado estás."
+        visual={<Pair items={[{ when: "Capital", src: homeCapital, alt: "Inicio de Capital, en azul" }, { when: "Cripto", src: homeCripto, alt: "Inicio de Cripto, en ámbar" }]} />}>
+        <Detail label="Ver paleta, tipografía, componentes y bocetos">
+        <div className="">
 
           {/* Header */}
           <FadeSection className="mb-12">
-            <StageLabel text="03 · Idear — Ideación" />
-            <SectionTitle className="mb-6">
-              Identidad que transmite confianza sin frialdad bancaria
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Con la arquitectura definida, diseñé la identidad visual de IUPI desde cero — paleta,
@@ -851,13 +766,14 @@ export function IUPICaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          8. PROTOTIPAR
-      ══════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="prototipar" stage="Prototipo" title="Del papel a un MVP listo para desarrollo"
+        lead="Un prototipo navegable en Figma con un sistema de componentes compartido por los dos mercados."
+        visual={<Pair items={[{ when: "Antes", src: wHome, alt: "Boceto en papel del inicio" }, { when: "Después", src: homeCapital, alt: "Inicio en alta fidelidad" }]} />}>
+        <Detail label="Ver el flujo y el prototipo navegable">
+        <div className="">
 
           {/* ── Bloque principal: texto + diagrama de flujo ── */}
           <FadeSection className="mb-16">
@@ -865,10 +781,6 @@ export function IUPICaseStudy() {
 
               {/* Texto */}
               <div>
-                <StageLabel text="04 · Prototipar — Resultados" />
-                <SectionTitle className="mb-5">
-                  5 flujos críticos. Un MVP listo para Dev.
-                </SectionTitle>
                 <div className="space-y-4 text-ink-body leading-normal">
                   <p>
                     Construí el prototipo navegable en Figma cubriendo los flujos críticos acordados
@@ -1064,20 +976,17 @@ export function IUPICaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          9. PRUEBA
-      ══════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="prueba" alt stage="Validación" title="Sin usuarios reales, las heurísticas guiaron los cambios"
+        lead="La revisión apuntó sobre todo al onboarding y al paso entre Capital y Cripto."
+        visual={<WireFlow steps={WIRE_VERIFICAR} frame="aspect-[9/16]" label="Recorrido en papel: código de verificación, error con opción de reintentar y verificación completada" />}>
+        <Detail label="Ver las 10 heurísticas y lo que quedó para V2">
+        <div className="">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-12">
-            <StageLabel text="05 · Prueba — Validación" />
-            <SectionTitle className="mb-6">
-              Sin usuarios reales, las heurísticas recortaron el onboarding
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Sin usuarios reales disponibles en el marco del hackathon, la validación se realizó
@@ -1246,17 +1155,15 @@ export function IUPICaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          10. IMPACTO (card sobre fondo neutro)
-      ══════════════════════════════════════════ */}
-      <section id="impacto" className="py-16 md:py-20 bg-page scroll-mt-20">
+      <Reflection title="Lo que dejó el proyecto" cards={[["Inclusión sin recortar potencia", "Una experiencia financiera accesible que integra dos mercados."], ["Validar sin usuarios", "Las heurísticas ordenaron los cambios; falta probarlo con personas."], ["Lo que sigue", "Onboarding abreviado para quien ya tiene experiencia."]]}>
+        <Detail label="Ver la reflexión del equipo">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <FadeSection>
             <Card className="px-8 py-12 md:px-14 md:py-14 text-center">
               <TrendingUp aria-hidden="true" className="w-12 h-12 text-link mx-auto mb-6" />
-              <SectionTitle className="mb-5">El impacto del proyecto</SectionTitle>
               <p className="text-lead text-ink-body leading-normal mb-10 max-w-2xl mx-auto">
                 IUPI demostró que es posible diseñar una experiencia financiera inclusiva sin sacrificar
                 potencia funcional. En 5 semanas logramos un MVP completo con flujos validados por heurísticas.
@@ -1270,9 +1177,69 @@ export function IUPICaseStudy() {
             </Card>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+        <Detail label="Ver certificado de participación">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
+          <FadeSection>
+            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+              {/* Left: descripción + herramientas */}
+              <div className="space-y-6">
+                <SectionTitle>Ahorrar e invertir desde la billetera de todos los días</SectionTitle>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  <strong className="font-semibold text-link">No Country</strong> es un programa
+                  de simulación laboral que replica equipos de producto reales. En esta edición, el desafío
+                  fue desarrollar un MVP completo para IUPI: una billetera digital para el mercado argentino
+                  que permitiera a usuarios de distintos niveles de experiencia financiera ahorrar e invertir
+                  en un entorno económico complejo.
+                </p>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  El equipo era multidisciplinario — front-end, back-end, QA, PM y diseño — trabajando con
+                  metodología <strong className="font-semibold text-link">Agile/Scrum</strong>{" "}
+                  durante 5 semanas, con Demo Day final ante el cliente.
+                </p>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  Mi rol cubrió desde la investigación de competencia hasta el handoff del prototipo
+                  navegable en Figma: la capa completa de diseño UX/UI del producto.
+                </p>
+                <div className="pt-2">
+                  <p className="text-caption eyebrow text-ink-muted mb-4">
+                    Herramientas utilizadas
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <ToolChips names={TOOL_NAMES} />
+                  </div>
+                </div>
+              </div>
 
-            <ContributionSection items={[
+              {/* Right: ficha del proyecto */}
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { label: "Rol",         value: "UX/UI Designer" },
+                    { label: "Sector",      value: "Fintech · Ahorro e inversiones · Web app" },
+                    { label: "Duración",    value: "5 semanas" },
+                    { label: "Equipo",      value: "Multidisciplinario — 10 equipos en competencia" },
+                    { label: "Validación",  value: "Heurísticas + principios de diseño validados por referentes oficiales" },
+                  ].map(({ label, value }, idx) => (
+                    <motion.div key={label}
+                      initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
+                      viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
+                      whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
+                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${label === "Validación" ? "col-span-2" : ""}`}
+                    >
+                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
+                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeSection>
+        </div>
+        </Detail>
+      </Reflection>
+
+      <ContributionSection background="bg-alt" items={[
         { term: "Research", desc: "Análisis de competencia directa (IOL Invertir, Cocos Capital) e indirecta (Ualá, Naranja X, Mercado Pago) y detección del diferencial." },
         { term: "Arquitectura", desc: "Dos ecosistemas, Capital y Cripto, dentro de una sola app sin confundir al usuario." },
         { term: "Identidad", desc: "Sistema visual que transmite confianza sin la frialdad de la banca tradicional." },
@@ -1280,90 +1247,12 @@ export function IUPICaseStudy() {
         { term: "Validación", desc: "Heurísticas de Nielsen sobre cada pantalla, revisiones cruzadas con el equipo y presentación en el Demo Day." },
       ]} />
 
-      {/* ══════════════════════════════════════════
-          CONTACT CTA
-      ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container size="narrow" layered className="text-center">
-          <FadeSection className="space-y-8">
-            <div className="space-y-4">
-              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
-              <SectionTitle>
-                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
-              </SectionTitle>
-            </div>
-            <Button size="xl" className="py-4"
-              onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="contact_click"
-              data-ga-method="case_cta"
-              data-ga-category="CTA"
-              data-ga-label="Contactar - IUPI">
-              Ir a contacto
-            </Button>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          11. CERTIFICADO
-      ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-page">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <FadeSection className="mb-10">
-            <SectionTitle>Certificado de participación</SectionTitle>
-          </FadeSection>
-          <FadeSection delay={.15}>
-            <motion.div
-              whileHover={{ scale:1.03, boxShadow:"0 24px 60px rgba(2,89,89,.18)" }}
-              transition={{ duration:.4, ease:[.22,1,.36,1] }}
-              className="rounded-card-featured overflow-hidden shadow-2xl mb-8 cursor-zoom-in mx-auto max-w-xl"
-            >
-              <img loading="lazy" decoding="async" src={iupiCertificado} alt="Certificado No Country — IUPI" className="w-full h-auto object-contain" />
-            </motion.div>
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <Award className="w-5 h-5 text-accent-text" />
-              <h3 className="font-semibold text-ink">No Country · Hackathon 2025</h3>
-            </div>
-            <p className="text-ink-body leading-normal max-w-lg mx-auto">
-              Reconocimiento por participación como{" "}
-              <strong className="font-semibold text-link">UX/UI Designer</strong> en el proyecto
-              IUPI — ahorro e inversiones para el mercado argentino. Enero 2025.
-            </p>
-          </FadeSection>
-
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          NAVEGACIÓN
-      ══════════════════════════════════════════ */}
-      <section className="py-10 bg-page border-t border-divider">
-        <Container>
-          <FadeSection>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-                Volver al portfolio
-              </Button>
-              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/portfolio")}>
-                Ver Portfolio Web
-                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
-              </Button>
-            </div>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════════ */}
+      <CaseContact name="IUPI" />
+      <CaseEnd next="/case-study/portfolio" nextLabel="Ver Portfolio Web" />
       </main>
       <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">
-          © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
-        </p>
+        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
       </footer>
     </div>
   );
 }
-

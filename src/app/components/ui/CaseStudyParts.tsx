@@ -90,16 +90,16 @@ export function Shot({ src, alt, className = "", eager = false }: { src: string;
   );
 }
 
-type Screen = { src: string; alt: string };
+type Screen = { src: string; alt: string; wide?: boolean };
 
 /** Miniatura de una pantalla que se abre en grande. <dialog> resuelve foco, Esc y lectores de pantalla. */
-export function ZoomShot({ src, alt, className = "" }: Screen & { className?: string }) {
+export function ZoomShot({ src, alt, wide, className = "" }: Screen & { className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
       <button type="button" onClick={() => dialog.current?.showModal()} aria-label={`Ampliar pantalla: ${alt}`}
         className={`group relative block shrink-0 cursor-zoom-in rounded-card-featured ${className}`}>
-        <Shot src={src} alt="" className="w-full aspect-[9/18] object-cover object-top" />
+        <Shot src={src} alt="" className={`w-full object-cover object-top ${wide ? "aspect-[16/10]" : "aspect-[9/18]"}`} />
         <span aria-hidden="true" className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full border-2 border-on-action bg-action text-on-action shadow-md transition-transform group-hover:scale-110">
           <ZoomIn className="size-5" />
         </span>
@@ -139,7 +139,7 @@ export function DecisionBlock({ title, problem, decision, shot }: {
   title: string; problem: string; decision: string; shot: Screen;
 }) {
   return (
-    <Card as="article" className="flex h-full flex-col sm:flex-row overflow-hidden">
+    <Card as="article" className={`flex h-full flex-col overflow-hidden ${shot.wide ? "" : "sm:flex-row"}`}>
       <div className="flex-1 p-6">
         <h3 className="text-title-sm font-extrabold text-ink leading-snug mb-5">{title}</h3>
         <p className="eyebrow text-ink-muted mb-1">Problema</p>
@@ -147,8 +147,8 @@ export function DecisionBlock({ title, problem, decision, shot }: {
         <p className="eyebrow text-accent-text mb-1">Decisión</p>
         <p className="text-body font-semibold text-ink leading-normal">{decision}</p>
       </div>
-      <div className="flex items-center justify-center border-t sm:border-t-0 sm:border-l border-divider bg-surface p-4">
-        <ZoomShot {...shot} className="w-36" />
+      <div className={`flex items-center justify-center border-t border-divider bg-surface p-4 ${shot.wide ? "" : "sm:border-t-0 sm:border-l"}`}>
+        <ZoomShot {...shot} className={shot.wide ? "w-full max-w-sm" : "w-36"} />
       </div>
     </Card>
   );

@@ -18,7 +18,7 @@ export type Step = {
 const HOLD = 1500; // cada pantalla quieta
 const PRESS = 600; // el toque antes de cambiar
 
-export function WireFlow({ steps, label }: { steps: Step[]; label: string }) {
+export function WireFlow({ steps, label, frame = "aspect-[390/884]" }: { steps: Step[]; label: string; frame?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const inView = useInView(box, { amount: 0.5 });
   const { reduceMotion } = useA11y();
@@ -38,7 +38,7 @@ export function WireFlow({ steps, label }: { steps: Step[]; label: string }) {
   return (
     <div ref={box} className="flex flex-col items-center gap-4">
       <div role="img" aria-label={label}
-        className="relative w-52 sm:w-56 aspect-[390/884] overflow-hidden rounded-card-featured border border-line-strong bg-white shadow-capture">
+        className={`relative w-52 sm:w-56 ${frame} overflow-hidden rounded-card-featured border border-line-strong bg-white shadow-capture`}>
         {steps.map((s, n) => (
           <div key={n} aria-hidden="true"
             className={`absolute inset-0 bg-white transition-opacity duration-300 ${n === i ? "opacity-100" : "opacity-0"}`}>

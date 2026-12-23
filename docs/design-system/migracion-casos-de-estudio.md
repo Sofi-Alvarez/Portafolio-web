@@ -49,3 +49,15 @@ Los casos (`/case-study/{iupi,bookie,+bank,portfolio,milestone}`) se rehicieron 
 - [x] Borrados `legacy-casos.css` y `LegacyToolBadge.tsx`; `.scrollbar-hide` pasó a `index.css`. Comparación píxel a píxel de la landing y los 5 casos, antes y después: sin diferencias estructurales.
 - [x] `PortfolioCaseStudy`: el mapa del sitio ya no lista "Skills" (ahora "Recomend."). Revisar el resto del mapa contra la navbar actual.
 - [ ] Re-medir la carga inicial (ver `CLAUDE.md`): sigue pendiente.
+
+## Estructura de un caso (decisiones tomadas)
+
+Las piezas están en `CaseKit.tsx`; Milestone es el modelo.
+
+1. Orden: portada, ficha, resultados, problema, decisiones, etapas, aprendizajes, «Mi aporte», contacto.
+2. Cada título es una conclusión, con dos o tres líneas debajo. Cada dato aparece una sola vez.
+3. Siempre hay algo destacado: un número real o un aporte concreto. Nunca cifras inventadas; las autoevaluaciones se dicen.
+4. Las imágenes son pantallas o wireframes del producto, no diagramas de texto ni epígrafes. Al lado del título de cada etapa, sin zoom; en las decisiones, pantalla chica con zoom.
+5. El texto y las tablas no se borran: van en un desplegable «Ver…» (`Detail`).
+6. Color del producto (de su Figma) en claro y oscuro, con contraste medido. `bg-band` solo en resultados, decisiones y contacto; sin estrellas.
+7. Barra: «Volver al inicio» y tema. Índice lateral desde 1280 px, a 100 px o más del contenido.

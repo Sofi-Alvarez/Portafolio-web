@@ -1,35 +1,26 @@
-import { ElementType, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router";
-import {
-  ArrowLeft, ArrowRight,
-  Users, Search, Lightbulb, Layers, CheckCircle,
-  PenLine, Smartphone, Shield, CreditCard,
-  User, Building2, Lock, TrendingUp, Info, Route,
-} from "lucide-react";
-import { SiFigma } from "react-icons/si";
+import { motion } from "motion/react";
+import { Users, Smartphone, Shield, CreditCard, User, Building2, Lock, TrendingUp, Info } from "lucide-react";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
-import bankPort from "../../../imports/+bank port.jpg";
-import masbank1 from "../../../imports/Masbank1.svg";
-import masbank2 from "../../../imports/Masbank2.svg";
 import { Button } from "../ds/Button";
-import { Container } from "../ds/Container";
-import { SectionTitle, SectionLead } from "../ds/SectionHeading";
 import { Card } from "../ds/Card";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
+import { FadeSection, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
+
+import bankLogo from "../../../imports/fig-bank-logo.webp";
+import sLogin from "../../../imports/fig-bank-login.webp";
+import sBio from "../../../imports/fig-bank-bio.webp";
+import sHome from "../../../imports/fig-bank-home.webp";
+import sHuella from "../../../imports/fig-bank-huella.webp";
+import sNotif from "../../../imports/fig-bank-notif.webp";
+import sContactos from "../../../imports/fig-bank-contactos.webp";
+import sWeb from "../../../imports/fig-bank-web.webp";
+import { ExternalLink as HeroLink } from "lucide-react";
+import { CaseHero, HeroShots, Ficha, Results, ProblemSection, Decisions, Stage, Reflection, Detail, CaseContact, CaseEnd, Pair } from "./CaseKit";
+import { WireFlow, type Step as FlowStep } from "./WireFlow";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 /* ─── Steps ─────────────────────────────────────────────────────────────── */
-interface Step { id:string; num:string; label:string; Icon:ElementType; color:string; }
-const STEPS: Step[] = [
-  { id:"empatizar",  num:"01", label:"Empatizar",  Icon:Users,       color:"#025959" },
-  { id:"definir",    num:"02", label:"Definir",    Icon:Search,      color:"#025959" },
-  { id:"idear",      num:"03", label:"Idear",      Icon:Lightbulb,   color:"#FF8300" },
-  { id:"prototipar", num:"04", label:"Prototipar", Icon:Layers,      color:"#025959" },
-  { id:"prueba",     num:"05", label:"Prueba",     Icon:CheckCircle, color:"#FF8300" },
-];
 
 const TOOL_NAMES = ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel"];
 
@@ -39,11 +30,30 @@ function scrollTo(id: string) { document.getElementById(id)?.scrollIntoView({ be
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
+/* Recorridos sobre las pantallas del prototipo. */
+const FLOW_ACCESO: FlowStep[] = [
+  { src: sLogin, tap: [50, 92] },
+  { src: sBio },
+  { src: sHome },
+];
+const FLOW_TRANSFERIR: FlowStep[] = [
+  { src: sHome, tap: [32, 50] },
+  { src: sContactos, tap: [50, 92] },
+  { src: sHuella, tap: [50, 85] },
+];
+
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio",      label: "Inicio",    Icon: Info },
-  { id: "resumen",     label: "El proyecto",  Icon: Info },
-  { id: "metodologia", label: "Metodología",  Icon: Route },
-  ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon })),
+  { id: "inicio", label: "Inicio", Icon: Info },
+  { id: "resultados", label: "Resultados", Icon: Info },
+  { id: "empatizar", label: "El problema", Icon: Info },
+  { id: "decisiones", label: "Decisiones", Icon: Info },
+  { id: "definir", label: "Alcance", Icon: Info },
+  { id: "idear", label: "Identidad", Icon: Info },
+  { id: "prototipar", label: "Prototipo", Icon: Info },
+  { id: "prueba", label: "Validación", Icon: Info },
+  { id: "reflexion", label: "Aprendizajes", Icon: Info },
+  { id: "aporte", label: "Mi aporte", Icon: Info },
+  { id: "contacto-caso", label: "Contacto", Icon: Info },
 ];
 
 /* ─── Bank IA Diagram ────────────────────────────────────────────────────── */
@@ -195,38 +205,34 @@ function BankFlowDiagram() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function BankCaseStudy() {
-  const navigate = useNavigate();
-
-  /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
-
   return (
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title="Mas+ Bank" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="case-bank outline-none">
 
-      {/* ── HERO ────────────────────────────────────────────────── */}
-      <div id="inicio">
-        <CaseStudyHero
-          badgeLabel="Caso de estudio · Mas+ Bank"
-          titlePrefix="Mas+ Bank:"
-          titleAccent="banca responsive"
-          description="Diseño integral de una banca digital multi-dispositivo: seguridad biométrica, perfiles personalizados y una interfaz coherente entre web y mobile."
-          tags={["Proyecto No Country", "UX/UI Designer", "2025"]}
-          image={bankPort}
-          imageAlt="Pantalla de la app Mas+ Bank"
-          imageDesktop={masbank1}
-          imageMobileSmall={masbank2}
-          variant="desktop-phone"
-        />
-      </div>
+      <CaseHero logo={bankLogo} logoAlt="Logo de Mas+ Bank" eyebrow="Caso de estudio · Mas+ Bank" title="Mas+ Bank:" accent="banca responsive"
+        description="Diseño integral de una banca digital multi-dispositivo: seguridad biométrica, perfiles personalizados y una interfaz coherente entre web y mobile."
+        tags={["Proyecto No Country", "UX/UI Designer", "2025"]}
+        visual={<HeroShots shots={[{ src: sHome, alt: "Inicio mobile con cuentas, accesos rápidos y servicios por vencer" }, { src: sLogin, alt: "Ingreso con huella" }]} />}>
+        <Button href="https://www.figma.com/proto/yW44WZR6kdyE271Cpys0Dp/MVP-Mas-Bank?node-id=1-12371" target="_blank" rel="noopener noreferrer">
+          Ver prototipo
+          <HeroLink aria-hidden="true" className="size-(--size-icon)" />
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </Button>
+        <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
+      </CaseHero>
 
-      {/* ── DESCRIPCIÓN + FICHA ─────────────────────────────────── */}
-      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection>
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-              <div className="space-y-6">
-                <SectionTitle>Una app bancaria desde la hoja en blanco</SectionTitle>
+      <Ficha items={[["Rol", "UX/UI Designer"], ["Duración", "4 semanas"], ["Equipo", "Solo"], ["Sector", "Fintech · Mobile y desktop"]]} tools={TOOL_NAMES} />
+
+      <Results title="De una hoja en blanco a una banca mobile y desktop" lead="Sin brief, sin referencias y sin usuarios asignados."
+        value="5" text="flujos críticos diseñados en solitario: acceso, perfiles, transferencias, envíos programados y seguridad"
+        stats={[{"val": "20+", "unit": "pantallas en Figma con un design system reutilizable"}, {"val": "4/4", "unit": "heurísticas de Nielsen cumplidas, en mi propia evaluación"}]} />
+
+      <ProblemSection title="Seguridad que no se sienta como frialdad" lead="Partí de hábitos de uso financiero en Argentina y de un benchmark de apps locales e internacionales."
+        cards={[["Individual", "Quiere transferir en pocos pasos, sin errores."], ["Empresa", "Necesita ver varias cuentas desde un mismo panel."], ["Administrador", "Controla accesos y revisa el historial."]]}
+        quote="Con las apps locales hay que hacer mucho para lograr poco.">
+        <Detail label="Ver historias de usuario y benchmark">
+        <div className="max-w-measure space-y-4 pb-10">
                 <p className="text-body-lg text-ink-body leading-normal">
                   Proyecto de No Country donde el punto de partida fue una hoja en blanco: sin brief de cliente, sin documentación de referencia y sin usuarios asignados.
                   El objetivo fue diseñar una{" "}
@@ -236,85 +242,9 @@ export function BankCaseStudy() {
                 <p className="text-body-lg text-ink-body leading-normal">
                   El desafío: construir desde cero la arquitectura de información, los flujos críticos —transferencias, seguridad biométrica, gestión de perfiles múltiples— y un Design System completo sin referencias previas. El rigor en el proceso fue el brief.
                 </p>
-                <div className="pt-2">
-                  <p className="text-caption eyebrow text-ink-muted mb-4">Herramientas utilizadas</p>
-                  <div className="flex flex-wrap gap-3">
-                    <ToolChips names={TOOL_NAMES} />
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {[
-                    { label: "Rol",          value: "UX/UI Designer" },
-                    { label: "Sector",       value: "Fintech · Mobile & Desktop" },
-                    { label: "Duración",     value: "4 semanas" },
-                    { label: "Equipo",       value: "Solo" },
-                    { label: "Herramientas", value: "Figma · Ai · Ps" },
-                    { label: "Resultado",    value: "4/4 heurísticas · 0 errores críticos · ≤3 pasos por flujo" },
-                  ].map(({ label, value }, idx) => (
-                    <motion.div key={label} initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }}
-                      transition={{ duration:.55, delay: idx * .08 }}
-                      whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
-                      className="bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow">
-                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
-                      <p className="text-link text-caption font-semibold">{value}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeSection>
         </div>
-      </section>
-
-      {/* ── STAR / LOGRO ────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-page">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+        <div className=" space-y-12">
           <FadeSection>
-            <p className="eyebrow text-accent-text mb-6">
-              ★ Logro del proyecto
-            </p>
-            <blockquote className="text-title-sm sm:text-stat font-extrabold text-ink leading-snug mb-8">
-              "Sin brief, sin referencias y sin usuarios, el punto de partida fue una hoja en blanco: en 4 semanas, cinco flujos, 20+ pantallas y un{" "}
-              <span className="text-link">Design System</span> reutilizable."
-            </blockquote>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-              {[
-                { label: "Situación", desc: "Proyecto No Country sin brief de cliente, sin documentación de referencia y sin usuarios asignados" },
-                { label: "Tarea",     desc: "Diseñar desde cero una app bancaria digital, completa y responsive, para personas y empresas" },
-                { label: "Acción",    desc: "Benchmark → Identidad → Flujos → Prototipo" },
-                { label: "Resultado", desc: "5 flujos · 2 plataformas · 20+ pantallas · 4/4 heurísticas de Nielsen cumplidas" },
-              ].map(({ label, desc }) => (
-                <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
-                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
-                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ── PROCESO ─────────────────────────────────────────────── */}
-      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>Mi proceso de diseño</SectionTitle>
-            <p className="text-ink-muted mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
-          </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════
-          01 · EMPATIZAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
-          <FadeSection>
-            <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-3">Seguridad que no se sienta como frialdad</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El proyecto arrancó sin cliente ni brief. La investigación comenzó con un análisis de hábitos de uso financiero en Argentina para identificar qué fallaba en la banca digital local. A partir del benchmarking de apps locales e internacionales se definieron los perfiles de usuario, los flujos críticos y las necesidades que el producto debía resolver.
             </p>
@@ -424,16 +354,22 @@ export function BankCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </ProblemSection>
 
-      {/* ══════════════════════════════════════════════════════════
-          02 · DEFINIR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Decisions title="Cuatro decisiones para operar con confianza" items={[
+        { title: "La biometría es la puerta principal", problem: "El formulario tradicional hace sentir la seguridad como un trámite.", decision: "Saludo por nombre y «Ingresar con huella» como acción principal.", shot: { src: sLogin, alt: "Ingreso: ¡Hola Andrés!, contraseña e Ingresar con huella" } },
+        { title: "Confirmar antes de mover plata", problem: "Un error en una transferencia cuesta caro.", decision: "Resumen editable y confirmación con huella antes de enviar.", shot: { src: sHuella, alt: "Transferencia: verificá que todo esté correcto y autenticá con tu huella" } },
+        { title: "Siempre se ve qué está pasando", problem: "Una espera sin señales hace dudar si la app respondió.", decision: "Cada validación tiene su estado intermedio.", shot: { src: sBio, alt: "Validación biométrica en curso" } },
+        { title: "Si alguien entra, te enterás", problem: "La seguridad que no se ve no tranquiliza.", decision: "Una notificación avisa del ingreso desde otro dispositivo y qué hacer.", shot: { src: sNotif, alt: "Notificación de inicio de sesión en otro dispositivo" } },
+      ]} />
+
+      <Stage id="definir" stage="Alcance" title="Cinco flujos, un alcance posible en cuatro semanas"
+        lead="El acceso es el primero: de la huella al inicio con las cuentas a la vista."
+        visual={<WireFlow steps={FLOW_ACCESO} label="Recorrido: ingreso con huella, validación biométrica e inicio" />}>
+        <Detail label="Ver el alcance y la arquitectura">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-3">Cinco flujos, un alcance posible en cuatro semanas</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Con el research consolidado, se definió la arquitectura de información de la app y se mapearon los flujos críticos. El foco estuvo en reducir la carga cognitiva en operaciones de alta responsabilidad —especialmente transferencias y gestión de accesos—, garantizando que cada usuario encontrara lo que necesita sin memorizar la estructura.
             </p>
@@ -480,16 +416,15 @@ export function BankCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          03 · IDEAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="idear" alt stage="Identidad" title="Violeta para no ser un banco más"
+        lead="«Con MAS, hacés más»: menos pasos, y una marca que se distingue del azul bancario."
+        visual={<div className="space-y-4"><img src={sWeb} alt="Ingreso web de Mas+ Bank, con la marca en violeta" loading="lazy" className="w-full rounded-card border border-divider shadow-capture" /></div>}>
+        <Detail label="Ver nombre, tipografía y paleta">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="03 · Idear" />
-            <SectionTitle className="mb-3">Una identidad que transmite confianza</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El naming nació del insight central: las apps bancarias locales hacen sentir al usuario que hay que hacer mucho para lograr poco.{" "}
               <strong className="font-semibold text-ink">Mas+ Bank</strong> invierte esa ecuación —con MAS, hacés más con menos pasos. El símbolo "+" refuerza la idea de suma, crecimiento y perfiles múltiples en un mismo lugar.
@@ -573,16 +508,15 @@ export function BankCaseStudy() {
             </div>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          04 · PROTOTIPAR
-      ══════════════════════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="prototipar" stage="Prototipo" title="Transferir en pocos pasos"
+        lead="Confirmación progresiva: siempre se sabe qué pasó, qué pasa y qué sigue."
+        visual={<WireFlow steps={FLOW_TRANSFERIR} label="Recorrido: del inicio se elige Enviar, se eligen beneficiarios y se confirma con huella" />}>
+        <Detail label="Ver flujos, decisiones y prototipo navegable">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="04 · Prototipar" />
-            <SectionTitle className="mb-3">Biometría como puerta principal</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               El prototipo de alta fidelidad cubre los 5 flujos críticos definidos en la etapa anterior. Cada flujo fue diseñado con el principio de{" "}
               <strong className="font-semibold text-ink">confirmación progresiva</strong>: el usuario siempre sabe qué pasó, qué está pasando y qué sigue. Sin sorpresas.
@@ -639,23 +573,7 @@ export function BankCaseStudy() {
             </div>
           </FadeSection>
 
-          {/* 3 Metrics */}
-          <FadeSection delay={.08}>
-            <div className="grid grid-cols-3 gap-6 text-center">
-              {[
-                { val: "5",    unit: "flujos críticos", sub: "cubiertos en el prototipo" },
-                { val: "2",    unit: "plataformas",     sub: "Mobile y Desktop" },
-                { val: "20+",  unit: "pantallas",       sub: "diseñadas en Figma" },
-              ].map(({ val, unit, sub }) => (
-                <motion.div key={unit} whileHover={{ scale: 1.04 }}
-                  className="rounded-card bg-surface border border-divider p-6 shadow-sm">
-                  <p className="text-stat font-extrabold mb-1 text-link">{val}</p>
-                  <p className="text-ink font-semibold text-caption">{unit}</p>
-                  <p className="text-ink-muted text-caption mt-0.5">{sub}</p>
-                </motion.div>
-              ))}
-            </div>
-          </FadeSection>
+
 
           {/* Figma embed — ancho completo */}
           <FadeSection delay={.1}>
@@ -702,16 +620,15 @@ export function BankCaseStudy() {
             </ul>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════════════════════
-          05 · PRUEBA
-      ══════════════════════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-20 scroll-mt-20 bg-page">
-        <div className="max-w-content mx-auto px-6 lg:px-12 space-y-12">
+      <Stage id="prueba" alt stage="Validación" title="Sin usuarios reales, cuatro heurísticas"
+        lead="Elegí las de mayor impacto en finanzas: estado, consistencia, errores y reconocimiento."
+        visual={<Pair items={[{ when: "Revisar", src: sHuella, alt: "Confirmación de transferencia" }, { when: "Avisar", src: sNotif, alt: "Aviso de ingreso desde otro dispositivo" }]} />}>
+        <Detail label="Ver la validación completa">
+        <div className=" space-y-12">
           <FadeSection>
-            <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-3">Sin usuarios reales, cuatro heurísticas decidieron el diseño</SectionTitle>
             <p className="text-ink-body max-w-2xl leading-normal">
               Sin acceso a usuarios reales, la validación se realizó mediante evaluación heurística de Nielsen. Los 4 principios seleccionados son los de mayor impacto en entornos financieros, donde la confianza y la prevención de errores son críticos para la adopción del producto.
             </p>
@@ -834,9 +751,13 @@ export function BankCaseStudy() {
             </blockquote>
           </FadeSection>
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-            <ContributionSection items={[
+      <Reflection title="Lo que me llevo" cards={[["El proceso fue el brief", "Sin cliente, el rigor ordenó las decisiones."], ["La consistencia da confianza", "Fue el factor clave en la revisión heurística."], ["Falta probarlo", "Testear con usuarios reales es lo próximo."]]} roadmap={["Testeo con usuarios reales", "Notificaciones push", "Inversiones y tarjetas"]}>
+      </Reflection>
+
+      <ContributionSection background="bg-alt" items={[
         { term: "Research", desc: "Análisis de hábitos de uso financiero en Argentina y benchmark de apps locales e internacionales, que llevó a definir tres perfiles: individual, empresa y administrador." },
         { term: "Arquitectura y alcance", desc: "Mapa de la app y cinco flujos críticos, con acceso biométrico, perfiles múltiples y transferencias." },
         { term: "Identidad y design system", desc: "Identidad de marca y sistema reutilizable para mobile y desktop." },
@@ -844,58 +765,11 @@ export function BankCaseStudy() {
         { term: "Validación", desc: "Evaluación heurística con 4 principios de Nielsen, sin usuarios reales." },
       ]} />
 
-      {/* ══════════════════════════════════════════
-          CONTACT CTA
-      ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container size="narrow" layered className="text-center">
-          <FadeSection className="space-y-8">
-            <div className="space-y-4">
-              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
-              <SectionTitle>
-                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
-              </SectionTitle>
-            </div>
-            <Button size="xl" className="py-4"
-              onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="contact_click"
-              data-ga-method="case_cta"
-              data-ga-category="CTA"
-              data-ga-label="Contactar - MasBank">
-              Ir a contacto
-            </Button>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          NAVEGACIÓN
-      ══════════════════════════════════════════ */}
-      <section className="py-10 bg-page border-t border-divider">
-        <Container>
-          <FadeSection>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-                Volver al portfolio
-              </Button>
-              <Button variant="secondary" size="md" onClick={() => navigate("/case-study/bookie")}>
-                Ver Bookie
-                <ArrowRight aria-hidden="true" className="size-(--size-icon)" />
-              </Button>
-            </div>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════════ */}
+      <CaseContact name="Mas+ Bank" />
+      <CaseEnd next="/case-study/bookie" nextLabel="Ver Bookie" />
       </main>
       <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">
-          © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
-        </p>
+        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
       </footer>
     </div>
   );

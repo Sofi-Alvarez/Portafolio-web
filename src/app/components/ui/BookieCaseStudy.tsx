@@ -1,41 +1,27 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router";
-import {
-  ArrowLeft, ArrowRight,
-  Users, Search, Lightbulb, Layers, CheckCircle,
-  PenLine, MapPin, BookOpen, Smartphone, Info, Route, Github,
-  Map, LockOpen, Trophy, User,
-} from "lucide-react";
-import { SiFigma, SiNotion, SiJira } from "react-icons/si";
+import { motion } from "motion/react";
+import { Lightbulb, CheckCircle, PenLine, MapPin, BookOpen, Smartphone, Info, Github, Map, LockOpen, Trophy, User } from "lucide-react";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyMenuNav, type CaseStudyIndexSection } from "./CaseStudyMenuNav";
-import bookiePort from "../../../imports/bookie port.jpg";
 import bookieLibro from "../../../imports/bookie-libro.svg";
 import bookieLocalizacion from "../../../imports/bookie-localizacion.svg";
-import bookie1 from "../../../imports/Bookie1.svg";
-import bookie2 from "../../../imports/Bookie2.svg";
-import bookieCertificado  from "../../../imports/bookie-certificado.png";
 import { Button } from "../ds/Button";
-import { Container } from "../ds/Container";
 import { Card } from "../ds/Card";
-import { SectionTitle, SectionLead } from "../ds/SectionHeading";
-import { FadeSection, ProcessStepper, StageLabel, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
+import { SectionTitle } from "../ds/SectionHeading";
+import { FadeSection, ToolChips, accentOf, ContributionSection } from "./CaseStudyParts";
 import { scrollBehavior } from "../../utils/motion";
+
+import bkLogo from "../../../imports/fig-bookie-logo.webp";
+import sInfo from "../../../imports/fig-bookie-info.webp";
+import sMapa from "../../../imports/fig-bookie-mapa.webp";
+import sLectura from "../../../imports/fig-bookie-lectura.webp";
+import sBiblio from "../../../imports/fig-bookie-biblioteca.webp";
+import sEscribir from "../../../imports/fig-bookie-escritura.webp";
+import { ExternalLink as HeroLink } from "lucide-react";
+import { CaseHero, HeroShots, Ficha, Results, ProblemSection, Decisions, Stage, Reflection, Detail, CaseContact, CaseEnd, Pair } from "./CaseKit";
+import { WireFlow, type Step as FlowStep } from "./WireFlow";
 
 /* ─── Constantes ─────────────────────────────────────────────────────────── */
 
-interface Step {
-  id: string; num: string; label: string;
-  Icon: React.ElementType; color: string;
-}
-const STEPS: Step[] = [
-  { id: "empatizar",  num: "01", label: "Empatizar",  Icon: Users,       color: "#025959" },
-  { id: "definir",    num: "02", label: "Definir",    Icon: Search,      color: "#025959" },
-  { id: "idear",      num: "03", label: "Idear",      Icon: Lightbulb,   color: "#FF8300" },
-  { id: "prototipar", num: "04", label: "Prototipar", Icon: Layers,      color: "#025959" },
-  { id: "prueba",     num: "05", label: "Prueba",     Icon: CheckCircle, color: "#FF8300" },
-];
 
 const TOOL_NAMES = ["Figma", "Illustrator", "Photoshop", "Lápiz y Papel", "Notion", "Jira", "DALL·E", "Midjourney"];
 
@@ -47,11 +33,26 @@ function scrollTo(id: string) {
 /* HeroCanvas removed — replaced by <CaseStudyHero /> */
 
 /* ─── Índice — para el menú hamburguesa compartido (CaseStudyMenuNav) ──── */
+/* Recorridos sobre las pantallas del prototipo. */
+const FLOW_LECTOR: FlowStep[] = [
+  { src: sBiblio, tap: [20, 14] },
+  { src: sInfo, tap: [50, 92] },
+  { src: sLectura, tap: [89, 90] },
+  { src: sMapa },
+];
+
 const INDEX_SECTIONS: CaseStudyIndexSection[] = [
-  { id: "inicio",      label: "Inicio",       Icon: Info },
-  { id: "resumen",     label: "El proyecto",  Icon: Info },
-  { id: "metodologia", label: "Metodología",  Icon: Route },
-  ...STEPS.map((s, i) => ({ id: s.id, label: s.label, Icon: s.Icon })),
+  { id: "inicio", label: "Inicio", Icon: Info },
+  { id: "resultados", label: "Resultados", Icon: Info },
+  { id: "empatizar", label: "El problema", Icon: Info },
+  { id: "decisiones", label: "Decisiones", Icon: Info },
+  { id: "definir", label: "Flujos", Icon: Info },
+  { id: "idear", label: "Marca", Icon: Info },
+  { id: "prototipar", label: "Prototipo", Icon: Info },
+  { id: "prueba", label: "Validación", Icon: Info },
+  { id: "reflexion", label: "Aprendizajes", Icon: Info },
+  { id: "aporte", label: "Mi aporte", Icon: Info },
+  { id: "contacto-caso", label: "Contacto", Icon: Info },
 ];
 
 function ComingSoon({ icon, label }: { icon: string; label: string }) {
@@ -221,40 +222,34 @@ function FlowDiagram() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
 export function BookieCaseStudy() {
-  const navigate = useNavigate();
-
-  /* El scroll al tope al entrar lo resuelve PageTransition (App.tsx) */
-
   return (
     <div className="min-h-screen bg-surface transition-colors duration-300">
       <CaseStudyMenuNav title="Bookie" sections={INDEX_SECTIONS} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="case-bookie outline-none">
 
-      {/* HERO */}
-      <div id="inicio">
-        <CaseStudyHero
-          badgeLabel="Caso de estudio · Bookie"
-          titlePrefix="Bookie:"
-          titleAccent="lectura geolocalizada"
-          description="Una app que transforma la lectura digital en una aventura: descubrí historias en los lugares donde cobran vida y convertí cada paseo en un capítulo nuevo."
-          tags={["UX/UI Designer", "Mobile App", "2024"]}
-          image={bookiePort}
-          imageAlt="Pantalla de la app Bookie"
-          imageMobile1={bookie1}
-          imageMobile2={bookie2}
-          variant="phones"
-        />
-      </div>
+      <CaseHero logo={bkLogo} logoAlt="Logo de Bookie" eyebrow="Caso de estudio · Bookie" title="Bookie:" accent="lectura que se desbloquea caminando"
+        description="Una app de lectura y escritura donde los capítulos se abren al llegar al lugar donde ocurre la historia."
+        tags={["Hackathon No Country", "UX/UI Designer", "2024"]}
+        visual={<HeroShots shots={[{ src: sMapa, alt: "Mapa con historias cercanas" }, { src: sLectura, alt: "Capítulo con la próxima ubicación a 200 metros" }]} />}>
+        <Button href="https://www.figma.com/proto/hps5pgUhOIUXp7aydqOWMq/Bookie?node-id=145-3121" target="_blank" rel="noopener noreferrer">
+          Ver prototipo
+          <HeroLink aria-hidden="true" className="size-(--size-icon)" />
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </Button>
+        <Button variant="secondary" onClick={() => document.getElementById("decisiones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Ver decisiones</Button>
+      </CaseHero>
 
-      {/* DESCRIPCIÓN + FICHA */}
-      <section id="resumen" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection>
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <Ficha items={[["Rol", "UX/UI Designer"], ["Formato", "Hackathon con cliente"], ["Sector", "Lectura digital y geolocalización"], ["Año", "Diciembre 2024"]]} tools={TOOL_NAMES} />
 
-              {/* Narrativa + herramientas */}
-              <div className="space-y-6">
-                <SectionTitle>Una app de lectura que se desbloquea caminando</SectionTitle>
+      <Results title="Finalistas del hackathon" lead="El prototipo se presentó ante el cliente y el equipo de No Country."
+        value="Top 2" text="del hackathon Bookie, con una lectura que se desbloquea por GPS"
+        stats={[{"val": "4", "unit": "flujos principales en un prototipo navegable en Figma"}, {"val": "3", "unit": "tipos de usuario con lógicas distintas"}]} />
+
+      <ProblemSection title="Ninguna app de lectura te pide salir a caminar" lead="Analicé Wattpad, Galatea y Sueñavela: la lectura es pasiva y está desconectada del entorno."
+        cards={[["Desconexión", "La literatura y el lugar físico no se tocan."], ["Monotonía", "Las plataformas no logran motivar."], ["Poca interacción", "Cuesta sentirse parte de la historia."]]}
+        quote="La exploración es parte del relato.">
+        <Detail label="Ver público, user persona y benchmark">
+        <div className="max-w-measure space-y-4 pb-10">
                 <p className="text-body-lg text-ink-body leading-normal">
                   <strong className="font-semibold text-link">No Country</strong> es un programa de simulación
                   laboral que forma equipos multidisciplinarios con metodología Agile/Scrum para trabajar proyectos de
@@ -271,95 +266,11 @@ export function BookieCaseStudy() {
                   Figma y a falta de usuarios reales, las iteraciones se basaron en heurísticas de Nielsen y referentes
                   validados del diseño.
                 </p>
-                <div className="pt-2">
-                  <p className="text-caption eyebrow text-ink-muted mb-4">
-                    Herramientas utilizadas
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <ToolChips names={TOOL_NAMES} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Ficha del proyecto */}
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { label: "Rol",       value: "UX/UI Designer" },
-                    { label: "Sector",    value: "Entretenimiento digital · Geolocalización · Mobile App" },
-                    { label: "Duración",  value: "5 semanas" },
-                    { label: "Equipo",    value: "Multidisciplinario — Design · Dev · QA · PM" },
-                    { label: "Resultado", value: "Top 2 equipos finalistas · Certificado No Country", full: true },
-                  ].map(({ label, value, full }, idx) => (
-                    <motion.div key={label}
-                      initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
-                      viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
-                      whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
-                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${full ? "col-span-2" : ""}`}
-                    >
-                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
-                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-            </div>
-          </FadeSection>
         </div>
-      </section>
-
-      {/* STAR */}
-      <section className="py-16 md:py-24 bg-page">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-          <FadeSection>
-            <p className="eyebrow text-accent-text mb-6">
-              ★ Logro del proyecto
-            </p>
-            <blockquote className="text-title-sm sm:text-stat lg:text-stat font-extrabold text-ink leading-snug mb-8">
-              "El cliente tenía clara la historia, capítulos que se abren al llegar a un lugar, pero no cómo debía suceder en la app. Diseñamos ese{" "}
-              <span className="text-link">flujo</span> y llegamos a finalistas."
-            </blockquote>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-              {[
-                { label: "Situación", desc: "Hackathon No Country: el cliente sabía la historia que quería contar, pero no cómo debía suceder dentro de la app" },
-                { label: "Tarea",     desc: "Traducir esa visión en un flujo concreto, una marca y un prototipo navegable" },
-                { label: "Acción",    desc: "4 flujos principales en Figma, validados con heurísticas de Nielsen" },
-                { label: "Resultado", desc: "Top 2 Finalistas" },
-              ].map(({ label, desc }) => (
-                <div key={label} className="rounded-card bg-surface border border-line p-4 text-left">
-                  <span className="eyebrow text-accent-text"><span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-orange mr-1.5 align-middle" />{label}</span>
-                  <p className="text-ink-body text-body mt-1 leading-snug">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* PROCESO */}
-      <section id="metodologia" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center mb-12">
-            <SectionTitle>Mi proceso de diseño</SectionTitle>
-            <p className="text-ink-muted mt-3 max-w-lg mx-auto">5 etapas iterativas · Clic en cada nodo para ir a esa sección.</p>
-          </FadeSection>
-          <FadeSection delay={.1}><ProcessStepper steps={STEPS} /></FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          01. EMPATIZAR
-      ══════════════════════════════════════════ */}
-      <section id="empatizar" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+        <div className="">
 
           {/* Header */}
           <FadeSection className="mb-12">
-            <StageLabel text="01 · Empatizar" />
-            <SectionTitle className="mb-2">
-              Wattpad tiene 97 M de usuarios, pero ninguna app de lectura te pide salir a caminar
-            </SectionTitle>
             <p className="text-caption text-ink-muted italic mb-8">
               Análisis competitivo · Definición del usuario objetivo · User persona
             </p>
@@ -445,7 +356,7 @@ export function BookieCaseStudy() {
             <div className="rounded-card-featured border border-divider bg-tint overflow-hidden shadow-sm">
 
               {/* Header persona */}
-              <div className="bg-brand-teal px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="bg-band px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=200&q=80"
                   alt="Alejandra — User Persona"
@@ -654,7 +565,7 @@ export function BookieCaseStudy() {
 
           {/* Diferencial de Bookie */}
           <FadeSection delay={0.25}>
-            <div className="rounded-card-featured bg-brand-teal p-8">
+            <div className="rounded-card-featured bg-band p-8">
               <p className="text-white/90 eyebrow mb-3">
                 Diferencial de Bookie — conclusión del benchmark
               </p>
@@ -685,20 +596,24 @@ export function BookieCaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </ProblemSection>
 
-      {/* ══════════════════════════════════════════
-          02. DEFINIR
-      ══════════════════════════════════════════ */}
-      <section id="definir" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Decisions title="Cuatro decisiones para leer en movimiento" items={[
+        { title: "La historia muestra dónde sucede", problem: "Antes de empezar hay que saber si queda cerca.", decision: "La ficha del libro incluye mapa, distancia y lugares.", shot: { src: sInfo, alt: "Ficha de La Mansión de los Susurros con mapa y capítulos" } },
+        { title: "Explorar es otro modo", problem: "Mezclar leer y buscar lugares genera fricción.", decision: "El mapa es una vista propia, con las historias cercanas.", shot: { src: sMapa, alt: "Mapa con pines de historias" } },
+        { title: "Leer sin perder el rumbo", problem: "Al terminar un capítulo hay que saber hacia dónde ir.", decision: "El lector muestra la próxima ubicación y la distancia.", shot: { src: sLectura, alt: "Capítulo 1 con mapa y próxima ubicación a 200 m" } },
+        { title: "Escribir es anclar un lugar", problem: "Quien escribe decide dónde ocurre cada capítulo.", decision: "Cada capítulo se escribe junto a su ubicación.", shot: { src: sEscribir, alt: "Editor de capítulo con mapa y nombre de la ubicación" } },
+      ]} />
+
+      <Stage id="definir" stage="Flujos" title="Cuatro flujos, y uno es el desbloqueo por GPS"
+        lead="Del libro a la lectura y de la lectura al siguiente lugar."
+        visual={<WireFlow steps={FLOW_LECTOR} label="Recorrido: biblioteca, ficha del libro, lectura y mapa hacia la próxima ubicación" />}>
+        <Detail label="Ver arquitectura y tipos de usuario">
+        <div className="">
 
           {/* Header */}
           <FadeSection className="mb-10">
-            <StageLabel text="02 · Definir" />
-            <SectionTitle className="mb-2">
-              Cuatro flujos, y uno es el desbloqueo por GPS
-            </SectionTitle>
             <p className="text-caption text-ink-muted italic mb-8">
               Arquitectura de la información · Tipos de usuario · Flujos críticos del MVP
             </p>
@@ -788,20 +703,17 @@ export function BookieCaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          03. IDEAR
-      ══════════════════════════════════════════ */}
-      <section id="idear" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="idear" alt stage="Marca" title="Un logo que cuenta el producto"
+        lead="Libro y ubicación en un solo símbolo, en petróleo y marrón."
+        visual={<div className="flex justify-center"><img src={bkLogo} alt="Logo de Bookie: un libro abierto con un pin de ubicación" loading="lazy" className="w-52 rounded-card-featured border border-divider" /></div>}>
+        <Detail label="Ver paleta, tipografía y síntesis del logo">
+        <div className="">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-12">
-            <StageLabel text="03 · Idear — Identidad visual" />
-            <SectionTitle className="mb-6">
-              Identidad de marca: cuando el logo cuenta el producto
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Diseñé la identidad visual de Bookie desde cero, buscando que el logo comunicara el diferencial
@@ -976,20 +888,17 @@ export function BookieCaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          04. PROTOTIPAR
-      ══════════════════════════════════════════ */}
-      <section id="prototipar" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="prototipar" stage="Prototipo" title="Un capítulo que se abre al llegar"
+        lead="Pantallas de alta fidelidad para leer, explorar y escribir."
+        visual={<Pair items={[{ when: "Leer", src: sLectura, alt: "Lectura de un capítulo" }, { when: "Escribir", src: sEscribir, alt: "Escritura de un capítulo" }]} />}>
+        <Detail label="Ver el flujo, el prototipo y las funciones">
+        <div className="">
 
           {/* Header + narrativa */}
           <FadeSection className="mb-10">
-            <StageLabel text="04 · Prototipar" />
-            <SectionTitle className="mb-6">
-              Un capítulo que se abre al llegar al lugar
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 Con la identidad y los flujos definidos, construí el{" "}
@@ -1136,8 +1045,8 @@ export function BookieCaseStudy() {
               </div>
 
               {/* Demo Day */}
-              <div className="rounded-card-featured p-6 text-center bg-brand-teal">
-                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-white/15 text-white/90 eyebrow">
+              <div className="rounded-card-featured p-6 text-center bg-band">
+                <span className="inline-block mb-3 px-3 py-1 rounded-full bg-white/10 text-white eyebrow">
                   Demo Day · No Country
                 </span>
                 <h3 className="text-lead font-semibold text-white mb-2">Finalistas del hackathon</h3>
@@ -1165,20 +1074,17 @@ export function BookieCaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-      {/* ══════════════════════════════════════════
-          05. PRUEBA
-      ══════════════════════════════════════════ */}
-      <section id="prueba" className="py-16 md:py-24 bg-page scroll-mt-20">
-        <div className="max-w-content mx-auto px-6 lg:px-12">
+      <Stage id="prueba" alt stage="Validación" title="Donde más iteré: pasar de leer a caminar"
+        lead="Heurísticas de Nielsen y sprint reviews, sin usuarios reales."
+        visual={<Pair items={[{ when: "Leer", src: sLectura, alt: "Capítulo con la próxima ubicación" }, { when: "Explorar", src: sMapa, alt: "Mapa hacia el próximo lugar" }]} />}>
+        <Detail label="Ver iteraciones y cuadro heurístico">
+        <div className="">
 
           {/* Header */}
           <FadeSection className="mb-10">
-            <StageLabel text="05 · Prueba" />
-            <SectionTitle className="mb-6">
-              Sin usuarios reales, iteramos con heurísticas de Nielsen y sprint reviews
-            </SectionTitle>
             <div className="grid md:grid-cols-2 gap-6 text-ink-body leading-normal">
               <p>
                 El prototipo no fue testeado con usuarios reales —las iteraciones se basaron en las{" "}
@@ -1357,7 +1263,7 @@ export function BookieCaseStudy() {
                         </td>
                         <td className="px-5 py-4 text-caption text-ink-body leading-normal">{apply}</td>
                         <td className="px-5 py-4">
-                          <span className={`text-caption font-semibold ${status.includes("⭐") ? "text-link" : "text-emerald-700 dark:text-emerald-400"}`}>
+                          <span className={`text-caption font-semibold ${status.includes("⭐") ? "text-link" : "text-emerald-800 dark:text-emerald-300"}`}>
                             {status}
                           </span>
                         </td>
@@ -1371,7 +1277,7 @@ export function BookieCaseStudy() {
 
           {/* Impact banner */}
           <FadeSection delay={0.25}>
-            <div className="rounded-card-featured bg-brand-teal p-8 text-center mb-8">
+            <div className="rounded-card-featured bg-band p-8 text-center mb-8">
               <p className="text-white/90 eyebrow mb-4">Resultado del proyecto</p>
               <p className="text-title-sm sm:text-stat font-semibold text-white leading-snug">
                 4 flujos diseñados · 5 semanas de sprint · 1 prototipo{" "}
@@ -1399,9 +1305,74 @@ export function BookieCaseStudy() {
           </FadeSection>
 
         </div>
-      </section>
+        </Detail>
+      </Stage>
 
-            <ContributionSection items={[
+      <Reflection title="Lo que me llevo" cards={[["Que la historia guíe", "La app no tiene que interrumpir la lectura."], ["Separar para entender", "Dos modos claros evitan la confusión."], ["Falta probarlo", "Todavía no se testeó con personas lectoras."]]}>
+        <Detail label="Ver certificado de equipo finalista">
+        <div className="max-w-content mx-auto px-6 lg:px-12">
+          <FadeSection>
+            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+              {/* Narrativa + herramientas */}
+              <div className="space-y-6">
+                <SectionTitle>Una app de lectura que se desbloquea caminando</SectionTitle>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  <strong className="font-semibold text-link">No Country</strong> es un programa de simulación
+                  laboral que forma equipos multidisciplinarios con metodología Agile/Scrum para trabajar proyectos de
+                  producto digital con clientes reales. El hackathon Bookie fue una competencia entre equipos.
+                </p>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  El cliente de Bookie tenía clara la historia de usuario que quería contar —una app que desbloquea
+                  capítulos al llegar físicamente a ubicaciones específicas— pero no cómo debía suceder dentro de la app.
+                  Mi trabajo como UX/UI fue traducir esa visión en un flujo concreto, una marca y un prototipo navegable.
+                </p>
+                <p className="text-body-lg text-ink-body leading-normal">
+                  Nuestro equipo llegó a la instancia de{" "}
+                  <strong className="font-semibold text-link">finalistas</strong>. El prototipo fue construido completamente en
+                  Figma y a falta de usuarios reales, las iteraciones se basaron en heurísticas de Nielsen y referentes
+                  validados del diseño.
+                </p>
+                <div className="pt-2">
+                  <p className="text-caption eyebrow text-ink-muted mb-4">
+                    Herramientas utilizadas
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <ToolChips names={TOOL_NAMES} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Ficha del proyecto */}
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { label: "Rol",       value: "UX/UI Designer" },
+                    { label: "Sector",    value: "Entretenimiento digital · Geolocalización · Mobile App" },
+                    { label: "Duración",  value: "5 semanas" },
+                    { label: "Equipo",    value: "Multidisciplinario — Design · Dev · QA · PM" },
+                    { label: "Resultado", value: "Top 2 equipos finalistas · Certificado No Country", full: true },
+                  ].map(({ label, value, full }, idx) => (
+                    <motion.div key={label}
+                      initial={{ opacity:0, x:30 }} whileInView={{ opacity:1, x:0 }}
+                      viewport={{ once:true }} transition={{ duration:.55, delay:idx*.08 }}
+                      whileHover={{ y:-3, boxShadow:"0 8px 24px rgba(2,89,89,.12)" }}
+                      className={`bg-surface rounded-card p-4 shadow-sm border border-divider transition-shadow ${full ? "col-span-2" : ""}`}
+                    >
+                      <p className="text-caption eyebrow text-ink-muted mb-1.5">{label}</p>
+                      <p className="text-link text-caption font-semibold leading-snug">{value}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+            </div>
+          </FadeSection>
+        </div>
+        </Detail>
+      </Reflection>
+
+      <ContributionSection background="bg-alt" items={[
         { term: "Research", desc: "Benchmark de plataformas de lectura digital, definición del público objetivo y user persona." },
         { term: "Arquitectura y flujos", desc: "Mapa de información y 4 flujos, entre ellos la lectura con desbloqueo por GPS." },
         { term: "Identidad de marca", desc: "Logo y sistema visual que cuentan el producto: lectura y ubicación." },
@@ -1409,81 +1380,11 @@ export function BookieCaseStudy() {
         { term: "Validación", desc: "Iteraciones con heurísticas de Nielsen y sprint reviews, sin usuarios reales." },
       ]} />
 
-      {/* ══════════════════════════════════════════
-          CONTACT CTA
-      ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-page py-16 md:py-24">
-        <Container size="narrow" layered className="text-center">
-          <FadeSection className="space-y-8">
-            <div className="space-y-4">
-              <p className="eyebrow text-accent-text">¿Siguiente paso?</p>
-              <SectionTitle>
-                ¿Querés trabajar conmigo? <span className="text-link">Escribime.</span>
-              </SectionTitle>
-            </div>
-            <Button size="xl" className="py-4"
-              onClick={() => navigate("/", { state: { section: "contact" } })}
-              data-ga-action="contact_click"
-              data-ga-method="case_cta"
-              data-ga-category="CTA"
-              data-ga-label="Contactar - Bookie">
-              Ir a contacto
-            </Button>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          RECONOCIMIENTO
-      ══════════════════════════════════════════ */}
-      <section className="py-16 md:py-20 bg-page">
-        <div className="max-w-3xl mx-auto px-6 lg:px-12">
-          <FadeSection className="text-center">
-            <SectionTitle className="mb-2">
-              Certificado de equipo finalista
-            </SectionTitle>
-            <p className="text-ink-muted text-caption mb-8">
-              No Country · Hackathon Bookie · Diciembre 2024
-            </p>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }} transition={{ duration: 0.6 }}
-              className="rounded-card-featured overflow-hidden shadow-2xl border border-divider"
-            >
-              <img loading="lazy" decoding="async"
-                src={bookieCertificado}
-                alt="Certificado de equipo finalista — Hackathon Bookie · No Country"
-                className="w-full h-auto object-contain"
-              />
-            </motion.div>
-          </FadeSection>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          NAVEGACIÓN
-      ══════════════════════════════════════════ */}
-      <section className="py-10 bg-page border-t border-divider">
-        <Container>
-          <FadeSection>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <Button variant="neutral" size="md" onClick={() => navigate("/")}>
-                <ArrowLeft aria-hidden="true" className="size-(--size-icon)" />
-                Volver al portfolio
-              </Button>
-            </div>
-          </FadeSection>
-        </Container>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          FOOTER
-      ══════════════════════════════════════════ */}
+      <CaseContact name="Bookie" />
+      <CaseEnd next="/case-study/milestone" nextLabel="Ver Milestone" />
       </main>
       <footer className="py-6 bg-page border-t border-divider text-center">
-        <p className="text-ink-body text-caption">
-          © 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code
-        </p>
+        <p className="text-ink-body text-caption">© 2026 Sofía Álvarez. Diseñado por mí, implementado con Claude Code</p>
       </footer>
     </div>
   );

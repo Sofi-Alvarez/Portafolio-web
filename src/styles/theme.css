@@ -106,7 +106,137 @@
   --glow-hover: 0 14px 32px rgba(180,184,232,.35);
 }
 /* Los tokens derivados se resuelven donde se declaran: hay que repetirlos dentro del tema. */
-.case-milestone {
+/* IUPI, Mas+ Bank y Bookie: color tomado de cada archivo de Figma. */
+.case-iupi {
+  --color-brand-teal: #004AAC;
+  --color-brand-teal-light: #9CC2FF;
+  --ink: #0F1019;
+  --ink-body: #3A3F4C;
+  --ink-muted: #45546E;
+  --page: #EBF0F8;
+  --page-top: #F7F9FD;
+  --surface: #FFFFFF;
+  --band: #004AAC;
+  --alt: #F7F9FD;
+  --line: rgba(0,74,172,.24);
+  --line-strong: rgba(0,74,172,.35);
+  --action: #004AAC;
+  --action-hover: #003580;
+  --on-action: #FFFFFF;
+  --tint: rgba(0,74,172,.10);
+  --field-border: #6A7A99;
+  --glow: 0 10px 28px rgba(0,74,172,.30);
+  --glow-hover: 0 14px 32px rgba(0,74,172,.40);
+}
+.dark .case-iupi {
+  --ink: #FFFFFF;
+  --ink-body: #E2E5EC;
+  --ink-muted: #BCC3D0;
+  --page: #070B14;
+  --page-top: #070B14;
+  --surface: #121C30;
+  --band: #0E2A55;
+  --alt: #0C1424;
+  --line: rgba(156,194,255,.30);
+  --line-strong: rgba(156,194,255,.40);
+  --divider: #223052;
+  --action: #9CC2FF;
+  --action-hover: #BBD5FF;
+  --on-action: #0B0D14;
+  --tint: rgba(255,255,255,.10);
+  --field-border: #6A7A99;
+  --glow: 0 10px 28px rgba(156,194,255,.25);
+  --glow-hover: 0 14px 32px rgba(156,194,255,.35);
+}
+
+.case-bank {
+  --color-brand-teal: #7609BC;
+  --color-brand-teal-light: #D6A8F5;
+  --ink: #0F1019;
+  --ink-body: #3A3F4C;
+  --ink-muted: #564765;
+  --page: #F1EBF7;
+  --page-top: #FAF8FD;
+  --surface: #FFFFFF;
+  --band: #62089E;
+  --alt: #FAF8FD;
+  --line: rgba(118,9,188,.24);
+  --line-strong: rgba(118,9,188,.35);
+  --action: #7609BC;
+  --action-hover: #580790;
+  --on-action: #FFFFFF;
+  --tint: rgba(118,9,188,.10);
+  --field-border: #83719A;
+  --glow: 0 10px 28px rgba(118,9,188,.30);
+  --glow-hover: 0 14px 32px rgba(118,9,188,.40);
+}
+.dark .case-bank {
+  --ink: #FFFFFF;
+  --ink-body: #E2E5EC;
+  --ink-muted: #BCC3D0;
+  --page: #0D0812;
+  --page-top: #0D0812;
+  --surface: #1D1329;
+  --band: #3D1161;
+  --alt: #150D1E;
+  --line: rgba(214,168,245,.30);
+  --line-strong: rgba(214,168,245,.40);
+  --divider: #32233F;
+  --action: #D6A8F5;
+  --action-hover: #E6C9FA;
+  --on-action: #0B0D14;
+  --tint: rgba(255,255,255,.10);
+  --field-border: #83719A;
+  --glow: 0 10px 28px rgba(214,168,245,.25);
+  --glow-hover: 0 14px 32px rgba(214,168,245,.35);
+}
+
+.case-bookie {
+  --color-brand-teal: #006078;
+  --color-brand-teal-light: #7FD0E4;
+  --ink: #0F1019;
+  --ink-body: #3A3F4C;
+  --ink-muted: #40575E;
+  --page: #E9F1F3;
+  --page-top: #F6FAFB;
+  --surface: #FFFFFF;
+  --band: #004F63;
+  --alt: #F6FAFB;
+  --line: rgba(0,96,120,.24);
+  --line-strong: rgba(0,96,120,.35);
+  --action: #006078;
+  --action-hover: #00465A;
+  --on-action: #FFFFFF;
+  --tint: rgba(0,96,120,.10);
+  --field-border: #5F7F89;
+  --glow: 0 10px 28px rgba(0,96,120,.30);
+  --glow-hover: 0 14px 32px rgba(0,96,120,.40);
+}
+.dark .case-bookie {
+  --ink: #FFFFFF;
+  --ink-body: #E2E5EC;
+  --ink-muted: #BCC3D0;
+  --page: #061013;
+  --page-top: #061013;
+  --surface: #10232A;
+  --band: #0C3B48;
+  --alt: #0A181D;
+  --line: rgba(127,208,228,.30);
+  --line-strong: rgba(127,208,228,.40);
+  --divider: #1E3940;
+  --action: #7FD0E4;
+  --action-hover: #A8E0EE;
+  --on-action: #0B0D14;
+  --tint: rgba(255,255,255,.10);
+  --field-border: #5F7F89;
+  --glow: 0 10px 28px rgba(127,208,228,.25);
+  --glow-hover: 0 14px 32px rgba(127,208,228,.35);
+}
+/* Portfolio web: su identidad es la del sitio; solo suma los fondos por sección. */
+.case-portfolio { --band: #025959; --alt: #F7FAFA; }
+.dark .case-portfolio { --band: #0F3B3B; --alt: #0E1A1A; }
+
+:is(.case-milestone, .case-iupi, .case-bank, .case-bookie, .case-portfolio) {
   --link: var(--action);
   --info: var(--link);
   --success-tint: color-mix(in srgb, var(--success) 12%, var(--surface));
@@ -115,9 +245,9 @@
   --info-tint: color-mix(in srgb, var(--info) 12%, var(--surface));
 }
 /* Foco en el color del caso (el naranja no llega a 3:1 sobre fondo claro); blanco sobre la banda. */
-.case-milestone :focus-visible { outline-color: var(--action); }
-.case-milestone .bg-band :focus-visible { outline-color: #FFFFFF; }
-.case-milestone .bg-band .bg-surface :focus-visible { outline-color: var(--action); }
+:is(.case-milestone, .case-iupi, .case-bank, .case-bookie, .case-portfolio) :focus-visible { outline-color: var(--action); }
+:is(.case-milestone, .case-iupi, .case-bank, .case-bookie, .case-portfolio) .bg-band :focus-visible { outline-color: #FFFFFF; }
+:is(.case-milestone, .case-iupi, .case-bank, .case-bookie, .case-portfolio) .bg-band .bg-surface :focus-visible { outline-color: var(--action); }
 
 /* ───────────── Tokens estructurales (no cambian con el tema) ─────────────
    Valores tomados de lo que la landing ya usa. En componentes: duration-(--duration-base),
