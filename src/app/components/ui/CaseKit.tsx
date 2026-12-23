@@ -178,7 +178,7 @@ export function Results({ title, lead, value, text, stats, proof }: {
         </FadeSection>
         <FadeSection delay={.05}>
           <Card className="p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-            <p className="text-display font-extrabold leading-tight text-link sm:whitespace-nowrap">{value}</p>
+            <p className="text-title font-extrabold leading-tight text-link sm:text-display sm:whitespace-nowrap">{value}</p>
             <p className="text-lead text-ink leading-snug max-w-sm">{text}</p>
             {proof && <ZoomShot {...proof} wide className="w-44 sm:ml-auto" />}
           </Card>

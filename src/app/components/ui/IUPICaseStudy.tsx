@@ -91,7 +91,7 @@ export function IUPICaseStudy() {
         lead="Cocos ya unía capitales y cripto, pero le habla a quien ya invierte. Las billeteras de uso diario no ofrecían los dos mercados."
         quote="Nuestra persona quiere superar al plazo fijo y al dólar, pero no se define como inversora.">
         <FadeSection>
-          <Table caption="Qué ofrecía cada plataforma" className="relative max-sm:[&_table]:min-w-0 max-sm:px-1 max-sm:[&_td]:px-3 max-sm:[&_th]:px-3">
+          <Table caption="Qué ofrecía cada plataforma" className="relative max-sm:[&_table]:min-w-0 max-sm:px-1 max-sm:[&_td]:px-2 max-sm:[&_th]:px-2 max-sm:[&_th]:tracking-normal">
             <thead><tr><Th>Plataforma</Th><Th className="max-sm:hidden">Pensada para</Th><Th>Capitales</Th><Th>Cripto</Th></tr></thead>
             <tbody>
               {BENCHMARK.map(({ app, para, capital, cripto }) => (
